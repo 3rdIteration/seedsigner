@@ -1017,15 +1017,14 @@ class TestPSBTForkWarningRouting(PSBTSigningFlowTest):
 
     def test_distant_change_index_warns_but_allows_signing(self):
         """
-        Change far past the input's address index (upstream's 10,000 window, measured from
-        the smallest input index) is shown on the fork's risk warning screen, and the user
-        can still continue. The fork's own Change Gap Limit is switched off for this; with
-        it on (the default) this change is refused outright.
+        Change past BIP-44's gap of 20 on its branch, but within the Change Gap Limit
+        (100 by default), is shown on the fork's risk warning screen, and the user can
+        still continue. The input sits on the receive branch, so change on the change
+        branch is measured from 0.
         """
-        self.settings.set_value(SettingsConstants.SETTING__CHANGE_INDEX_LOOKAHEAD, 0)
-
         psbt = self._psbt_with_change()
-        repoint_change(psbt, f"m/84h/1h/0h/1/{PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW + 50}")
+        assert PSBTParser.CHANGE_ADDRESS_GAP_LIMIT + 50 <= 100
+        repoint_change(psbt, f"m/84h/1h/0h/1/{PSBTParser.CHANGE_ADDRESS_GAP_LIMIT + 50}")
         self._load_psbt_for_signing(psbt)
 
         def assert_distant_change_text(view: psbt_views.PSBTRiskWarningView):

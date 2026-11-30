@@ -833,8 +833,7 @@ def test_p2tr_change_detection():
             'address': 'bcrt1prz4g6saush37epdwhvwpu78td3q7yfz3xxz37axlx7udck6wracq3rwq30',
             'amount': 2871443918,
             'verified_derivation_path': bip32.parse_path('m/86h/1h/0h/1/1'),
-            'address_index_beyond_window': False,
-            'address_index_beyond_gap_limit': False}
+            'address_index_beyond_window': False}
         ]
     assert pp.spend_amount == 319049328
     assert pp.change_amount == 2871443918
@@ -994,8 +993,7 @@ def test_parse_op_return_content():
             'address': 'bcrt1qvwkhakqhz7m7kmz6332avatsmdy32m644g86vv',
             'amount': 99992296,
             'verified_derivation_path': bip32.parse_path("m/84h/1h/0h/0/2"),
-            'address_index_beyond_window': False,
-            'address_index_beyond_gap_limit': False}
+            'address_index_beyond_window': False}
         ]
     assert psbt_parser.spend_amount == 0  # This is a self-spend; no value being spent, other than the tx fee
     assert psbt_parser.change_amount == 99992296
@@ -4454,9 +4452,9 @@ class TestPSBTParserInputOwnership(PSBTParserOwnershipTestBase):
 
 class TestPSBTParserChangeDerivationPathRules(PSBTParserOwnershipTestBase):
     # The fork also refuses change more than SETTING__CHANGE_INDEX_LOOKAHEAD (100 by
-    # default) past the largest input index (RejectCode.CHANGE_INDEX_TOO_FAR, tested in
-    # test_psbt_test_suite). These upstream tests exercise the 10,000 index window
-    # warning, so that refusal is switched off here.
+    # default) past its base (RejectCode.CHANGE_INDEX_TOO_FAR, tested in
+    # test_psbt_test_suite). These tests exercise the flag at CHANGE_ADDRESS_GAP_LIMIT,
+    # so that refusal is switched off here.
     def _parse(self, psbt: PSBT) -> PSBTParser:
         return PSBTParser(psbt, self.seed, network=SettingsConstants.REGTEST, change_index_lookahead=0)
 
@@ -4726,67 +4724,59 @@ class TestPSBTParserChangeDerivationPathRules(PSBTParserOwnershipTestBase):
 
     def test__parse__flags_rather_than_refuses_change_far_past_the_inputs_address_indices(self):
         """
-        Change may come back at an "address_index" up to CHANGE_ADDRESS_INDEX_WINDOW past
-        the input's "address_index". Change past that is flagged for the user to decide
-        on, but still counted as change. The window applies the same way to a
+        Change may come back at an "address_index" up to CHANGE_ADDRESS_GAP_LIMIT
+        (BIP-44's 20) past the highest input "address_index" on its own branch, or past 0
+        on a branch no input sits on. Change past that is flagged for the user to decide
+        on, but still counted as change. The rule applies the same way to a
         self-transfer, which sends funds back to one of our receive addresses rather than
         to the change "branch".
         """
         for input_base64, change_hex in self.WALLETS:
             input_derivation_path = self._input_derivation_path(input_base64)
+            input_branch = int(input_derivation_path.split("/")[-2])
             input_address_index = int(input_derivation_path.split("/")[-1])
-            last_index_within_window = input_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
             psbt = self._psbt_with_change(input_base64, change_hex)
 
-            # On the change "branch". Exactly CHANGE_ADDRESS_INDEX_WINDOW past the input's
-            # "address_index" is still within the acceptable range, so it is left
-            # unflagged.
-            repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_window))
-            psbt_parser = self._parse(psbt)
-            assert psbt_parser.change_amount == 10_000
-            assert psbt_parser.change_data[0]["address_index_beyond_window"] is False
+            for branch in (0, 1):
+                # Measured from the input on the same branch, or from 0 on the other one
+                base = input_address_index if branch == input_branch else 0
+                last_index_within_gap = base + PSBTParser.CHANGE_ADDRESS_GAP_LIMIT
 
-            # One index further is past the window: flagged, but still counted as change
-            repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_window + 1))
-            psbt_parser = self._parse(psbt)
-            assert psbt_parser.change_amount == 10_000
-            assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
+                # Exactly CHANGE_ADDRESS_GAP_LIMIT past the base is still within it
+                repoint_change(psbt, self._sibling_path(input_derivation_path, branch=branch, address_index=last_index_within_gap))
+                psbt_parser = self._parse(psbt)
+                assert psbt_parser.change_amount == 10_000
+                assert psbt_parser.change_data[0]["address_index_beyond_window"] is False
 
-            # And now a self-transfer that is within the window. Reminder: the parser
-            # treats self-transfers as "change" in its internal accounting.
-            repoint_change(psbt, self._sibling_path(input_derivation_path, branch=0, address_index=last_index_within_window))
-            psbt_parser = self._parse(psbt)
-            assert psbt_parser.change_amount == 10_000
-            assert psbt_parser.change_data[0]["address_index_beyond_window"] is False
-
-            # And a self-transfer that is beyond the window
-            repoint_change(psbt, self._sibling_path(input_derivation_path, branch=0, address_index=last_index_within_window + 1))
-            psbt_parser = self._parse(psbt)
-            assert psbt_parser.change_amount == 10_000
-            assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
+                # One index further: flagged, but still counted as change
+                repoint_change(psbt, self._sibling_path(input_derivation_path, branch=branch, address_index=last_index_within_gap + 1))
+                psbt_parser = self._parse(psbt)
+                assert psbt_parser.change_amount == 10_000
+                assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
 
 
     def test__parse__flags_each_distant_change_output_and_warns_once(self):
         """
-        Each change output past the change address index window is flagged. The window
-        warning is recorded once, however many change outputs are flagged.
+        Each change output past the gap limit is flagged. The warning is recorded once,
+        however many change outputs are flagged.
 
-        The psbt has two change outputs, both past the window measured from the input's
-        "address_index". The parse should flag both change outputs and record
-        WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW once.
+        The psbt has two change outputs on the change branch, which no input sits on, so
+        both are measured from 0, and both are past CHANGE_ADDRESS_GAP_LIMIT. The parse
+        should flag both change outputs and record WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW
+        once.
         """
         input_derivation_path = self._input_derivation_path()
-        input_address_index = int(input_derivation_path.split("/")[-1])
-        last_index_within_window = input_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+        assert input_derivation_path.split("/")[-2] == "0"
+        last_index_within_gap = PSBTParser.CHANGE_ADDRESS_GAP_LIMIT
 
         # The first change output
         psbt = self._psbt_with_change()
-        repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_window + 1))
+        repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_gap + 1))
 
         # A second change output: a copy of the first, placed first so that
         # repoint_change moves it.
         psbt.outputs.insert(0, deepcopy(psbt.outputs[0]))
-        repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_window + 2))
+        repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_gap + 2))
 
         psbt_parser = self._parse(psbt)
         assert len(psbt_parser.change_data) == 2
@@ -4799,16 +4789,16 @@ class TestPSBTParserChangeDerivationPathRules(PSBTParserOwnershipTestBase):
         assert psbt_parser.warnings == [PSBTParser.WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW]
 
 
-    def test__parse__measures_the_window_from_the_smallest_input_index_for_the_base_path(self):
+    def test__parse__measures_the_gap_from_the_largest_input_index_on_the_branch(self):
         """
-        The change address index window is measured from the smallest "address_index"
-        among our inputs that share the change output's base path, regardless of the
-        order the psbt lists the inputs in.
+        The gap is measured from the largest "address_index" among our inputs that share
+        the change output's base path and branch, regardless of the order the psbt lists
+        the inputs in.
         """
         # This fixture spends inputs at [base path]/1/6 and [base path]/1/0, in that
-        # order. Verify that input order doesn't matter when determining the window.
+        # order. Verify that input order doesn't matter.
         fixture_input_address_indices = [6, 0]
-        last_index_within_window = min(fixture_input_address_indices) + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+        last_index_within_gap = max(fixture_input_address_indices) + PSBTParser.CHANGE_ADDRESS_GAP_LIMIT
 
         for input_address_indices in (fixture_input_address_indices, list(reversed(fixture_input_address_indices))):
             psbt = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_2_INPUTS))
@@ -4816,47 +4806,40 @@ class TestPSBTParserChangeDerivationPathRules(PSBTParserOwnershipTestBase):
                 psbt.inputs.reverse()
             assert [list(inp.bip32_derivations.values())[0].derivation[-1] for inp in psbt.inputs] == input_address_indices
 
-            # Within the window, when measured from the smallest input index
-            repoint_change(psbt, f"m/84h/1h/0h/1/{last_index_within_window}", seed=PSBTTestData.two_input_seed)
+            # Within the gap, measured from the largest input index on the branch
+            repoint_change(psbt, f"m/84h/1h/0h/1/{last_index_within_gap}", seed=PSBTTestData.two_input_seed)
             psbt_parser = PSBTParser(psbt, PSBTTestData.two_input_seed, network=SettingsConstants.REGTEST, change_index_lookahead=0)
             assert psbt_parser.change_data[0]["address_index_beyond_window"] is False
 
-            # Beyond that window
-            repoint_change(psbt, f"m/84h/1h/0h/1/{last_index_within_window + 1}", seed=PSBTTestData.two_input_seed)
+            # Beyond it
+            repoint_change(psbt, f"m/84h/1h/0h/1/{last_index_within_gap + 1}", seed=PSBTTestData.two_input_seed)
             psbt_parser = PSBTParser(psbt, PSBTTestData.two_input_seed, network=SettingsConstants.REGTEST, change_index_lookahead=0)
             assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
 
 
     def test__parse__leaves_hardened_input_indices_out_of_the_window(self):
         """
-        The change address index window is measured from our inputs' non-hardened
-        "address_index" values only, since change can only use a non-hardened
-        "address_index".
+        The gap is measured from our inputs' non-hardened "address_index" values only,
+        since no xpub-based scanner derives a hardened one.
 
-        The psbt spends two of our utxos from one base path: the fixture's utxo at
-        "address_index" 3 and a second at the hardened "address_index" 5h. So the window
-        should be measured from index 3 alone. The change at index 20,000 is past that
-        window, so the parse should flag it.
+        The psbt spends two of our utxos from one base path and branch: the fixture's utxo
+        at "address_index" 3 and a second at the hardened "address_index" 5h. So the gap
+        should be measured from index 3 alone: change one past 3 + CHANGE_ADDRESS_GAP_LIMIT
+        is flagged, though it would be within the gap if 5h counted as 5.
         """
-        # The fixture's utxo, and another of our utxos at a hardened "address_index" with
-        # the same base path
         fixture_input_derivation_path = self._input_derivation_path()
         fixture_address_index = int(fixture_input_derivation_path.split("/")[-1])
         fixture_base_path = "/".join(fixture_input_derivation_path.split("/")[:-2])
+        assert fixture_input_derivation_path.split("/")[-2] == "0"
         hardened_input_derivation_path = f"{fixture_base_path}/0/5h"
+        assert fixture_address_index < 5
 
-        beyond_window = 20_000
-        assert beyond_window > fixture_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
-
-        # Sanity check: as a raw number, the hardened index 5h lies far past our window;
-        # if it was allowed to count towards the window, it would yield an enormous cutoff
-        # index.
-        hardened_address_index = bip32.HARDENED_INDEX + 5
-        assert hardened_address_index > fixture_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+        beyond_gap = fixture_address_index + PSBTParser.CHANGE_ADDRESS_GAP_LIMIT + 1
+        assert beyond_gap <= 5 + PSBTParser.CHANGE_ADDRESS_GAP_LIMIT
 
         psbt = self._psbt_with_change()
         self._add_own_input(psbt, hardened_input_derivation_path)
-        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=beyond_window))
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=0, address_index=beyond_gap))
 
         psbt_parser = self._parse(psbt)
 
@@ -4866,24 +4849,20 @@ class TestPSBTParserChangeDerivationPathRules(PSBTParserOwnershipTestBase):
             bip32.parse_path(hardened_input_derivation_path),
         ]
 
-        # The window uses the non-hardened input's index as its starting point and so the
-        # change is determined to be beyond the window; the hardened input's enormous
-        # index was not a factor.
+        # Measured from the non-hardened input's index; the hardened one was not a factor
         assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
 
 
     def test__parse__measures_the_window_from_index_0_when_every_input_address_index_is_hardened(self):
         """
-        The change address index window is measured from index 0 when all of our inputs
-        at the change's base path have a hardened "address_index".
+        The gap is measured from index 0 when all of our inputs at the change's base path
+        and branch have a hardened "address_index".
 
         The psbt spends one of our utxos, at the hardened "address_index" 5h. Two outcomes
         are tested:
-          * Change at the last index in the window should be within the window.
-          * Change one index past the window should be flagged.
+          * Change at CHANGE_ADDRESS_GAP_LIMIT should be within the gap.
+          * Change one index past it should be flagged.
         """
-        # Add one of our utxos at a hardened "address_index", then remove the fixture's
-        # input so that the hardened one is our only input
         fixture_input_derivation_path = self._input_derivation_path()
         fixture_base_path = "/".join(fixture_input_derivation_path.split("/")[:-2])
         hardened_input_derivation_path = f"{fixture_base_path}/0/5h"
@@ -4892,9 +4871,8 @@ class TestPSBTParserChangeDerivationPathRules(PSBTParserOwnershipTestBase):
         self._add_own_input(psbt, hardened_input_derivation_path)
         del psbt.inputs[0]
 
-        # Scenario 1: change at the last index in the window
-        last_index_in_window = PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
-        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=last_index_in_window))
+        # Scenario 1: change at the last index within the gap
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=0, address_index=PSBTParser.CHANGE_ADDRESS_GAP_LIMIT))
         psbt_parser = self._parse(psbt)
 
         # The hardened input is our only input
@@ -4903,38 +4881,28 @@ class TestPSBTParserChangeDerivationPathRules(PSBTParserOwnershipTestBase):
         ]
         assert psbt_parser.change_data[0]["address_index_beyond_window"] is False
 
-        # Scenario 2: change one index past the window
-        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=last_index_in_window + 1))
+        # Scenario 2: change one index past it
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=0, address_index=PSBTParser.CHANGE_ADDRESS_GAP_LIMIT + 1))
         assert self._parse(psbt).change_data[0]["address_index_beyond_window"] is True
 
 
     def test__parse__measures_each_base_path_window_from_its_own_inputs(self):
         """
         Each base path is viewed as a separate wallet, so a change output going back to
-        that wallet will have the same base path. The address index window for that change
-        output should only be evaluated against the inputs from that same wallet; if
-        there's another input that has a different base path, it should not affect the
-        change output's address index window.
+        that wallet will have the same base path. Its gap is measured only against the
+        inputs from that same wallet; an input from another base path does not move it.
 
         The psbt spends two of our utxos from different base paths: the fixture's utxo at
-        m/86h/1h/0h/0/0 and a second at m/86h/1h/7h/0/50000. Change at m/86h/1h/0h/1/20000
-        is past the window of the m/86h/1h/0h wallet, so the parse should flag it, even
-        though the m/86h/1h/7h wallet's input is at a larger index.
-
-        However, if the change is instead sent to the m/86h/1h/7h wallet at the same
-        "address_index" (m/86h/1h/7h/1/20000), it is within that wallet's window, so the
-        parse should leave it unflagged.
+        m/86h/1h/0h/0/0 and a second at m/86h/1h/7h/0/50000. Change at m/86h/1h/0h/0/50000
+        is far past the m/86h/1h/0h wallet's inputs, so it is flagged, even though the
+        m/86h/1h/7h wallet's input is at that index. Sent instead to the m/86h/1h/7h
+        wallet at m/86h/1h/7h/0/50010, it is within that wallet's gap and left unflagged.
         """
-        # The fixture's utxo, and one more of our utxos at a larger "address_index" in
-        # another wallet
         fixture_input_derivation_path = self._input_derivation_path(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT)
         fixture_address_index = int(fixture_input_derivation_path.split("/")[-1])
         other_wallet_input_derivation_path = "m/86h/1h/7h/0/50000"
         other_wallet_address_index = int(other_wallet_input_derivation_path.split("/")[-1])
-
-        change_address_index = 20_000
-        assert change_address_index > fixture_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
-        assert change_address_index <= other_wallet_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+        assert other_wallet_address_index > fixture_address_index + PSBTParser.CHANGE_ADDRESS_GAP_LIMIT
 
         # Use the taproot fixture; our rules allow spending from multiple base paths from
         # taproot inputs.
@@ -4947,14 +4915,13 @@ class TestPSBTParserChangeDerivationPathRules(PSBTParserOwnershipTestBase):
             bip32.parse_path(other_wallet_input_derivation_path),
         ]
 
-        # Scenario 1: Change for the m/86h/1h/0h wallet
-        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=change_address_index))
+        # Scenario 1: change for the m/86h/1h/0h wallet, at the other wallet's index
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=0, address_index=other_wallet_address_index))
         assert self._parse(psbt).change_data[0]["address_index_beyond_window"] is True
 
-        # Scenario 2: Change for the m/86h/1h/7h wallet
-        repoint_change(psbt, self._sibling_path(other_wallet_input_derivation_path, branch=1, address_index=change_address_index))
+        # Scenario 2: change for the m/86h/1h/7h wallet, within its gap
+        repoint_change(psbt, self._sibling_path(other_wallet_input_derivation_path, branch=0, address_index=other_wallet_address_index + 10))
         assert self._parse(psbt).change_data[0]["address_index_beyond_window"] is False
-
 
 
 class TestPSBTParserInputBasePaths(PSBTParserOwnershipTestBase):
@@ -5170,26 +5137,27 @@ class TestPSBTParserCollaborativeSpends(PSBTParserOwnershipTestBase):
 
     def test__parse__a_foreign_input_cannot_affect_the_change_index_window(self):
         """
-        The change address index window is measured from the "address_index" values of
-        the inputs this seed spends with.
+        The change gap is measured from the "address_index" values of the inputs this
+        seed spends with.
 
         The psbt adds another party's input at a far larger "address_index" than ours,
         with the same path shape; only the fingerprint tells their input from ours. Our
-        own input's key is at index 3, so the window ends at 10,003. Change placed past
-        our window should be flagged, even though it is within the other party's.
+        own input's key is at index 3, so the gap ends at 3 + CHANGE_ADDRESS_GAP_LIMIT.
+        Change placed past it should be flagged, even though it is within the other
+        party's.
         """
         fixture_input_derivation_path = self._input_derivation_path()
         fixture_address_index = int(fixture_input_derivation_path.split("/")[-1])
 
-        beyond_window = 20_000
-        assert beyond_window > fixture_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+        beyond_gap = fixture_address_index + PSBTParser.CHANGE_ADDRESS_GAP_LIMIT + 1
+        foreign_address_index = 1_000
 
         # The other party's input shares our input's path shape, at a far larger
         # "address_index"
         psbt = self._psbt_with_change()
-        foreign_input_derivation_path = self._sibling_path(fixture_input_derivation_path, branch=0, address_index=beyond_window * 2)
+        foreign_input_derivation_path = self._sibling_path(fixture_input_derivation_path, branch=0, address_index=foreign_address_index)
         self._add_foreign_input(psbt, derivation_path=foreign_input_derivation_path, annotated=True)
-        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=beyond_window))
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=0, address_index=beyond_gap))
 
         psbt_parser = self._parse(psbt)
 

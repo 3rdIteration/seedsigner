@@ -482,7 +482,7 @@ class TestAdvisories:
                 continue
             for change in parser.change_data:
                 path = change["verified_derivation_path"]
-                gap = (path[-1] & 0x7FFFFFFF) - parser._change_index_base(path[-2] & 0x7FFFFFFF)
+                gap = (path[-1] & 0x7FFFFFFF) - parser._change_index_base(path)
                 assert gap <= CHANGE_INDEX_LOOKAHEAD, (
                     f"{vector.name}: {bip32.path_to_str(path)} is {gap} past the "
                     f"highest input index on its branch"
