@@ -123,3 +123,31 @@ BIP49 account (`m/49h/0h/0h`).
   `TX-21.nested_bare_p2sh_claims_us_pays_other` (`FORGED_OUTPUT_OWNERSHIP`). Before
   the merge, the second one parsed as an ordinary payment.
 * Fee: `XTRAS.ZERO_FEE` is a negative control. Zero is pointless but not malformed.
+
+## Follow-up of 2026-11-29
+
+Vectors for the shapes found while merging upstream 0.8.8 (SeedSigner/seedsigner
+#1060, #1073, #1087) and comparing the fork's parser with upstream's, generated
+by the local psbt_faker with `generate.py --keep-existing` (existing vectors
+unchanged). Builders that need keys an account xpub can't derive (another
+account, a hardened index, the master key) derive from the corpus mnemonic.
+
+* `TX-31.*`: an input's claim checked against the script it commits to
+  (decoy claim on another party's input, taproot leaf-only input, taproot
+  merkle root that doesn't produce the output key).
+* `TX-32.*`: claims on the master key or a one-level input path.
+* `TX-17.hardened_index`, `TX-17.ms_foreign_quorum_bad_branch`: change, or a
+  payment that still pays our key, at a path no wallet scans.
+* `TX-33.*`: change rules anchored on inputs that could be fabricated (mixed
+  segwit v0 base paths, and a fake input stretching the gap limit). The
+  negative control carries real previous txs. `TX-33.fake_input_stretches_gap`
+  is a KNOWN GAP in both the fork and upstream: it is pinned as parsing.
+* `TX-34.attack_masked_by_input_claim`: a harmless defect must not hide an
+  attack from the user.
+* `XTRAS.DUPLICATE_OUTPOINT`: one outpoint spent twice (upstream parses it).
+* `TX-13.mixed_path_change`: multisig change whose keys sit at different
+  address indices.
+
+The taproot vectors also needed a psbt_faker fix: its input parser matched
+`PSBT_IN_TAP_INTERNAL_KEY` (0x17) against the output constant (0x05), so a
+re-parsed taproot input kept the key as an unknown field.
