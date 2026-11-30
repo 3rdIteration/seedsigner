@@ -1034,208 +1034,12 @@ class TestPSBTForkWarningRouting(PSBTSigningFlowTest):
         self.run_sequence([
             FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
             FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTHighFeeWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTRiskWarningView, before_run=assert_distant_change_text, screen_return_value=0),
             FlowStep(psbt_views.PSBTMathView),
         ])
 
         assert self.controller.psbt_parser.change_data[0]["address_index_beyond_window"] is True
-
-
-
-@pytest.mark.skip(reason="Upstream's PSBTWarningView, which the fork does not adopt: the fork "
-    "shows PSBTHighFeeWarningView, PSBTRiskWarningView and PSBTNoChangeWarningView instead "
-    "(covered by its own flow tests; the distant change warning by "
-    "TestPSBTForkWarningRouting).")
-class TestPSBTWarningRouting(PSBTSigningFlowTest):
-    """
-    Some findings are worth a warning but leave the decision to the user. Each applicable
-    warning is shown in turn before the transaction details. The user can then continue
-    to sign. These cover each warning alone and in the sequences that can occur together.
-    """
-
-    def test_distant_change_index_warns_but_allows_signing(self):
-        """
-        The psbt pays change at an address index far past the one this transaction spends
-        from.
-
-        Unlike a change path refusal, the flow should show the distant address warning and
-        then let the user carry on to sign, with the transaction detail screens shown as
-        usual. The change details screen should be told the address index is distant.
-        """
-        psbt = self._psbt_with_change()
-
-        # The lone input's key is at index 3, so this is well past the window
-        repoint_change(psbt, "m/84h/1h/0h/1/20000")
-
-        self._load_psbt_for_signing(psbt)
-
-        change_details_screen_kwargs = {}
-
-        def capture_change_details_screen(view: psbt_views.PSBTChangeDetailsView):
-            """
-            Record what the change details View hands its Screen. run_sequence has already
-            mocked View.run_screen, so this wrapper records the arguments and then calls
-            that mock, leaving the sequence's own bookkeeping intact.
-            """
-            def wrapper(ScreenClass, **kwargs):
-                change_details_screen_kwargs.update(kwargs)
-                return View.run_screen(view, ScreenClass, **kwargs)
-            view.run_screen = wrapper
-
-        self.run_sequence([
-            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
-            FlowStep(psbt_views.PSBTOverviewView),
-            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
-            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
-            FlowStep(psbt_views.PSBTMathView),
-            FlowStep(psbt_views.PSBTChangeDetailsView, before_run=capture_change_details_screen, button_data_selection=psbt_views.PSBTChangeDetailsView.NEXT),
-            FlowStep(psbt_views.PSBTFinalizeView, button_data_selection=psbt_views.PSBTFinalizeView.APPROVE_PSBT),
-            FlowStep(psbt_views.PSBTSignedQRDisplayView),
-        ])
-
-        # The output the warning was about is the one the parse flagged
-        assert self.controller.psbt_parser.warnings == [PSBTParser.WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW]
-        assert self.controller.psbt_parser.change_data[0]["address_index_beyond_window"] is True
-
-        # The View passes that flag on to the change details screen
-        assert change_details_screen_kwargs["is_address_index_beyond_window"] is True
-
-
-    def test_high_fee_warning_continues_to_the_distant_change_index_warning(self):
-        """
-        The psbt pays a 50,000 sat recipient out of a 1 BTC input, so nearly all of the
-        input goes to the fee. Its change output also pays a key at an address index far
-        past the input's.
-
-        The user should see the high fee warning, then the distant change index warning,
-        and then the transaction details.
-        """
-        psbt = self._psbt_with_change()
-
-        # The lone input's key is at index 3, so this is well past the window
-        repoint_change(psbt, "m/84h/1h/0h/1/20000")
-        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 50_000))
-
-        self._load_psbt_for_signing(psbt)
-
-        self.run_sequence([
-            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
-            FlowStep(psbt_views.PSBTOverviewView),
-            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
-            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
-            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
-            FlowStep(psbt_views.PSBTMathView),
-        ])
-
-        assert self.controller.psbt_parser.warnings == [
-            PSBTParser.WARNING__HIGH_FEE,
-            PSBTParser.WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW,
-        ]
-
-
-    def test_high_fee_warning_alone_continues_to_the_transaction_details(self):
-        """
-        The psbt pays a 50,000 sat recipient out of a 1 BTC input, with its change at an
-        ordinary address index, so nearly all of the input goes to the fee.
-
-        The user should see the high fee warning and then the transaction details.
-        """
-        psbt = self._psbt_with_change()
-        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 50_000))
-
-        self._load_psbt_for_signing(psbt)
-
-        self.run_sequence([
-            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
-            FlowStep(psbt_views.PSBTOverviewView),
-            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
-            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
-            FlowStep(psbt_views.PSBTMathView),
-        ])
-
-        assert self.controller.psbt_parser.warnings == [PSBTParser.WARNING__HIGH_FEE]
-
-
-    def test_no_change_warning_alone_continues_to_the_transaction_details(self):
-        """
-        The psbt spends its whole 1 BTC input on a single recipient, apart from a 10,000
-        sat fee, so no change comes back.
-
-        The user should see the no change warning and then the transaction details.
-        """
-        psbt = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT))
-        input_amount = psbt.inputs[0].utxo.value
-        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, input_amount - 10_000))
-
-        self._load_psbt_for_signing(psbt)
-
-        self.run_sequence([
-            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
-            FlowStep(psbt_views.PSBTOverviewView),
-            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
-            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
-            FlowStep(psbt_views.PSBTMathView),
-        ])
-
-        assert self.controller.psbt_parser.warnings == [PSBTParser.WARNING__NO_CHANGE]
-
-
-    def test_high_fee_warning_continues_to_the_no_change_warning(self):
-        """
-        The psbt pays a single 50,000 sat recipient out of a 1 BTC input and sends no
-        change back, so nearly all of the input goes to the fee.
-
-        The user should see the high fee warning, then the no change warning, and then the
-        transaction details.
-        """
-        psbt = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT))
-        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 50_000))
-
-        self._load_psbt_for_signing(psbt)
-
-        self.run_sequence([
-            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
-            FlowStep(psbt_views.PSBTOverviewView),
-            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
-            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
-            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
-            FlowStep(psbt_views.PSBTMathView),
-        ])
-
-        assert self.controller.psbt_parser.warnings == [
-            PSBTParser.WARNING__HIGH_FEE,
-            PSBTParser.WARNING__NO_CHANGE,
-        ]
-
-
-    def test_op_return_burn_warning_continues_to_the_high_fee_warning(self):
-        """
-        The psbt pays a 50,000 sat recipient and burns 10,000 sats in an OP_RETURN output
-        out of a 1 BTC input, with its change at an ordinary address index, so nearly all
-        of the input goes to the fee.
-
-        The user should see the burn warning, then the high fee warning, and then the
-        transaction details.
-        """
-        psbt = self._psbt_with_change()
-        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 50_000))
-        psbt.outputs.append(create_op_return_output(b"burn", value=10_000))
-
-        self._load_psbt_for_signing(psbt)
-
-        self.run_sequence([
-            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
-            FlowStep(psbt_views.PSBTOverviewView),
-            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
-            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
-            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
-            FlowStep(psbt_views.PSBTMathView),
-        ])
-
-        assert self.controller.psbt_parser.warnings == [
-            PSBTParser.WARNING__OP_RETURN_BURN,
-            PSBTParser.WARNING__HIGH_FEE,
-        ]
 
 
 
@@ -1357,6 +1161,7 @@ class TestPSBTMultisigDescriptorRouting(PSBTSigningFlowTest):
             # Fork: this fixture's fee is most of its input, which the fork's relative fee
             # check (fee >= 10% of inputs) flags. Upstream measures against non-change
             # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTHighFeeWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTMathView),
             FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),
@@ -1391,6 +1196,7 @@ class TestPSBTMultisigDescriptorRouting(PSBTSigningFlowTest):
             # Fork: this fixture's fee is most of its input, which the fork's relative fee
             # check (fee >= 10% of inputs) flags. Upstream measures against non-change
             # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTHighFeeWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTMathView),
             FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),
@@ -1555,6 +1361,7 @@ class TestPSBTMultisigDescriptorRouting(PSBTSigningFlowTest):
             # Fork: this fixture's fee is most of its input, which the fork's relative fee
             # check (fee >= 10% of inputs) flags. Upstream measures against non-change
             # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTHighFeeWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTMathView),
             FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),
@@ -1588,6 +1395,7 @@ class TestPSBTMultisigDescriptorRouting(PSBTSigningFlowTest):
             # Fork: this fixture's fee is most of its input, which the fork's relative fee
             # check (fee >= 10% of inputs) flags. Upstream measures against non-change
             # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTHighFeeWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTMathView),
             FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),
@@ -1626,6 +1434,7 @@ class TestPSBTMultisigDescriptorRouting(PSBTSigningFlowTest):
             # Fork: this fixture's fee is most of its input, which the fork's relative fee
             # check (fee >= 10% of inputs) flags. Upstream measures against non-change
             # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTHighFeeWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
             FlowStep(psbt_views.PSBTMathView),
             FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),

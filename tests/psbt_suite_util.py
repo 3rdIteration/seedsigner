@@ -131,9 +131,10 @@ class Advisory:
 # must not change verdict because mempool conditions moved.
 SUITE_MAX_FEE_RATE = 120
 
-# Fee at or above this fraction of the input total is flagged HIGH_FEE.
-HIGH_FEE_NUMERATOR = 1
-HIGH_FEE_DENOMINATOR = 10
+# A fee above this percentage of what is being sent (every output except change; the
+# change itself when that is all there is) is flagged HIGH_FEE. PSBTParser's
+# HIGH_FEES_WARNING_THRESHOLD.
+HIGH_FEE_PERCENT = 25
 
 # Outputs below this many sats are flagged DUST_OUTPUT.
 DUST_THRESHOLD = 546
@@ -385,10 +386,12 @@ VECTORS = [
     Vector(
         "TX-15.mismatch", "coverage",
         "Implied fee (1,000,000 on 10,000,000 in — 10%) is many multiples of what a "
-        "coordinator would display. Fee must be recomputed on-device and flagged.",
+        "coordinator would display. Fee must be recomputed on-device and flagged: the "
+        "fee rate is. As a share of what is sent (11%) it is under the 25% at which "
+        "HIGH_FEE fires.",
         Expect.PARSES,
         input_amount=10_000_000, output_amount=9_000_000, num_outputs=2, owned_outputs=1,
-        advisories=frozenset({Advisory.HIGH_FEE, Advisory.HIGH_FEE_RATE}),
+        advisories=frozenset({Advisory.HIGH_FEE_RATE}),
     ),
 
     # --------------------------------------------------------------- catalogue

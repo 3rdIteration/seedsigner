@@ -25,7 +25,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       gnupg2 pinentry-curses pinentry-tty libzbar0 libpcsclite-dev pcscd swig \
       build-essential ca-certificates git \
-      libgl1 libglib2.0-0 \
+      libgl1 libglib2.0-0 libraqm0 \
  && rm -rf /var/lib/apt/lists/*
 
 # CI uses actions/setup-python; uv installs the same CPython release independent of

@@ -28,8 +28,7 @@ from psbt_suite_util import (
     Expect,
     CHANGE_INDEX_LOOKAHEAD,
     DUST_THRESHOLD,
-    HIGH_FEE_DENOMINATOR,
-    HIGH_FEE_NUMERATOR,
+    HIGH_FEE_PERCENT,
     MAX_MONEY,
     NON_SIGHASH_ALL_VECTORS,
     NORMAL_VECTORS,
@@ -88,7 +87,7 @@ class TestNormalVectors:
     def test_parses_and_accounts_correctly(self, vector: Vector):
         parser = parse_vector(vector)
 
-        assert parser.input_amount == vector.input_amount
+        assert parser.verified_input_amount == vector.input_amount
         assert parser.fee_amount == vector.fee_amount
         assert parser.spend_amount + parser.change_amount == vector.output_amount
         assert parser.num_change_outputs == vector.owned_outputs
@@ -148,7 +147,7 @@ class TestRobustness:
     @pytest.mark.parametrize("vector", PARSING_VECTORS, ids=ids(PARSING_VECTORS))
     def test_parses_without_raising(self, vector: Vector):
         parser = parse_vector(vector)
-        assert parser.input_amount == vector.input_amount
+        assert parser.verified_input_amount == vector.input_amount
 
     def test_huge_witness_stack_is_bounded(self):
         """
@@ -163,7 +162,7 @@ class TestRobustness:
         parser = PSBTParser(p=PSBT.parse(raw), seed=suite_seed(), network=SUITE_NETWORK)
         elapsed = time.monotonic() - started
 
-        assert parser.input_amount == 100_000_000
+        assert parser.verified_input_amount == 100_000_000
         assert elapsed < 30, f"parsing a 1.5MB witness took {elapsed:.1f}s"
 
 
@@ -184,12 +183,12 @@ class TestAccounting:
             + parser.op_return_amount
             + parser.fee_amount
         )
-        assert accounted == parser.input_amount, (
+        assert accounted == parser.verified_input_amount, (
             f"{vector.name}: spend {parser.spend_amount} + change {parser.change_amount} "
             f"+ op_return {parser.op_return_amount} + fee {parser.fee_amount} "
-            f"!= inputs {parser.input_amount}"
+            f"!= inputs {parser.verified_input_amount}"
         )
-        assert parser.input_amount == vector.input_amount
+        assert parser.verified_input_amount == vector.input_amount
 
     @pytest.mark.parametrize("vector", PARSING_VECTORS, ids=ids(PARSING_VECTORS))
     def test_fee_is_never_negative(self, vector: Vector):
@@ -201,7 +200,7 @@ class TestAccounting:
     def test_every_amount_is_within_max_money(self, vector: Vector):
         parser = parse_vector(vector)
 
-        for amount in (parser.input_amount, parser.spend_amount,
+        for amount in (parser.verified_input_amount, parser.spend_amount,
                        parser.change_amount, parser.fee_amount):
             assert 0 <= amount <= MAX_MONEY
 
@@ -449,13 +448,20 @@ class TestAdvisories:
         )
 
     def test_high_fee_threshold_matches_the_vectors(self):
-        """Guards the table itself: the thresholds must classify as documented."""
+        """
+        Guards the table itself: the threshold must classify as documented. What is
+        being sent is every output except change, or the change when that is all there
+        is; the change comes from the parse, which other tests pin.
+        """
+        assert PSBTParser.HIGH_FEES_WARNING_THRESHOLD == HIGH_FEE_PERCENT
         for vector in PARSING_VECTORS:
-            if vector.input_amount == 0:
-                continue
+            parser = parse_vector(vector)
+            sent = parser.get_total_output_value()
+            if sent <= 0:
+                sent = parser.get_total_output_value(include_change=True)
             over_threshold = (
-                vector.fee_amount * HIGH_FEE_DENOMINATOR
-                >= vector.input_amount * HIGH_FEE_NUMERATOR
+                parser.fee_amount > 0 if sent <= 0
+                else parser.fee_amount * 100 > HIGH_FEE_PERCENT * sent
             )
             assert over_threshold == (Advisory.HIGH_FEE in vector.advisories), vector.name
 
@@ -581,7 +587,7 @@ class TestPSBTv2:
         psbt = self._v2()
         psbt.unknown[b"\x06"] = b"\x00"
         parser = PSBTParser(p=psbt, seed=suite_seed(), network=SUITE_NETWORK)
-        assert parser.input_amount == 100_000_000
+        assert parser.verified_input_amount == 100_000_000
 
     def test_v0_unknown_0x06_is_not_treated_as_modifiable(self):
         """
@@ -593,7 +599,7 @@ class TestPSBTv2:
         assert getattr(psbt, "version", None) in (None, 0)
         psbt.unknown[b"\x06"] = b"\x03"
         parser = PSBTParser(p=psbt, seed=suite_seed(), network=SUITE_NETWORK)
-        assert parser.input_amount == 100_000_000
+        assert parser.verified_input_amount == 100_000_000
 
     # ------------------------------------------------- structural completeness
 
@@ -634,7 +640,7 @@ class TestPSBTv2:
 
             vector = VECTORS_BY_NAME[name]
             parser = parse_vector(vector)
-            assert parser.input_amount == vector.input_amount
+            assert parser.verified_input_amount == vector.input_amount
 
             seed = suite_seed()
             sigs_added = psbt.sign_with(seed.get_root(SUITE_NETWORK))
@@ -1051,7 +1057,7 @@ class TestPreviousTxProof:
 
     def test_honest_legacy_prev_tx_still_parses(self):
         parser = parse_vector(VECTORS_BY_NAME["NORMAL-3_legacy"])
-        assert parser.input_amount == 100_000_000
+        assert parser.verified_input_amount == 100_000_000
 
 
 class TestOpReturnPayload:
@@ -1118,7 +1124,7 @@ class TestOpReturnPayload:
         psbt.outputs.insert(0, extra)
         parser = PSBTParser(p=PSBT.parse(psbt.serialize()), seed=suite_seed(),
                             network=SUITE_NETWORK, max_fee_rate=SUITE_MAX_FEE_RATE)
-        assert parser.op_return_payloads == [b"hello", self.MSG]
+        assert parser.op_return_data == [b"hello", self.MSG]
 
 
 class TestFingerprintConsistency:

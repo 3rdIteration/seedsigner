@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner 0.8.8\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:26-0500\n"
+"POT-Creation-Date: 2026-11-30 11:56-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2661,11 +2661,6 @@ msgstr ""
 #. Headline when multisig change cannot be identified
 #: src/seedsigner/views/psbt_views.py
 msgid "Change Not Identified"
-msgstr ""
-
-#. Shown when the miner fee is a large share of what's being spent
-#: src/seedsigner/views/psbt_views.py
-msgid "The fee is an unusually large share of this transaction."
 msgstr ""
 
 #. The fee per byte is high compared to recent blocks.

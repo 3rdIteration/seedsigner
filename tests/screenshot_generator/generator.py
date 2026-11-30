@@ -384,14 +384,6 @@ def generate_screenshots(locale):
 
 
         @contextmanager
-        def mock_single_sig_psbt_with_every_warning_loaded():
-            with mock_single_sig_psbt_loaded():
-                # List every warning so each one can be shown by its index
-                with patch.object(controller.psbt_parser, "warnings", [PSBTParser.WARNING__HIGH_FEE, PSBTParser.WARNING__NO_CHANGE, PSBTParser.WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW]):
-                    yield
-
-
-        @contextmanager
         def mock_multisig_psbt_loaded():
             with mock_load_psbt(BASE64_MULTISIG_PSBT_WITH_XPUBS):
                 yield

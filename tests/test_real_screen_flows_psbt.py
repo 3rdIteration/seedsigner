@@ -275,9 +275,10 @@ class TestPSBTReviewBranches(PSBTFlowTest):
         """
         A risk the parser flagged must reach the user before any approval screen.
 
-        HIGH_FEE rather than RBF: RBF is in RiskWarning.INFORMATIONAL, which the
+        HIGH_FEE_RATE rather than RBF: RBF is in RiskWarning.INFORMATIONAL, which the
         overview deliberately does not interrupt for -- it is shown on the approval
-        screen instead.
+        screen instead. Nor HIGH_FEE, which has a screen of its own
+        (PSBTHighFeeWarningView).
         """
         from seedsigner.models.psbt_parser import RiskWarning
 
@@ -285,7 +286,7 @@ class TestPSBTReviewBranches(PSBTFlowTest):
         session = UISession(script=select(0) + select(0) + select(0))
 
         self.run_sequence(
-            self.scan_to_overview(force_parser(risk_warnings={RiskWarning.HIGH_FEE})) + [
+            self.scan_to_overview(force_parser(risk_warnings={RiskWarning.HIGH_FEE_RATE})) + [
                 FlowStep(psbt_views.PSBTRiskWarningView, real_screens=True),
             ],
             ui_session=session,

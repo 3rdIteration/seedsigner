@@ -1146,11 +1146,8 @@ class PSBTOverviewView(View):
 
 def pending_risk_warnings(psbt_parser: PSBTParser) -> set[str]:
     """The risk warnings PSBTRiskWarningView still has to show."""
-    warnings = psbt_parser.risk_warnings - RiskWarning.INFORMATIONAL
-    if psbt_parser.is_high_fee:
-        # PSBTHighFeeWarningView has already warned about the fee
-        warnings -= {RiskWarning.HIGH_FEE}
-    return warnings
+    # HIGH_FEE has its own screen, PSBTHighFeeWarningView.
+    return psbt_parser.risk_warnings - RiskWarning.INFORMATIONAL - {RiskWarning.HIGH_FEE}
 
 
 
@@ -1326,8 +1323,6 @@ class PSBTRiskWarningView(View):
     """
     # Most severe first; iteration order is the display order.
     RISK_TEXT = {
-        # TRANSLATOR_NOTE: Shown when the miner fee is a large share of what's being spent
-        RiskWarning.HIGH_FEE: _mft("The fee is an unusually large share of this transaction."),
         # TRANSLATOR_NOTE: The fee per byte is high compared to recent blocks.
         RiskWarning.HIGH_FEE_RATE: _mft("The fee rate is high compared to recent blocks."),
         # TRANSLATOR_NOTE: The coordinator did not include the previous transactions that prove the input amounts
@@ -1488,7 +1483,7 @@ class PSBTMathView(View):
             # An OP_RETURN carrying value is value leaving the wallet with no
             # recipient. It gets its own "burned" line so that
             # inputs - spend - burned - fee == change holds on screen.
-            burn_amount=psbt_parser.burn_amount,
+            burn_amount=psbt_parser.op_return_amount,
             is_high_fee_tx=psbt_parser.is_high_fee,
         )
 

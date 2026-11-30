@@ -39,10 +39,6 @@ MAX_MONEY = 21_000_000 * 100_000_000
 # Outputs below this are uneconomic to spend and are flagged for review.
 DUST_THRESHOLD = 546
 
-# Fee at or above verified_input_amount * HIGH_FEE_NUMERATOR / HIGH_FEE_DENOMINATOR is flagged.
-HIGH_FEE_NUMERATOR = 1
-HIGH_FEE_DENOMINATOR = 10
-
 # How far above the highest index seen on the inputs a change output may sit
 # before it is flagged. Every input is a utxo the wallet already found, so the
 # highest index among them shows roughly how far its scanner has walked; change
@@ -100,9 +96,8 @@ class RiskWarning:
 
     # A change output whose address index is more than CHANGE_ADDRESS_GAP_LIMIT (BIP-44's
     # 20) past the highest input index on its own account and branch
-    # (_change_index_base). Upstream's WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW, driven
-    # by the same rule. RejectCode.CHANGE_INDEX_TOO_FAR refuses past the Change Gap Limit
-    # setting, measured the same way.
+    # (_change_index_base). RejectCode.CHANGE_INDEX_TOO_FAR refuses past the Change Gap
+    # Limit setting, measured the same way.
     CHANGE_ADDRESS_INDEX_BEYOND_WINDOW = "CHANGE_ADDRESS_INDEX_BEYOND_WINDOW"
 
     # Value sent to an OP_RETURN, which destroys it. Only reachable when the user
@@ -469,12 +464,6 @@ class PSBTParser():
     # index), which flagged nothing the refusal at 100 does not already refuse.
     CHANGE_ADDRESS_GAP_LIMIT = 20
 
-    # Upstream's non-fatal findings, recorded in self.warnings most serious first. The
-    # fork's own views read risk_warnings instead; this list is kept for API parity.
-    WARNING__OP_RETURN_BURN = "op_return_burn"
-    WARNING__HIGH_FEE = "high_fee"
-    WARNING__NO_CHANGE = "no_change"
-    WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW = "change_address_index_beyond_window"
 
 
     def __init__(
@@ -533,8 +522,7 @@ class PSBTParser():
         self.change_amount = 0
         self.change_data = []
         self.fee_amount = 0
-        # Only ever the total of inputs that passed _validate_input. Upstream's name;
-        # input_amount is kept as an alias for the fork's callers.
+        # Only ever the total of inputs that passed _validate_input.
         self.verified_input_amount = 0
         self.num_inputs = 0
         self.verified_input_prefixes: set = set()
@@ -565,8 +553,7 @@ class PSBTParser():
         self.op_return_data: list[bytes] = []
         self.op_return_amounts: list[int] = []
         self.op_return_amount: int = 0
-        # Upstream's non-fatal findings (WARNING__*), most serious first.
-        self.warnings: list[str] = []
+        # Non-fatal findings for the user to review (RiskWarning).
         self.risk_warnings: set[str] = set()
         # Fee rate in sat/vB, computed during the parse from an estimated vsize.
         self.fee_rate: float = 0.0
@@ -666,24 +653,6 @@ class PSBTParser():
     @property
     def num_destinations(self):
         return len(self.destination_addresses)
-
-
-    @property
-    def input_amount(self) -> int:
-        """Alias for verified_input_amount."""
-        return self.verified_input_amount
-
-
-    @property
-    def op_return_payloads(self) -> list[bytes]:
-        """Alias for op_return_data, the fork's earlier name."""
-        return self.op_return_data
-
-
-    @property
-    def burn_amount(self) -> int:
-        """Upstream's name for op_return_amount: the sats sent to OP_RETURN outputs."""
-        return self.op_return_amount
 
 
     @property
@@ -863,17 +832,8 @@ class PSBTParser():
 
         # Every total is known now, so settle this once rather than per view.
         self.is_high_fee = self.has_high_fee()
-
-        # Upstream's non-fatal findings, most serious first.
-        self.warnings = []
-        if self.burn_amount > 0:
-            self.warnings.append(PSBTParser.WARNING__OP_RETURN_BURN)
         if self.is_high_fee:
-            self.warnings.append(PSBTParser.WARNING__HIGH_FEE)
-        if self.change_amount == 0:
-            self.warnings.append(PSBTParser.WARNING__NO_CHANGE)
-        if any(c.get("address_index_beyond_window") for c in self.change_data):
-            self.warnings.append(PSBTParser.WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW)
+            self.risk_warnings.add(RiskWarning.HIGH_FEE)
 
         return True
 
@@ -2378,11 +2338,8 @@ class PSBTParser():
         Flag the things a user would want to know before approving, none of
         which make the transaction invalid.
         """
-        if self.verified_input_amount > 0 and (
-            self.fee_amount * HIGH_FEE_DENOMINATOR >= self.verified_input_amount * HIGH_FEE_NUMERATOR
-        ):
-            self.risk_warnings.add(RiskWarning.HIGH_FEE)
-
+        # RiskWarning.HIGH_FEE is settled at the end of parse(), with is_high_fee, once
+        # the change outputs are known.
         self._check_fee_rate()
 
         if len(self.psbt.inputs) >= 2 and any(
@@ -3666,17 +3623,6 @@ class PSBTParser():
         )
 
 
-    def _descriptor_owns_inputs(self, descriptor: Descriptor) -> bool:
-        """Whether every input is one the descriptor derives, by the same rule as outputs."""
-        for inp in self.psbt.inputs:
-            utxo = inp.witness_utxo or (
-                inp.non_witness_utxo.vout[inp.vout] if inp.non_witness_utxo else None
-            )
-            if utxo is None or not PSBTParser._descriptor_owns_scope(descriptor, inp, utxo.script_pubkey):
-                return False
-        return True
-
-
     # Account-level paths a multisig coordinator derives by default, by script type.
     # Any hardened account number is accepted; what is "standard" is the shape.
     #   BIP-48: m/48h/coin'/account'/script', script 1h = sh(wsh), 2h = wsh
@@ -3760,11 +3706,9 @@ class PSBTParser():
             self.key_path_irregularity = PSBTParser.KEY_PATHS__NONSTANDARD
         elif len(prefixes) > 1:
             self.key_path_irregularity = PSBTParser.KEY_PATHS__MIXED_ACCOUNTS
-        if self.multisig_descriptor is not None:
-            try:
-                self.inputs_match_descriptor = self._descriptor_owns_inputs(self.multisig_descriptor)
-            except Exception as e:
-                logger.debug("Descriptor could not be checked against the inputs: %s", e)
+        # _trusted_descriptor is the descriptor only if it is a supported form and
+        # derives every input this seed owns (_descriptor_if_it_owns_inputs).
+        self.inputs_match_descriptor = self._trusted_descriptor is not None
 
 
     @property
@@ -3910,14 +3854,15 @@ class PSBTParser():
 
     def has_high_fee(self):
         """
-            Returns True if the fee is high.
-            i.e. fee amount > <HIGH_FEES_WARNING_THRESHOLD>% of total outputs excluding change
+        Whether the fee is more than HIGH_FEES_WARNING_THRESHOLD percent of what is being
+        sent: every output except change. When the change is all there is (a sweep or
+        consolidation into the change branch), what is being sent is the change itself,
+        so the fee is measured against that rather than never counting as high. With no
+        output value at all, any fee is the whole spend.
         """
-        total_output_value_excluding_change = self.get_total_output_value()
-
-        # If there are no outputs other than change, then it can't be a high fee
-        if total_output_value_excluding_change <= 0:
-            return False
-
-        else:
-            return self.fee_amount > ((self.HIGH_FEES_WARNING_THRESHOLD / 100) * total_output_value_excluding_change)
+        sent = self.get_total_output_value()
+        if sent <= 0:
+            sent = self.get_total_output_value(include_change=True)
+        if sent <= 0:
+            return self.fee_amount > 0
+        return self.fee_amount > (self.HIGH_FEES_WARNING_THRESHOLD / 100) * sent
