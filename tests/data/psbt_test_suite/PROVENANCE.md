@@ -151,3 +151,21 @@ account, a hardened index, the master key) derive from the corpus mnemonic.
 The taproot vectors also needed a psbt_faker fix: its input parser matched
 `PSBT_IN_TAP_INTERNAL_KEY` (0x17) against the output constant (0x05), so a
 re-parsed taproot input kept the key as an unknown field.
+
+## Follow-up of 2026-11-30: the change gap limit per branch
+
+A real watch-only wallet (receive branch at index 152, change branch at 6)
+showed that measuring the Change Gap Limit from the largest input index on
+*either* branch let change land ~100 past anything the change branch had used,
+with no fabricated input. The fork now measures per branch (from 0 when no
+input is on the change output's branch), warns past BIP-44's gap of 20, and
+refuses past the Change Gap Limit setting (default 100). New vectors, generated
+the same way:
+
+* `TX-17.change_behind_receive` (flagged), `TX-17.change_behind_receive_far`
+  (`CHANGE_INDEX_TOO_FAR`) and `TX-17.change_behind_receive_control` (negative
+  control). Upstream and the earlier fork pass the first two silently.
+* `TX-33.fake_change_input_stretches_gap`: the fabricated input moved onto the
+  change branch. Still a KNOWN GAP in both, pinned as parsing.
+
+`TX-33.fake_input_stretches_gap` and `_far` (bytes unchanged) are now refused.

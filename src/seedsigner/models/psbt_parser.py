@@ -98,12 +98,12 @@ class RiskWarning:
 
     RBF = "RBF"
 
-    # A change output whose address index is more than CHANGE_ADDRESS_INDEX_WINDOW past
-    # the *smallest* index among this seed's inputs at the same base path. Upstream's
-    # WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW. RejectCode.CHANGE_INDEX_TOO_FAR measures
-    # from the largest input index instead, which a fabricated segwit v0 input (a
-    # witness_utxo the coordinator wrote) can inflate; this one it cannot, because a
-    # forged input can only lower the minimum.
+    # A change output whose address index is more than CHANGE_ADDRESS_GAP_LIMIT (BIP-44's
+    # 20) past the highest input index on its own branch, or more than
+    # CHANGE_ADDRESS_INDEX_WINDOW past the *smallest* index among this seed's inputs at
+    # the same base path (upstream's WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW, which a
+    # fabricated segwit v0 input cannot stretch, because it can only lower the minimum).
+    # RejectCode.CHANGE_INDEX_TOO_FAR refuses past the Change Gap Limit setting.
     CHANGE_ADDRESS_INDEX_BEYOND_WINDOW = "CHANGE_ADDRESS_INDEX_BEYOND_WINDOW"
 
     # Value sent to an OP_RETURN, which destroys it. Only reachable when the user
@@ -467,6 +467,13 @@ class PSBTParser():
     # flagged (RiskWarning.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW). Upstream's value.
     CHANGE_ADDRESS_INDEX_WINDOW = 10_000
 
+    # BIP-44's address gap limit: a wallet stops scanning a branch after this many
+    # consecutive unused addresses. Change more than this past the highest input index
+    # on its own branch is flagged (RiskWarning.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW);
+    # past the Change Gap Limit setting (default 100) it is refused
+    # (RejectCode.CHANGE_INDEX_TOO_FAR).
+    CHANGE_ADDRESS_GAP_LIMIT = 20
+
     # Upstream's non-fatal findings, recorded in self.warnings most serious first. The
     # fork's own views read risk_warnings instead; this list is kept for API parity.
     WARNING__OP_RETURN_BURN = "op_return_burn"
@@ -537,6 +544,11 @@ class PSBTParser():
         self.num_inputs = 0
         self.verified_input_prefixes: set = set()
         self.verified_max_input_index: int = -1
+        # The largest verified input address index on each branch (0 receive, 1
+        # change). What RejectCode.CHANGE_INDEX_TOO_FAR measures change against: a
+        # wallet's branches advance independently, so a receive index says nothing
+        # about how far its change branch has been scanned.
+        self.verified_max_input_index_by_branch: dict[int, int] = {}
         # (fingerprint, account prefix) for every key the inputs' multisig scripts
         # commit to, cosigners included. What a cosigner's key on a change output
         # is measured against; see _is_reachable_cosigner_derivation. Also what
@@ -1438,6 +1450,7 @@ class PSBTParser():
         self.num_inputs = len(self.psbt.inputs)
         self.verified_input_prefixes = set()
         self.verified_max_input_index = -1
+        self.verified_max_input_index_by_branch = {}
         self.input_key_origins = set()
         # can_verify_derivations is established in parse(), before the ownership
         # scan that also depends on it.
@@ -1497,6 +1510,12 @@ class PSBTParser():
                         self.verified_max_input_index,
                         derivation[-1] & 0x7FFFFFFF,
                     )
+                    if len(derivation) >= 2:
+                        branch = derivation[-2] & 0x7FFFFFFF
+                        self.verified_max_input_index_by_branch[branch] = max(
+                            self.verified_max_input_index_by_branch.get(branch, -1),
+                            derivation[-1] & 0x7FFFFFFF,
+                        )
 
         # Each input was range-checked on its own; together they can still claim
         # more than can exist.
@@ -1721,6 +1740,34 @@ class PSBTParser():
             return public_key.sec() in committed_script.data
 
 
+    def _change_index_base(self, branch: int) -> int:
+        """
+        The address index a change output on `branch` is measured from: the highest
+        verified input index on that same branch, or 0 when no input sits on it.
+
+        Per branch because a wallet's branches advance independently. One that mostly
+        receives has its receive branch far ahead of its change branch (a real wallet:
+        receive at 152, change at 6), so a receive input's index says nothing about how
+        far the change branch has been scanned. With no input on the branch there is no
+        evidence of how far it has advanced, so the count starts from 0.
+        """
+        return max(self.verified_max_input_index_by_branch.get(branch, 0), 0)
+
+
+    def _is_change_address_index_within_gap_limit(self, change_derivation_path: List[int]) -> bool:
+        """
+        Whether a change output's address index is within CHANGE_ADDRESS_GAP_LIMIT
+        (BIP-44's 20) of the highest input index on its own branch
+        (_change_index_base): where a wallet scanning with the standard gap limit will
+        still find it. The fork's check; flagged, not refused.
+        """
+        if len(change_derivation_path) < 2:
+            return False
+        branch = change_derivation_path[-2] & 0x7FFFFFFF
+        index = change_derivation_path[-1] & 0x7FFFFFFF
+        return index <= self._change_index_base(branch) + PSBTParser.CHANGE_ADDRESS_GAP_LIMIT
+
+
     def _is_change_address_index_within_window(self, change_derivation_path: List[int]) -> bool:
         """
         Whether a change output's address index is within CHANGE_ADDRESS_INDEX_WINDOW of
@@ -1729,8 +1776,9 @@ class PSBTParser():
 
         Measured from the smallest index on purpose: a coordinator can add a fabricated
         segwit v0 input at a large index to stretch a window measured from the largest
-        one (RejectCode.CHANGE_INDEX_TOO_FAR), but a fabricated input can only ever lower
-        the minimum, which narrows this window. Upstream's rule.
+        one, but a fabricated input can only ever lower the minimum, which narrows this
+        window. Upstream's rule; the fork also flags change past the BIP-44 gap limit on
+        its own branch (_is_change_address_index_within_gap_limit).
         """
         if len(change_derivation_path) < 2:
             return False
@@ -2226,14 +2274,25 @@ class PSBTParser():
                 # scanner may never walk to. Unlike the other refusals this is a
                 # threshold rather than an impossibility, which is why it is
                 # adjustable -- the view tells the user where.
+                #
+                # Measured per branch. Wallets that mostly receive have a receive
+                # branch far ahead of their change branch (a real one: receive at 152,
+                # change at 6), so measuring change against a receive input's index
+                # let change land ~100 past anything the wallet scans, with no forged
+                # input needed. With no input on the change output's own branch there
+                # is no evidence of how far that branch has advanced, so the allowance
+                # counts from index 0.
                 if self.change_index_lookahead > 0 and self.verified_max_input_index >= 0:
-                    ceiling = self.verified_max_input_index + self.change_index_lookahead
                     for derivation in self._scope_derivations(out):
+                        if len(derivation) < 2:
+                            continue
+                        branch = derivation[-2] & 0x7FFFFFFF
                         index = derivation[-1] & 0x7FFFFFFF
-                        if index > ceiling:
+                        if index > self._change_index_base(branch) + self.change_index_lookahead:
                             raise InvalidPSBTError(
                                 f"Change index {index} past gap limit "
-                                f"(inputs {self.verified_max_input_index}).",
+                                f"(branch {branch} inputs "
+                                f"{self.verified_max_input_index_by_branch.get(branch, 'none')}).",
                                 code=RejectCode.CHANGE_INDEX_TOO_FAR,
                             )
 
@@ -2279,6 +2338,10 @@ class PSBTParser():
                     "address_index_beyond_window": bool(
                         self.can_verify_derivations
                         and not self._is_change_address_index_within_window(verified_path)
+                    ),
+                    "address_index_beyond_gap_limit": bool(
+                        self.can_verify_derivations
+                        and not self._is_change_address_index_within_gap_limit(verified_path)
                     ),
                 })
                 self.change_amount += vout[i].value
@@ -2368,7 +2431,10 @@ class PSBTParser():
         if self.op_return_amount > 0:
             self.risk_warnings.add(RiskWarning.OP_RETURN_BURN)
 
-        if any(c.get("address_index_beyond_window") for c in self.change_data):
+        if any(
+            c.get("address_index_beyond_window") or c.get("address_index_beyond_gap_limit")
+            for c in self.change_data
+        ):
             self.risk_warnings.add(RiskWarning.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW)
 
         for vout in self.psbt.tx.vout:

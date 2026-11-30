@@ -471,10 +471,10 @@ class TestAdvisories:
 
     def test_change_index_lookahead_leaves_headroom_for_real_wallets(self):
         """
-        Guards the threshold itself. The allowance is measured from the highest
-        index the inputs demonstrate, so it stays meaningful for a wallet at any
-        point in its life — but it must not be so tight that ordinary wallets
-        trip it.
+        Guards the threshold itself. The allowance is measured per branch, from the
+        highest index the inputs demonstrate on the change output's own branch (0 when
+        none), so it stays meaningful for a wallet at any point in its life -- but it
+        must not be so tight that ordinary wallets trip it.
         """
         for vector in PARSING_VECTORS:
             parser = parse_vector(vector)
@@ -482,10 +482,10 @@ class TestAdvisories:
                 continue
             for change in parser.change_data:
                 path = change["verified_derivation_path"]
-                gap = (path[-1] & 0x7FFFFFFF) - parser.verified_max_input_index
+                gap = (path[-1] & 0x7FFFFFFF) - parser._change_index_base(path[-2] & 0x7FFFFFFF)
                 assert gap <= CHANGE_INDEX_LOOKAHEAD, (
                     f"{vector.name}: {bip32.path_to_str(path)} is {gap} past the "
-                    f"highest input index"
+                    f"highest input index on its branch"
                 )
 
     def test_change_index_refusal_is_adjustable(self):

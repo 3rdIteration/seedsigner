@@ -1623,6 +1623,7 @@ class PSBTChangeDetailsView(BasePSBTChangeView):
                 'verified_derivation_path':
                     [2147483696, 2147483649, 2147483648, 2147483650, 1, 0],
                 'address_index_beyond_window': False,
+                'address_index_beyond_gap_limit': False,
             }
         """
 
@@ -1768,7 +1769,10 @@ class PSBTChangeDetailsView(BasePSBTChangeView):
             is_change_derivation_path=is_change_derivation_path,
             derivation_path_addr_index=derivation_path_addr_index,
             render_change_as=render_change_as,
-            is_address_index_beyond_window=bool(change_data.get("address_index_beyond_window")),
+            is_address_index_beyond_window=bool(
+                change_data.get("address_index_beyond_window")
+                or change_data.get("address_index_beyond_gap_limit")
+            ),
         )
 
         if selected_menu_num == RET_CODE__BACK_BUTTON:

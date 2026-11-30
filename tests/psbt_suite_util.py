@@ -1352,23 +1352,54 @@ VECTORS = [
     ),
     Vector(
         "TX-33.fake_input_stretches_gap", "binding",
-        "KNOWN GAP (fork and upstream). Our coin at index 3 plus a witness-only input "
-        "claiming our key at index 50,000, which can be a fabrication; change at index "
-        "9,000. The Change Gap Limit is measured from the largest input index, so it "
-        "passes, and upstream's 10,000 window from the smallest index doesn't reach it. "
-        "Pinned as parsing so a fix shows up here; only the unproven-amount advisory fires.",
+        "Our coin at receive index 3 plus a witness-only input claiming our key at "
+        "receive index 50,000, which can be a fabrication; change at index 9,000. The "
+        "Change Gap Limit is measured per branch and no input is on the change branch, "
+        "so it counts from 0 and refuses. Upstream parses it silently; before "
+        "2026-11-30 the fork measured across branches and did too.",
+        Expect.REJECT_PARSER, reject_code=RejectCode.CHANGE_INDEX_TOO_FAR,
+    ),
+    Vector(
+        "TX-33.fake_input_stretches_gap_far", "binding",
+        "The same trick with change at index 20,000. Upstream's window (10,000 past the "
+        "smallest input index) flags it; the per-branch gap limit refuses it.",
+        Expect.REJECT_PARSER, reject_code=RejectCode.CHANGE_INDEX_TOO_FAR,
+    ),
+    Vector(
+        "TX-33.fake_change_input_stretches_gap", "binding",
+        "KNOWN GAP (fork and upstream). The fake input moved onto the change branch, at "
+        "m/84h/0h/0h/1/50000: the per-branch gap limit takes it as the change branch's "
+        "high-water mark, so change at index 9,000 passes, and upstream's window from the "
+        "smallest index (3) doesn't reach it. Pinned as parsing so a fix shows up here; "
+        "only the unproven-amount advisory fires.",
         Expect.PARSES,
         input_amount=100_000_000, output_amount=99_990_000, num_outputs=2, owned_outputs=1,
         advisories=frozenset({Advisory.UNVERIFIED_INPUT_AMOUNTS}),
     ),
     Vector(
-        "TX-33.fake_input_stretches_gap_far", "binding",
-        "The same trick with change at index 20,000: more than 10,000 past the genuine "
-        "input, so the window measured from the smallest index flags it.",
+        "TX-17.change_behind_receive", "binding",
+        "A receive coin at m/84h/0h/0h/0/150 with change at m/84h/0h/0h/1/60. Wallets "
+        "that mostly receive have a change branch far behind (a real one: receive at "
+        "152, change at 6). No input is on the change branch, so the change is 60 past "
+        "the 0 it is measured from: beyond BIP-44's gap of 20, flagged. Upstream and "
+        "the pre-2026-11-30 fork (which measured from 150) pass it silently.",
         Expect.PARSES,
-        input_amount=100_000_000, output_amount=99_990_000, num_outputs=2, owned_outputs=1,
-        advisories=frozenset({Advisory.UNVERIFIED_INPUT_AMOUNTS,
-                              Advisory.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW}),
+        input_amount=50_000_000, output_amount=49_990_000, num_outputs=2, owned_outputs=1,
+        advisories=frozenset({Advisory.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW}),
+    ),
+    Vector(
+        "TX-17.change_behind_receive_far", "binding",
+        "The same with change at m/84h/0h/0h/1/200: past the Change Gap Limit (100) on "
+        "its own branch. Within 100 of the receive input, so upstream and the "
+        "pre-2026-11-30 fork passed it silently.",
+        Expect.REJECT_PARSER, reject_code=RejectCode.CHANGE_INDEX_TOO_FAR,
+    ),
+    Vector(
+        "TX-17.change_behind_receive_control", "binding",
+        "Negative control: the receive coin at index 150 with change at the change "
+        "branch's index 15, within BIP-44's gap of 20. No gap warning.",
+        Expect.PARSES,
+        input_amount=50_000_000, output_amount=49_990_000, num_outputs=2, owned_outputs=1,
     ),
     Vector(
         "TX-34.attack_masked_by_input_claim", "ownership",

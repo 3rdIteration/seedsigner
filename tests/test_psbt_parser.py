@@ -833,7 +833,8 @@ def test_p2tr_change_detection():
             'address': 'bcrt1prz4g6saush37epdwhvwpu78td3q7yfz3xxz37axlx7udck6wracq3rwq30',
             'amount': 2871443918,
             'verified_derivation_path': bip32.parse_path('m/86h/1h/0h/1/1'),
-            'address_index_beyond_window': False}
+            'address_index_beyond_window': False,
+            'address_index_beyond_gap_limit': False}
         ]
     assert pp.spend_amount == 319049328
     assert pp.change_amount == 2871443918
@@ -993,7 +994,8 @@ def test_parse_op_return_content():
             'address': 'bcrt1qvwkhakqhz7m7kmz6332avatsmdy32m644g86vv',
             'amount': 99992296,
             'verified_derivation_path': bip32.parse_path("m/84h/1h/0h/0/2"),
-            'address_index_beyond_window': False}
+            'address_index_beyond_window': False,
+            'address_index_beyond_gap_limit': False}
         ]
     assert psbt_parser.spend_amount == 0  # This is a self-spend; no value being spent, other than the tx fee
     assert psbt_parser.change_amount == 99992296
