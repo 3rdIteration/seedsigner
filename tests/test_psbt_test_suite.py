@@ -92,7 +92,7 @@ class TestNormalVectors:
         assert parser.fee_amount == vector.fee_amount
         assert parser.spend_amount + parser.change_amount == vector.output_amount
         assert parser.num_change_outputs == vector.owned_outputs
-        assert parser.op_return_data is None
+        assert parser.op_return_data == []
 
     @pytest.mark.parametrize("vector", NORMAL_VECTORS, ids=ids(NORMAL_VECTORS))
     def test_signs_every_input(self, vector: Vector):
@@ -338,8 +338,14 @@ class TestEvidenceCannotBeForged:
         malicious change path shares its prefix. Re-deriving alone accepts that
         pair -- it really is ours -- so the input's script has to be checked too:
         only the prevout says which key actually unlocks these coins.
+
+        Since the upstream merge (SeedSigner/seedsigner#1060) the decoy is refused
+        where it sits, as INPUT_OWNERSHIP_CONTRADICTION, before the change path is
+        ever examined; before, it was merely dropped as evidence and the change path
+        refusal caught the consequence.
         """
         from embit.psbt import DerivationPath
+        from psbt_suite_util import RejectCode
 
         root = suite_seed().get_root(SUITE_NETWORK)
 
@@ -352,7 +358,7 @@ class TestEvidenceCannotBeForged:
                 derivation.fingerprint, forged
             )
 
-        self._tx01_with(graft_lie)
+        self._tx01_with(graft_lie, expected_code=RejectCode.INPUT_OWNERSHIP_CONTRADICTION)
 
     def test_withholding_input_derivations_is_rejected(self):
         """
@@ -946,7 +952,7 @@ class TestMultisigPolicy:
         decoy = (decoys[0], out.bip32_derivations.pop(decoys[0]))
         return psbt, decoy
 
-    @pytest.mark.parametrize("name", ["TX-13.threshold", "TX-13.reorder"])
+    @pytest.mark.parametrize("name", ["TX-13.threshold"])
     def test_tampered_change_is_not_the_wallets(self, name):
         parser = parse_vector(VECTORS_BY_NAME[name])
         assert parser.num_change_outputs == 1
@@ -1055,7 +1061,7 @@ class TestOpReturnPayload:
 
     @pytest.mark.parametrize("name", ["XTRAS.OP_RETURN_DIRECT_PUSH", "XTRAS.OP_RETURN_DIRECT_PUSH_V2"])
     def test_direct_push_is_shown_exactly(self, name):
-        assert parse_vector(VECTORS_BY_NAME[name]).op_return_data == self.MSG
+        assert parse_vector(VECTORS_BY_NAME[name]).op_return_data == [self.MSG]
 
     @pytest.mark.parametrize("name,expected", [
         # OP_13 is kept as its opcode byte, ahead of the runestone's push
@@ -1069,7 +1075,7 @@ class TestOpReturnPayload:
     ])
     def test_push_only_payload_is_shown_exactly(self, name, expected):
         """Anything Core's IsPushOnly accepts is shown, not refused."""
-        assert parse_vector(VECTORS_BY_NAME[name]).op_return_data == expected
+        assert parse_vector(VECTORS_BY_NAME[name]).op_return_data == [expected]
 
     @pytest.mark.parametrize("script,expected", [
         (b"j(" + MSG, MSG),                            # direct push (<= 75 bytes)

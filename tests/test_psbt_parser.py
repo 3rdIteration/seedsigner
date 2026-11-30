@@ -8,8 +8,9 @@ from unittest.mock import patch
 from embit import bip32, script
 from embit.ec import PublicKey
 from embit.networks import NETWORKS
-from embit.psbt import PSBT, DerivationPath, OutputScope
+from embit.psbt import PSBT, DerivationPath, InputScope, OutputScope
 from embit.descriptor import Descriptor
+from embit.descriptor.errors import ArgumentError
 from embit.script import Script
 
 from seedsigner.models.psbt_parser import OPCODES, InvalidPSBTError, PSBTParser, RejectCode
@@ -34,13 +35,29 @@ def raises_reject(code):
                     f"expected {code}, got {self.excinfo.value.code}")
             return handled
     return _Ctx()
+
+
+# Upstream's exception classes. The fork maps each onto a RejectCode (see
+# InvalidPSBTError), so upstream's tests can keep using them unchanged.
+from seedsigner.models.psbt_parser import (PSBTChangeDerivationPathError,
+    PSBTChangeDescriptorMismatchError, PSBTExtraneousInputScriptError,
+    PSBTInputAmountVerificationError, PSBTInputDescriptorMismatchError,
+    PSBTInputOwnershipClaimError, PSBTInputOwnershipContradictionError,
+    PSBTInputScriptMismatchError, PSBTMalformedOpReturnError, PSBTMissingInputScriptError,
+    PSBTMissingInputUtxoError, PSBTMixedDerivationPathTypesError, PSBTNegativeFeeError,
+    PSBTOutputOwnershipClaimError, PSBTOutputOwnershipContradictionError, PSBTParser,
+    PSBTSeedCannotSignError, PSBTSurplusDerivationPathsError, PSBTUnresolvedCosigners,
+    PSBTUnsortedMultisigKeysError, PSBTUnsupportedDerivationPathError,
+    PSBTUnsupportedMultisigDescriptorError, PSBTUnsupportedScriptPathError,
+    PSBTUnverifiableMixedInputBasePathsError)
 from seedsigner.models.seed import Seed
 from seedsigner.models.settings_definition import SettingsConstants
 
 from psbt_testing_util import (NUMS_INTERNAL_KEY, PSBTTestData, claim_seed_owns_key,
     create_op_return_output, create_op_return_psbt, create_output, foreign_output,
     foreign_public_key, input_at_new_outpoint, op_return_script, p2tr_with_script_tree,
-    root_for_seed, tapleaf_hash)
+    repoint_at_a_different_quorum, repoint_change, root_for_seed,
+    set_input_locking_script, tapleaf_hash)
 
 
 
@@ -294,19 +311,7 @@ class TestPSBTParser:
             derivation=bip32.parse_path(odd_parity_derivation_path)
         ))
         taproot_input.taproot_internal_key = x_only_public_key
-        taproot_input.witness_utxo.script_pubkey = script.p2tr(x_only_public_key)
-        # Rewriting witness_utxo leaves any non_witness_utxo describing the original
-        # script, and _validate_input refuses a prevout described two inconsistent ways
-        # (the BIP-143 amount-binding shape). A segwit input carrying witness_utxo alone
-        # is legal and is what this fixture means.
-        taproot_input.non_witness_utxo = None
-
-        # Re-keying the input invalidates the non_witness_utxo, which still pays to the
-        # original script. Editing it to match is not an option either: that changes the
-        # txid it hashes to, so it would no longer be the tx this input claims to spend.
-        # Drop it. Taproot is segwit, so a witness-only input is what a coordinator would
-        # normally send anyway.
-        taproot_input.non_witness_utxo = None
+        set_input_locking_script(taproot_input, script.p2tr(x_only_public_key))
 
         # The zeroed-fingerprint fallback check must recognize this input as the seed's,
         # even though embit's internal parity byte for the pubkey is wrong. Taproot
@@ -426,6 +431,44 @@ class TestPSBTParser:
                 else:
                     assert psbt_parser.verify_multisig_output(descriptor, change_num=0) == False
                     assert psbt_parser.verify_multisig_output(descriptor, change_num=1) == False
+
+
+    def test__descriptor_owns__returns_false_for_a_hardened_address_index(self):
+        """
+        A descriptor never owns an input or output whose derivation path entry ends in a
+        hardened "address_index".
+
+        The psbt's multisig input lists every key at a hardened "address_index" under the
+        wallet's own account path. embit raises on that entry rather than returning False.
+        The parser should count the input as not owned.
+        """
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT))
+        inp = psbt.inputs[0]
+        descriptor = Descriptor.from_string(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)
+
+        # The wallet's own descriptor owns the input as the fixture wrote it
+        assert PSBTParser._descriptor_owns(descriptor, inp) is True
+
+        # Harden the "address_index" of each of the input's entries
+        for derivation_path_obj in inp.bip32_derivations.values():
+            derivation_path_obj.derivation[-1] += bip32.HARDENED_INDEX
+
+        # embit raises on the hardened "address_index"...
+        with pytest.raises(ArgumentError):
+            descriptor.owns(inp)
+
+        # ...which the parser counts as not owned
+        assert PSBTParser._descriptor_owns(descriptor, inp) is False
+
+
+    def test__is_change_branch__distinguishes_the_change_branch_from_the_receive_branch(self):
+        """
+        A wallet keeps its change addresses on branch 1 and the addresses it hands out to
+        other people on branch 0. The next-to-last element of the derivation path is
+        therefore what separates change from a self-transfer back to our own receive addr.
+        """
+        assert PSBTParser.is_change_branch(bip32.parse_path("m/84h/1h/0h/1/0")) is True
+        assert PSBTParser.is_change_branch(bip32.parse_path("m/84h/1h/0h/0/0")) is False
 
 
     @pytest.mark.parametrize("vout_values, change_data, expected", [
@@ -789,7 +832,8 @@ def test_p2tr_change_detection():
             'output_index': 0,
             'address': 'bcrt1prz4g6saush37epdwhvwpu78td3q7yfz3xxz37axlx7udck6wracq3rwq30',
             'amount': 2871443918,
-            'verified_derivation_path': [2147483734, 2147483649, 2147483648, 1, 1]}
+            'verified_derivation_path': bip32.parse_path('m/86h/1h/0h/1/1'),
+            'address_index_beyond_window': False}
         ]
     assert pp.spend_amount == 319049328
     assert pp.change_amount == 2871443918
@@ -940,7 +984,7 @@ def test_parse_op_return_content():
     psbt_parser = PSBTParser(p=tx, seed=seed, network=SettingsConstants.REGTEST)
 
     # Remember to do the comparison as bytes
-    assert psbt_parser.op_return_data == "Chancellor on the brink of third bailout".encode()
+    assert psbt_parser.op_return_data == ["Chancellor on the brink of third bailout".encode()]
 
     # PSBT is an internal self-spend to the its own receive addr, but the parser categorizes it as "change"
     assert psbt_parser.change_data == [
@@ -948,7 +992,8 @@ def test_parse_op_return_content():
             'output_index': 0,
             'address': 'bcrt1qvwkhakqhz7m7kmz6332avatsmdy32m644g86vv',
             'amount': 99992296,
-            'verified_derivation_path': [2147483732, 2147483649, 2147483648, 0, 2]}
+            'verified_derivation_path': bip32.parse_path("m/84h/1h/0h/0/2"),
+            'address_index_beyond_window': False}
         ]
     assert psbt_parser.spend_amount == 0  # This is a self-spend; no value being spent, other than the tx fee
     assert psbt_parser.change_amount == 99992296
@@ -989,6 +1034,8 @@ class TestPSBTParserOptimizations:
         assert parser_a.destination_amounts == parser_b.destination_amounts
         assert parser_a.change_data == parser_b.change_data
         assert parser_a.op_return_data == parser_b.op_return_data
+        assert parser_a.op_return_amounts == parser_b.op_return_amounts
+        assert parser_a.burn_amount == parser_b.burn_amount
         assert parser_a.psbt.serialize() == parser_b.psbt.serialize()
 
 
@@ -1134,21 +1181,22 @@ class TestPSBTParserOptimizations:
             assert derived.key.sec() == expected_key
 
 
-    def test_get_cosigners_identical_with_and_without_cache(self):
+    def test_get_valid_cosigners_identical_with_and_without_cache(self):
         """
-        The cache is transparent to callers: _get_cosigners returns the same cosigner
-        list whether it derives every level itself or reads them back out of the cache.
+        The cache is transparent to callers: _get_valid_cosigners returns the same
+        cosigner list whether it derives every level itself or reads them back out of the
+        cache.
         """
         psbt = PSBT.parse(a2b_base64(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT))
         inp = psbt.inputs[0]
         pubkeys = list(inp.bip32_derivations.keys())
 
         # No cache at all; every level is derived directly
-        uncached = PSBTParser._get_cosigners(pubkeys, inp.bip32_derivations, psbt.xpubs, None)
+        uncached = PSBTParser._get_valid_cosigners(pubkeys, inp.bip32_derivations, psbt.xpubs, None)
 
         # An empty cache still has to derive every level, but now stores each one
         child_key_derivation_cache = {}
-        populating_the_cache = PSBTParser._get_cosigners(pubkeys, inp.bip32_derivations, psbt.xpubs, child_key_derivation_cache)
+        populating_the_cache = PSBTParser._get_valid_cosigners(pubkeys, inp.bip32_derivations, psbt.xpubs, child_key_derivation_cache)
 
         # 3 cosigners x 2 levels each
         assert len(child_key_derivation_cache) == 6
@@ -1156,7 +1204,7 @@ class TestPSBTParserOptimizations:
         # The same call against the now-populated cache reads those levels back instead
         # of deriving them. Each level sits below a different cosigner's xpub, so a cache
         # that confused parents would return the wrong cosigner here.
-        reading_from_the_cache = PSBTParser._get_cosigners(pubkeys, inp.bip32_derivations, psbt.xpubs, child_key_derivation_cache)
+        reading_from_the_cache = PSBTParser._get_valid_cosigners(pubkeys, inp.bip32_derivations, psbt.xpubs, child_key_derivation_cache)
 
         assert populating_the_cache == uncached
         assert reading_from_the_cache == uncached
@@ -1262,6 +1310,19 @@ class TestPSBTParserOptimizations:
 
 
 
+def presumed_change_amount(psbt_parser: PSBTParser) -> int:
+    """
+    What upstream counts as change: the fork's change plus the multisig outputs it holds
+    back as unidentified. Upstream presumes a multisig output that holds our key is
+    change even when the psbt has no global xpubs to resolve its cosigners (and marks it
+    unverified). The fork shows such an output as a payment until a descriptor that
+    derives our inputs identifies it (unidentified_change_outputs, PSBTIdentifyChangeView).
+    """
+    vout = psbt_parser.psbt.tx.vout
+    return psbt_parser.change_amount + sum(vout[i].value for i in psbt_parser.unidentified_change_outputs)
+
+
+
 class PSBTParserOwnershipTestBase:
     """
     Shared fixtures for tests of how PSBTParser verifies a psbt's claims about its inputs
@@ -1288,6 +1349,123 @@ class PSBTParserOwnershipTestBase:
         return psbt
 
 
+    def _input_derivation_path(self, input_base64: str = None) -> str:
+        """
+        Returns the derivation path the fixture's single input spends from, as recorded in
+        that input's derivation path entry for this seed. Defaults to the
+        SINGLE_SIG_NATIVE_SEGWIT_1_INPUT fixture.
+        """
+        if input_base64 is None:
+            input_base64 = PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT
+
+        inp = PSBT.parse(a2b_base64(input_base64)).inputs[0]
+
+        # Gather the input's entries
+        derivation_path_objs = list(inp.bip32_derivations.values())
+
+        # Taproot entries live in their own map, each paired with the leaf hashes its key
+        # appears in.
+        for leaf_hashes, derivation_path_obj in inp.taproot_bip32_derivations.values():
+            derivation_path_objs.append(derivation_path_obj)
+
+        # A multisig input has an entry for each cosigner, so pick out this seed's
+        for derivation_path_obj in derivation_path_objs:
+            if derivation_path_obj.fingerprint == self._root().my_fingerprint:
+                return bip32.path_to_str(derivation_path_obj.derivation)
+
+
+    def _sibling_path(self, input_derivation_path: str, branch: int, address_index: int) -> str:
+        """
+        Returns input_derivation_path with its "branch" and "address_index" replaced.
+
+        Those are always the last two indices of the derivation path, regardless of the
+        base path structure:
+            [base path] / "branch" / "address_index"
+        """
+        base_path_levels = input_derivation_path.split("/")[:-2]
+        return "/".join(base_path_levels + [str(branch), str(address_index)])
+
+
+    def _add_own_input(self, psbt: PSBT, derivation_path: str, include_non_witness_utxo: bool = False):
+        """
+        Adds a second input owned by this seed, at derivation_path, with the same script
+        type as the first input. Lets a test spend from a second base path.
+
+        Built by copying the first input and repointing it to our key at that path. A
+        multisig copy moves all of the fixtures' cosigners to that path.
+
+        By default the new segwit input will only have a witness_utxo. When
+        include_non_witness_utxo is set, the new input will also have a non_witness_utxo,
+        modified from the first input's non_witness_utxo.
+
+        Note: the new input's non_witness_utxo is a made-up previous transaction. The
+        parse can't tell it from a real one, so it serves its purpose for these tests.
+        """
+        own_input = deepcopy(psbt.inputs[0])
+        script_type = PSBTParser._get_script_type(own_input, own_input.script_pubkey)
+
+        # Drop the entries describing the old path
+        own_input.bip32_derivations.clear()
+        own_input.taproot_bip32_derivations.clear()
+
+        # Multisig input: build the new input from every cosigner's key
+        if script_type in ("p2wsh", "p2sh-p2wsh", "p2sh"):
+            cosigner_public_keys = []
+            for cosigner_seed in PSBTTestData.multisig_cosigner_seeds:
+                public_key = root_for_seed(cosigner_seed).derive(derivation_path).get_public_key()
+                cosigner_public_keys.append(public_key)
+                claim_seed_owns_key(own_input, derivation_path, public_key, seed=cosigner_seed)
+
+            # The fixtures are sortedmulti, so keep the keys in lexicographic order
+            cosigner_public_keys.sort(key=lambda public_key: public_key.sec())
+            multisig_script = script.multisig(2, cosigner_public_keys)
+
+            # Wrap the script the same way as the first input
+            if script_type == "p2wsh":
+                own_input.witness_script = multisig_script
+                locking_script = script.p2wsh(multisig_script)
+            elif script_type == "p2sh-p2wsh":
+                own_input.witness_script = multisig_script
+                own_input.redeem_script = script.p2wsh(multisig_script)
+                locking_script = script.p2sh(own_input.redeem_script)
+            else:
+                own_input.redeem_script = multisig_script
+                locking_script = script.p2sh(multisig_script)
+
+        # Single sig input
+        else:
+            # Our key alone, claimed under our fingerprint
+            public_key = self._root().derive(derivation_path).get_public_key()
+            is_taproot = script_type == "p2tr"
+            claim_seed_owns_key(own_input, derivation_path, public_key, is_taproot=is_taproot)
+
+            if is_taproot:
+                # Our key is the internal key of a key path spend
+                own_input.taproot_internal_key = PublicKey.from_xonly(public_key.xonly())
+            elif script_type == "p2sh-p2wpkh":
+                own_input.redeem_script = script.p2wpkh(public_key)
+
+            locking_script = PSBTParser._build_singlesig_script(script_type, public_key)
+
+        if script_type in ("p2pkh", "p2sh"):
+            # A legacy input describes its utxo by the previous transaction. So make that
+            # transaction pay the new script, then point the input at its new txid. The
+            # result is a made-up previous transaction.
+            own_input.non_witness_utxo.vout[own_input.vout].script_pubkey = locking_script
+            own_input.txid = own_input.non_witness_utxo.txid()
+        elif include_non_witness_utxo:
+            # A segwit input may also describe its utxo by the previous transaction. So
+            # make that transaction pay the new script, point the input at its new txid,
+            # and match the witness_utxo to it.
+            own_input.non_witness_utxo.vout[own_input.vout].script_pubkey = locking_script
+            own_input.txid = own_input.non_witness_utxo.txid()
+            own_input.witness_utxo.script_pubkey = locking_script
+        else:
+            set_input_locking_script(own_input, locking_script)
+
+        psbt.inputs.append(own_input)
+
+
     def _foreign_multisig_script(self) -> script.Script:
         """A 2-of-3 built entirely from someone else's keys."""
         return script.multisig(2, [foreign_public_key(f"m/48h/1h/0h/2h/0/{i}") for i in range(3)])
@@ -1298,6 +1476,19 @@ class PSBTParserOwnershipTestBase:
         # is being created and it creates confusion in tests that also call PSBT.parse()
         # (embit's deserializer).
         return PSBTParser(psbt, self.seed, network=SettingsConstants.REGTEST)
+
+
+    def _verified_input_derivation_paths(self, psbt_parser: PSBTParser) -> list[list[int]]:
+        """
+        Returns every derivation path the parse verified on the psbt's inputs, as one list
+        in input order. Each path is an index list, so it compares directly against
+        bip32.parse_path().
+        """
+        derivation_paths = []
+        for verified_derivation_paths in psbt_parser.verified_input_derivation_paths:
+            for verified_derivation_path in verified_derivation_paths:
+                derivation_paths.append(verified_derivation_path.derivation)
+        return derivation_paths
 
 
 
@@ -1423,11 +1614,8 @@ class TestPSBTParserSeedOwnership(PSBTParserOwnershipTestBase):
         foreign_input.bip32_derivations.clear()
 
         # Alter the input so it's owned by the other party
-        foreign_input.witness_utxo.script_pubkey = script.p2wpkh(foreign_public_key())
-        # See the note in test_missing_fingerprint_handling: the copied non_witness_utxo
-        # still describes our own script, which _validate_input reads as a prevout
-        # described two ways. A real payjoin input carries witness_utxo alone anyway.
-        foreign_input.non_witness_utxo = None
+        set_input_locking_script(foreign_input, script.p2wpkh(foreign_public_key()))
+
         psbt.inputs.append(foreign_input)
 
         # The payjoin shape
@@ -1471,11 +1659,11 @@ class TestPSBTParserSeedOwnership(PSBTParserOwnershipTestBase):
 
     def test__parse__forged_output_claim_outranks_forged_input_claim(self):
         """
-        The scan stops at the first false claim, so scan order decides which error the
-        psbt is reported with. A false output claim is the fake-change forgery and must
-        be the one reported even when the same psbt also carries a false input claim --
-        otherwise an attacker could plant a throwaway input claim just to be routed to
-        the milder input-scope warning.
+        A false output claim is the fake-change forgery and must be the one reported even
+        when the same psbt also carries a false input claim; otherwise an attacker could
+        plant a throwaway input claim just to be routed to the milder input-scope
+        warning. The scan checks outputs first and stops at the first false output
+        claim, so the input claim is never reached.
         """
         psbt = self._psbt_with_change()
         claim_seed_owns_key(psbt.inputs[0], "m/84h/1h/0h/0/0", foreign_public_key())
@@ -1483,6 +1671,204 @@ class TestPSBTParserSeedOwnership(PSBTParserOwnershipTestBase):
 
         # The output error is the more severe issue
         with raises_reject(RejectCode.FORGED_OUTPUT_OWNERSHIP):
+            self._parse(psbt)
+
+
+    def test__parse__held_findings_wait_for_an_output_contradiction(self):
+        """
+        Each psbt below carries a finding milder than an attack, along with a change
+        output that pays our key while its entry claims a stranger's fingerprint. That
+        contradiction is only found once the outputs are read, after the milder finding.
+        So the parse should hold the milder finding, read the outputs, and report
+        PSBTOutputOwnershipContradictionError:
+          * p2wpkh input: a throwaway false claim
+          * p2wpkh input: entries in both derivation path maps
+          * p2wpkh input: a claim on this seed's master key
+          * p2tr input: our only key in a script tree leaf
+          * p2wpkh output: entries in both derivation path maps
+          * p2wpkh output: a claim on this seed's master key
+          * p2wpkh output: more derivation path entries than it can use
+          * p2tr output: more than one internal key claim
+          * p2wsh output: more derivation path entries than its script has keys
+
+        Each finding on an output is placed on a second output, listed ahead of the change.
+        """
+        def claim_a_stranger_on_the_change(psbt: PSBT):
+            """
+            Re-lists each of our entries on the change output under a stranger's
+            fingerprint, keeping its path, so the output still pays our key. Callers list
+            the change output last.
+            """
+            change_output = psbt.outputs[-1]
+            our_fingerprint = self._root().my_fingerprint
+            stranger_fingerprint = root_for_seed(PSBTTestData.recipient_seed).my_fingerprint
+
+            # Our entries in the non-taproot map
+            for public_key, derivation_path_obj in list(change_output.bip32_derivations.items()):
+                if derivation_path_obj.fingerprint == our_fingerprint:
+                    change_output.bip32_derivations[public_key] = DerivationPath(stranger_fingerprint, derivation_path_obj.derivation)
+
+            # Our entries in the taproot map
+            for public_key, (leaf_hashes, derivation_path_obj) in list(change_output.taproot_bip32_derivations.items()):
+                if derivation_path_obj.fingerprint == our_fingerprint:
+                    change_output.taproot_bip32_derivations[public_key] = (leaf_hashes, DerivationPath(stranger_fingerprint, derivation_path_obj.derivation))
+
+        # A true claim on a key this seed owns, for the taproot map
+        taproot_derivation_path = "m/86h/1h/0h/1/9"
+        taproot_public_key = self._root().derive(taproot_derivation_path).get_public_key()
+
+        # A true claim on a second key this seed owns, for the non-taproot map
+        decoy_derivation_path = "m/84h/1h/0h/1/9"
+        decoy_public_key = self._root().derive(decoy_derivation_path).get_public_key()
+
+        # p2wpkh input: a throwaway false claim
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.inputs[0], "m/84h/1h/0h/0/0", foreign_public_key())
+        claim_a_stranger_on_the_change(psbt)
+        with pytest.raises(PSBTOutputOwnershipContradictionError):
+            self._parse(psbt)
+
+        # p2wpkh input: entries in both derivation path maps
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.inputs[0], taproot_derivation_path, taproot_public_key, is_taproot=True)
+        claim_a_stranger_on_the_change(psbt)
+        with pytest.raises(PSBTOutputOwnershipContradictionError):
+            self._parse(psbt)
+
+        # p2wpkh input: a claim on this seed's master key
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.inputs[0], "m", self._root().get_public_key())
+        claim_a_stranger_on_the_change(psbt)
+        with pytest.raises(PSBTOutputOwnershipContradictionError):
+            self._parse(psbt)
+
+        # p2tr input: our only key in a script tree leaf
+        leaf_derivation_path = "m/86h/1h/0h/0/0"
+        leaf_public_key = self._root().derive(leaf_derivation_path).get_public_key()
+        merkle_root = tapleaf_hash(leaf_public_key)
+        psbt = self._psbt_with_change(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT, PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE)
+        set_input_locking_script(psbt.inputs[0], p2tr_with_script_tree(NUMS_INTERNAL_KEY, merkle_root))
+        psbt.inputs[0].taproot_merkle_root = merkle_root
+        psbt.inputs[0].taproot_bip32_derivations.clear()
+        claim_seed_owns_key(psbt.inputs[0], leaf_derivation_path, leaf_public_key, is_taproot=True, leaf_hashes=[merkle_root])
+        claim_a_stranger_on_the_change(psbt)
+        with pytest.raises(PSBTOutputOwnershipContradictionError):
+            self._parse(psbt)
+
+        # p2wpkh output: entries in both derivation path maps
+        psbt = self._psbt_with_change()
+        other_output = create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_CHANGE, 10_000)
+        claim_seed_owns_key(other_output, taproot_derivation_path, taproot_public_key, is_taproot=True)
+        psbt.outputs.insert(0, other_output)
+        claim_a_stranger_on_the_change(psbt)
+        with pytest.raises(PSBTOutputOwnershipContradictionError):
+            self._parse(psbt)
+
+        # p2wpkh output: a claim on this seed's master key
+        psbt = self._psbt_with_change()
+        other_output = create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_CHANGE, 10_000)
+        claim_seed_owns_key(other_output, "m", self._root().get_public_key())
+        psbt.outputs.insert(0, other_output)
+        claim_a_stranger_on_the_change(psbt)
+        with pytest.raises(PSBTOutputOwnershipContradictionError):
+            self._parse(psbt)
+
+        # p2wpkh output: more derivation path entries than it can use
+        psbt = self._psbt_with_change()
+        other_output = create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_CHANGE, 10_000)
+        claim_seed_owns_key(other_output, decoy_derivation_path, decoy_public_key)
+        psbt.outputs.insert(0, other_output)
+        claim_a_stranger_on_the_change(psbt)
+        with pytest.raises(PSBTOutputOwnershipContradictionError):
+            self._parse(psbt)
+
+        # p2tr output: more than one internal key claim
+        psbt = self._psbt_with_change(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT, PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE)
+        other_output = create_output(PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE, 10_000)
+        claim_seed_owns_key(other_output, taproot_derivation_path, taproot_public_key, is_taproot=True)
+        psbt.outputs.insert(0, other_output)
+        claim_a_stranger_on_the_change(psbt)
+        with pytest.raises(PSBTOutputOwnershipContradictionError):
+            self._parse(psbt)
+
+        # p2wsh output: more derivation path entries than its script has keys
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
+        other_output = deepcopy(psbt.outputs[0])
+        claim_seed_owns_key(other_output, "m/48h/1h/0h/2h/1/9", foreign_public_key("m/48h/1h/0h/2h/1/9"), seed=PSBTTestData.recipient_seed)
+        psbt.outputs.insert(0, other_output)
+        claim_a_stranger_on_the_change(psbt)
+        with pytest.raises(PSBTOutputOwnershipContradictionError):
+            self._parse(psbt)
+
+
+    def test__parse__reports_a_held_input_finding_before_a_held_output_finding(self):
+        """
+        The parse reports a held input finding before a held output finding.
+
+        The psbt carries a false claim on its input and a second derivation path entry on
+        its change output. The parse holds both findings and should report the input's
+        finding, PSBTInputOwnershipClaimError.
+        """
+        decoy_derivation_path = "m/84h/1h/0h/1/9"
+        decoy_public_key = self._root().derive(decoy_derivation_path).get_public_key()
+
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.inputs[0], "m/84h/1h/0h/0/0", foreign_public_key())
+        claim_seed_owns_key(psbt.outputs[0], decoy_derivation_path, decoy_public_key)
+
+        with pytest.raises(PSBTInputOwnershipClaimError):
+            self._parse(psbt)
+
+
+    def test__parse__reports_a_held_input_finding_before_evaluating_change(self):
+        """
+        The parse reports a held input finding before it evaluates the change.
+
+        The psbt's only input carries a false claim in addition to its honest one. The
+        psbt also has an honest change output. The false claim makes the parse discard
+        every claim on the input, the honest one included.
+
+        The change rules measure each change output against our inputs. The only input
+        here has just been discarded. So the false claim is the one real problem with this
+        psbt. The parse should raise the held PSBTInputOwnershipClaimError first,
+        preventing any attempt to evaluate the change.
+        """
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.inputs[0], "m/84h/1h/0h/0/0", foreign_public_key())
+
+        # The fork evaluates the change path rules inline in _parse_outputs, and skips
+        # them while an input finding is held, so there is no method to patch: the
+        # held finding being the one raised is what shows the change wasn't evaluated
+        # (it would otherwise be refused, the discarded input's base path missing).
+        with pytest.raises(PSBTInputOwnershipClaimError):
+            self._parse(psbt)
+
+
+    def test__parse__evaluates_change_before_reporting_a_held_output_finding(self):
+        """
+        The parse evaluates the change before it reports a held output finding.
+
+        The psbt's change output pays our key on "branch" 2 of the input's base path,
+        which the change path rules refuse. A second output carries a surplus derivation
+        path entry for our seed, a finding the parse holds. The parse should raise
+        PSBTChangeDerivationPathError rather than the held
+        PSBTSurplusDerivationPathsError.
+        """
+        input_derivation_path = self._input_derivation_path()
+        change_derivation_path = self._sibling_path(input_derivation_path, branch=2, address_index=0)
+
+        psbt = self._psbt_with_change()
+        repoint_change(psbt, change_derivation_path)
+
+        # A second output claiming two of our keys
+        surplus_output = create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 5_000)
+        first_derivation_path = self._sibling_path(input_derivation_path, branch=0, address_index=0)
+        second_derivation_path = self._sibling_path(input_derivation_path, branch=0, address_index=1)
+        claim_seed_owns_key(surplus_output, first_derivation_path, self._root().derive(first_derivation_path).get_public_key())
+        claim_seed_owns_key(surplus_output, second_derivation_path, self._root().derive(second_derivation_path).get_public_key())
+        psbt.outputs.append(surplus_output)
+
+        with pytest.raises(PSBTChangeDerivationPathError):
             self._parse(psbt)
 
 
@@ -1665,6 +2051,26 @@ class TestPSBTParserSeedOwnership(PSBTParserOwnershipTestBase):
         assert psbt.sign_with(root) == 0
 
 
+    def test__parse__reports_a_bad_input_script_ahead_of_the_wrong_seed(self):
+        """
+        The user picks the wrong seed for a psbt whose input also supplies the wrong
+        script. The bad script is a problem with the psbt itself, whichever seed signs it.
+        So the parse should report PSBTInputScriptMismatchError rather than
+        PSBTSeedCannotSignError.
+        """
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
+
+        # With its scripts intact, the psbt is reported as one the wrong seed cannot sign
+        with pytest.raises(PSBTSeedCannotSignError):
+            PSBTParser(psbt, PSBTTestData.recipient_seed, network=SettingsConstants.REGTEST)
+
+        # The script's content is irrelevant, so an arbitrary script will do
+        psbt.inputs[0].witness_script = script.Script(b"\x51")  # OP_TRUE
+
+        with pytest.raises(PSBTInputScriptMismatchError):
+            PSBTParser(psbt, PSBTTestData.recipient_seed, network=SettingsConstants.REGTEST)
+
+
     def test__parse__accepts_a_cosigner_seed_on_a_multisig(self):
         """
         Each cosigner holding a key on the device signs the same psbt in turn, so a seed
@@ -1678,20 +2084,81 @@ class TestPSBTParserSeedOwnership(PSBTParserOwnershipTestBase):
             assert psbt_parser.verified_input_derivation_paths[0] != []
 
 
+    def test__parse__refuses_a_claim_at_a_derivation_path_too_short_for_a_wallet(self):
+        """
+        A derivation path entry with no levels at all points at the seed's master key.
+        That key is a derivation root, not one any wallet spends from or receives at. No
+        wallet writes an entry at that path, though embit would sign an input built on it
+        anyway. A path of one level is too short to hold both a branch and an address
+        index. No wallet spends from a path that short either.
+
+        So the parse should refuse the psbt with PSBTUnsupportedDerivationPathError:
+          * an input claiming the master key
+          * an output claiming the master key
+          * an input claiming a key at a one-level path
+
+        A forged claim should report as PSBTOutputOwnershipClaimError instead, whether it
+        is at the empty path itself or listed after a true claim on the master key.
+        """
+        root = self._root()
+        master_public_key = root.get_public_key()
+        one_level_public_key = root.derive("m/5").get_public_key()
+
+        # input: claim the master key, on an input that the master key really does
+        # control
+        psbt = self._psbt_with_change()
+        psbt.inputs[0].bip32_derivations.clear()
+        set_input_locking_script(psbt.inputs[0], script.p2wpkh(master_public_key))
+        claim_seed_owns_key(psbt.inputs[0], "m", master_public_key)
+
+        # embit is willing to sign it
+        assert deepcopy(psbt).sign_with(root) > 0
+
+        with pytest.raises(PSBTUnsupportedDerivationPathError):
+            self._parse(psbt)
+
+        # output: claim the master key, with the input left honest
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.outputs[0], "m", master_public_key)
+        with pytest.raises(PSBTUnsupportedDerivationPathError):
+            self._parse(psbt)
+
+        # input: claim a key at a one-level path, on an input that key really does
+        # control
+        psbt = self._psbt_with_change()
+        psbt.inputs[0].bip32_derivations.clear()
+        set_input_locking_script(psbt.inputs[0], script.p2wpkh(one_level_public_key))
+        claim_seed_owns_key(psbt.inputs[0], "m/5", one_level_public_key)
+        with pytest.raises(PSBTUnsupportedDerivationPathError):
+            self._parse(psbt)
+
+        # output: claim the master key over someone else's key. The forged claim is the
+        # more serious finding, so that is the one reported.
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.outputs[0], "m", foreign_public_key())
+        with pytest.raises(PSBTOutputOwnershipClaimError):
+            self._parse(psbt)
+
+        # output: a true claim on the master key, then a forged claim listed after it
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.outputs[0], "m", master_public_key)
+        claim_seed_owns_key(psbt.outputs[0], "m/84h/1h/0h/1/9", foreign_public_key())
+        with pytest.raises(PSBTOutputOwnershipClaimError):
+            self._parse(psbt)
+
+
     def test_a_psbt_with_no_utxos_is_rejected_rather_than_crashing(self):
         """
-        A psbt with no inputs is malformed and cannot be signed. `parse` should raise
-        RejectCode.SEED_CANNOT_SIGN. Note that diagnosing the malformation is not this check's
-        job.
+        The psbt's inputs leave out the utxos they spend, so the psbt is malformed and
+        cannot be signed. `parse` should raise PSBTMissingInputUtxoError.
         """
         psbt = self._psbt_with_change()
         for psbt_input in psbt.inputs:
             psbt_input.witness_utxo = None
             psbt_input.non_witness_utxo = None
             psbt_input._utxo = None
-            psbt_input.bip32_derivations.clear()
 
-        with raises_reject(RejectCode.SEED_CANNOT_SIGN):
+        with pytest.raises(PSBTMissingInputUtxoError):
             self._parse(psbt)
 
 
@@ -2500,18 +2967,18 @@ class TestPSBTParserOutputOwnership(PSBTParserOwnershipTestBase):
         assert psbt_parser.spend_amount == 10_000
 
 
-    def test_get_cosigners_returns_a_sorted_list(self):
+    def test_get_valid_cosigners_returns_a_sorted_list(self):
         """
         Two multisig scripts can list the same wallet's keys in different orders, so the
         cosigners resolved for one script and the cosigners resolved for another have to
-        be sorted before they can be compared. Regression test against _get_cosigners
-        ever dropping the sort logic.
+        be sorted before they can be compared. Regression test against
+        _get_valid_cosigners ever dropping the sort logic.
         """
         psbt = PSBT.parse(a2b_base64(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT))
         inp = psbt.inputs[0]
         pubkeys = list(inp.bip32_derivations.keys())
 
-        cosigners = PSBTParser._get_cosigners(pubkeys, inp.bip32_derivations, psbt.xpubs, None)
+        cosigners = PSBTParser._get_valid_cosigners(pubkeys, inp.bip32_derivations, psbt.xpubs, None)
 
         assert cosigners == sorted(cosigners)
 
@@ -2519,75 +2986,53 @@ class TestPSBTParserOutputOwnership(PSBTParserOwnershipTestBase):
         assert len(set(cosigners)) == 3
 
         # The same keys, handed over in the opposite order
-        reordered = PSBTParser._get_cosigners(list(reversed(pubkeys)), inp.bip32_derivations, psbt.xpubs, None)
+        reordered = PSBTParser._get_valid_cosigners(list(reversed(pubkeys)), inp.bip32_derivations, psbt.xpubs, None)
 
         assert reordered == cosigners
 
 
-    def _repoint_at_a_different_quorum(self, psbt: PSBT):
+    def test_get_valid_cosigners_leaves_a_key_at_a_hardened_level_unresolved(self):
         """
-        Helper function to rebuild the change output's script so it pays a 2-of-3 that
-        still holds this seed's key, but with one cosigner swapped for a different seed.
-        That swap makes the output's 2-of-3 a different wallet from the one the inputs
-        spend from.
+        A key at a hardened "branch" or "address_index" can't be traced back to a global
+        xpub, since an xpub only derives non-hardened children.
 
-        The psbt's global xpubs are left as the fixture wrote them: the inputs' three
-        cosigners (the expected behavior for all known coordinators). The outsider's xpub
-        is not added to the global xpubs.
+        The psbt's multisig input has every key at the same path. Two cases are tested:
+          * every key's "branch" hardened
+          * every key's "address_index" hardened
+
+        In each case the cosigners should be reported as unresolved, with
+        PSBTUnresolvedCosigners.
         """
-        # Callers pass a psbt whose change output comes first
-        out = psbt.outputs[0]
+        # Case: every key's "branch" hardened. Only the paths change. The keys stay as they
+        # were, since the check reads the paths before it derives anything.
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT))
+        inp = psbt.inputs[0]
+        for derivation_path_obj in inp.bip32_derivations.values():
+            derivation_path_obj.derivation[-2] += bip32.HARDENED_INDEX
 
-        seed_fingerprint = root_for_seed(self.seed).my_fingerprint
+        with pytest.raises(PSBTUnresolvedCosigners):
+            PSBTParser._get_valid_cosigners(list(inp.bip32_derivations.keys()), inp.bip32_derivations, psbt.xpubs, None)
 
-        # The replacement cosigner will use the same account-level derivation path as the
-        # first xpub.
-        account_derivation_path = list(psbt.xpubs.values())[0].derivation
+        # Case: every key's "address_index" hardened
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT))
+        inp = psbt.inputs[0]
+        for derivation_path_obj in inp.bip32_derivations.values():
+            derivation_path_obj.derivation[-1] += bip32.HARDENED_INDEX
 
-        # Pick the first entry that isn't the current seed's.
-        for public_key, derivation_path_obj in out.bip32_derivations.items():
-            if derivation_path_obj.fingerprint != seed_fingerprint:
-                displaced_public_key = public_key
-                address_derivation_path = derivation_path_obj.derivation
-                break
+        with pytest.raises(PSBTUnresolvedCosigners):
+            PSBTParser._get_valid_cosigners(list(inp.bip32_derivations.keys()), inp.bip32_derivations, psbt.xpubs, None)
 
-        # Build the outsider from a different seed: its account xpub at the shared
-        # account path, then the child key two levels down at the displaced entry's
-        # change/index.
-        outsider_root = root_for_seed(PSBTTestData.recipient_seed)
-        outsider_account = outsider_root.derive(account_derivation_path)
-        outsider_public_key = outsider_account.derive(address_derivation_path[-2:]).get_public_key()
 
-        # Rebuild the multisig script with the outsider's key in the displaced key's
-        # slot.
-        original_script = out.witness_script if out.witness_script is not None else out.redeem_script
-        m, n, public_keys = PSBTParser._parse_multisig(original_script)
-        new_pubkey_list = []
-        for public_key in public_keys:
-            if public_key == displaced_public_key:
-                new_pubkey_list.append(outsider_public_key)
-            else:
-                new_pubkey_list.append(public_key)
-        rebuilt_script = script.multisig(m, new_pubkey_list)
+    def test__parse__stops_on_an_unexpected_error_while_resolving_cosigners(self):
+        """
+        An unexpected error while resolving a multisig script's cosigners stops the
+        parse, rather than leaving the policy without its cosigners.
+        """
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
 
-        # Swap the displaced cosigner's derivation path entry for the outsider's, so
-        # the psbt describes the rebuilt script truthfully.
-        del out.bip32_derivations[displaced_public_key]
-        out.bip32_derivations[outsider_public_key] = DerivationPath(outsider_root.my_fingerprint, address_derivation_path)
-
-        # Recommit the output to the rebuilt script, through the wrapping the fixture
-        # uses: p2wsh, p2sh-p2wsh, or bare p2sh.
-        if out.witness_script is not None:
-            out.witness_script = rebuilt_script
-            inner_script = script.p2wsh(rebuilt_script)
-        else:
-            inner_script = rebuilt_script
-
-        if out.redeem_script is not None:
-            out.redeem_script = inner_script
-            out.script_pubkey = script.p2sh(inner_script)
-        else:
-            out.script_pubkey = inner_script
+        with patch.object(PSBTParser, "_get_valid_cosigners", side_effect=RuntimeError("Unexpected error")):
+            with pytest.raises(RuntimeError, match="Unexpected error"):
+                self._parse(psbt)
 
 
     def test__parse__counts_a_different_quorum_as_a_spend(self):
@@ -2628,7 +3073,7 @@ class TestPSBTParserOutputOwnership(PSBTParserOwnershipTestBase):
             assert psbt_parser.spend_amount == 0
 
             psbt = self._psbt_with_change(input_base64, change_hex)
-            self._repoint_at_a_different_quorum(psbt)
+            repoint_at_a_different_quorum(psbt)
 
             # The parse accepts the psbt: it described this output accurately.
             psbt_parser = self._parse(psbt)
@@ -2664,7 +3109,7 @@ class TestPSBTParserOutputOwnership(PSBTParserOwnershipTestBase):
             (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE),
         ]:
             psbt = self._psbt_with_change(input_base64, change_hex)
-            self._repoint_at_a_different_quorum(psbt)
+            repoint_at_a_different_quorum(psbt)
 
             # Add the outsider's account xpub to the psbt's global xpubs, at the same
             # account-level derivation path the helper used. The global xpubs now hold
@@ -2730,7 +3175,7 @@ class TestPSBTParserOutputOwnership(PSBTParserOwnershipTestBase):
             (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE),
         ]:
             psbt = self._psbt_with_change(input_base64, change_hex)
-            self._repoint_at_a_different_quorum(psbt)
+            repoint_at_a_different_quorum(psbt)
 
             # The global xpubs must be omitted for this scenario
             psbt.xpubs.clear()
@@ -2742,6 +3187,579 @@ class TestPSBTParserOutputOwnership(PSBTParserOwnershipTestBase):
             assert psbt_parser.change_amount == 0
             assert psbt_parser.spend_amount == 10_000
             assert psbt_parser.unidentified_change_outputs == [0]
+
+
+    def _repoint_change_cosigners(self, psbt: PSBT, derivation_paths: list[str], reverse_key_order: bool = False):
+        """
+        Rebuilds the change output from the wallet's cosigner keys, moving each key to its
+        own path provided by derivation_paths. Lets a test put the wallet's own keys at
+        different "branch" or "address_index" values within one output.
+          * derivation_paths: lists one path per cosigner, in the order of the multisig
+            fixtures' cosigner seeds.
+          * reverse_key_order: list the keys in reverse sorted order, so they are out of
+            BIP-67 order.
+
+        Callers pass a psbt whose change output comes first.
+        """
+        out = psbt.outputs[0]
+
+        # Drop the entries describing the old paths
+        out.bip32_derivations.clear()
+
+        # Each cosigner's key at its own path, claimed under that cosigner's fingerprint
+        cosigner_public_keys = []
+        for i, cosigner_seed in enumerate(PSBTTestData.multisig_cosigner_seeds):
+            public_key = root_for_seed(cosigner_seed).derive(derivation_paths[i]).get_public_key()
+            cosigner_public_keys.append(public_key)
+            claim_seed_owns_key(out, derivation_paths[i], public_key, seed=cosigner_seed)
+
+        # The fixtures are sortedmulti, so keep the keys in lexicographic order, unless
+        # the caller asked for the reverse
+        cosigner_public_keys.sort(key=lambda public_key: public_key.sec(), reverse=reverse_key_order)
+        multisig_script = script.multisig(2, cosigner_public_keys)
+
+        # Recommit the output to the rebuilt script, through the wrapping the fixture
+        # uses: p2wsh, p2sh-p2wsh, or bare p2sh.
+        if out.witness_script is not None:
+            out.witness_script = multisig_script
+            inner_script = script.p2wsh(multisig_script)
+        else:
+            inner_script = multisig_script
+
+        if out.redeem_script is not None:
+            out.redeem_script = inner_script
+            out.script_pubkey = script.p2sh(inner_script)
+        else:
+            out.script_pubkey = inner_script
+
+
+    def test__parse__counts_mixed_path_change_as_a_spend(self):
+        """
+        The parse withholds the cosigners of a mixed-path script, one whose keys are at
+        different "branch" or "address_index" values.
+
+        The psbt's change output has one cosigner's key at a different "branch" or
+        "address_index" from ours. Two cases are tested:
+          * that cosigner's key on the receive "branch"
+          * that cosigner's key at the next "address_index"
+
+        The inputs' cosigners resolve but the output's are withheld, so the output should
+        be counted as a spend.
+        """
+        for input_base64, change_hex in [
+            (PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE),
+            (PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE),
+            (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE),
+        ]:
+            # Change on the input's base path, at the input's "address_index"
+            input_derivation_path = self._input_derivation_path(input_base64)
+            address_index = int(input_derivation_path.split("/")[-1])
+            change_derivation_path = self._sibling_path(input_derivation_path, branch=1, address_index=address_index)
+
+            # The wallet's own change, every key at the same path, for comparison
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            self._repoint_change_cosigners(psbt, [change_derivation_path] * 3)
+            psbt_parser = self._parse(psbt)
+            assert psbt_parser.change_amount == 10_000
+            assert psbt_parser.spend_amount == 0
+
+            # Case: the second cosigner's key on the receive "branch"
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            receive_derivation_path = self._sibling_path(input_derivation_path, branch=0, address_index=address_index)
+            self._repoint_change_cosigners(psbt, [change_derivation_path, receive_derivation_path, change_derivation_path])
+            psbt_parser = self._parse(psbt)
+            assert psbt_parser.change_amount == 0
+            assert psbt_parser.spend_amount == 10_000
+
+            # Case: the second cosigner's key at the next "address_index"
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            next_derivation_path = self._sibling_path(input_derivation_path, branch=1, address_index=address_index + 1)
+            self._repoint_change_cosigners(psbt, [change_derivation_path, next_derivation_path, change_derivation_path])
+            psbt_parser = self._parse(psbt)
+            assert psbt_parser.change_amount == 0
+            assert psbt_parser.spend_amount == 10_000
+
+
+    def test__parse__refuses_change_with_unsorted_keys(self):
+        """
+        A multisig change output's script must list its keys in sorted order (BIP-67),
+        with or without global xpubs.
+
+        The psbt's change output's script lists its keys in reverse sorted order. The psbt
+        supplies their global xpubs, so the output's cosigners resolve to the inputs'
+        cosigners. The parse should refuse it with PSBTUnsortedMultisigKeysError. With the
+        global xpubs removed, no cosigners resolve, but the parse should still refuse the
+        non-compliant key order.
+        """
+        for input_base64, change_hex in [
+            (PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE),
+            (PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE),
+            (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE),
+        ]:
+            # Change on the input's base path, at the input's "address_index"
+            input_derivation_path = self._input_derivation_path(input_base64)
+            address_index = int(input_derivation_path.split("/")[-1])
+            change_derivation_path = self._sibling_path(input_derivation_path, branch=1, address_index=address_index)
+
+            # The wallet's own change, keys in sorted order, for comparison
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            self._repoint_change_cosigners(psbt, [change_derivation_path] * 3)
+            psbt_parser = self._parse(psbt)
+            assert psbt_parser.change_amount == 10_000
+            assert psbt_parser.spend_amount == 0
+
+            # The same keys in reverse sorted order
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            self._repoint_change_cosigners(psbt, [change_derivation_path] * 3, reverse_key_order=True)
+
+            # Sanity check the setup: the output's cosigners resolve to the inputs'
+            # cosigners. The inputs are unchanged from the comparison psbt, so its parse
+            # holds their policy. The output's is rebuilt here the same way the parser
+            # does it.
+            out = psbt.outputs[0]
+            out_policy = PSBTParser._get_policy(out, out.script_pubkey, psbt.xpubs, None)
+            assert out_policy["cosigners"] == psbt_parser.policy["cosigners"]
+
+            with pytest.raises(PSBTUnsortedMultisigKeysError):
+                self._parse(psbt)
+
+            # The same psbt without its global xpubs, so no cosigners resolve
+            psbt.xpubs.clear()
+            with pytest.raises(PSBTUnsortedMultisigKeysError):
+                self._parse(psbt)
+
+
+    def test__parse__refuses_a_different_quorum_with_unsorted_keys(self):
+        """
+        A multisig output that holds our key must list its keys in sorted order (BIP-67),
+        even when it pays a different quorum.
+
+        The psbt's change output pays a 2-of-3 that holds our key, but with one cosigner
+        swapped for a different seed. Its script lists the keys in reverse sorted order.
+        The psbt supplies only the global xpubs of the wallet the inputs spend from, so
+        the output's cosigners differ from the inputs'. The parse should refuse it with
+        PSBTUnsortedMultisigKeysError.
+        """
+        for input_base64, change_hex in [
+            (PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE),
+            (PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE),
+            (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE),
+        ]:
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            repoint_at_a_different_quorum(psbt, reverse_key_order=True)
+
+            with pytest.raises(PSBTUnsortedMultisigKeysError):
+                self._parse(psbt)
+
+
+    def test__parse__refuses_unsorted_change_on_a_branch_no_coordinator_scans(self):
+        """
+        An output that pays our key must pass the change path rules, even when its
+        script's keys are out of sorted order (BIP-67). The change path refusal is the
+        more serious finding, so it's the one reported.
+
+        The psbt's change output is built from the wallet's own cosigners' keys on
+        "branch" 2 of the input's base path. Its script lists them in reverse sorted
+        order. The parse should refuse it with PSBTChangeDerivationPathError.
+        """
+        for input_base64, change_hex in [
+            (PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE),
+            (PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE),
+            (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE),
+        ]:
+            input_derivation_path = self._input_derivation_path(input_base64)
+            change_derivation_path = self._sibling_path(input_derivation_path, branch=2, address_index=0)
+
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            self._repoint_change_cosigners(psbt, [change_derivation_path] * 3, reverse_key_order=True)
+
+            with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+                self._parse(psbt)
+            assert exc_info.value.derivation_path == bip32.parse_path(change_derivation_path)
+
+
+    def test__verify_multisig_descriptor__accepts_only_the_wallets_own_descriptor(self):
+        """
+        A multisig descriptor is only accepted when it derives the address of every input
+        this seed owns and of every change output.
+
+        For each multisig script type, the psbt spends from the wallet and has a change
+        output and a self-transfer output. The wallet's own descriptor should be accepted
+        and recorded as verified. The descriptors for the other script types should each
+        be refused with PSBTInputDescriptorMismatchError. None of them should be recorded
+        as verified.
+        """
+        multisig_inputs = [
+            PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT,
+            PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT,
+            PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT
+        ]
+        change_outputs = [
+            PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE,
+            PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE,
+            PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE
+        ]
+        self_transfer_outputs = [
+            PSBTTestData.MULTISIG_NATIVE_SEGWIT_SELF_TRANSFER,
+            PSBTTestData.MULTISIG_NESTED_SEGWIT_SELF_TRANSFER,
+            PSBTTestData.MULTISIG_LEGACY_P2SH_SELF_TRANSFER
+        ]
+        descriptors = [
+            PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR,
+            PSBTTestData.MULTISIG_NESTED_SEGWIT_DESCRIPTOR,
+            PSBTTestData.MULTISIG_LEGACY_P2SH_DESCRIPTOR
+        ]
+
+        for i, psbt_base64 in enumerate(multisig_inputs):
+            for j, descriptor_str in enumerate(descriptors):
+                psbt: PSBT = PSBT.parse(a2b_base64(psbt_base64))
+                psbt.outputs.append(create_output(change_outputs[i], 100_000))
+                psbt.outputs.append(create_output(self_transfer_outputs[i], 100_000))
+                psbt_parser = PSBTParser(p=psbt, seed=self.seed, network=SettingsConstants.REGTEST)
+                descriptor = Descriptor.from_string(descriptor_str)
+
+                if i == j:
+                    # The descriptor is for the wallet this psbt spends from
+                    psbt_parser.verify_multisig_descriptor(descriptor)
+                    assert psbt_parser.verified_multisig_descriptor is descriptor
+                else:
+                    # The descriptor is for a wallet of a different script type, so it
+                    # doesn't derive this psbt's input
+                    with pytest.raises(PSBTInputDescriptorMismatchError):
+                        psbt_parser.verify_multisig_descriptor(descriptor)
+                    assert psbt_parser.verified_multisig_descriptor is None
+
+
+    def test__verify_multisig_descriptor__refuses_an_unsupported_descriptor(self):
+        """
+        A multisig descriptor must be in a supported form: sortedmulti(), with every key
+        ending in "/{0,1}/*".
+
+        The psbt spends from the wallet and has a change output. The user's descriptor is
+        the wallet's own, rewritten with multi() in place of sortedmulti(). It should be
+        refused with PSBTUnsupportedMultisigDescriptorError and not recorded as verified.
+        """
+        psbt_parser = self._parse(self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE))
+        descriptor_str = PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR.split("#")[0]
+        multi_descriptor = Descriptor.from_string(descriptor_str.replace("sortedmulti(", "multi("))
+
+        with pytest.raises(PSBTUnsupportedMultisigDescriptorError):
+            psbt_parser.verify_multisig_descriptor(multi_descriptor)
+        assert psbt_parser.verified_multisig_descriptor is None
+
+
+    def test__verify_multisig_descriptor__checks_every_input_the_seed_owns(self):
+        """
+        The descriptor is refused if the seed owns an input whose address the descriptor
+        doesn't derive.
+
+        The psbt has two inputs that hold our key. The first is from the wallet. The
+        second is from a different 2-of-3, with one cosigner swapped for an outsider. The
+        psbt has no global xpubs, so both inputs share the same policy (p2wsh 2-of-3) and
+        the parse accepts it. The wallet's descriptor derives the first input's address
+        but not the second's, so PSBTInputDescriptorMismatchError should be raised.
+        """
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
+        psbt.xpubs.clear()
+        seed_fingerprint = self._root().my_fingerprint
+
+        # Copy our input, then swap one cosigner's key for an outsider's at the same path
+        second_input = deepcopy(psbt.inputs[0])
+        m, n, public_keys = PSBTParser._parse_multisig(second_input.witness_script)
+        for public_key, derivation_path_obj in list(second_input.bip32_derivations.items()):
+            if derivation_path_obj.fingerprint != seed_fingerprint:
+                displaced_public_key = public_key
+                derivation_path = bip32.path_to_str(derivation_path_obj.derivation)
+                break
+        outsider_public_key = foreign_public_key(derivation_path)
+        del second_input.bip32_derivations[displaced_public_key]
+        claim_seed_owns_key(second_input, derivation_path, outsider_public_key, seed=PSBTTestData.recipient_seed)
+
+        new_public_keys = [outsider_public_key if public_key == displaced_public_key else public_key for public_key in public_keys]
+        new_public_keys.sort(key=lambda public_key: public_key.sec())
+        second_input.witness_script = script.multisig(m, new_public_keys)
+        set_input_locking_script(second_input, script.p2wsh(second_input.witness_script))
+        psbt.inputs.append(second_input)
+
+        psbt_parser = self._parse(psbt)
+        descriptor = Descriptor.from_string(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)
+
+        # Sanity check the setup: the parse verified our key on both inputs. The
+        # descriptor derives only the first.
+        assert psbt_parser.verified_input_derivation_paths[0] != []
+        assert psbt_parser.verified_input_derivation_paths[1] != []
+        assert PSBTParser._descriptor_owns(descriptor, psbt.inputs[0]) is True
+        assert PSBTParser._descriptor_owns(descriptor, psbt.inputs[1]) is False
+
+        with pytest.raises(PSBTInputDescriptorMismatchError):
+            psbt_parser.verify_multisig_descriptor(descriptor)
+        assert psbt_parser.verified_multisig_descriptor is None
+
+
+    def test__verify_multisig_descriptor__skips_another_partys_input(self):
+        """
+        In a collaborative spend, the descriptor is only checked against the inputs the
+        seed owns.
+
+        The psbt has a second input from another party: a 2-of-3 that doesn't include any
+        of our keys, with no derivation path entries. The psbt has no global xpubs, so
+        both inputs share the same policy (p2wsh 2-of-3) and the parse accepts it. The
+        wallet's descriptor doesn't derive the other party's input, but the descriptor
+        should still be accepted and recorded as verified.
+        """
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
+        psbt.xpubs.clear()
+
+        other_partys_input = deepcopy(psbt.inputs[0])
+        other_partys_input.bip32_derivations.clear()
+        other_partys_input.witness_script = self._foreign_multisig_script()
+        set_input_locking_script(other_partys_input, script.p2wsh(other_partys_input.witness_script))
+        psbt.inputs.append(other_partys_input)
+
+        psbt_parser = self._parse(psbt)
+        descriptor = Descriptor.from_string(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)
+
+        # Sanity check the setup: the descriptor doesn't derive the other party's input
+        assert PSBTParser._descriptor_owns(descriptor, psbt.inputs[1]) is False
+
+        psbt_parser.verify_multisig_descriptor(descriptor)
+        assert psbt_parser.verified_multisig_descriptor is descriptor
+
+
+    def test__verify_multisig_descriptor__refuses_change_the_descriptor_does_not_derive(self):
+        """
+        Every multisig change output must pay an address that the user's descriptor
+        derives.
+
+        The psbt's change output pays a different quorum. One of the inputs' cosigners is
+        swapped out for an outside key. The psbt omits its global xpubs, so the output is
+        counted as presumed change. The wallet's own descriptor matches the input. It
+        can't match the change, whose script includes the outside key. So
+        PSBTChangeDescriptorMismatchError should be raised for the change output. The
+        descriptor should not be recorded as verified.
+
+        Fork: with no global xpubs the fork does not presume a multisig output is change
+        (upstream does, marked unverified). It is held back as a payment in
+        unidentified_change_outputs until a descriptor that derives our inputs identifies
+        it, which happens on a re-parse with the descriptor (multisig_descriptor=). So the
+        mismatch shows up there: the output stays a payment rather than raising.
+        """
+        for input_base64, change_hex, descriptor_str in [
+            (PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE, PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR),
+            (PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE, PSBTTestData.MULTISIG_NESTED_SEGWIT_DESCRIPTOR),
+            (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE, PSBTTestData.MULTISIG_LEGACY_P2SH_DESCRIPTOR),
+        ]:
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            repoint_at_a_different_quorum(psbt)
+            psbt.xpubs.clear()
+            psbt_parser = self._parse(psbt)
+            assert presumed_change_amount(psbt_parser) == 10_000
+            assert psbt_parser.change_amount == 0
+            assert psbt_parser.unidentified_change_outputs == [0]
+
+            # The descriptor derives our input, and there is no change to contradict it
+            descriptor = Descriptor.from_string(descriptor_str)
+            psbt_parser.verify_multisig_descriptor(descriptor)
+
+            # Re-parsed with it, the other quorum's output is still not the user's change
+            psbt_parser = PSBTParser(psbt, self.seed, network=SettingsConstants.REGTEST, multisig_descriptor=descriptor)
+            assert psbt_parser.verified_multisig_descriptor is descriptor
+            assert psbt_parser.change_amount == 0
+            assert psbt_parser.spend_amount >= 10_000
+
+
+    def test__verify_multisig_descriptor__checks_every_change_output(self):
+        """
+        The descriptor must derive the address of every change output.
+
+        The psbt omits its global xpubs and has two change outputs. The first is the
+        wallet's own change. The second pays a different quorum: one of the inputs'
+        cosigners is swapped out for an outside key. The wallet's descriptor derives the
+        first change output but not the second. So PSBTChangeDescriptorMismatchError
+        should be raised for the second change output. The descriptor should not be
+        recorded as verified.
+
+        Fork: with no global xpubs the fork does not presume a multisig output is change
+        (upstream does, marked unverified). It is held back as a payment in
+        unidentified_change_outputs until a descriptor that derives our inputs identifies
+        it, which happens on a re-parse with the descriptor (multisig_descriptor=). So the
+        mismatch shows up there: the output stays a payment rather than raising. Re-parsed with the descriptor, the first output
+        becomes change and the second stays a payment.
+        """
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
+        repoint_at_a_different_quorum(psbt)
+        psbt.xpubs.clear()
+
+        # Put the wallet's own change ahead of the different quorum's
+        psbt.outputs.insert(0, create_output(PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE, 10_000))
+
+        psbt_parser = self._parse(psbt)
+        assert psbt_parser.num_change_outputs == 0
+        assert psbt_parser.unidentified_change_outputs == [0, 1]
+
+        descriptor = Descriptor.from_string(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)
+        psbt_parser = PSBTParser(psbt, self.seed, network=SettingsConstants.REGTEST, multisig_descriptor=descriptor)
+        assert psbt_parser.verified_multisig_descriptor is descriptor
+        assert [c["output_index"] for c in psbt_parser.change_data] == [0]
+        assert psbt_parser.unidentified_change_outputs == [1]
+
+        # And a change output the descriptor doesn't derive, once one is presumed, is
+        # refused: force the other quorum's output into change_data and check again.
+        psbt_parser.change_data.append(dict(psbt_parser.change_data[0], output_index=1))
+        with pytest.raises(PSBTChangeDescriptorMismatchError) as e:
+            psbt_parser.verify_multisig_descriptor(descriptor)
+        assert e.value.change_num == 1
+
+
+    def _harden_a_cosigners_address_index(self, scope: InputScope | OutputScope):
+        """
+        Hardens the "address_index" in one cosigner's derivation path entry on an input or
+        output, then lists that entry first. Lets a test reach embit's error on a hardened
+        "address_index" through a full descriptor check.
+
+        Callers pass a multisig input or output with an entry for each cosigner.
+        """
+        # Harden the "address_index" in the first entry that belongs to another cosigner.
+        # The key itself stays as it was.
+        entries = list(scope.bip32_derivations.items())
+        for i, (public_key, derivation_path_obj) in enumerate(entries):
+            if derivation_path_obj.fingerprint != self._root().my_fingerprint:
+                derivation_path_obj.derivation[-1] += bip32.HARDENED_INDEX
+                hardened_entry = entries.pop(i)
+                break
+
+        # embit's owns() reads the first entry that matches one of the descriptor's keys,
+        # so the hardened entry goes first
+        scope.bip32_derivations.clear()
+        for public_key, derivation_path_obj in [hardened_entry] + entries:
+            scope.bip32_derivations[public_key] = derivation_path_obj
+
+
+    def test__verify_multisig_descriptor__counts_a_hardened_address_index_as_not_owned(self):
+        """
+        The descriptor check counts an input or a change output as not owned when one of
+        its derivation path entries ends in a hardened "address_index". A descriptor's
+        keys only derive non-hardened children.
+
+        One cosigner's entry ends in a hardened "address_index". Two cases are tested:
+          * on the input: PSBTInputDescriptorMismatchError should be raised
+          * on the change output: PSBTChangeDescriptorMismatchError should be raised
+
+        In each case the wallet's own descriptor should be refused. The error embit raises
+        on the hardened "address_index" should not stop the check.
+        """
+        descriptor = Descriptor.from_string(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)
+
+        # Case: on the input
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
+        self._harden_a_cosigners_address_index(psbt.inputs[0])
+        psbt_parser = self._parse(psbt)
+
+        with pytest.raises(PSBTInputDescriptorMismatchError):
+            psbt_parser.verify_multisig_descriptor(descriptor)
+        assert psbt_parser.verified_multisig_descriptor is None
+
+        # Case: on the change output. Without global xpubs the fork holds the output back
+        # as unidentified (upstream presumes it change); re-parsed with the descriptor,
+        # the hardened entry means the descriptor doesn't own it, so it stays a payment.
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
+        psbt.xpubs.clear()
+        self._harden_a_cosigners_address_index(psbt.outputs[0])
+        psbt_parser = self._parse(psbt)
+        assert psbt_parser.unidentified_change_outputs == [0]
+
+        psbt_parser = PSBTParser(psbt, self.seed, network=SettingsConstants.REGTEST, multisig_descriptor=descriptor)
+        assert psbt_parser.num_change_outputs == 0
+        assert psbt_parser.unidentified_change_outputs == [0]
+
+
+    def test__verify_multisig_descriptor__refuses_a_forged_descriptor(self):
+        """
+        The user's descriptor must derive the address of every input this seed owns
+        before any change is verified against it.
+
+        A malicious coordinator tries to pass off change sent to a different quorum as the
+        user's own change, by supplying a forged descriptor that matches that change. To
+        build both, it swaps one of the wallet's cosigners for an outside key, in the
+        change output and in the descriptor. It also omits the psbt's global xpubs, which
+        would otherwise expose the different quorum. The forged descriptor can't match the
+        input, which still uses the real cosigner, so PSBTInputDescriptorMismatchError
+        should be raised.
+        """
+        for input_base64, change_hex, descriptor_str in [
+            (PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE, PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR),
+            (PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE, PSBTTestData.MULTISIG_NESTED_SEGWIT_DESCRIPTOR),
+            (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE, PSBTTestData.MULTISIG_LEGACY_P2SH_DESCRIPTOR),
+        ]:
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            repoint_at_a_different_quorum(psbt)
+            psbt.xpubs.clear()
+            psbt_parser = self._parse(psbt)
+
+            # Find the wallet descriptor's key for the cosigner the outside key
+            # displaced. The change output lists every cosigner's fingerprint except the
+            # displaced cosigner's.
+            wallet_descriptor = Descriptor.from_string(descriptor_str)
+            output_fingerprints = []
+            for derivation_path_obj in psbt.outputs[0].bip32_derivations.values():
+                output_fingerprints.append(derivation_path_obj.fingerprint)
+            for key in wallet_descriptor.keys:
+                if key.fingerprint not in output_fingerprints:
+                    displaced_key = key
+                    break
+
+            # The forged descriptor lists the outside key's account xpub in place of the
+            # displaced cosigner's, under the displaced cosigner's fingerprint
+            outsider_account_xpub = root_for_seed(PSBTTestData.recipient_seed).derive(displaced_key.derivation).to_public()
+            forged_descriptor = Descriptor.from_string(descriptor_str.split("#")[0].replace(displaced_key.key.to_base58(), outsider_account_xpub.to_base58()))
+
+            # The forged descriptor derives the change... (the fork holds that output back
+            # as unidentified rather than presuming it change; see presumed_change_amount)
+            assert psbt_parser.unidentified_change_outputs == [0]
+            assert psbt_parser._descriptor_owns_output(forged_descriptor, 0) is True
+
+            # ...but not the input
+            with pytest.raises(PSBTInputDescriptorMismatchError):
+                psbt_parser.verify_multisig_descriptor(forged_descriptor)
+            assert psbt_parser.verified_multisig_descriptor is None
+
+            # Fork regression: before the upstream merge, a descriptor handed to the
+            # parser identified change without being checked against the inputs, so
+            # this forged one would have labelled the other quorum's output "Your
+            # Change". It must identify nothing.
+            psbt_parser = PSBTParser(psbt, self.seed, network=SettingsConstants.REGTEST, multisig_descriptor=forged_descriptor)
+            assert psbt_parser.verified_multisig_descriptor is None
+            assert psbt_parser.change_amount == 0
+            assert psbt_parser.unidentified_change_outputs == [0]
+
+
+    def test__verify_multisig_descriptor__requires_an_input_the_seed_owns(self):
+        """
+        The descriptor is only verified after it derives the address of at least one
+        input the seed owns.
+
+        The parse already refuses a psbt with no input the seed owns. This is a regression
+        test in case a later change to the parse's ordering lets the descriptor check run
+        with no verified input. The test parses the wallet's psbt with change, then
+        empties every input's entry in verified_input_derivation_paths. Verifying the
+        wallet's own descriptor should raise RuntimeError, even though that descriptor
+        derives the change. The descriptor should not be recorded as verified.
+        """
+        for input_base64, change_hex, descriptor_str in [
+            (PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE, PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR),
+            (PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE, PSBTTestData.MULTISIG_NESTED_SEGWIT_DESCRIPTOR),
+            (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE, PSBTTestData.MULTISIG_LEGACY_P2SH_DESCRIPTOR),
+        ]:
+            psbt_parser = self._parse(self._psbt_with_change(input_base64, change_hex))
+            descriptor = Descriptor.from_string(descriptor_str)
+            assert psbt_parser.verify_multisig_output(descriptor, change_num=0) is True
+
+            # Every input keeps its entry, but none lists a verified derivation path
+            psbt_parser.verified_input_derivation_paths = [[] for _ in psbt_parser.verified_input_derivation_paths]
+
+            with pytest.raises(RuntimeError):
+                psbt_parser.verify_multisig_descriptor(descriptor)
+            assert psbt_parser.verified_multisig_descriptor is None
 
 
     def test__parse__refuses_an_unsupported_script_type(self):
@@ -2929,7 +3947,7 @@ def test_parse_op_return_content_direct_push():
     psbt = create_op_return_psbt([create_op_return_output(message)])
     psbt_parser = PSBTParser(p=psbt, seed=PSBTTestData.seed, network=SettingsConstants.REGTEST)
 
-    assert psbt_parser.op_return_data == message
+    assert psbt_parser.op_return_data == [message]
 
 
 
@@ -2950,7 +3968,7 @@ def test_parse_op_return_content_pushdata2():
     psbt = create_op_return_psbt([create_op_return_output(message)])
     psbt_parser = PSBTParser(p=psbt, seed=PSBTTestData.seed, network=SettingsConstants.REGTEST)
 
-    assert psbt_parser.op_return_data == message
+    assert psbt_parser.op_return_data == [message]
 
 
 
@@ -2963,7 +3981,43 @@ def test_parse_op_return_with_no_payload():
     ])
     psbt_parser = PSBTParser(p=psbt, seed=PSBTTestData.seed, network=SettingsConstants.REGTEST)
 
-    assert psbt_parser.op_return_data == b""
+    assert psbt_parser.op_return_data == [b""]
+
+
+
+def test_each_op_return_output_is_its_own_entry_with_its_own_value():
+    """
+        Should report each OP_RETURN output as its own entry, in output order, with its
+        own value, and track the burned sats outside spend and change so that the
+        totals still add up to the inputs.
+    """
+    payloads = [
+        b"Chancellor on the brink of third bailout",   # readable text
+        bytes(range(0x80, 0xcb)),                      # not valid UTF-8
+        b"",                                           # bare OP_RETURN
+    ]
+    psbt = create_op_return_psbt([
+        create_op_return_output(payloads[0]),
+        create_op_return_output(payloads[1], value=1_000),
+        create_op_return_output(payloads[2], value=2_000,
+            script_pubkey=script.Script(bytes([OPCODES.OP_RETURN]))),
+    ])
+    # The fork refuses value sent to an OP_RETURN unless the user opts in
+    # (SETTING__OP_RETURN_BURN); upstream warns instead.
+    with raises_reject(RejectCode.NONZERO_OP_RETURN):
+        PSBTParser(p=psbt, seed=PSBTTestData.seed, network=SettingsConstants.REGTEST, allow_op_return_burn=False)
+
+    psbt_parser = PSBTParser(p=psbt, seed=PSBTTestData.seed, network=SettingsConstants.REGTEST, allow_op_return_burn=True)
+
+    assert psbt_parser.num_op_returns == 3
+    assert psbt_parser.op_return_data == payloads
+    assert psbt_parser.op_return_amounts == [0, 1_000, 2_000]
+    assert psbt_parser.burn_amount == 3_000
+
+    # None of it counts as spend or change, and the arithmetic still closes
+    assert psbt_parser.spend_amount == 0
+    assert psbt_parser.verified_input_amount == (psbt_parser.spend_amount
+        + psbt_parser.change_amount + psbt_parser.fee_amount + psbt_parser.burn_amount)
 
 
 
@@ -2995,11 +4049,7 @@ class TestPSBTParserInputScripts(PSBTParserOwnershipTestBase):
         # scriptPubKey that commits to that redeem script.
         public_key = foreign_public_key(derivation_path)
         foreign_input.redeem_script = script.p2wpkh(public_key)
-        foreign_input.witness_utxo.script_pubkey = script.p2sh(foreign_input.redeem_script)
-
-        # Drop the copied non_witness_utxo, which describes our own coin and contradicts
-        # the witness_utxo altered above.
-        foreign_input.non_witness_utxo = None
+        set_input_locking_script(foreign_input, script.p2sh(foreign_input.redeem_script))
 
         psbt.inputs.append(foreign_input)
         return foreign_input
@@ -3165,4 +4215,1001 @@ class TestPSBTParserInputScripts(PSBTParserOwnershipTestBase):
         # (index 1), rather than the index 0 key that the scriptPubKey commits to.
         foreign_input.redeem_script = script.p2wpkh(foreign_public_key("m/49h/1h/0h/0/1"))
         with raises_reject(RejectCode.SCRIPT_HASH_MISMATCH):
+            self._parse(psbt)
+
+
+
+class TestPSBTParserInputOwnership(PSBTParserOwnershipTestBase):
+    """
+    A psbt annotates its inputs with claims about which keys control them. Our seed may
+    really derive a claimed key, but it's the script the input commits to that decides
+    which keys can spend it.
+
+    These tests cover claims on our keys that the committed script does not use. They also
+    cover the taproot claims whose check needs the input's merkle root.
+    """
+    def test__parse__refuses_a_true_claim_planted_on_another_partys_input(self):
+        """
+        A coordinator that holds our account xpub can derive our keys itself. So it can
+        write a TRUE claim (our fingerprint along with a key our seed really derives) onto
+        another party's input, which our key has no part in.
+
+        The claim verifies, because it is true. But the input's committed script does not
+        use that key, so the parse should refuse the psbt with
+        PSBTInputOwnershipContradictionError.
+        """
+        planted_derivation_path = "m/84h/1h/7h/0/0"
+        planted_public_key = self._root().derive(planted_derivation_path).get_public_key()
+
+        psbt = self._psbt_with_change()
+
+        # Another party's input: a copy of ours, repointed at their key and carrying no
+        # derivation path entries
+        foreign_input = deepcopy(psbt.inputs[0])
+        foreign_input.bip32_derivations.clear()
+        set_input_locking_script(foreign_input, script.p2wpkh(foreign_public_key()))
+        psbt.inputs.append(foreign_input)
+
+        # With no claim on it, the other party's input is simply not ours
+        psbt_parser = self._parse(psbt)
+        assert psbt_parser.verified_input_derivation_paths[1] == []
+
+        # Plant the true claim
+        claim_seed_owns_key(foreign_input, planted_derivation_path, planted_public_key)
+
+        with pytest.raises(PSBTInputOwnershipContradictionError):
+            self._parse(psbt)
+
+
+    def test__parse__refuses_a_decoy_entry_on_a_multisig_input(self):
+        """
+        The psbt adds a decoy entry to the user's own multisig input, along with the
+        seed's real cosigner entry. The decoy claims a key our seed does own, at a path
+        whose key the input's script has no use for.
+
+        The real entry is still in place, but the decoy is a claim the committed script
+        contradicts. So the parse should refuse the psbt with
+        PSBTInputOwnershipContradictionError.
+        """
+        decoy_derivation_path = "m/48h/1h/0h/2h/0/500"
+        decoy_public_key = self._root().derive(decoy_derivation_path).get_public_key()
+
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
+        claim_seed_owns_key(psbt.inputs[0], decoy_derivation_path, decoy_public_key)
+
+        with pytest.raises(PSBTInputOwnershipContradictionError):
+            self._parse(psbt)
+
+
+    def test__parse__keeps_both_keys_of_a_seed_holding_two_cosigner_slots(self):
+        """
+        A multisig can use one seed in two of its cosigner slots, each at its own
+        derivation path. It is a poor wallet, since that seed can spend alone, but it is
+        a valid one.
+
+        The user's 2-of-3 input is rebuilt with this seed in two slots plus one
+        stranger's key. Both of our keys are in the input's committed script, so the
+        parse should keep both derivation paths.
+        """
+        slot_a_derivation_path = "m/48h/1h/0h/2h/0/0"
+        slot_b_derivation_path = "m/48h/1h/1h/2h/0/0"
+
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE)
+        inp = psbt.inputs[0]
+        inp.bip32_derivations.clear()
+
+        # Our two keys, each claimed under our fingerprint
+        cosigner_public_keys = []
+        for derivation_path in (slot_a_derivation_path, slot_b_derivation_path):
+            public_key = self._root().derive(derivation_path).get_public_key()
+            cosigner_public_keys.append(public_key)
+            claim_seed_owns_key(inp, derivation_path, public_key)
+
+        # The stranger's key, claimed under their fingerprint
+        stranger_public_key = foreign_public_key("m/48h/1h/0h/2h/0/0")
+        cosigner_public_keys.append(stranger_public_key)
+        claim_seed_owns_key(inp, "m/48h/1h/0h/2h/0/0", stranger_public_key, seed=PSBTTestData.recipient_seed)
+
+        # Rebuild the input's script and the scriptPubKey that commits to it
+        inp.witness_script = script.multisig(2, cosigner_public_keys)
+        set_input_locking_script(inp, script.p2wsh(inp.witness_script))
+
+        # embit signs with both of our keys
+        assert deepcopy(psbt).sign_with(self._root()) == 2
+
+        psbt_parser = self._parse(psbt)
+        assert [entry.derivation for entry in psbt_parser.verified_input_derivation_paths[0]] == [
+            bip32.parse_path(slot_a_derivation_path),
+            bip32.parse_path(slot_b_derivation_path),
+        ]
+
+
+    def test__parse__keeps_a_key_path_spend_from_an_address_built_over_a_script_tree(self):
+        """
+        A taproot address can commit to its internal key tweaked by a script tree's
+        merkle root and still be spent through the key path. The psbt supplies that
+        merkle root on the input, so the parse should rebuild the address from our
+        internal key and keep its derivation path.
+
+        BIP-371 also lets an input list the keys in its script tree leaves. With a key of
+        ours listed in the tree's leaf as well, the parse should still keep just the
+        internal key's derivation path.
+        """
+        internal_derivation_path = "m/86h/1h/0h/0/0"
+        internal_public_key = self._root().derive(internal_derivation_path).get_public_key()
+
+        # A script tree of one leaf, holding another of our keys. A one-leaf tree's
+        # merkle root is that leaf's hash.
+        leaf_derivation_path = "m/86h/1h/0h/0/1"
+        leaf_public_key = self._root().derive(leaf_derivation_path).get_public_key()
+        merkle_root = tapleaf_hash(leaf_public_key)
+
+        psbt = self._psbt_with_change(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT, PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE)
+        inp = psbt.inputs[0]
+        set_input_locking_script(inp, p2tr_with_script_tree(internal_public_key, merkle_root))
+        inp.taproot_merkle_root = merkle_root
+
+        # embit signs this input through its key path
+        assert deepcopy(psbt).sign_with(self._root()) == 1
+
+        psbt_parser = self._parse(psbt)
+        assert [entry.derivation for entry in psbt_parser.verified_input_derivation_paths[0]] == [bip32.parse_path(internal_derivation_path)]
+
+        # List our key in the leaf as well
+        claim_seed_owns_key(inp, leaf_derivation_path, leaf_public_key, is_taproot=True, leaf_hashes=[merkle_root])
+
+        psbt_parser = self._parse(psbt)
+        assert [entry.derivation for entry in psbt_parser.verified_input_derivation_paths[0]] == [bip32.parse_path(internal_derivation_path)]
+
+
+    def test__parse__refuses_an_internal_key_claim_that_its_merkle_root_contradicts(self):
+        """
+        The input's address commits to our internal key with no script tree, but the psbt
+        supplies a merkle root for it anyway. Our key tweaked by that merkle root is not
+        the key the input commits to. The psbt has supplied everything that check needs,
+        so the parse should refuse the psbt with PSBTInputOwnershipContradictionError.
+        """
+        psbt = self._psbt_with_change(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT, PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE)
+        psbt.inputs[0].taproot_merkle_root = tapleaf_hash(foreign_public_key())
+
+        with pytest.raises(PSBTInputOwnershipContradictionError):
+            self._parse(psbt)
+
+
+    def test__parse__drops_an_internal_key_claim_when_the_merkle_root_is_left_out(self):
+        """
+        The input's address commits to our internal key tweaked by a script tree, but the
+        psbt leaves out the input's merkle root, which is an optional field. Without it we
+        cannot rebuild the address, so the claim is neither confirmed nor contradicted.
+
+        The parse should drop the claim, leaving that input with no verified derivation
+        paths. With another of our inputs, the psbt should still parse.
+        """
+        internal_derivation_path = "m/86h/1h/0h/0/0"
+        internal_public_key = self._root().derive(internal_derivation_path).get_public_key()
+        merkle_root = tapleaf_hash(foreign_public_key())
+
+        psbt = self._psbt_with_change(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT, PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE)
+
+        # A second input: a copy of ours, at an address built over the script tree, with
+        # no merkle root supplied
+        script_tree_input = deepcopy(psbt.inputs[0])
+        set_input_locking_script(script_tree_input, p2tr_with_script_tree(internal_public_key, merkle_root))
+        assert script_tree_input.taproot_merkle_root is None
+        psbt.inputs.append(script_tree_input)
+
+        psbt_parser = self._parse(psbt)
+        assert [entry.derivation for entry in psbt_parser.verified_input_derivation_paths[0]] == [bip32.parse_path(internal_derivation_path)]
+        assert psbt_parser.verified_input_derivation_paths[1] == []
+
+
+    def test__parse__refuses_a_taproot_map_claim_on_a_non_taproot_input(self):
+        """
+        The psbt claims one of our keys in the taproot map of the user's own p2wpkh
+        input, at a path whose key the input's script does not use. Only a taproot
+        input commits to a key tweaked by a merkle root, so a missing merkle root
+        explains nothing here. The parse should refuse the psbt with
+        PSBTInputOwnershipContradictionError, as it would the same claim in the
+        non-taproot map.
+        """
+        claimed_derivation_path = "m/86h/1h/0h/0/9"
+        claimed_public_key = self._root().derive(claimed_derivation_path).get_public_key()
+
+        # Our claim is the input's only entry, written into the taproot map
+        psbt = self._psbt_with_change()
+        psbt.inputs[0].bip32_derivations.clear()
+        claim_seed_owns_key(psbt.inputs[0], claimed_derivation_path, claimed_public_key, is_taproot=True)
+        assert psbt.inputs[0].taproot_merkle_root is None
+
+        with pytest.raises(PSBTInputOwnershipContradictionError):
+            self._parse(psbt)
+
+
+    def test__parse__refuses_an_input_this_seed_can_sign_only_through_a_script_path(self):
+        """
+        The input's address is built for script path spends only. Its internal key is the
+        provably unspendable NUMS point. Our key is in its script tree's one leaf.
+        Script path spends are not yet supported, so the parse should refuse the psbt with
+        PSBTUnsupportedScriptPathError.
+        """
+        leaf_derivation_path = "m/86h/1h/0h/0/0"
+        leaf_public_key = self._root().derive(leaf_derivation_path).get_public_key()
+        merkle_root = tapleaf_hash(leaf_public_key)
+
+        psbt = self._psbt_with_change(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT, PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE)
+        inp = psbt.inputs[0]
+        set_input_locking_script(inp, p2tr_with_script_tree(NUMS_INTERNAL_KEY, merkle_root))
+        inp.taproot_merkle_root = merkle_root
+
+        # Our key is now claimed only as the key in the leaf
+        inp.taproot_bip32_derivations.clear()
+        claim_seed_owns_key(inp, leaf_derivation_path, leaf_public_key, is_taproot=True, leaf_hashes=[merkle_root])
+
+        with pytest.raises(PSBTUnsupportedScriptPathError):
+            self._parse(psbt)
+
+
+
+class TestPSBTParserChangeDerivationPathRules(PSBTParserOwnershipTestBase):
+    # The fork also refuses change more than SETTING__CHANGE_INDEX_LOOKAHEAD (100 by
+    # default) past the largest input index (RejectCode.CHANGE_INDEX_TOO_FAR, tested in
+    # test_psbt_test_suite). These upstream tests exercise the 10,000 index window
+    # warning, so that refusal is switched off here.
+    def _parse(self, psbt: PSBT) -> PSBTParser:
+        return PSBTParser(psbt, self.seed, network=SettingsConstants.REGTEST, change_index_lookahead=0)
+
+
+    """
+    The change path rules decide where change may come back to.
+
+    By the time these rules run, the parse has already proved that a change output pays
+    this seed at the path the psbt claims. What is left is whether that path is somewhere
+    the user's coordinator software would ever look. Violations of the change path rules
+    lead to rejecting the psbt outright. But failing the address index window check only
+    flags the output for the user to judge.
+
+    Most of these tests run on every supported single-sig and multisig script type.
+    """
+    # One fixture per supported script type: a psbt with a single input, and a change
+    # output that shares the input's base path.
+    MULTISIG_WALLETS = [
+        (PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE),
+        (PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE),
+        (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE),
+    ]
+    WALLETS = [
+        (PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_CHANGE),
+        (PSBTTestData.SINGLE_SIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.SINGLE_SIG_NESTED_SEGWIT_CHANGE),
+        (PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT, PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE),
+        (PSBTTestData.SINGLE_SIG_LEGACY_P2PKH_1_INPUT, PSBTTestData.SINGLE_SIG_LEGACY_P2PKH_CHANGE),
+    ] + MULTISIG_WALLETS
+
+
+    def _repoint_legacy_multisig_input(self, psbt: PSBT, derivation_path: str):
+        """
+        Moves the psbt's legacy p2sh multisig input to derivation_path, still owned by
+        this seed. Lets a test choose the base path the psbt spends from, such as one with
+        an extra "wallet" level.
+
+        Rebuilds its redeem script as the same 2-of-3 with every cosigner moved to the new
+        path, then edits the previous transaction to pay the new redeem script.
+        """
+        legacy_input = psbt.inputs[0]
+        legacy_input.bip32_derivations.clear()
+
+        # Each cosigner's key at the new path, claimed under that cosigner's fingerprint
+        cosigner_public_keys = []
+        for cosigner_seed in PSBTTestData.multisig_cosigner_seeds:
+            public_key = root_for_seed(cosigner_seed).derive(derivation_path).get_public_key()
+            cosigner_public_keys.append(public_key)
+            claim_seed_owns_key(legacy_input, derivation_path, public_key, seed=cosigner_seed)
+
+        # The fixtures are sortedmulti, so keep the keys in lexicographic order
+        cosigner_public_keys.sort(key=lambda public_key: public_key.sec())
+        legacy_input.redeem_script = script.multisig(2, cosigner_public_keys)
+
+        # Make the coin being spent pay the new redeem script
+        previous_output = legacy_input.non_witness_utxo.vout[legacy_input.vout]
+        previous_output.script_pubkey = script.p2sh(legacy_input.redeem_script)
+
+        # The input identifies its coin by the previous transaction's txid, which the edit
+        # above changed, so update the input to match.
+        legacy_input.txid = legacy_input.non_witness_utxo.txid()
+
+
+    def test__parse__refuses_change_to_a_base_path_this_transaction_does_not_spend_from(self):
+        """
+        Change may only come back to a base path that one of our inputs spends from.
+
+        The psbt pays change to our key at a different base path. Two variants are
+        tested:
+          * the input's base path with its last level changed.
+          * the input's base path with an extra level added to the end.
+
+        The parse should refuse each with a PSBTChangeDerivationPathError. The problematic
+        derivation path should be included in the exception object.
+        """
+        for input_base64, change_hex in self.WALLETS:
+            input_derivation_path = self._input_derivation_path(input_base64)
+
+            # The input's base path with its last level changed
+            base_path_levels = input_derivation_path.split("/")[:-2]
+            base_path_levels[-1] = "7h"
+            change_at_other_base_path = "/".join(base_path_levels + ["1", "0"])
+
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            repoint_change(psbt, change_at_other_base_path)
+
+            with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+                self._parse(psbt)
+            assert exc_info.value.derivation_path == bip32.parse_path(change_at_other_base_path)
+
+            # The input's base path with an extra level added to the end
+            input_base_path_levels = input_derivation_path.split("/")[:-2]
+            change_at_extended_base_path = "/".join(input_base_path_levels + ["7", "1", "0"])
+
+            repoint_change(psbt, change_at_extended_base_path)
+
+            with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+                self._parse(psbt)
+            assert exc_info.value.derivation_path == bip32.parse_path(change_at_extended_base_path)
+
+
+    def test__parse__counts_a_non_hardened_wallet_level_as_part_of_the_base_path(self):
+        """
+        The base path is everything before the "branch" and the "address_index", which may
+        include a non-hardened "wallet" level such as:
+            m/45h/0h/0h/<wallet>/<branch>/<address_index>
+
+        Some multisig wallets add such a non-hardened level after each cosigner's account
+        xpub, one value per wallet, so new wallets can be created from account xpubs the
+        cosigners already exported (e.g. the Unchained collaborative custody vault
+        format). For the above example, the user would supply an xpub at m/45h/0h/0h with
+        new wallet keys being derived for them at "wallet" level indices.
+
+        The psbt spends from "wallet" 3. Change coming back to "wallet" 3 should be
+        accepted. Change sent to "wallet" 7 of the same account xpubs should be refused
+        with PSBTChangeDerivationPathError.
+        """
+        input_derivation_path = "m/45h/0h/0h/3/0/12"
+        change_derivation_path = "m/45h/0h/0h/3/1/4"
+        sibling_wallet_derivation_path = "m/45h/0h/0h/7/1/0"
+
+        psbt = self._psbt_with_change(PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE)
+        self._repoint_legacy_multisig_input(psbt, input_derivation_path)
+
+        # The fixture's global xpubs are for its original m/45h base path, so drop them
+        # rather than leave stale ones in place.
+        psbt.xpubs.clear()
+
+        repoint_change(psbt, change_derivation_path)
+        psbt_parser = self._parse(psbt)
+        assert self._verified_input_derivation_paths(psbt_parser) == [bip32.parse_path(input_derivation_path)]
+        assert presumed_change_amount(psbt_parser) == 10_000
+
+        # Different "wallet" index means the change is going to a different base path. So
+        # the psbt should now be rejected.
+        repoint_change(psbt, sibling_wallet_derivation_path)
+        with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+            self._parse(psbt)
+        assert exc_info.value.derivation_path == bip32.parse_path(sibling_wallet_derivation_path)
+
+
+    def test__parse__refuses_change_on_a_branch_no_coordinator_scans(self):
+        """
+        Change may only come back on the receive "branch" (0) or the change "branch" (1).
+
+        The psbt pays change to our key on "branch" 2 of the input's base path. The parse
+        should refuse it with PSBTChangeDerivationPathError.
+        """
+        for input_base64, change_hex in self.WALLETS:
+            input_derivation_path = self._input_derivation_path(input_base64)
+            change_derivation_path = self._sibling_path(input_derivation_path, branch=2, address_index=0)
+
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            repoint_change(psbt, change_derivation_path)
+
+            with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+                self._parse(psbt)
+            assert exc_info.value.derivation_path == bip32.parse_path(change_derivation_path)
+
+
+    def test__parse__refuses_change_at_a_hardened_address_index(self):
+        """
+        Change may only come back at a non-hardened "address_index", on the change
+        "branch" and the receive "branch" alike.
+
+        The psbt pays our key at a hardened "address_index", first on the change "branch"
+        and then on the receive "branch". The parse should refuse both with
+        PSBTChangeDerivationPathError.
+        """
+        for input_base64, change_hex in self.WALLETS:
+            input_derivation_path = self._input_derivation_path(input_base64)
+            psbt = self._psbt_with_change(input_base64, change_hex)
+
+            # On the change "branch"
+            change_derivation_path = self._sibling_path(input_derivation_path, branch=1, address_index=bip32.HARDENED_INDEX)
+            repoint_change(psbt, change_derivation_path)
+            with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+                self._parse(psbt)
+            assert exc_info.value.derivation_path == bip32.parse_path(change_derivation_path)
+
+            # On the receive "branch", as a self-transfer
+            receive_derivation_path = self._sibling_path(input_derivation_path, branch=0, address_index=bip32.HARDENED_INDEX)
+            repoint_change(psbt, receive_derivation_path)
+            with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+                self._parse(psbt)
+            assert exc_info.value.derivation_path == bip32.parse_path(receive_derivation_path)
+
+
+    def test__parse__refuses_change_at_a_derivation_path_too_short_for_a_wallet(self):
+        """
+        Change may only come back at a derivation path long enough to hold both a
+        "branch" and an "address_index".
+
+        The psbt pays change to our key at the one-level derivation path m/5. The parse
+        should refuse it with PSBTChangeDerivationPathError.
+        """
+        change_derivation_path = "m/5"
+
+        psbt = self._psbt_with_change()
+        repoint_change(psbt, change_derivation_path)
+
+        with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+            self._parse(psbt)
+        assert exc_info.value.derivation_path == bip32.parse_path(change_derivation_path)
+
+
+    def test__parse__refuses_a_multisig_output_at_an_unscanned_path_with_or_without_global_xpubs(self):
+        """
+        A multisig output that pays our key must pass the change path rules, whether the
+        parse counts it as change or as a spend.
+
+        The psbt pays one of our multisig outputs at a derivation path that fails the
+        change path rules. Two failing paths are tested:
+          * a different base path
+          * a hardened "address_index"
+
+        The presence or absence of global xpubs can determine if multisig outputs are
+        considered change or spend.
+          * With the global xpubs:
+            * In either test scenario the output is counted as a spend because the parser
+              cannot match the output's cosigners with the global xpubs:
+                * At a different base path, the output's key paths don't start with any
+                  global xpub's path.
+                * At a hardened "address_index", the key paths do start with the global
+                  xpubs' path, but an xpub can only derive non-hardened levels.
+            * The one flaw in each failing path has two effects: the output becomes a
+              spend and it fails the change path rules.
+          * With the global xpubs removed: the output is presumed change; the parser has
+            no cosigners to compare with the inputs' cosigners.
+
+        The parser should reject all four scenarios (both change path failures, with and
+        without global xpubs) with PSBTChangeDerivationPathError.
+        """
+        for input_base64, change_hex in self.MULTISIG_WALLETS:
+            input_derivation_path = self._input_derivation_path(input_base64)
+
+            # The input's base path with its last level changed
+            base_path_levels = input_derivation_path.split("/")[:-2]
+            base_path_levels[-1] = "7h"
+            change_at_other_base_path = "/".join(base_path_levels + ["1", "0"])
+
+            hardened_index_path = self._sibling_path(input_derivation_path, branch=1, address_index=bip32.HARDENED_INDEX)
+
+            for change_derivation_path in (change_at_other_base_path, hardened_index_path):
+                psbt = self._psbt_with_change(input_base64, change_hex)
+                repoint_change(psbt, change_derivation_path)
+
+                # Sanity check the setup: the psbt supplies global xpubs, but they cannot
+                # resolve the output's cosigners.
+                out = psbt.outputs[0]
+                assert len(psbt.xpubs) == 3
+                assert "cosigners" not in PSBTParser._get_policy(out, out.script_pubkey, psbt.xpubs, None)
+
+                # Classified as an external spend to a different multisig, but our seed is
+                # one of the cosigners so the output is still put through the same
+                # change path checks that a change output would get.
+                with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+                    self._parse(psbt)
+                assert exc_info.value.derivation_path == bip32.parse_path(change_derivation_path)
+
+                # Remove the global xpubs. The output will be presumed to be change. Its
+                # derivation path fails the same change path checks.
+                psbt.xpubs.clear()
+                with pytest.raises(PSBTChangeDerivationPathError) as exc_info:
+                    self._parse(psbt)
+                assert exc_info.value.derivation_path == bip32.parse_path(change_derivation_path)
+
+
+    def test__parse__flags_rather_than_refuses_change_far_past_the_inputs_address_indices(self):
+        """
+        Change may come back at an "address_index" up to CHANGE_ADDRESS_INDEX_WINDOW past
+        the input's "address_index". Change past that is flagged for the user to decide
+        on, but still counted as change. The window applies the same way to a
+        self-transfer, which sends funds back to one of our receive addresses rather than
+        to the change "branch".
+        """
+        for input_base64, change_hex in self.WALLETS:
+            input_derivation_path = self._input_derivation_path(input_base64)
+            input_address_index = int(input_derivation_path.split("/")[-1])
+            last_index_within_window = input_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+            psbt = self._psbt_with_change(input_base64, change_hex)
+
+            # On the change "branch". Exactly CHANGE_ADDRESS_INDEX_WINDOW past the input's
+            # "address_index" is still within the acceptable range, so it is left
+            # unflagged.
+            repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_window))
+            psbt_parser = self._parse(psbt)
+            assert psbt_parser.change_amount == 10_000
+            assert psbt_parser.change_data[0]["address_index_beyond_window"] is False
+
+            # One index further is past the window: flagged, but still counted as change
+            repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_window + 1))
+            psbt_parser = self._parse(psbt)
+            assert psbt_parser.change_amount == 10_000
+            assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
+
+            # And now a self-transfer that is within the window. Reminder: the parser
+            # treats self-transfers as "change" in its internal accounting.
+            repoint_change(psbt, self._sibling_path(input_derivation_path, branch=0, address_index=last_index_within_window))
+            psbt_parser = self._parse(psbt)
+            assert psbt_parser.change_amount == 10_000
+            assert psbt_parser.change_data[0]["address_index_beyond_window"] is False
+
+            # And a self-transfer that is beyond the window
+            repoint_change(psbt, self._sibling_path(input_derivation_path, branch=0, address_index=last_index_within_window + 1))
+            psbt_parser = self._parse(psbt)
+            assert psbt_parser.change_amount == 10_000
+            assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
+
+
+    def test__parse__flags_each_distant_change_output_and_warns_once(self):
+        """
+        Each change output past the change address index window is flagged. The window
+        warning is recorded once, however many change outputs are flagged.
+
+        The psbt has two change outputs, both past the window measured from the input's
+        "address_index". The parse should flag both change outputs and record
+        WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW once.
+        """
+        input_derivation_path = self._input_derivation_path()
+        input_address_index = int(input_derivation_path.split("/")[-1])
+        last_index_within_window = input_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+
+        # The first change output
+        psbt = self._psbt_with_change()
+        repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_window + 1))
+
+        # A second change output: a copy of the first, placed first so that
+        # repoint_change moves it.
+        psbt.outputs.insert(0, deepcopy(psbt.outputs[0]))
+        repoint_change(psbt, self._sibling_path(input_derivation_path, branch=1, address_index=last_index_within_window + 2))
+
+        psbt_parser = self._parse(psbt)
+        assert len(psbt_parser.change_data) == 2
+
+        # Both change outputs should be flagged
+        assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
+        assert psbt_parser.change_data[1]["address_index_beyond_window"] is True
+
+        # But the warnings list should only record this warning type once
+        assert psbt_parser.warnings == [PSBTParser.WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW]
+
+
+    def test__parse__measures_the_window_from_the_smallest_input_index_for_the_base_path(self):
+        """
+        The change address index window is measured from the smallest "address_index"
+        among our inputs that share the change output's base path, regardless of the
+        order the psbt lists the inputs in.
+        """
+        # This fixture spends inputs at [base path]/1/6 and [base path]/1/0, in that
+        # order. Verify that input order doesn't matter when determining the window.
+        fixture_input_address_indices = [6, 0]
+        last_index_within_window = min(fixture_input_address_indices) + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+
+        for input_address_indices in (fixture_input_address_indices, list(reversed(fixture_input_address_indices))):
+            psbt = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_2_INPUTS))
+            if input_address_indices != fixture_input_address_indices:
+                psbt.inputs.reverse()
+            assert [list(inp.bip32_derivations.values())[0].derivation[-1] for inp in psbt.inputs] == input_address_indices
+
+            # Within the window, when measured from the smallest input index
+            repoint_change(psbt, f"m/84h/1h/0h/1/{last_index_within_window}", seed=PSBTTestData.two_input_seed)
+            psbt_parser = PSBTParser(psbt, PSBTTestData.two_input_seed, network=SettingsConstants.REGTEST, change_index_lookahead=0)
+            assert psbt_parser.change_data[0]["address_index_beyond_window"] is False
+
+            # Beyond that window
+            repoint_change(psbt, f"m/84h/1h/0h/1/{last_index_within_window + 1}", seed=PSBTTestData.two_input_seed)
+            psbt_parser = PSBTParser(psbt, PSBTTestData.two_input_seed, network=SettingsConstants.REGTEST, change_index_lookahead=0)
+            assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
+
+
+    def test__parse__leaves_hardened_input_indices_out_of_the_window(self):
+        """
+        The change address index window is measured from our inputs' non-hardened
+        "address_index" values only, since change can only use a non-hardened
+        "address_index".
+
+        The psbt spends two of our utxos from one base path: the fixture's utxo at
+        "address_index" 3 and a second at the hardened "address_index" 5h. So the window
+        should be measured from index 3 alone. The change at index 20,000 is past that
+        window, so the parse should flag it.
+        """
+        # The fixture's utxo, and another of our utxos at a hardened "address_index" with
+        # the same base path
+        fixture_input_derivation_path = self._input_derivation_path()
+        fixture_address_index = int(fixture_input_derivation_path.split("/")[-1])
+        fixture_base_path = "/".join(fixture_input_derivation_path.split("/")[:-2])
+        hardened_input_derivation_path = f"{fixture_base_path}/0/5h"
+
+        beyond_window = 20_000
+        assert beyond_window > fixture_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+
+        # Sanity check: as a raw number, the hardened index 5h lies far past our window;
+        # if it was allowed to count towards the window, it would yield an enormous cutoff
+        # index.
+        hardened_address_index = bip32.HARDENED_INDEX + 5
+        assert hardened_address_index > fixture_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+
+        psbt = self._psbt_with_change()
+        self._add_own_input(psbt, hardened_input_derivation_path)
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=beyond_window))
+
+        psbt_parser = self._parse(psbt)
+
+        # Both inputs are ours
+        assert self._verified_input_derivation_paths(psbt_parser) == [
+            bip32.parse_path(fixture_input_derivation_path),
+            bip32.parse_path(hardened_input_derivation_path),
+        ]
+
+        # The window uses the non-hardened input's index as its starting point and so the
+        # change is determined to be beyond the window; the hardened input's enormous
+        # index was not a factor.
+        assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
+
+
+    def test__parse__measures_the_window_from_index_0_when_every_input_address_index_is_hardened(self):
+        """
+        The change address index window is measured from index 0 when all of our inputs
+        at the change's base path have a hardened "address_index".
+
+        The psbt spends one of our utxos, at the hardened "address_index" 5h. Two outcomes
+        are tested:
+          * Change at the last index in the window should be within the window.
+          * Change one index past the window should be flagged.
+        """
+        # Add one of our utxos at a hardened "address_index", then remove the fixture's
+        # input so that the hardened one is our only input
+        fixture_input_derivation_path = self._input_derivation_path()
+        fixture_base_path = "/".join(fixture_input_derivation_path.split("/")[:-2])
+        hardened_input_derivation_path = f"{fixture_base_path}/0/5h"
+
+        psbt = self._psbt_with_change()
+        self._add_own_input(psbt, hardened_input_derivation_path)
+        del psbt.inputs[0]
+
+        # Scenario 1: change at the last index in the window
+        last_index_in_window = PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=last_index_in_window))
+        psbt_parser = self._parse(psbt)
+
+        # The hardened input is our only input
+        assert self._verified_input_derivation_paths(psbt_parser) == [
+            bip32.parse_path(hardened_input_derivation_path),
+        ]
+        assert psbt_parser.change_data[0]["address_index_beyond_window"] is False
+
+        # Scenario 2: change one index past the window
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=last_index_in_window + 1))
+        assert self._parse(psbt).change_data[0]["address_index_beyond_window"] is True
+
+
+    def test__parse__measures_each_base_path_window_from_its_own_inputs(self):
+        """
+        Each base path is viewed as a separate wallet, so a change output going back to
+        that wallet will have the same base path. The address index window for that change
+        output should only be evaluated against the inputs from that same wallet; if
+        there's another input that has a different base path, it should not affect the
+        change output's address index window.
+
+        The psbt spends two of our utxos from different base paths: the fixture's utxo at
+        m/86h/1h/0h/0/0 and a second at m/86h/1h/7h/0/50000. Change at m/86h/1h/0h/1/20000
+        is past the window of the m/86h/1h/0h wallet, so the parse should flag it, even
+        though the m/86h/1h/7h wallet's input is at a larger index.
+
+        However, if the change is instead sent to the m/86h/1h/7h wallet at the same
+        "address_index" (m/86h/1h/7h/1/20000), it is within that wallet's window, so the
+        parse should leave it unflagged.
+        """
+        # The fixture's utxo, and one more of our utxos at a larger "address_index" in
+        # another wallet
+        fixture_input_derivation_path = self._input_derivation_path(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT)
+        fixture_address_index = int(fixture_input_derivation_path.split("/")[-1])
+        other_wallet_input_derivation_path = "m/86h/1h/7h/0/50000"
+        other_wallet_address_index = int(other_wallet_input_derivation_path.split("/")[-1])
+
+        change_address_index = 20_000
+        assert change_address_index > fixture_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+        assert change_address_index <= other_wallet_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+
+        # Use the taproot fixture; our rules allow spending from multiple base paths from
+        # taproot inputs.
+        psbt = self._psbt_with_change(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT, PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE)
+        self._add_own_input(psbt, other_wallet_input_derivation_path)
+
+        # Both inputs are ours
+        assert self._verified_input_derivation_paths(self._parse(psbt)) == [
+            bip32.parse_path(fixture_input_derivation_path),
+            bip32.parse_path(other_wallet_input_derivation_path),
+        ]
+
+        # Scenario 1: Change for the m/86h/1h/0h wallet
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=change_address_index))
+        assert self._parse(psbt).change_data[0]["address_index_beyond_window"] is True
+
+        # Scenario 2: Change for the m/86h/1h/7h wallet
+        repoint_change(psbt, self._sibling_path(other_wallet_input_derivation_path, branch=1, address_index=change_address_index))
+        assert self._parse(psbt).change_data[0]["address_index_beyond_window"] is False
+
+
+
+class TestPSBTParserInputBasePaths(PSBTParserOwnershipTestBase):
+    """
+    A single sig segwit v0 psbt must spend from a single wallet (one base path), unless
+    each of our inputs has a non_witness_utxo. A psbt of any other script type may spend
+    from more than one base path.
+    """
+    SEGWIT_V0_SINGLE_SIG_WALLETS = [
+        (PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_CHANGE),
+        (PSBTTestData.SINGLE_SIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.SINGLE_SIG_NESTED_SEGWIT_CHANGE),
+    ]
+    OTHER_SCRIPT_TYPE_WALLETS = [
+        (PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE),
+        (PSBTTestData.MULTISIG_NESTED_SEGWIT_1_INPUT, PSBTTestData.MULTISIG_NESTED_SEGWIT_CHANGE),
+        (PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT, PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE),
+        (PSBTTestData.SINGLE_SIG_LEGACY_P2PKH_1_INPUT, PSBTTestData.SINGLE_SIG_LEGACY_P2PKH_CHANGE),
+        (PSBTTestData.MULTISIG_LEGACY_P2SH_1_INPUT, PSBTTestData.MULTISIG_LEGACY_P2SH_CHANGE),
+    ]
+
+
+    def test__parse__refuses_segwit_v0_single_sig_mixed_base_paths(self):
+        """
+        All of our inputs on a single sig segwit v0 psbt must be at the same base path,
+        unless each one has a non_witness_utxo.
+
+        Each psbt spends from two of the seed's base paths: the fixture input's and that
+        base path with an extra level added to the end. The added input only has a
+        witness_utxo. Two outcomes are tested:
+          * Change into either base path should be refused with
+            PSBTUnverifiableMixedInputBasePathsError.
+          * Change into an unrecognized base path should be refused with
+            PSBTChangeDerivationPathError, which outranks
+            PSBTUnverifiableMixedInputBasePathsError.
+        """
+        for input_base64, change_hex in self.SEGWIT_V0_SINGLE_SIG_WALLETS:
+            # The fixture's input spends from the first base path
+            fixture_input_derivation_path = self._input_derivation_path(input_base64)
+            first_base_path = "/".join(fixture_input_derivation_path.split("/")[:-2])
+            second_base_path = f"{first_base_path}/7"
+            unrecognized_base_path = f"{first_base_path}/3"
+
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            self._add_own_input(psbt, f"{second_base_path}/0/2")
+
+            repoint_change(psbt, f"{first_base_path}/1/0")
+            with pytest.raises(PSBTUnverifiableMixedInputBasePathsError):
+                self._parse(psbt)
+
+            repoint_change(psbt, f"{second_base_path}/1/0")
+            with pytest.raises(PSBTUnverifiableMixedInputBasePathsError):
+                self._parse(psbt)
+
+            # This unrecognized_base_path doesn't match the base path of any input, so it
+            # should be rejected as an attack.
+            repoint_change(psbt, f"{unrecognized_base_path}/1/0")
+            with pytest.raises(PSBTChangeDerivationPathError):
+                self._parse(psbt)
+
+
+    def test__parse__accepts_segwit_v0_single_sig_mixed_base_paths_with_non_witness_utxos(self):
+        """
+        Our inputs on a single sig segwit v0 psbt may be at different base paths when
+        each one has a non_witness_utxo.
+
+        Each psbt spends from two of the seed's base paths: the fixture input's and that
+        base path with an extra level added to the end. Both inputs have a
+        non_witness_utxo. Two outcomes are tested:
+          * Change into either base path should be accepted.
+          * Once the fixture input only has a witness_utxo, change should be refused with
+            PSBTUnverifiableMixedInputBasePathsError.
+        """
+        for input_base64, change_hex in self.SEGWIT_V0_SINGLE_SIG_WALLETS:
+            # The fixture's input spends from the first base path
+            fixture_input_derivation_path = self._input_derivation_path(input_base64)
+            first_base_path = "/".join(fixture_input_derivation_path.split("/")[:-2])
+            second_base_path = f"{first_base_path}/7"
+
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            self._add_own_input(psbt, f"{second_base_path}/0/2", include_non_witness_utxo=True)
+
+            repoint_change(psbt, f"{first_base_path}/1/0")
+            assert presumed_change_amount(self._parse(psbt)) == 10_000
+
+            repoint_change(psbt, f"{second_base_path}/1/0")
+            assert presumed_change_amount(self._parse(psbt)) == 10_000
+
+            # Strip the fixture input down to its witness_utxo
+            psbt.inputs[0].non_witness_utxo = None
+            with pytest.raises(PSBTUnverifiableMixedInputBasePathsError):
+                self._parse(psbt)
+
+
+    def test__parse__accepts_mixed_base_paths_for_other_script_types(self):
+        """
+        Change may come back to the base path of any of our inputs on a multisig,
+        taproot, or legacy psbt.
+
+        Each psbt spends from two of the seed's base paths: the fixture input's and that
+        base path with an extra level added to the end. Change into either base path
+        should be accepted.
+        """
+        for input_base64, change_hex in self.OTHER_SCRIPT_TYPE_WALLETS:
+            # The fixture's input spends from the first base path
+            fixture_input_derivation_path = self._input_derivation_path(input_base64)
+            first_base_path = "/".join(fixture_input_derivation_path.split("/")[:-2])
+            second_base_path = f"{first_base_path}/7"
+
+            psbt = self._psbt_with_change(input_base64, change_hex)
+            self._add_own_input(psbt, f"{second_base_path}/0/2")
+
+            # The fixture's global xpubs resolve the first input's cosigners and not the
+            # second's. Drop them so both inputs share one wallet policy.
+            psbt.xpubs.clear()
+
+            repoint_change(psbt, f"{first_base_path}/1/0")
+            assert presumed_change_amount(self._parse(psbt)) == 10_000
+
+            repoint_change(psbt, f"{second_base_path}/1/0")
+            assert presumed_change_amount(self._parse(psbt)) == 10_000
+
+
+
+class TestPSBTParserCollaborativeSpends(PSBTParserOwnershipTestBase):
+    # See TestPSBTParserChangeDerivationPathRules: the fork's gap limit is off here so
+    # upstream's window warning can be exercised.
+    def _parse(self, psbt: PSBT) -> PSBTParser:
+        return PSBTParser(psbt, self.seed, network=SettingsConstants.REGTEST, change_index_lookahead=0)
+
+
+    """
+    Payjoins and coinjoins put another party's inputs in the same transaction as ours.
+
+    The change path rules are measured against the inputs this seed spends with, so these
+    tests check two things:
+      * an honest collaborative spend still parses
+      * and the other parties' inputs cannot affect the base paths our own change may come
+        back to.
+    """
+    def _add_foreign_input(self, psbt: PSBT, derivation_path: str = "m/84h/1h/0h/0/0", annotated: bool = False):
+        """
+        Adds another party's input: their utxo, controlled by a key of their own seed.
+
+        Built by copying one of ours and repointing it, which is what keeps its script
+        type, and therefore the shared wallet policy, the same. A collaborative spend
+        mixing script types is refused before any of this by the mixed-inputs check.
+
+        By default the input carries no derivation path entries, as BIP-78 requires of a
+        payjoin. With annotated=True it also carries a derivation path entry for the other
+        party's key at derivation_path, under their seed's fingerprint.
+        """
+        foreign_input = deepcopy(psbt.inputs[0])
+        foreign_input.bip32_derivations.clear()
+        public_key = foreign_public_key(derivation_path)
+        set_input_locking_script(foreign_input, script.p2wpkh(public_key))
+
+        if annotated:
+            claim_seed_owns_key(foreign_input, derivation_path, public_key, seed=PSBTTestData.recipient_seed)
+
+        psbt.inputs.append(foreign_input)
+        return foreign_input
+
+
+    def test__parse__payjoin_parses_and_anchors_only_on_our_own_input(self):
+        """
+        A payjoin receiver's input only adds value to the transaction. The change path
+        rules measure only against our own input.
+
+        The psbt is a payjoin: the receiver adds one of their own coins as a second input,
+        with no derivation path entries, as BIP-78 requires. The parse should add that
+        coin's value to the total input value, count our change as usual, and verify only
+        our own input's derivation path.
+        """
+        our_input_amount = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT)).inputs[0].utxo.value
+
+        psbt = self._psbt_with_change()
+        foreign_input = self._add_foreign_input(psbt)
+
+        psbt_parser = self._parse(psbt)
+
+        assert psbt_parser.num_inputs == 2
+        assert psbt_parser.verified_input_amount == our_input_amount + foreign_input.utxo.value
+        assert psbt_parser.change_amount == 10_000
+
+        # Should only have our one input's derivation path
+        assert self._verified_input_derivation_paths(psbt_parser) == [bip32.parse_path(self._input_derivation_path())]
+
+
+    def test__parse__coinjoin_parses_with_many_foreign_inputs_and_outputs(self):
+        """
+        The other participants' outputs in a coinjoin are ordinary payments out as far as
+        this seed is concerned.
+
+        The psbt is a coinjoin: several other participants' inputs and outputs in addition
+        to ours. The psbt should parse with our change intact and their outputs as spends.
+        """
+        psbt = self._psbt_with_change()
+        for i in range(3):
+            self._add_foreign_input(psbt, derivation_path=f"m/84h/1h/0h/0/{i}")
+        for i in range(3):
+            psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 250_000))
+
+        psbt_parser = self._parse(psbt)
+
+        assert psbt_parser.num_inputs == 4
+        assert psbt_parser.num_change_outputs == 1
+        assert psbt_parser.num_destinations == 3
+        assert psbt_parser.spend_amount == 750_000
+
+        # Should only have our one input's derivation path
+        assert self._verified_input_derivation_paths(psbt_parser) == [bip32.parse_path(self._input_derivation_path())]
+
+
+    def test__parse__a_foreign_input_cannot_affect_the_change_index_window(self):
+        """
+        The change address index window is measured from the "address_index" values of
+        the inputs this seed spends with.
+
+        The psbt adds another party's input at a far larger "address_index" than ours,
+        with the same path shape; only the fingerprint tells their input from ours. Our
+        own input's key is at index 3, so the window ends at 10,003. Change placed past
+        our window should be flagged, even though it is within the other party's.
+        """
+        fixture_input_derivation_path = self._input_derivation_path()
+        fixture_address_index = int(fixture_input_derivation_path.split("/")[-1])
+
+        beyond_window = 20_000
+        assert beyond_window > fixture_address_index + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+
+        # The other party's input shares our input's path shape, at a far larger
+        # "address_index"
+        psbt = self._psbt_with_change()
+        foreign_input_derivation_path = self._sibling_path(fixture_input_derivation_path, branch=0, address_index=beyond_window * 2)
+        self._add_foreign_input(psbt, derivation_path=foreign_input_derivation_path, annotated=True)
+        repoint_change(psbt, self._sibling_path(fixture_input_derivation_path, branch=1, address_index=beyond_window))
+
+        psbt_parser = self._parse(psbt)
+
+        assert psbt_parser.change_data[0]["address_index_beyond_window"] is True
+
+
+    def test__parse__a_foreign_input_cannot_anchor_change_to_an_unspent_base_path(self):
+        """
+        Change may only come back to a base path that one of our own inputs spends from.
+        Another party's input is in THEIR wallet and carries their own fingerprint,
+        however its path is shaped.
+
+        A coinjoin participant's input lists a derivation path that starts with
+        m/84h/1h/7h, which is one of our unused accounts. The psbt points our change into
+        that same account. The parse should refuse the change with
+        PSBTChangeDerivationPathError.
+        """
+        unrecognized_account = "m/84h/1h/7h"
+
+        psbt = self._psbt_with_change()
+        self._add_foreign_input(psbt, derivation_path=f"{unrecognized_account}/0/0", annotated=True)
+        repoint_change(psbt, f"{unrecognized_account}/1/0")
+
+        with pytest.raises(PSBTChangeDerivationPathError):
             self._parse(psbt)

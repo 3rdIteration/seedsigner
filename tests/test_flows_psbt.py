@@ -1,17 +1,24 @@
 from binascii import a2b_base64
 from unittest.mock import Mock
+from copy import deepcopy
+import json
 
 from embit import bip32, script
 from embit.psbt import PSBT, DerivationPath
 
+import pytest
+
 from base import BaseTest, FlowTest, FlowStep
-from psbt_testing_util import (PSBTTestData, claim_seed_owns_key, create_op_return_output,
-    create_output, foreign_public_key, root_for_seed)
+from psbt_testing_util import (NUMS_INTERNAL_KEY, PSBTTestData, claim_seed_owns_key,
+    create_op_return_output, create_op_return_psbt, create_output, foreign_public_key,
+    p2tr_with_script_tree, repoint_at_a_different_quorum, repoint_change, root_for_seed,
+    set_input_locking_script, tapleaf_hash)
 
 from seedsigner.controller import Controller
-from seedsigner.views.view import MainMenuView
+from seedsigner.gui.screens.screen import RET_CODE__BACK_BUTTON
+from seedsigner.views.view import MainMenuView, View
 from seedsigner.views import scan_views, seed_views, psbt_views
-from seedsigner.models.psbt_parser import OPCODES
+from seedsigner.models.psbt_parser import OPCODES, PSBTParser
 from seedsigner.models.seed import Seed
 from seedsigner.models.settings import SettingsConstants
 
@@ -483,11 +490,16 @@ class TestCardMultisigChange(BaseTest):
 class TestPSBTMultisigDescriptorMismatch(BaseTest):
 
     def test_descriptor_mismatch_clears_descriptor_and_prompts(self):
+        """
+        Since the upstream merge (SeedSigner/seedsigner#1087) a descriptor is checked the
+        moment it is loaded (VerifyMultisigWalletDescriptorView), so the change screen
+        no longer finds and clears a mismatched one. This one is a 1-of-2 whose keys end
+        in /0/* rather than /{0,1}/*: refused as unsupported and dropped before it can
+        identify anything. (It used to reach the change screen, which cleared it and let
+        the user skip verification.)
+        """
         from embit import psbt
         from embit.descriptor import Descriptor
-
-        from seedsigner.gui.screens.screen import WarningScreen, RET_CODE__BACK_BUTTON
-        from seedsigner.models.psbt_parser import PSBTParser
 
         psbt_b64 = "cHNidP8BAIkCAAAAAc9dCSh2RcRPfHaT5bNVBpbg0jAekRLqOK+bpN/QA0jeAAAAAAD9////AtAHAAAAAAAAIlEg24shYsV3IRCzlgmMKjAsR4Ad9tX896z7zDAi5q0TU9H3CgAAAAAAACIAIByGQg/VP2aRID62ty40E64HYZeRRsKRGLt8J/76R6stQ04FAE8BBDWHzwSLLGdzgAAAAq3q6nR20JnHR+vKrBQdWxN9C7xU8zNX942mVF7AQpl2ArrdLwVlkGxaatQJ4wwkvypNBKbwOq9hXGLNlKi7rZWAFDUxzXUwAACAAQAAgAAAAIACAACATwEENYfPBHOCZmWAAAACmH6KTXIny0vueRgQFBq4M6oMuG8f1QM0I/RzKQ03bCgCHrF0fyUtV0+FD2N34u/woqb8MAt/o+7Ed58RddhY8zYUCUjSaDAAAIABAACAAAAAgAIAAIAAAQEriBMAAAAAAAAiACBY4WsjDgJXLj3VW222jU1tkIIhT26ce/2efH73BWGGBiICAqyfkrdUO662QBrdvJcSOZMFxniD7M1awm9U0Kb5XCm5RzBEAiAPkQTY84YjFFkpD6MI2cc5rJySqws5fsTQA/8XEZFpbAIgTNVykbEH4Z7bqyzhhy6lty0K8rtCUDCaHNv+47NNIWgBAQMEAQAAAAEFR1IhApL4XO+VE1pPYn5wnRFyJQKVSc9TX2dO6KIBH6jwvgPaIQKsn5K3VDuutkAa3byXEjmTBcZ4g+zNWsJvVNCm+VwpuVKuIgYCkvhc75UTWk9ifnCdEXIlApVJz1NfZ07oogEfqPC+A9ocNTHNdTAAAIABAACAAAAAgAIAAIAAAAAAAAAAACIGAqyfkrdUO662QBrdvJcSOZMFxniD7M1awm9U0Kb5XCm5HAlI0mgwAACAAQAAgAAAAIACAACAAAAAAAAAAAAAAAEBR1IhApYXaczuYbBM/A+EH639Ir2yIB4PxL46dK/I1V1O9aHgIQLa02HCI/+EP+9gGpxHskjYWFN5hZzXY7RRvwV4UF42ylKuIgIClhdpzO5hsEz8D4Qfrf0ivbIgHg/Evjp0r8jVXU71oeAcNTHNdTAAAIABAACAAAAAgAIAAIABAAAAAAAAACICAtrTYcIj/4Q/72AanEeySNhYU3mFnNdjtFG/BXhQXjbKHAlI0mgwAACAAQAAgAAAAIACAACAAQAAAAAAAAAA"
 
@@ -501,6 +513,7 @@ class TestPSBTMultisigDescriptorMismatch(BaseTest):
         parser = PSBTParser(psbt_obj, multisig_descriptor=wallet_descriptor)
         parser.parse()
         assert parser.num_change_outputs == 1
+        assert parser.verified_multisig_descriptor is wallet_descriptor
 
         self.controller.psbt = psbt_obj
         self.controller.psbt_parser = parser
@@ -511,44 +524,24 @@ class TestPSBTMultisigDescriptorMismatch(BaseTest):
         )
         self.controller.multisig_wallet_descriptor = mismatch_descriptor
 
-        change_view = psbt_views.PSBTChangeDetailsView(change_address_num=0)
-        change_view.run_screen = Mock(return_value=0)
-
-        destination = change_view.run()
+        destination = seed_views.VerifyMultisigWalletDescriptorView().run()
 
         assert self.controller.multisig_wallet_descriptor is None
-        assert destination.View_cls == psbt_views.PSBTChangeDetailsView
-        assert destination.view_args == {"change_address_num": 0}
-        assert destination.skip_current_view is True
+        assert destination.View_cls == seed_views.UnsupportedMultisigDescriptorView
 
-        change_view.run_screen.assert_called_once()
-        args, kwargs = change_view.run_screen.call_args
-        assert args[0] is WarningScreen
-        assert kwargs["show_back_button"] is False
-        assert len(kwargs["button_data"]) == 1
-        assert kwargs["button_data"][0].button_label == "OK"
-
-        follow_up_view = psbt_views.PSBTChangeDetailsView(change_address_num=0)
-        follow_up_view.run_screen = Mock(return_value=RET_CODE__BACK_BUTTON)
-
-        follow_up_destination = follow_up_view.run()
-
-        follow_up_view.run_screen.assert_called_once()
-        _, follow_up_kwargs = follow_up_view.run_screen.call_args
-        assert follow_up_kwargs["button_data"][0] is follow_up_view.VERIFY_MULTISIG
-        assert follow_up_kwargs["button_data"][1] is follow_up_view.SKIP_VERIFICATION
-        assert follow_up_destination.View_cls.__name__ == "BackStackView"
+        # A parser built with it directly doesn't trust it either
+        parser = PSBTParser(psbt_obj, multisig_descriptor=mismatch_descriptor)
+        parser.parse()
+        assert parser.verified_multisig_descriptor is None
+        assert parser.num_change_outputs == 0
+        assert parser.unidentified_change_outputs == [1]
 
 
 
-class TestPSBTOwnershipClaimRouting(FlowTest):
+class PSBTSigningFlowTest(FlowTest):
     """
-    A psbt whose own description of itself does not hold up, or whose arithmetic is
-    impossible, is refused during parsing, before the user is shown anything about the
-    transaction. These cover what the user meets when that happens: a warning screen that
-    ends the flow, not a crash.
+    Shared helpers for flow tests that load a psbt and walk through the signing flow.
     """
-
     def _load_psbt_for_signing(self, psbt: PSBT, seed: Seed = None):
         """
         Stage the psbt in the Controller and load the signing seed into storage, as if
@@ -566,6 +559,16 @@ class TestPSBTOwnershipClaimRouting(FlowTest):
         psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_CHANGE, 10_000))
         return psbt
 
+
+
+class TestPSBTOwnershipClaimRouting(PSBTSigningFlowTest):
+    """
+    A psbt whose own description of itself does not hold up, whose arithmetic is
+    impossible, or whose change pays our key at a path the user's coordinator software is
+    unlikely to check is refused during parsing, before the user is shown anything about
+    the transaction. These cover what the user meets when that happens: a warning screen
+    that ends the flow, not a crash.
+    """
 
     def test_forged_output_claim_terminates_signing_flow(self):
         """
@@ -626,7 +629,7 @@ class TestPSBTOwnershipClaimRouting(FlowTest):
         self.run_sequence([
             FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
             FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
-            FlowStep(psbt_views.PSBTRefusalView, button_data_selection=0),
+            FlowStep(psbt_views.PSBTSurplusDerivationPathsView, button_data_selection=0),
             FlowStep(MainMenuView),
         ])
 
@@ -691,7 +694,7 @@ class TestPSBTOwnershipClaimRouting(FlowTest):
         self.run_sequence([
             FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
             FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
-            FlowStep(psbt_views.PSBTRefusalView, button_data_selection=0),
+            FlowStep(psbt_views.PSBTMixedDerivationPathTypesView, button_data_selection=0),
             FlowStep(MainMenuView),
         ])
 
@@ -735,6 +738,27 @@ class TestPSBTOwnershipClaimRouting(FlowTest):
             FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
             FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
             FlowStep(psbt_views.PSBTMalformedOpReturnView, button_data_selection=psbt_views.PSBTMalformedOpReturnView.DISCARD),
+            FlowStep(MainMenuView),
+        ])
+
+
+    def test_master_key_claim_terminates_signing_flow(self):
+        """
+        The psbt claims this seed on an output at a derivation path with no levels, which
+        is the seed's master key. That key is a derivation root rather than one any wallet
+        receives at. No standard wallet writes an entry at that path.
+
+        It ends the flow at its own warning before any transaction detail is rendered.
+        """
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.outputs[0], "m", root_for_seed(PSBTTestData.seed).get_public_key())
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
+            FlowStep(psbt_views.PSBTUnsupportedDerivationPathView, button_data_selection=psbt_views.PSBTUnsupportedDerivationPathView.DISCARD),
             FlowStep(MainMenuView),
         ])
 
@@ -810,6 +834,142 @@ class TestPSBTOwnershipClaimRouting(FlowTest):
         ])
 
 
+    def test_input_ownership_contradiction_terminates_signing_flow(self):
+        """
+        The psbt claims that our input is also controlled by our key at a second
+        derivation path. The input's script uses a different key, so the claim is false.
+        That is framed as an attack.
+
+        The flow should stop at PSBTInputOwnershipContradictionView, before any
+        transaction detail is rendered.
+        """
+        decoy_derivation_path = "m/84h/1h/0h/0/9"
+        decoy_public_key = root_for_seed(PSBTTestData.seed).derive(decoy_derivation_path).get_public_key()
+
+        psbt = self._psbt_with_change()
+        claim_seed_owns_key(psbt.inputs[0], decoy_derivation_path, decoy_public_key)
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
+            FlowStep(psbt_views.PSBTInputOwnershipContradictionView, button_data_selection=psbt_views.PSBTInputOwnershipContradictionView.DISCARD),
+            FlowStep(MainMenuView),
+        ])
+
+
+    def test_unsupported_script_path_terminates_signing_flow(self):
+        """
+        The psbt's only input has our key in its taproot script tree's one leaf, behind
+        an unspendable internal key. This seed can sign it only through a script path
+        spend, which is not yet supported.
+
+        The flow should stop at PSBTUnsupportedScriptPathView, before any transaction
+        detail is rendered.
+        """
+        leaf_derivation_path = "m/86h/1h/0h/0/0"
+        leaf_public_key = root_for_seed(PSBTTestData.seed).derive(leaf_derivation_path).get_public_key()
+        merkle_root = tapleaf_hash(leaf_public_key)
+
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_TAPROOT_1_INPUT))
+        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_TAPROOT_CHANGE, 10_000))
+
+        inp = psbt.inputs[0]
+        set_input_locking_script(inp, p2tr_with_script_tree(NUMS_INTERNAL_KEY, merkle_root))
+        inp.taproot_merkle_root = merkle_root
+        inp.taproot_bip32_derivations.clear()
+        claim_seed_owns_key(inp, leaf_derivation_path, leaf_public_key, is_taproot=True, leaf_hashes=[merkle_root])
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
+            FlowStep(psbt_views.PSBTUnsupportedScriptPathView, button_data_selection=psbt_views.PSBTUnsupportedScriptPathView.DISCARD),
+            FlowStep(MainMenuView),
+        ])
+
+
+    def test_unexpected_change_derivation_path_terminates_signing_flow(self):
+        """
+        The psbt pays change to our key on a branch that no coordinator software scans.
+        The coins stay the user's, but their coordinator software will never look there to
+        find them, so this is framed as an attack.
+
+        The flow should stop at PSBTUnexpectedChangeDerivationPathView, before any
+        transaction detail is rendered.
+        """
+        psbt = self._psbt_with_change()
+        repoint_change(psbt, "m/84h/1h/0h/2/0")
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
+            FlowStep(psbt_views.PSBTUnexpectedChangeDerivationPathView, button_data_selection=psbt_views.PSBTUnexpectedChangeDerivationPathView.DISCARD),
+            FlowStep(MainMenuView),
+        ])
+
+
+    def test_mixed_base_paths_terminate_signing_flow(self):
+        """
+        A single sig segwit v0 psbt spends utxos from two of the seed's accounts. The
+        added input only has a witness_utxo, so it can't be verified as genuine.
+
+        The flow should stop at PSBTUnverifiableMixedInputBasePathsView, before any
+        transaction detail is rendered.
+        """
+        psbt = self._psbt_with_change()
+
+        # One more of our utxos, from another account
+        second_account_derivation_path = "m/84h/1h/7h/0/2"
+        public_key = root_for_seed(PSBTTestData.seed).derive(second_account_derivation_path).get_public_key()
+        second_input = deepcopy(psbt.inputs[0])
+        second_input.bip32_derivations.clear()
+        set_input_locking_script(second_input, script.p2wpkh(public_key))
+        claim_seed_owns_key(second_input, second_account_derivation_path, public_key)
+        psbt.inputs.append(second_input)
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
+            FlowStep(psbt_views.PSBTUnverifiableMixedInputBasePathsView, button_data_selection=psbt_views.PSBTUnverifiableMixedInputBasePathsView.DISCARD),
+            FlowStep(MainMenuView),
+        ])
+
+
+    def test_unsorted_multisig_keys_terminate_signing_flow(self):
+        """
+        The psbt's multisig change output pays the wallet's own keys, but its script lists
+        them in reverse sorted order.
+
+        The flow should stop at PSBTUnsortedMultisigKeysView, before any transaction
+        detail is rendered.
+        """
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT))
+        psbt.outputs.append(create_output(PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE, 10_000))
+
+        # Rebuild the change's p2wsh script with its keys in reverse sorted order
+        out = psbt.outputs[0]
+        m, n, public_keys = PSBTParser._parse_multisig(out.witness_script)
+        public_keys.sort(key=lambda public_key: public_key.sec(), reverse=True)
+        out.witness_script = script.multisig(m, public_keys)
+        out.script_pubkey = script.p2wsh(out.witness_script)
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
+            FlowStep(psbt_views.PSBTUnsortedMultisigKeysView, button_data_selection=psbt_views.PSBTUnsortedMultisigKeysView.DISCARD),
+            FlowStep(MainMenuView),
+        ])
+
+
     def test_wrong_seed_routes_back_to_seed_selection_flow(self):
         """
         The wrong seed for a psbt redirects before any transaction detail is rendered and
@@ -849,3 +1009,665 @@ class TestPSBTOwnershipClaimRouting(FlowTest):
             FlowStep(psbt_views.PSBTNegativeFeeView, button_data_selection=psbt_views.PSBTNegativeFeeView.DISCARD),
             FlowStep(MainMenuView),
         ])
+
+
+
+class TestPSBTForkWarningRouting(PSBTSigningFlowTest):
+    """The fork's counterpart of TestPSBTWarningRouting, for the warning it added."""
+
+    def test_distant_change_index_warns_but_allows_signing(self):
+        """
+        Change far past the input's address index (upstream's 10,000 window, measured from
+        the smallest input index) is shown on the fork's risk warning screen, and the user
+        can still continue. The fork's own Change Gap Limit is switched off for this; with
+        it on (the default) this change is refused outright.
+        """
+        self.settings.set_value(SettingsConstants.SETTING__CHANGE_INDEX_LOOKAHEAD, 0)
+
+        psbt = self._psbt_with_change()
+        repoint_change(psbt, f"m/84h/1h/0h/1/{PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW + 50}")
+        self._load_psbt_for_signing(psbt)
+
+        def assert_distant_change_text(view: psbt_views.PSBTRiskWarningView):
+            from seedsigner.models.psbt_parser import RiskWarning
+            assert RiskWarning.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW in self.controller.psbt_parser.risk_warnings
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTRiskWarningView, before_run=assert_distant_change_text, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+        ])
+
+        assert self.controller.psbt_parser.change_data[0]["address_index_beyond_window"] is True
+
+
+
+@pytest.mark.skip(reason="Upstream's PSBTWarningView, which the fork does not adopt: the fork "
+    "shows PSBTHighFeeWarningView, PSBTRiskWarningView and PSBTNoChangeWarningView instead "
+    "(covered by its own flow tests; the distant change warning by "
+    "TestPSBTForkWarningRouting).")
+class TestPSBTWarningRouting(PSBTSigningFlowTest):
+    """
+    Some findings are worth a warning but leave the decision to the user. Each applicable
+    warning is shown in turn before the transaction details. The user can then continue
+    to sign. These cover each warning alone and in the sequences that can occur together.
+    """
+
+    def test_distant_change_index_warns_but_allows_signing(self):
+        """
+        The psbt pays change at an address index far past the one this transaction spends
+        from.
+
+        Unlike a change path refusal, the flow should show the distant address warning and
+        then let the user carry on to sign, with the transaction detail screens shown as
+        usual. The change details screen should be told the address index is distant.
+        """
+        psbt = self._psbt_with_change()
+
+        # The lone input's key is at index 3, so this is well past the window
+        repoint_change(psbt, "m/84h/1h/0h/1/20000")
+
+        self._load_psbt_for_signing(psbt)
+
+        change_details_screen_kwargs = {}
+
+        def capture_change_details_screen(view: psbt_views.PSBTChangeDetailsView):
+            """
+            Record what the change details View hands its Screen. run_sequence has already
+            mocked View.run_screen, so this wrapper records the arguments and then calls
+            that mock, leaving the sequence's own bookkeeping intact.
+            """
+            def wrapper(ScreenClass, **kwargs):
+                change_details_screen_kwargs.update(kwargs)
+                return View.run_screen(view, ScreenClass, **kwargs)
+            view.run_screen = wrapper
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
+            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, before_run=capture_change_details_screen, button_data_selection=psbt_views.PSBTChangeDetailsView.NEXT),
+            FlowStep(psbt_views.PSBTFinalizeView, button_data_selection=psbt_views.PSBTFinalizeView.APPROVE_PSBT),
+            FlowStep(psbt_views.PSBTSignedQRDisplayView),
+        ])
+
+        # The output the warning was about is the one the parse flagged
+        assert self.controller.psbt_parser.warnings == [PSBTParser.WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW]
+        assert self.controller.psbt_parser.change_data[0]["address_index_beyond_window"] is True
+
+        # The View passes that flag on to the change details screen
+        assert change_details_screen_kwargs["is_address_index_beyond_window"] is True
+
+
+    def test_high_fee_warning_continues_to_the_distant_change_index_warning(self):
+        """
+        The psbt pays a 50,000 sat recipient out of a 1 BTC input, so nearly all of the
+        input goes to the fee. Its change output also pays a key at an address index far
+        past the input's.
+
+        The user should see the high fee warning, then the distant change index warning,
+        and then the transaction details.
+        """
+        psbt = self._psbt_with_change()
+
+        # The lone input's key is at index 3, so this is well past the window
+        repoint_change(psbt, "m/84h/1h/0h/1/20000")
+        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 50_000))
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
+            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
+            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
+            FlowStep(psbt_views.PSBTMathView),
+        ])
+
+        assert self.controller.psbt_parser.warnings == [
+            PSBTParser.WARNING__HIGH_FEE,
+            PSBTParser.WARNING__CHANGE_ADDRESS_INDEX_BEYOND_WINDOW,
+        ]
+
+
+    def test_high_fee_warning_alone_continues_to_the_transaction_details(self):
+        """
+        The psbt pays a 50,000 sat recipient out of a 1 BTC input, with its change at an
+        ordinary address index, so nearly all of the input goes to the fee.
+
+        The user should see the high fee warning and then the transaction details.
+        """
+        psbt = self._psbt_with_change()
+        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 50_000))
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
+            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
+            FlowStep(psbt_views.PSBTMathView),
+        ])
+
+        assert self.controller.psbt_parser.warnings == [PSBTParser.WARNING__HIGH_FEE]
+
+
+    def test_no_change_warning_alone_continues_to_the_transaction_details(self):
+        """
+        The psbt spends its whole 1 BTC input on a single recipient, apart from a 10,000
+        sat fee, so no change comes back.
+
+        The user should see the no change warning and then the transaction details.
+        """
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT))
+        input_amount = psbt.inputs[0].utxo.value
+        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, input_amount - 10_000))
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
+            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
+            FlowStep(psbt_views.PSBTMathView),
+        ])
+
+        assert self.controller.psbt_parser.warnings == [PSBTParser.WARNING__NO_CHANGE]
+
+
+    def test_high_fee_warning_continues_to_the_no_change_warning(self):
+        """
+        The psbt pays a single 50,000 sat recipient out of a 1 BTC input and sends no
+        change back, so nearly all of the input goes to the fee.
+
+        The user should see the high fee warning, then the no change warning, and then the
+        transaction details.
+        """
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT))
+        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 50_000))
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
+            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
+            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
+            FlowStep(psbt_views.PSBTMathView),
+        ])
+
+        assert self.controller.psbt_parser.warnings == [
+            PSBTParser.WARNING__HIGH_FEE,
+            PSBTParser.WARNING__NO_CHANGE,
+        ]
+
+
+    def test_op_return_burn_warning_continues_to_the_high_fee_warning(self):
+        """
+        The psbt pays a 50,000 sat recipient and burns 10,000 sats in an OP_RETURN output
+        out of a 1 BTC input, with its change at an ordinary address index, so nearly all
+        of the input goes to the fee.
+
+        The user should see the burn warning, then the high fee warning, and then the
+        transaction details.
+        """
+        psbt = self._psbt_with_change()
+        psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_RECEIVE, 50_000))
+        psbt.outputs.append(create_op_return_output(b"burn", value=10_000))
+
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
+            FlowStep(psbt_views.PSBTWarningView, button_data_selection=psbt_views.PSBTWarningView.CONTINUE),
+            FlowStep(psbt_views.PSBTWarningView, is_redirect=True),
+            FlowStep(psbt_views.PSBTMathView),
+        ])
+
+        assert self.controller.psbt_parser.warnings == [
+            PSBTParser.WARNING__OP_RETURN_BURN,
+            PSBTParser.WARNING__HIGH_FEE,
+        ]
+
+
+
+class TestPSBTOpReturnFlows(PSBTSigningFlowTest):
+    """
+    Routing through every OP_RETURN output.
+    """
+
+    def test_next_walks_every_output(self):
+        """
+        Should show each OP_RETURN output on one screen, in order, however large its
+        payload.
+        """
+        self._load_psbt_for_signing(create_op_return_psbt([
+            create_op_return_output(b"a" * 1_000),
+            create_op_return_output(b"b" * 1_000),
+        ]))
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.NEXT),
+            FlowStep(psbt_views.PSBTOpReturnView, button_data_selection=0),
+            FlowStep(psbt_views.PSBTOpReturnView, button_data_selection=0),
+            FlowStep(psbt_views.PSBTFinalizeView, button_data_selection=psbt_views.PSBTFinalizeView.APPROVE_PSBT),
+            FlowStep(psbt_views.PSBTSignedQRDisplayView),
+            FlowStep(MainMenuView),
+        ])
+
+
+    def test_a_bare_op_return_still_gets_a_screen(self):
+        """
+        Should give a bare OP_RETURN its own screen.
+        """
+        self._load_psbt_for_signing(create_op_return_psbt([
+            create_op_return_output(b"", script_pubkey=script.Script(bytes([OPCODES.OP_RETURN])))
+        ]))
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.NEXT),
+            FlowStep(psbt_views.PSBTOpReturnView, button_data_selection=0),
+            FlowStep(psbt_views.PSBTFinalizeView, button_data_selection=psbt_views.PSBTFinalizeView.APPROVE_PSBT),
+            FlowStep(psbt_views.PSBTSignedQRDisplayView),
+            FlowStep(MainMenuView),
+        ])
+
+
+    def test_a_transaction_with_only_op_return_outputs_reaches_them(self):
+        """
+        The psbt spends its whole input, less the fee, into a single OP_RETURN output, so
+        there is no recipient and no change.
+
+        The flow should go from the transaction math straight to the OP_RETURN screen,
+        rather than to a change screen with no change to show.
+        """
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT))
+        input_amount = psbt.inputs[0].utxo.value
+        psbt.outputs.clear()
+        psbt.outputs.append(create_op_return_output(b"proof of burn", value=input_amount - 10_000))
+
+        # Fork: a burn is refused unless the user opts in
+        self.settings.set_value(SettingsConstants.SETTING__OP_RETURN_BURN, SettingsConstants.OP_RETURN_BURN__WARN)
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            # Fork: the burn is on the risk warning screen, then the no-change warning
+            FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTNoChangeWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTOpReturnView, button_data_selection=0),
+            FlowStep(psbt_views.PSBTFinalizeView, button_data_selection=psbt_views.PSBTFinalizeView.APPROVE_PSBT),
+            FlowStep(psbt_views.PSBTSignedQRDisplayView),
+            FlowStep(MainMenuView),
+        ])
+
+
+
+class TestPSBTMultisigDescriptorRouting(PSBTSigningFlowTest):
+    """
+    Multisig change is checked against the user's descriptor, which the user scans in the
+    middle of the signing flow. The user can also skip that check. The tests below cover
+    where each outcome leads.
+    """
+
+    def _multisig_psbt_with_change(self) -> PSBT:
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT))
+        psbt.outputs.append(create_output(PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE, 10_000))
+        return psbt
+
+
+    def _descriptor_loader(self, descriptor: str):
+        """
+        A before_run for the descriptor scan step that feeds the descriptor to the
+        decoder, as if its QR had just been read.
+        """
+        def load_descriptor_into_decoder(view: scan_views.ScanView):
+            view.decoder.add_data(descriptor)
+        return load_descriptor_into_decoder
+
+
+    def test_multisig_change_is_verified_when_the_descriptor_arrives(self):
+        """
+        The user scans the wallet's descriptor from the change screen. The change should
+        be verified as soon as the descriptor arrives. The change screen should then show
+        the change as verified, with no option to skip.
+        """
+        self._load_psbt_for_signing(self._multisig_psbt_with_change())
+
+        # The change screen only offers NEXT once its change is verified
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            # Fork: this fixture's fee is most of its input, which the fork's relative fee
+            # check (fee >= 10% of inputs) flags. Upstream measures against non-change
+            # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.SCAN),
+            FlowStep(scan_views.ScanWalletDescriptorView, before_run=self._descriptor_loader(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)),
+            FlowStep(seed_views.VerifyMultisigWalletDescriptorView, is_redirect=True),
+            FlowStep(seed_views.MultisigWalletDescriptorView, button_data_selection=seed_views.MultisigWalletDescriptorView.RETURN),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.NEXT),
+            FlowStep(psbt_views.PSBTFinalizeView, button_data_selection=psbt_views.PSBTFinalizeView.APPROVE_PSBT),
+            FlowStep(psbt_views.PSBTSignedQRDisplayView),
+        ])
+
+        # The descriptor that arrived is the one recorded as verified
+        assert self.controller.psbt_parser.verified_multisig_descriptor is self.controller.multisig_wallet_descriptor
+
+
+    def test_wrong_descriptor_is_refused_and_another_can_be_scanned(self):
+        """
+        The user first scans another wallet's descriptor. The user should see the wrong
+        descriptor warning. The refused descriptor should be dropped. The warning's back
+        button should return to the prompt to scan a descriptor. Scanning the wallet's own
+        descriptor should then verify the change.
+        """
+        self._load_psbt_for_signing(self._multisig_psbt_with_change())
+
+        def assert_refused_descriptor_dropped(view: seed_views.LoadMultisigWalletDescriptorView):
+            assert self.controller.multisig_wallet_descriptor is None
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            # Fork: this fixture's fee is most of its input, which the fork's relative fee
+            # check (fee >= 10% of inputs) flags. Upstream measures against non-change
+            # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.SCAN),
+            FlowStep(scan_views.ScanWalletDescriptorView, before_run=self._descriptor_loader(PSBTTestData.MULTISIG_NESTED_SEGWIT_DESCRIPTOR)),
+            FlowStep(seed_views.VerifyMultisigWalletDescriptorView, is_redirect=True),
+            FlowStep(psbt_views.PSBTInputDescriptorMismatchView, screen_return_value=RET_CODE__BACK_BUTTON),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, before_run=assert_refused_descriptor_dropped, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.SCAN),
+            FlowStep(scan_views.ScanWalletDescriptorView, before_run=self._descriptor_loader(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)),
+            FlowStep(seed_views.VerifyMultisigWalletDescriptorView, is_redirect=True),
+            FlowStep(seed_views.MultisigWalletDescriptorView, button_data_selection=seed_views.MultisigWalletDescriptorView.RETURN),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.NEXT),
+            FlowStep(psbt_views.PSBTFinalizeView),
+        ])
+
+        # The second descriptor is the one recorded as verified
+        assert self.controller.psbt_parser.verified_multisig_descriptor is self.controller.multisig_wallet_descriptor
+
+
+    def test_change_the_descriptor_does_not_derive_terminates_signing_flow(self):
+        """
+        The psbt's change pays a different quorum and omits its global xpubs. The user
+        scans the wallet's own descriptor, which does not derive the change's address.
+
+        Fork: with no global xpubs the fork never presumes that output is change; it is
+        held back as a payment and PSBTIdentifyChangeView offers to load the descriptor.
+        The wallet's own descriptor derives the input, so it is accepted; re-read with
+        it, the other quorum's output still isn't the user's, so it stays a payment and
+        the user is told the descriptor doesn't identify it.
+        """
+        psbt = self._multisig_psbt_with_change()
+        repoint_at_a_different_quorum(psbt)
+        psbt.xpubs.clear()
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTIdentifyChangeView, button_data_selection=psbt_views.PSBTIdentifyChangeView.LOAD_DESCRIPTOR),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.SCAN),
+            FlowStep(scan_views.ScanWalletDescriptorView, before_run=self._descriptor_loader(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)),
+            FlowStep(seed_views.VerifyMultisigWalletDescriptorView, is_redirect=True),
+            FlowStep(seed_views.MultisigWalletDescriptorView, button_data_selection=seed_views.MultisigWalletDescriptorView.RETURN),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTIdentifyChangeView, button_data_selection=psbt_views.PSBTIdentifyChangeView.CONTINUE),
+        ])
+
+        psbt_parser = self.controller.psbt_parser
+        assert psbt_parser.verified_multisig_descriptor is self.controller.multisig_wallet_descriptor
+        assert psbt_parser.unidentified_change_outputs == [0]
+        assert psbt_parser.num_change_outputs == 0
+
+
+
+    def test_self_transfer_the_descriptor_does_not_derive_terminates_signing_flow(self):
+        """
+        Ahead of the wallet's change, the psbt pays a self-transfer to a different quorum
+        and omits its global xpubs. The user scans the wallet's own descriptor.
+
+        Fork: with no global xpubs the fork never presumes that output is change; it is
+        held back as a payment and PSBTIdentifyChangeView offers to load the descriptor.
+        The wallet's own descriptor derives the input, so it is accepted; re-read with
+        it, the other quorum's output still isn't the user's, so it stays a payment and
+        the user is told the descriptor doesn't identify it.
+        """
+        psbt = self._multisig_psbt_with_change()
+        psbt.outputs.insert(0, deepcopy(psbt.outputs[0]))
+        repoint_at_a_different_quorum(psbt)
+        psbt.xpubs.clear()
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTIdentifyChangeView, button_data_selection=psbt_views.PSBTIdentifyChangeView.LOAD_DESCRIPTOR),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.SCAN),
+            FlowStep(scan_views.ScanWalletDescriptorView, before_run=self._descriptor_loader(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)),
+            FlowStep(seed_views.VerifyMultisigWalletDescriptorView, is_redirect=True),
+            FlowStep(seed_views.MultisigWalletDescriptorView, button_data_selection=seed_views.MultisigWalletDescriptorView.RETURN),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTIdentifyChangeView, button_data_selection=psbt_views.PSBTIdentifyChangeView.CONTINUE),
+        ])
+
+        psbt_parser = self.controller.psbt_parser
+        assert psbt_parser.verified_multisig_descriptor is self.controller.multisig_wallet_descriptor
+        assert psbt_parser.unidentified_change_outputs == [0]
+        assert psbt_parser.num_change_outputs == 1
+
+
+
+    @pytest.mark.skip(reason="The fork shows unresolved-cosigner multisig change as a payment (PSBTIdentifyChangeView) rather than as unverified change, so upstream's PSBTUnverifiedChangeWarningView is a safety net it does not reach from a parse.")
+    def test_skipping_unverified_change_warns_before_signing(self):
+        """
+        The psbt omits its global xpubs, so its change is unverified. Skipping
+        verification should lead to the unverified change warning. Its back button should
+        return to the change screen. Proceeding should continue on to signing. BACK from
+        the signing screen should return to the change screen, not to the warning.
+        """
+        psbt = self._multisig_psbt_with_change()
+        psbt.xpubs.clear()
+        self._load_psbt_for_signing(psbt)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            # Fork: this fixture's fee is most of its input, which the fork's relative fee
+            # check (fee >= 10% of inputs) flags. Upstream measures against non-change
+            # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.SKIP_VERIFICATION),
+            FlowStep(psbt_views.PSBTUnverifiedChangeWarningView, screen_return_value=RET_CODE__BACK_BUTTON),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.SKIP_VERIFICATION),
+            FlowStep(psbt_views.PSBTUnverifiedChangeWarningView, button_data_selection=psbt_views.PSBTUnverifiedChangeWarningView.PROCEED_ANYWAY),
+            FlowStep(psbt_views.PSBTFinalizeView, screen_return_value=RET_CODE__BACK_BUTTON),
+            FlowStep(psbt_views.PSBTChangeDetailsView),
+        ])
+
+
+    @pytest.mark.skip(reason="The fork shows unresolved-cosigner multisig change as a payment (PSBTIdentifyChangeView) rather than as unverified change, so upstream's PSBTUnverifiedChangeWarningView is a safety net it does not reach from a parse.")
+    def test_proceeding_past_unverified_change_shows_the_next_change_output(self):
+        """
+        The psbt sends a self-transfer and then change back to the wallet. It omits its
+        global xpubs, so the self-transfer and the change are both unverified. Proceeding
+        past the warning for the self-transfer should lead to the change screen, not
+        straight to signing.
+        """
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT))
+        psbt.outputs.append(create_output(PSBTTestData.MULTISIG_NATIVE_SEGWIT_SELF_TRANSFER, 10_000))
+        psbt.outputs.append(create_output(PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE, 10_000))
+        psbt.xpubs.clear()
+        self._load_psbt_for_signing(psbt)
+
+        # The self-transfer counts toward what is being sent, so its fee warning comes
+        # first (the fork's own fee warning screens)
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTHighFeeWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.SKIP_VERIFICATION),
+            FlowStep(psbt_views.PSBTUnverifiedChangeWarningView, button_data_selection=psbt_views.PSBTUnverifiedChangeWarningView.PROCEED_ANYWAY),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.SKIP_VERIFICATION),
+            FlowStep(psbt_views.PSBTUnverifiedChangeWarningView, button_data_selection=psbt_views.PSBTUnverifiedChangeWarningView.PROCEED_ANYWAY),
+            FlowStep(psbt_views.PSBTFinalizeView),
+        ])
+
+
+    def test_backing_out_of_the_descriptor_screen_drops_its_verification(self):
+        """
+        The user scans the wallet's descriptor, then backs out of the descriptor screen
+        and cancels back to the change screen. The change screen should not show the
+        change as verified.
+        """
+        self._load_psbt_for_signing(self._multisig_psbt_with_change())
+
+        # The change screen only offers SKIP_VERIFICATION while its change is unverified
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            # Fork: this fixture's fee is most of its input, which the fork's relative fee
+            # check (fee >= 10% of inputs) flags. Upstream measures against non-change
+            # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.SCAN),
+            FlowStep(scan_views.ScanWalletDescriptorView, before_run=self._descriptor_loader(PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR)),
+            FlowStep(seed_views.VerifyMultisigWalletDescriptorView, is_redirect=True),
+            FlowStep(seed_views.MultisigWalletDescriptorView, screen_return_value=RET_CODE__BACK_BUTTON),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.CANCEL),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.SKIP_VERIFICATION),
+            FlowStep(psbt_views.PSBTFinalizeView),
+        ])
+
+        assert self.controller.psbt_parser.verified_multisig_descriptor is None
+
+
+    def test_unsupported_descriptor_is_refused_at_scan(self):
+        """
+        From the change screen, the user scans a descriptor with a fixed key. The user
+        should see the unsupported descriptor warning, which returns to the prompt to scan
+        a descriptor. The descriptor should not be kept.
+        """
+        self._load_psbt_for_signing(self._multisig_psbt_with_change())
+
+        # The wallet's descriptor with its first key fixed at a single child
+        descriptor_str = PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR.split("#")[0]
+        fixed_key_descriptor_str = descriptor_str.replace("/<0;1>/*", "/0/3", 1)
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            # Fork: this fixture's fee is most of its input, which the fork's relative fee
+            # check (fee >= 10% of inputs) flags. Upstream measures against non-change
+            # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.SCAN),
+            FlowStep(scan_views.ScanWalletDescriptorView, before_run=self._descriptor_loader(fixed_key_descriptor_str)),
+            FlowStep(seed_views.VerifyMultisigWalletDescriptorView, is_redirect=True),
+            FlowStep(seed_views.UnsupportedMultisigDescriptorView, button_data_selection=0),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.CANCEL),
+            FlowStep(psbt_views.PSBTChangeDetailsView),
+        ])
+
+        assert self.controller.multisig_wallet_descriptor is None
+
+
+    def test_multi_descriptor_is_refused_at_scan(self):
+        """
+        From the change screen, the user scans a Specter wallet export. Its descriptor is
+        the wallet's descriptor changed from sortedmulti() to multi(), which keeps its
+        keys in one fixed order. The user should see the unsupported descriptor warning,
+        which returns to the prompt to scan a descriptor. The descriptor should not be
+        kept.
+        """
+        self._load_psbt_for_signing(self._multisig_psbt_with_change())
+
+        # A plain-text descriptor QR is only read as a descriptor if it contains
+        # "sortedmulti", so the multi() descriptor arrives in a Specter wallet export.
+        descriptor_str = PSBTTestData.MULTISIG_NATIVE_SEGWIT_DESCRIPTOR.split("#")[0]
+        multi_descriptor_str = json.dumps({
+            "label": "multi",
+            "descriptor": descriptor_str.replace("sortedmulti(", "multi("),
+        })
+
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            # Fork: this fixture's fee is most of its input, which the fork's relative fee
+            # check (fee >= 10% of inputs) flags. Upstream measures against non-change
+            # outputs, of which there are none.
+            FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.SCAN),
+            FlowStep(scan_views.ScanWalletDescriptorView, before_run=self._descriptor_loader(multi_descriptor_str)),
+            FlowStep(seed_views.VerifyMultisigWalletDescriptorView, is_redirect=True),
+            FlowStep(seed_views.UnsupportedMultisigDescriptorView, button_data_selection=0),
+            FlowStep(seed_views.LoadMultisigWalletDescriptorView, button_data_selection=seed_views.LoadMultisigWalletDescriptorView.CANCEL),
+            FlowStep(psbt_views.PSBTChangeDetailsView),
+        ])
+
+        assert self.controller.multisig_wallet_descriptor is None
+
+
+    def test_change_and_self_transfer_screens_leave_the_verify_buttons_unchanged(self):
+        """
+        The psbt sends a self-transfer and then change back to the wallet. The user skips
+        verification on the self-transfer screen and then on the change screen. Afterward
+        the View's verify buttons should still have different labels, so the self-transfer
+        screen's label can't carry over to the change screen.
+        """
+        psbt = PSBT.parse(a2b_base64(PSBTTestData.MULTISIG_NATIVE_SEGWIT_1_INPUT))
+        psbt.outputs.append(create_output(PSBTTestData.MULTISIG_NATIVE_SEGWIT_SELF_TRANSFER, 10_000))
+        psbt.outputs.append(create_output(PSBTTestData.MULTISIG_NATIVE_SEGWIT_CHANGE, 10_000))
+        self._load_psbt_for_signing(psbt)
+
+        # The self-transfer counts toward what is being sent, so its fee warning comes
+        # first (the fork's own fee warning screens)
+        self.run_sequence([
+            FlowStep(psbt_views.PSBTSelectSeedView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTOverviewView),
+            FlowStep(psbt_views.PSBTHighFeeWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+            FlowStep(psbt_views.PSBTMathView),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.SKIP_VERIFICATION),
+            FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.SKIP_VERIFICATION),
+            FlowStep(psbt_views.PSBTFinalizeView),
+        ])
+
+        # The verify buttons are class attributes, shared by every test in the run. So an
+        # earlier test may already have relabeled one by the time this test starts.
+        # Checking that the verify buttons still have different labels doesn't depend on
+        # which test runs first.
+        assert psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG.button_label != psbt_views.PSBTChangeDetailsView.VERIFY_MULTISIG_ADDR.button_label

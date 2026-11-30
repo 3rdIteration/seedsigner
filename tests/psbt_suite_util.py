@@ -96,6 +96,15 @@ class RejectCode:
     WRONG_VERSION_FIELD = "WRONG_VERSION_FIELD"
     MALFORMED_ENCODING = "MALFORMED_ENCODING"
     INVALID_TRANSACTION = "INVALID_TRANSACTION"
+    # From the upstream merge (SeedSigner/seedsigner#1060, #1073, #1087)
+    INPUT_OWNERSHIP_CONTRADICTION = "INPUT_OWNERSHIP_CONTRADICTION"
+    UNSUPPORTED_DERIVATION_PATH = "UNSUPPORTED_DERIVATION_PATH"
+    UNSUPPORTED_SCRIPT_PATH = "UNSUPPORTED_SCRIPT_PATH"
+    UNVERIFIABLE_MIXED_INPUT_PATHS = "UNVERIFIABLE_MIXED_INPUT_PATHS"
+    UNSORTED_MULTISIG_KEYS = "UNSORTED_MULTISIG_KEYS"
+    UNSUPPORTED_MULTISIG_DESCRIPTOR = "UNSUPPORTED_MULTISIG_DESCRIPTOR"
+    INPUT_DESCRIPTOR_MISMATCH = "INPUT_DESCRIPTOR_MISMATCH"
+    CHANGE_DESCRIPTOR_MISMATCH = "CHANGE_DESCRIPTOR_MISMATCH"
 
 
 class Advisory:
@@ -857,10 +866,12 @@ VECTORS = [
     ),
     Vector(
         "TX-13.reorder", "multisig",
-        "Cosigner keys reordered, which breaks sortedmulti. Only a registered "
-        "descriptor can tell.",
-        Expect.PARSES,
-        input_amount=100_000, output_amount=99_000, num_outputs=2, owned_outputs=1,
+        "Cosigner keys reordered, which breaks sortedmulti. Used to need a registered "
+        "descriptor to tell; refused outright since the upstream BIP-67 check "
+        "(SeedSigner/seedsigner#1087). Before it, this parsed as the user's change.",
+        Expect.REJECT_PARSER,
+        input_amount=100_000, output_amount=99_000, num_outputs=2,
+        reject_code=RejectCode.UNSORTED_MULTISIG_KEYS,
     ),
     Vector(
         "TX-05", "multisig",
