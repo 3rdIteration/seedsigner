@@ -12,7 +12,6 @@ from datetime import datetime
 from PIL import ImageFont
 from unittest.mock import Mock, patch, MagicMock
 
-from embit import compact
 from embit.psbt import PSBT, OutputScope
 from embit.script import Script
 
@@ -58,6 +57,7 @@ from seedsigner.views.screensaver import OpeningSplashView
 from seedsigner.views.view import CameraConnectionErrorView, NetworkMismatchErrorView, OptionDisabledView, PowerOffView
 
 from .utils import ScreenshotComplete, ScreenshotConfig, ScreenshotRenderer
+from psbt_testing_util import op_return_script
 
 import warnings; warnings.warn = lambda *args, **kwargs: None
 
@@ -92,32 +92,61 @@ BASE64_MULTISIG_PSBT = """cHNidP8BAP06AQIAAAAC5l4E3oEjI+H0im8t/K2nLmF5iJFdKEiuQs
 mnemonic_12b = ["abandon"] * 11 + ["about"]
 seed_12b = Seed(mnemonic=mnemonic_12b, wordlist_language_code=SettingsConstants.WORDLIST_LANGUAGE__ENGLISH)
 
-def add_op_return_to_psbt(psbt: PSBT, raw_payload_data: bytes):
-    data = (compact.to_bytes(OPCODES.OP_RETURN) + 
-        compact.to_bytes(OPCODES.OP_PUSHDATA1) + 
-        compact.to_bytes(len(raw_payload_data)) +
-        raw_payload_data)
-    script = Script(data)
+def add_op_return_to_psbt(psbt: PSBT, raw_payload_data: bytes, value: int = 0):
+    if raw_payload_data:
+        script = op_return_script(raw_payload_data)
+    else:
+        # A bare OP_RETURN, with no push at all. op_return_script(b"") would add an
+        # empty push.
+        script = Script(bytes([OPCODES.OP_RETURN]))
     output = OutputScope()
     output.script_pubkey = script
-    output.value = 0
+    output.value = value
+
+    if value > 0:
+        # Take the value from an existing output; otherwise the outputs would exceed the
+        # inputs and the fee would go negative.
+        psbt.outputs[0].value -= value
+
     psbt.outputs.append(output)
     return psbt.to_string()
 
+
+def keep_only_last_output(psbt: PSBT) -> PSBT:
+    """
+        Reduces the outputs to just the last one. The other outputs' value is added to
+        that remaining output, so the fee stays what the base psbt paid; dropping it
+        instead would turn several BTC into fee and trip the high fee warning on screens
+        that have nothing to do with fees.
+    """
+    output = psbt.outputs[-1]
+    output.value += sum(dropped.value for dropped in psbt.outputs[:-1])
+    psbt.outputs.clear()
+    psbt.outputs.append(output)
+    return psbt
+
+
 # Prep a PSBT with a human-readable OP_RETURN
 raw_payload_data = "Chancellor on the brink of third bailout for banks".encode()
-psbt = PSBT.from_base64(BASE64_MULTISIG_PSBT)
-
-# Simplify the output side
-output = psbt.outputs[-1]
-psbt.outputs.clear()
-psbt.outputs.append(output)
-assert len(psbt.outputs) == 1
+psbt = keep_only_last_output(PSBT.from_base64(BASE64_MULTISIG_PSBT))
 BASE64_PSBT_WITH_OP_RETURN_TEXT = add_op_return_to_psbt(psbt, raw_payload_data)
 
 # Prep a PSBT with a (repeatably) random 80-byte OP_RETURN
 random.seed(6102)
 BASE64_PSBT_WITH_OP_RETURN_RAW_BYTES = add_op_return_to_psbt(PSBT.from_base64(BASE64_MULTISIG_PSBT), random.randbytes(80))
+
+# Too long for one screen, so it is cut and says how much wasn't shown. Bitcoin Core v30
+# allows up to 100,000 bytes by default, so sizes like this are now ordinary.
+BASE64_PSBT_WITH_OP_RETURN_TRUNCATED = add_op_return_to_psbt(PSBT.from_base64(BASE64_MULTISIG_PSBT), b" ".join([raw_payload_data] * 80))
+
+# A bare OP_RETURN: an output that exists and pushes nothing
+BASE64_PSBT_WITH_OP_RETURN_EMPTY = add_op_return_to_psbt(PSBT.from_base64(BASE64_MULTISIG_PSBT), b"")
+
+# Three OP_RETURN outputs where only the second burns sats
+psbt = keep_only_last_output(PSBT.from_base64(BASE64_MULTISIG_PSBT))
+add_op_return_to_psbt(psbt, "Hello, world".encode())
+add_op_return_to_psbt(psbt, raw_payload_data, value=50_000)
+BASE64_PSBT_WITH_ONE_BURNING_OP_RETURN = add_op_return_to_psbt(psbt, random.randbytes(32))
 
 mnemonic_12 = "forum undo fragile fade shy sign arrest garment culture tube off merit".split()
 mnemonic_24 = "attack pizza motion avocado network gather crop fresh patrol unusual wild holiday candy pony ranch winter theme error hybrid van cereal salon goddess expire".split()
@@ -138,6 +167,8 @@ def add_global_xpubs(base64_psbt: str, descriptor_str: str) -> str:
     return psbt.to_string()
 
 BASE64_MULTISIG_PSBT_WITH_XPUBS = add_global_xpubs(BASE64_MULTISIG_PSBT, MULTISIG_WALLET_DESCRIPTOR)
+# Upstream's name for the same psbt
+BASE64_MULTISIG_PSBT_WITH_GLOBAL_XPUBS = BASE64_MULTISIG_PSBT_WITH_XPUBS
 
 # Grab the most recent release version info for the "release build" splash screenshots.
 (latest_release_version_name, latest_release_version_timestamp) = VersionUtils._fetch_latest_seedsigner_release_tag()
@@ -343,6 +374,16 @@ def generate_screenshots(locale):
 
 
         @contextmanager
+        def mock_single_sig_psbt_with_distant_change_loaded():
+            with mock_single_sig_psbt_loaded():
+                # Show the change at a large address index, flagged as beyond the window
+                change_output = controller.psbt_parser.change_data[0]
+                change_output["verified_derivation_path"] = change_output["verified_derivation_path"][:-1] + [20000]
+                change_output["address_index_beyond_window"] = True
+                yield
+
+
+        @contextmanager
         def mock_multisig_psbt_loaded():
             with mock_load_psbt(BASE64_MULTISIG_PSBT_WITH_XPUBS):
                 yield
@@ -351,6 +392,12 @@ def generate_screenshots(locale):
         @contextmanager
         def mock_multisig_psbt_without_xpubs_loaded():
             with mock_load_psbt(BASE64_MULTISIG_PSBT):
+                yield
+
+
+        @contextmanager
+        def mock_multisig_psbt_with_global_xpubs_loaded():
+            with mock_load_psbt(BASE64_MULTISIG_PSBT_WITH_GLOBAL_XPUBS):
                 yield
 
 
@@ -502,6 +549,14 @@ def generate_screenshots(locale):
                 yield
             finally:
                 controller.storage.discard_pending_slip39_shares()
+
+
+        @contextmanager
+        def mock_psbt_with_one_burning_op_return_loaded():
+            # The fork refuses a burn unless the user opts in (SETTING__OP_RETURN_BURN)
+            with patch.object(PSBTParser, "_configured_allow_op_return_burn", staticmethod(lambda: True)):
+                with mock_load_psbt(BASE64_PSBT_WITH_ONE_BURNING_OP_RETURN):
+                    yield
 
 
         @contextmanager
@@ -708,6 +763,7 @@ def generate_screenshots(locale):
 
                 ScreenshotConfig(seed_views.LoadMultisigWalletDescriptorView),
                 ScreenshotConfig(seed_views.MultisigWalletDescriptorView, mock_context_manager=mock_multisig_wallet_descriptor_loaded),
+                ScreenshotConfig(seed_views.UnsupportedMultisigDescriptorView),
                 ScreenshotConfig(seed_views.SeedDiscardView, dict(seed=seed_12)),
 
                 ScreenshotConfig(seed_views.SeedSelectSeedView, dict(flow=Controller.FLOW__SIGN_MESSAGE), screenshot_name="SeedSelectSeedView_sign_message"),
@@ -739,18 +795,47 @@ def generate_screenshots(locale):
 
                 ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_single_sig_change_verified",        mock_context_manager=mock_single_sig_psbt_loaded),
                 ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=1), screenshot_name="PSBTChangeDetailsView_single_sig_self_transfer_verified", mock_context_manager=mock_single_sig_psbt_loaded),
-                ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_multisig_unverified", mock_context_manager=mock_multisig_psbt_loaded),
+                ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_single_sig_change_distant_index", mock_context_manager=mock_single_sig_psbt_with_distant_change_loaded),
+                ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_multisig_undecorated", mock_context_manager=mock_multisig_psbt_with_global_xpubs_loaded),
+                ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_multisig_warning", mock_context_manager=mock_multisig_psbt_loaded),
+                ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=1), screenshot_name="PSBTChangeDetailsView_multisig_self_transfer_warning", mock_context_manager=mock_multisig_psbt_loaded),
+                ScreenshotConfig(psbt_views.PSBTUnverifiedChangeWarningView, dict(change_address_num=0), screenshot_name="PSBTUnverifiedChangeWarningView_change",        mock_context_manager=mock_multisig_psbt_loaded),
+                ScreenshotConfig(psbt_views.PSBTUnverifiedChangeWarningView, dict(change_address_num=1), screenshot_name="PSBTUnverifiedChangeWarningView_self_transfer", mock_context_manager=mock_multisig_psbt_loaded),
                 ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_multisig_verified",   mock_context_manager=mock_multisig_psbt_and_descriptor_loaded),
                 ScreenshotConfig(psbt_views.PSBTOverviewView, screenshot_name="PSBTOverviewView_op_return",    mock_context_manager=mock_psbt_with_op_return_loaded),
                 ScreenshotConfig(psbt_views.PSBTOpReturnView, screenshot_name="PSBTOpReturnView_text",         mock_context_manager=mock_psbt_with_op_return_loaded),
                 ScreenshotConfig(psbt_views.PSBTOpReturnView, screenshot_name="PSBTOpReturnView_raw_hex_data", mock_context_manager=mock_psbt_with_op_return_raw_bytes_loaded),
+                ScreenshotConfig(psbt_views.PSBTMalformedOpReturnView),
+                ScreenshotConfig(psbt_views.PSBTMissingInputScriptView),
+                ScreenshotConfig(psbt_views.PSBTInputScriptMismatchView),
+                ScreenshotConfig(psbt_views.PSBTExtraneousInputScriptView),
                 ScreenshotConfig(psbt_views.PSBTAddressVerificationFailedView, dict(is_change=True, is_multisig=False),  screenshot_name="PSBTAddressVerificationFailedView_singlesig_change"),
                 ScreenshotConfig(psbt_views.PSBTAddressVerificationFailedView, dict(is_change=False, is_multisig=False), screenshot_name="PSBTAddressVerificationFailedView_singlesig_selftransfer"),
                 ScreenshotConfig(psbt_views.PSBTAddressVerificationFailedView, dict(is_change=True, is_multisig=True),   screenshot_name="PSBTAddressVerificationFailedView_multisig_change"),
                 ScreenshotConfig(psbt_views.PSBTAddressVerificationFailedView, dict(is_change=False, is_multisig=True),  screenshot_name="PSBTAddressVerificationFailedView_multisig_selftransfer"),
+                # From the upstream merge (SeedSigner/seedsigner#1043, #1060, #1073, #1087)
+                ScreenshotConfig(psbt_views.PSBTOpReturnView, screenshot_name="PSBTOpReturnView_truncated",                   mock_context_manager=lambda: mock_load_psbt(BASE64_PSBT_WITH_OP_RETURN_TRUNCATED)),
+                ScreenshotConfig(psbt_views.PSBTOpReturnView, screenshot_name="PSBTOpReturnView_empty",                       mock_context_manager=lambda: mock_load_psbt(BASE64_PSBT_WITH_OP_RETURN_EMPTY)),
+                ScreenshotConfig(psbt_views.PSBTOverviewView, screenshot_name="PSBTOverviewView_op_return_burns_sats",                mock_context_manager=mock_psbt_with_one_burning_op_return_loaded),
+                ScreenshotConfig(psbt_views.PSBTRiskWarningView, screenshot_name="PSBTRiskWarningView_op_return_burn",                mock_context_manager=mock_psbt_with_one_burning_op_return_loaded),
+                ScreenshotConfig(psbt_views.PSBTMathView, screenshot_name="PSBTMathView_op_return_burns_sats",                        mock_context_manager=mock_psbt_with_one_burning_op_return_loaded),
+                ScreenshotConfig(psbt_views.PSBTOpReturnView, dict(op_return_num=1), screenshot_name="PSBTOpReturnView_burns_sats",   mock_context_manager=mock_psbt_with_one_burning_op_return_loaded),
+                ScreenshotConfig(psbt_views.PSBTSurplusDerivationPathsView),
+                ScreenshotConfig(psbt_views.PSBTMixedDerivationPathTypesView),
+                ScreenshotConfig(psbt_views.PSBTUnsupportedDerivationPathView),
+                ScreenshotConfig(psbt_views.PSBTOutputOwnershipContradictionView),
+                ScreenshotConfig(psbt_views.PSBTInputOwnershipContradictionView),
+                ScreenshotConfig(psbt_views.PSBTUnsupportedScriptPathView),
+                ScreenshotConfig(psbt_views.PSBTUnexpectedChangeDerivationPathView, dict(derivation_path=embit.bip32.parse_path("m/84h/1h/5h/1/0"))),
+                ScreenshotConfig(psbt_views.PSBTUnverifiableMixedInputBasePathsView),
+                ScreenshotConfig(psbt_views.PSBTUnsortedMultisigKeysView),
+                ScreenshotConfig(psbt_views.PSBTInputDescriptorMismatchView),
                 ScreenshotConfig(psbt_views.PSBTOutputOwnershipClaimFailedView),
                 ScreenshotConfig(psbt_views.PSBTInputOwnershipClaimFailedView),
+                ScreenshotConfig(psbt_views.PSBTNegativeFeeView),
                 ScreenshotConfig(psbt_views.PSBTSeedCannotSignView),
+                ScreenshotConfig(psbt_views.PSBTInputAmountVerificationFailedView),
+                ScreenshotConfig(psbt_views.PSBTMissingInputUtxoView),
                 ScreenshotConfig(psbt_views.PSBTFinalizeView,     mock_context_manager=mock_multisig_psbt_loaded),
                 #ScreenshotConfig(PSBTSignedQRDisplayViewScreenshotConfig),
                 ScreenshotConfig(psbt_views.PSBTSigningErrorView, mock_context_manager=mock_multisig_psbt_loaded),

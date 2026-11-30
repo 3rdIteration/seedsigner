@@ -268,7 +268,7 @@ class TestElectrumStyleWifSigning:
         assert p.inputs[0].non_witness_utxo is not None
 
         parser = PSBTParser(p, seed=key, network=SettingsConstants.MAINNET)
-        assert parser.input_amount == 100_000
+        assert parser.verified_input_amount == 100_000
         assert parser.spend_amount == 90_000
 
     def test_signature_verifies_against_the_key(self):

@@ -10,6 +10,8 @@ from seedsigner.helpers.ur2.ur_decoder import URDecoder
 from urtypes.bytes import Bytes
 from seedsigner.models.settings import SettingsConstants
 
+from gpg_control import SKIP_REASON as GPG_CONTROL_SKIP_REASON, imported_cv25519_is_unreliable
+
 
 def _msys2_path(path: str) -> str:
     """Convert a Windows path to MSYS2 format for GNUPGHOME if needed.
@@ -342,6 +344,11 @@ def test_bip85_key_gpg_export_roundtrip(key_type):
         )
         assert result.returncode == 0, f"Import failed: {result.stderr.decode()}"
 
+        # The ed25519 set carries a cv25519 subkey, which GnuPG 2.4.8 / libgcrypt
+        # 1.12 cannot export after import (see tests/gpg_control.py).
+        if key_type == "ed25519" and imported_cv25519_is_unreliable():
+            pytest.skip(GPG_CONTROL_SKIP_REASON)
+
         # Export public key
         pub_export = subprocess.run(
             ["gpg", "--armor", "--export", str(key.fingerprint)],
@@ -473,6 +480,10 @@ def test_generate_new_gpg_export_roundtrip(key_type):
             env=env,
         )
         assert result.returncode == 0, f"Import failed: {result.stderr.decode()}"
+
+        # A cv25519 encryption subkey; see tests/gpg_control.py.
+        if key_type == "ed25519" and imported_cv25519_is_unreliable():
+            pytest.skip(GPG_CONTROL_SKIP_REASON)
 
         pub_export = subprocess.run(
             ["gpg", "--armor", "--export", str(master_key.fingerprint)],

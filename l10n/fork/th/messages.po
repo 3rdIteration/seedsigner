@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-12 08:10-0400\n"
+"POT-Creation-Date: 2026-11-29 22:26-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: th\n"
@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.16.0\n"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/controller.py src/seedsigner/views/view.py
@@ -130,12 +130,6 @@ msgstr "ซีเรียล (CPU): {system_serial}"
 #, python-brace-format
 msgid "Serial (MicroSD): {microsd_serial}"
 msgstr "ซีเรียล (MicroSD): {microsd_serial}"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/gui/screens/tools_screens.py
-#: src/seedsigner/views/smartcard_views.py
-msgid "Device Filter"
-msgstr "ตัวกรองอุปกรณ์"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/gui/screens/tools_screens.py
@@ -313,11 +307,6 @@ msgstr "เวอร์ชัน GPG ของ BIP85"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/models/settings_definition.py
-msgid "v3 is the latest; use v2 to recreate B9-B10 keys"
-msgstr "v3 ล่าสุด; ใช้ v2 เพื่อสร้างกุญแจ B9-B10 ใหม่"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/models/settings_definition.py
 msgid "SLIP39 seeds"
 msgstr "Seed แบบ SLIP39"
 
@@ -404,20 +393,6 @@ msgstr ""
 #: src/seedsigner/views/smartcard_views.py
 msgid "I Understand"
 msgstr "ฉันเข้าใจ"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/developer_os_warning.py
-msgid "Development Build"
-msgstr "รุ่นสำหรับพัฒนา"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/developer_os_warning.py
-msgid ""
-"This SeedSignerOS development build is for testing only.\n"
-"Do NOT use with real seeds or private keys."
-msgstr ""
-"รุ่นพัฒนา SeedSignerOS นี้ใช้ทดสอบเท่านั้น\n"
-"อย่าใช้กับ Seed หรือกุญแจส่วนตัวจริง"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/gpg_views.py
@@ -1178,11 +1153,6 @@ msgstr "บันทึกรหัสผ่านไปยัง Seedkeeper แ
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/password_generator_views.py
-msgid "Not enough space on Seedkeeper for password"
-msgstr "พื้นที่บน Seedkeeper ไม่พอสำหรับรหัสผ่าน"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/password_generator_views.py
 msgid "Failed"
 msgstr "ล้มเหลว"
 
@@ -1305,21 +1275,6 @@ msgstr "BIP38 ไม่ถูกต้อง!"
 #: src/seedsigner/views/psbt_views.py
 msgid "Could not decrypt BIP38 key."
 msgstr "ถอดรหัสกุญแจ BIP38 ไม่ได้"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor mismatch"
-msgstr "descriptor ไม่ตรงกัน"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor cleared"
-msgstr "ล้าง descriptor แล้ว"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/psbt_views.py
-msgid "Loaded multisig wallet descriptor does not match this PSBT. Load the correct descriptor or skip verification to continue."
-msgstr "descriptor กระเป๋าเงิน multisig ที่โหลดไม่ตรงกับ PSBT นี้ โหลด descriptor ที่ถูกต้องหรือข้ามการตรวจสอบเพื่อดำเนินต่อ"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/psbt_views.py
@@ -2027,11 +1982,6 @@ msgstr "ไม่พบตัวตรวจสอบแบตเตอรี่
 #: src/seedsigner/views/settings_views.py src/seedsigner/views/tools_views.py
 msgid "Unavailable"
 msgstr "ไม่พร้อมใช้"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/smartcard_views.py
-msgid "Common Functions"
-msgstr "ฟังก์ชันทั่วไป"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/smartcard_views.py

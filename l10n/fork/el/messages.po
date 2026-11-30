@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-10 23:11-0400\n"
+"POT-Creation-Date: 2026-11-29 22:26-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: el\n"
@@ -162,12 +162,6 @@ msgstr "Σειριακός (CPU): {system_serial}"
 #: src/seedsigner/gui/screens/settings_screens.py
 msgid "Serial (MicroSD): {microsd_serial}"
 msgstr "Σειριακός (MicroSD): {microsd_serial}"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/gui/screens/tools_screens.py
-#: src/seedsigner/views/smartcard_views.py
-msgid "Device Filter"
-msgstr "Φίλτρο συσκευών"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/gui/screens/tools_screens.py
@@ -381,11 +375,6 @@ msgstr "Έκδοση GPG του BIP85"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/models/settings_definition.py
-msgid "v3 is the latest; use v2 to recreate B9-B10 keys"
-msgstr "Η v3 είναι η νεότερη· χρησιμοποίησε v2 για κλειδιά B9-B10"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/models/settings_definition.py
 msgid "SLIP39 seeds"
 msgstr "Seeds SLIP39"
 
@@ -490,20 +479,6 @@ msgstr ""
 #: src/seedsigner/views/smartcard_views.py
 msgid "I Understand"
 msgstr "Κατανοώ"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/developer_os_warning.py
-msgid "Development Build"
-msgstr "Έκδοση ανάπτυξης"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/developer_os_warning.py
-msgid ""
-"This SeedSignerOS development build is for testing only.\n"
-"Do NOT use with real seeds or private keys."
-msgstr ""
-"Αυτή η έκδοση ανάπτυξης του SeedSignerOS είναι μόνο για δοκιμές.\n"
-"ΜΗΝ τη χρησιμοποιείς με αληθινά seeds ή κλειδιά."
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/gpg_views.py
@@ -1264,11 +1239,6 @@ msgstr "Ο κωδικός αποθηκεύτηκε στο Seedkeeper"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/password_generator_views.py
-msgid "Not enough space on Seedkeeper for password"
-msgstr "Δεν υπάρχει αρκετός χώρος στο Seedkeeper για τον κωδικό"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/password_generator_views.py
 msgid "Failed"
 msgstr "Απέτυχε"
 
@@ -1420,27 +1390,6 @@ msgstr "Επαλήθευση ρέστων πολυυπογραφής"
 #: src/seedsigner/views/psbt_views.py
 msgid "Verify multisig addr"
 msgstr "Επαλήθευση διεύθ. πολυυπογραφής"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor mismatch"
-msgstr "Ασυμφωνία περιγραφέα"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor cleared"
-msgstr "Ο περιγραφέας διαγράφηκε"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Loaded multisig wallet descriptor does not match this PSBT. Load the correct descriptor or skip verification to continue."
-msgstr "Ο φορτωμένος περιγραφέας πολυυπογραφής δεν ταιριάζει με αυτό το PSBT. Φόρτωσε τον σωστό ή παράλειψε την επαλήθευση."
-
-#. FORK: translated by Claude 2026-07-10
-#. Variable is either "change" or "self-transfer".
-#: src/seedsigner/views/psbt_views.py
-msgid "Transaction's {} address could not be verified from wallet descriptor."
-msgstr "Η διεύθυνση {} της συναλλαγής δεν επαληθεύτηκε από τον περιγραφέα πορτοφολιού."
 
 #. FORK: translated by Claude 2026-07-10
 #. Variable is either "change" or "self-transfer".
@@ -2310,11 +2259,6 @@ msgstr "Δεν εντοπίστηκε συμβατός μετρητής μπατ
 #: src/seedsigner/views/settings_views.py src/seedsigner/views/tools_views.py
 msgid "Unavailable"
 msgstr "Μη διαθέσιμο"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/smartcard_views.py
-msgid "Common Functions"
-msgstr "Κοινές λειτουργίες"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/smartcard_views.py

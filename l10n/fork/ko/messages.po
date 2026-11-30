@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-12 08:05-0400\n"
+"POT-Creation-Date: 2026-11-29 22:26-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.16.0\n"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/controller.py src/seedsigner/views/view.py
@@ -130,12 +130,6 @@ msgstr "시리얼(CPU): {system_serial}"
 #, python-brace-format
 msgid "Serial (MicroSD): {microsd_serial}"
 msgstr "시리얼(MicroSD): {microsd_serial}"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/gui/screens/tools_screens.py
-#: src/seedsigner/views/smartcard_views.py
-msgid "Device Filter"
-msgstr "장치 필터"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/gui/screens/tools_screens.py
@@ -313,11 +307,6 @@ msgstr "BIP85 GPG 버전"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/models/settings_definition.py
-msgid "v3 is the latest; use v2 to recreate B9-B10 keys"
-msgstr "v3가 최신입니다. B9-B10 키를 재생성하려면 v2 사용"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/models/settings_definition.py
 msgid "SLIP39 seeds"
 msgstr "SLIP39 시드"
 
@@ -404,20 +393,6 @@ msgstr ""
 #: src/seedsigner/views/smartcard_views.py
 msgid "I Understand"
 msgstr "이해했습니다"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/developer_os_warning.py
-msgid "Development Build"
-msgstr "개발 빌드"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/developer_os_warning.py
-msgid ""
-"This SeedSignerOS development build is for testing only.\n"
-"Do NOT use with real seeds or private keys."
-msgstr ""
-"이 SeedSignerOS 개발 빌드는 테스트 전용입니다.\n"
-"실제 시드나 개인키에 사용하지 마세요."
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/gpg_views.py
@@ -1178,11 +1153,6 @@ msgstr "비밀번호를 Seedkeeper에 저장함"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/password_generator_views.py
-msgid "Not enough space on Seedkeeper for password"
-msgstr "Seedkeeper에 비밀번호를 저장할 공간이 부족합니다"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/password_generator_views.py
 msgid "Failed"
 msgstr "실패"
 
@@ -1305,21 +1275,6 @@ msgstr "잘못된 BIP38!"
 #: src/seedsigner/views/psbt_views.py
 msgid "Could not decrypt BIP38 key."
 msgstr "BIP38 키를 복호화할 수 없습니다."
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor mismatch"
-msgstr "descriptor 불일치"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor cleared"
-msgstr "descriptor 지움"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/psbt_views.py
-msgid "Loaded multisig wallet descriptor does not match this PSBT. Load the correct descriptor or skip verification to continue."
-msgstr "불러온 멀티시그 지갑 descriptor가 이 PSBT와 일치하지 않습니다. 올바른 descriptor를 불러오거나 검증을 건너뛰어 계속하세요."
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/psbt_views.py
@@ -2027,11 +1982,6 @@ msgstr "호환되는 배터리 모니터를 찾을 수 없음"
 #: src/seedsigner/views/settings_views.py src/seedsigner/views/tools_views.py
 msgid "Unavailable"
 msgstr "사용 불가"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/smartcard_views.py
-msgid "Common Functions"
-msgstr "공통 기능"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/smartcard_views.py

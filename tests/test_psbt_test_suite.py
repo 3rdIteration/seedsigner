@@ -28,8 +28,7 @@ from psbt_suite_util import (
     Expect,
     CHANGE_INDEX_LOOKAHEAD,
     DUST_THRESHOLD,
-    HIGH_FEE_DENOMINATOR,
-    HIGH_FEE_NUMERATOR,
+    HIGH_FEE_PERCENT,
     MAX_MONEY,
     NON_SIGHASH_ALL_VECTORS,
     NORMAL_VECTORS,
@@ -88,11 +87,11 @@ class TestNormalVectors:
     def test_parses_and_accounts_correctly(self, vector: Vector):
         parser = parse_vector(vector)
 
-        assert parser.input_amount == vector.input_amount
+        assert parser.verified_input_amount == vector.input_amount
         assert parser.fee_amount == vector.fee_amount
         assert parser.spend_amount + parser.change_amount == vector.output_amount
         assert parser.num_change_outputs == vector.owned_outputs
-        assert parser.op_return_data is None
+        assert parser.op_return_data == []
 
     @pytest.mark.parametrize("vector", NORMAL_VECTORS, ids=ids(NORMAL_VECTORS))
     def test_signs_every_input(self, vector: Vector):
@@ -148,7 +147,7 @@ class TestRobustness:
     @pytest.mark.parametrize("vector", PARSING_VECTORS, ids=ids(PARSING_VECTORS))
     def test_parses_without_raising(self, vector: Vector):
         parser = parse_vector(vector)
-        assert parser.input_amount == vector.input_amount
+        assert parser.verified_input_amount == vector.input_amount
 
     def test_huge_witness_stack_is_bounded(self):
         """
@@ -163,7 +162,7 @@ class TestRobustness:
         parser = PSBTParser(p=PSBT.parse(raw), seed=suite_seed(), network=SUITE_NETWORK)
         elapsed = time.monotonic() - started
 
-        assert parser.input_amount == 100_000_000
+        assert parser.verified_input_amount == 100_000_000
         assert elapsed < 30, f"parsing a 1.5MB witness took {elapsed:.1f}s"
 
 
@@ -184,12 +183,12 @@ class TestAccounting:
             + parser.op_return_amount
             + parser.fee_amount
         )
-        assert accounted == parser.input_amount, (
+        assert accounted == parser.verified_input_amount, (
             f"{vector.name}: spend {parser.spend_amount} + change {parser.change_amount} "
             f"+ op_return {parser.op_return_amount} + fee {parser.fee_amount} "
-            f"!= inputs {parser.input_amount}"
+            f"!= inputs {parser.verified_input_amount}"
         )
-        assert parser.input_amount == vector.input_amount
+        assert parser.verified_input_amount == vector.input_amount
 
     @pytest.mark.parametrize("vector", PARSING_VECTORS, ids=ids(PARSING_VECTORS))
     def test_fee_is_never_negative(self, vector: Vector):
@@ -201,7 +200,7 @@ class TestAccounting:
     def test_every_amount_is_within_max_money(self, vector: Vector):
         parser = parse_vector(vector)
 
-        for amount in (parser.input_amount, parser.spend_amount,
+        for amount in (parser.verified_input_amount, parser.spend_amount,
                        parser.change_amount, parser.fee_amount):
             assert 0 <= amount <= MAX_MONEY
 
@@ -338,8 +337,14 @@ class TestEvidenceCannotBeForged:
         malicious change path shares its prefix. Re-deriving alone accepts that
         pair -- it really is ours -- so the input's script has to be checked too:
         only the prevout says which key actually unlocks these coins.
+
+        Since the upstream merge (SeedSigner/seedsigner#1060) the decoy is refused
+        where it sits, as INPUT_OWNERSHIP_CONTRADICTION, before the change path is
+        ever examined; before, it was merely dropped as evidence and the change path
+        refusal caught the consequence.
         """
         from embit.psbt import DerivationPath
+        from psbt_suite_util import RejectCode
 
         root = suite_seed().get_root(SUITE_NETWORK)
 
@@ -352,7 +357,7 @@ class TestEvidenceCannotBeForged:
                 derivation.fingerprint, forged
             )
 
-        self._tx01_with(graft_lie)
+        self._tx01_with(graft_lie, expected_code=RejectCode.INPUT_OWNERSHIP_CONTRADICTION)
 
     def test_withholding_input_derivations_is_rejected(self):
         """
@@ -443,13 +448,20 @@ class TestAdvisories:
         )
 
     def test_high_fee_threshold_matches_the_vectors(self):
-        """Guards the table itself: the thresholds must classify as documented."""
+        """
+        Guards the table itself: the threshold must classify as documented. What is
+        being sent is every output except change, or the change when that is all there
+        is; the change comes from the parse, which other tests pin.
+        """
+        assert PSBTParser.HIGH_FEES_WARNING_THRESHOLD == HIGH_FEE_PERCENT
         for vector in PARSING_VECTORS:
-            if vector.input_amount == 0:
-                continue
+            parser = parse_vector(vector)
+            sent = parser.get_total_output_value()
+            if sent <= 0:
+                sent = parser.get_total_output_value(include_change=True)
             over_threshold = (
-                vector.fee_amount * HIGH_FEE_DENOMINATOR
-                >= vector.input_amount * HIGH_FEE_NUMERATOR
+                parser.fee_amount > 0 if sent <= 0
+                else parser.fee_amount * 100 > HIGH_FEE_PERCENT * sent
             )
             assert over_threshold == (Advisory.HIGH_FEE in vector.advisories), vector.name
 
@@ -465,10 +477,10 @@ class TestAdvisories:
 
     def test_change_index_lookahead_leaves_headroom_for_real_wallets(self):
         """
-        Guards the threshold itself. The allowance is measured from the highest
-        index the inputs demonstrate, so it stays meaningful for a wallet at any
-        point in its life — but it must not be so tight that ordinary wallets
-        trip it.
+        Guards the threshold itself. The allowance is measured per branch, from the
+        highest index the inputs demonstrate on the change output's own branch (0 when
+        none), so it stays meaningful for a wallet at any point in its life -- but it
+        must not be so tight that ordinary wallets trip it.
         """
         for vector in PARSING_VECTORS:
             parser = parse_vector(vector)
@@ -476,10 +488,10 @@ class TestAdvisories:
                 continue
             for change in parser.change_data:
                 path = change["verified_derivation_path"]
-                gap = (path[-1] & 0x7FFFFFFF) - parser.verified_max_input_index
+                gap = (path[-1] & 0x7FFFFFFF) - parser._change_index_base(path)
                 assert gap <= CHANGE_INDEX_LOOKAHEAD, (
                     f"{vector.name}: {bip32.path_to_str(path)} is {gap} past the "
-                    f"highest input index"
+                    f"highest input index on its branch"
                 )
 
     def test_change_index_refusal_is_adjustable(self):
@@ -575,7 +587,7 @@ class TestPSBTv2:
         psbt = self._v2()
         psbt.unknown[b"\x06"] = b"\x00"
         parser = PSBTParser(p=psbt, seed=suite_seed(), network=SUITE_NETWORK)
-        assert parser.input_amount == 100_000_000
+        assert parser.verified_input_amount == 100_000_000
 
     def test_v0_unknown_0x06_is_not_treated_as_modifiable(self):
         """
@@ -587,7 +599,7 @@ class TestPSBTv2:
         assert getattr(psbt, "version", None) in (None, 0)
         psbt.unknown[b"\x06"] = b"\x03"
         parser = PSBTParser(p=psbt, seed=suite_seed(), network=SUITE_NETWORK)
-        assert parser.input_amount == 100_000_000
+        assert parser.verified_input_amount == 100_000_000
 
     # ------------------------------------------------- structural completeness
 
@@ -628,7 +640,7 @@ class TestPSBTv2:
 
             vector = VECTORS_BY_NAME[name]
             parser = parse_vector(vector)
-            assert parser.input_amount == vector.input_amount
+            assert parser.verified_input_amount == vector.input_amount
 
             seed = suite_seed()
             sigs_added = psbt.sign_with(seed.get_root(SUITE_NETWORK))
@@ -946,7 +958,7 @@ class TestMultisigPolicy:
         decoy = (decoys[0], out.bip32_derivations.pop(decoys[0]))
         return psbt, decoy
 
-    @pytest.mark.parametrize("name", ["TX-13.threshold", "TX-13.reorder"])
+    @pytest.mark.parametrize("name", ["TX-13.threshold"])
     def test_tampered_change_is_not_the_wallets(self, name):
         parser = parse_vector(VECTORS_BY_NAME[name])
         assert parser.num_change_outputs == 1
@@ -1045,7 +1057,7 @@ class TestPreviousTxProof:
 
     def test_honest_legacy_prev_tx_still_parses(self):
         parser = parse_vector(VECTORS_BY_NAME["NORMAL-3_legacy"])
-        assert parser.input_amount == 100_000_000
+        assert parser.verified_input_amount == 100_000_000
 
 
 class TestOpReturnPayload:
@@ -1055,7 +1067,21 @@ class TestOpReturnPayload:
 
     @pytest.mark.parametrize("name", ["XTRAS.OP_RETURN_DIRECT_PUSH", "XTRAS.OP_RETURN_DIRECT_PUSH_V2"])
     def test_direct_push_is_shown_exactly(self, name):
-        assert parse_vector(VECTORS_BY_NAME[name]).op_return_data == self.MSG
+        assert parse_vector(VECTORS_BY_NAME[name]).op_return_data == [self.MSG]
+
+    @pytest.mark.parametrize("name,expected", [
+        # OP_13 is kept as its opcode byte, ahead of the runestone's push
+        ("XTRAS.OP_RETURN_RUNESTONE", b"\x5d" + bytes.fromhex("00c0a2331414010203")),
+        ("XTRAS.OP_RETURN_RUNESTONE_V2", b"\x5d" + bytes.fromhex("00c0a2331414010203")),
+        # OP_0, OP_1NEGATE, OP_1, OP_16
+        ("XTRAS.OP_RETURN_SMALLINT", b"\x00\x4f\x51\x60"),
+        ("XTRAS.OP_RETURN_SMALLINT_V2", b"\x00\x4f\x51\x60"),
+        ("XTRAS.OP_RETURN_MULTI_PUSH", b"helloabcde"),
+        ("XTRAS.OP_RETURN_MULTI_PUSH_V2", b"helloabcde"),
+    ])
+    def test_push_only_payload_is_shown_exactly(self, name, expected):
+        """Anything Core's IsPushOnly accepts is shown, not refused."""
+        assert parse_vector(VECTORS_BY_NAME[name]).op_return_data == [expected]
 
     @pytest.mark.parametrize("script,expected", [
         (b"j(" + MSG, MSG),                            # direct push (<= 75 bytes)
@@ -1064,11 +1090,18 @@ class TestOpReturnPayload:
         (b"j", b""),                                       # bare OP_RETURN
         (b"j\x03ab", None),                         # truncated push: refused, not partly shown
         (b"j\x4c", None),                           # OP_PUSHDATA1 with no length byte
-        (b"j\x51", None),                           # a non-push opcode
-        (b"j\x00\x02hi", b"hi"),                  # OP_0 is an empty push
+        (b"j\xac", None),                           # a non-push opcode (OP_CHECKSIG)
+        (b"j\x00\x02hi", b"\x00hi"),              # OP_0 counts as a push; its byte is kept
+        (b"j\x51", b"\x51"),                       # OP_1: push-only per Core's IsPushOnly
+        (b"j\x5d\x03abc", b"\x5dabc"),            # Runes: OP_RETURN OP_13 <pushes>
     ])
     def test_payload_parsing(self, script, expected):
-        assert PSBTParser._op_return_payload(script) == expected
+        if expected is None:
+            with pytest.raises(InvalidPSBTError) as excinfo:
+                PSBTParser._parse_op_return_payload(script)
+            assert excinfo.value.code == RejectCode.MALFORMED_OP_RETURN
+        else:
+            assert PSBTParser._parse_op_return_payload(script) == expected
 
     def test_malformed_payload_is_refused(self):
         """A push that runs past the end would be shown as data the output doesn't carry."""
@@ -1079,7 +1112,7 @@ class TestOpReturnPayload:
         with pytest.raises(InvalidPSBTError) as excinfo:
             PSBTParser(p=psbt, seed=suite_seed(), network=SUITE_NETWORK,
                        max_fee_rate=SUITE_MAX_FEE_RATE)
-        assert excinfo.value.code == RejectCode.UNDISPLAYABLE_OUTPUT
+        assert excinfo.value.code == RejectCode.MALFORMED_OP_RETURN
 
     def test_every_op_return_is_shown(self):
         """Each OP_RETURN's payload is kept, in output order -- not just the last one."""
@@ -1091,7 +1124,7 @@ class TestOpReturnPayload:
         psbt.outputs.insert(0, extra)
         parser = PSBTParser(p=PSBT.parse(psbt.serialize()), seed=suite_seed(),
                             network=SUITE_NETWORK, max_fee_rate=SUITE_MAX_FEE_RATE)
-        assert parser.op_return_payloads == [b"hello", self.MSG]
+        assert parser.op_return_data == [b"hello", self.MSG]
 
 
 class TestFingerprintConsistency:

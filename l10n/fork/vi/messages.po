@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-11 13:48-0400\n"
+"POT-Creation-Date: 2026-11-29 22:26-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: vi\n"
@@ -126,12 +126,6 @@ msgstr "Số sê-ri (CPU): {system_serial}"
 #: src/seedsigner/gui/screens/settings_screens.py
 msgid "Serial (MicroSD): {microsd_serial}"
 msgstr "Số sê-ri (MicroSD): {microsd_serial}"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/gui/screens/tools_screens.py
-#: src/seedsigner/views/smartcard_views.py
-msgid "Device Filter"
-msgstr "Bộ lọc thiết bị"
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/gui/screens/tools_screens.py
@@ -345,11 +339,6 @@ msgstr "Phiên bản GPG của BIP85"
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/models/settings_definition.py
-msgid "v3 is the latest; use v2 to recreate B9-B10 keys"
-msgstr "v3 là mới nhất; dùng v2 để tạo lại khóa B9-B10"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/models/settings_definition.py
 msgid "SLIP39 seeds"
 msgstr "Cụm từ khóa SLIP39"
 
@@ -441,20 +430,6 @@ msgstr ""
 #: src/seedsigner/views/smartcard_views.py
 msgid "I Understand"
 msgstr "Tôi hiểu"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/developer_os_warning.py
-msgid "Development Build"
-msgstr "Bản dựng phát triển"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/developer_os_warning.py
-msgid ""
-"This SeedSignerOS development build is for testing only.\n"
-"Do NOT use with real seeds or private keys."
-msgstr ""
-"Bản dựng phát triển SeedSignerOS này chỉ để thử nghiệm.\n"
-"KHÔNG dùng với cụm từ khóa hoặc khóa riêng thật."
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/views/gpg_views.py
@@ -1215,11 +1190,6 @@ msgstr "Đã lưu mật khẩu vào Seedkeeper"
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/views/password_generator_views.py
-msgid "Not enough space on Seedkeeper for password"
-msgstr "Seedkeeper không đủ chỗ để lưu mật khẩu"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/password_generator_views.py
 msgid "Failed"
 msgstr "Thất bại"
 
@@ -1341,21 +1311,6 @@ msgstr "BIP38 không hợp lệ!"
 #: src/seedsigner/views/psbt_views.py
 msgid "Could not decrypt BIP38 key."
 msgstr "Không thể giải mã khóa BIP38."
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor mismatch"
-msgstr "Thông tin ví không khớp"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor cleared"
-msgstr "Đã xóa thông tin ví"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/psbt_views.py
-msgid "Loaded multisig wallet descriptor does not match this PSBT. Load the correct descriptor or skip verification to continue."
-msgstr "Thông tin ví đa chữ ký đã tải không khớp với PSBT này. Hãy tải đúng thông tin ví hoặc bỏ qua xác nhận."
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/views/psbt_views.py
@@ -2079,11 +2034,6 @@ msgstr "Không tìm thấy bộ theo dõi pin tương thích"
 #: src/seedsigner/views/settings_views.py src/seedsigner/views/tools_views.py
 msgid "Unavailable"
 msgstr "Không khả dụng"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/smartcard_views.py
-msgid "Common Functions"
-msgstr "Chức năng chung"
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/views/smartcard_views.py

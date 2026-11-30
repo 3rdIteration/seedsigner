@@ -578,6 +578,163 @@ REJECT_PRESENTATION = {
         button_label=_mft("Discard transaction"),
     ),
 
+    # The declared input amounts are unproven or false: a previous tx that doesn't hash
+    # to the txid it claims, a witness_utxo that contradicts it, or a legacy input with
+    # only a witness_utxo, whose amount no legacy signature commits to. Any of them lets
+    # the coordinator show whatever fee it likes. Upstream's
+    # PSBTInputAmountVerificationFailedView.
+    RejectCode.UTXO_MISMATCH: RejectPresentation(
+        screen=DireWarningScreen,
+        title=_mft("Suspicious Transaction"),
+        headline=_mft("Likely an Attack!"),
+        text=_mft("This transaction's input amounts cannot be verified, so its fee cannot be trusted."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.INVALID_WITNESS_UTXO: RejectPresentation(
+        screen=DireWarningScreen,
+        title=_mft("Suspicious Transaction"),
+        headline=_mft("Likely an Attack!"),
+        text=_mft("This transaction's input amounts cannot be verified, so its fee cannot be trusted."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.SCRIPT_HASH_MISMATCH: RejectPresentation(
+        screen=DireWarningScreen,
+        title=_mft("Suspicious Transaction"),
+        headline=_mft("Likely an Attack!"),
+        # TRANSLATOR_NOTE: The transaction/psbt contains a deception that we consider an attack.
+        text=_mft("This transaction supplied the wrong script for one of its inputs."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    # The rest are malformed psbts rather than proven deceptions: refused, but only at
+    # the "Warning" level.
+    RejectCode.MISSING_UTXO: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Transaction Problem"),
+        # TRANSLATOR_NOTE: The transaction/psbt has an error but does not seem to be malicious.
+        text=_mft("This transaction is missing required data for one of its inputs."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.MISSING_INPUT_SCRIPT: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Transaction Problem"),
+        # TRANSLATOR_NOTE: The transaction/psbt has an error but does not seem to be malicious.
+        text=_mft("This transaction left out a script that one of its inputs needs."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.EXTRANEOUS_REDEEM_SCRIPT: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Transaction Problem"),
+        # TRANSLATOR_NOTE: The transaction/psbt has an error but does not seem to be malicious.
+        text=_mft("This transaction supplied an extra script for one of its inputs."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.EXTRANEOUS_WITNESS_SCRIPT: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Transaction Problem"),
+        text=_mft("This transaction supplied an extra script for one of its inputs."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.NEGATIVE_FEE: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Transaction Problem"),
+        # TRANSLATOR_NOTE: The transaction's outputs spend more than its inputs hold, which is impossible.
+        text=_mft("This transaction's outputs send more than its inputs provide."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.MALFORMED_OP_RETURN: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Transaction Problem"),
+        # TRANSLATOR_NOTE: The transaction/psbt has an error but does not seem to be malicious.
+        text=_mft("This transaction's OP_RETURN data is malformed."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    # A genuine key of this seed's attached to an input whose script doesn't use it.
+    # Upstream's PSBTInputOwnershipContradictionView.
+    RejectCode.INPUT_OWNERSHIP_CONTRADICTION: RejectPresentation(
+        screen=DireWarningScreen,
+        title=_mft("Suspicious Transaction"),
+        headline=_mft("Likely an Attack!"),
+        # TRANSLATOR_NOTE: The transaction/psbt contains a deception that we consider an attack.
+        text=_mft("This transaction misrepresents which keys own an input."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    # Change (or a payment to one of this seed's keys) at a path no wallet scans.
+    # Upstream treats it as an attack; PSBTUnexpectedChangeDerivationPathView shows the
+    # path, in upstream's wording, when the parser supplies it.
+    RejectCode.UNREACHABLE_CHANGE_PATH: RejectPresentation(
+        screen=DireWarningScreen,
+        title=_mft("Suspicious Transaction"),
+        headline=_mft("Unsafe Derivation Path"),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.UNSUPPORTED_DERIVATION_PATH: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Transaction Problem"),
+        # TRANSLATOR_NOTE: The transaction/psbt has an error but does not seem to be malicious.
+        text=_mft("This transaction uses a key of yours that this device will not sign with."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.UNSUPPORTED_SCRIPT_PATH: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Not Yet Implemented"),
+        text=_mft("This transaction needs a taproot script path signature."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.UNVERIFIABLE_MIXED_INPUT_PATHS: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Transaction Problem"),
+        # TRANSLATOR_NOTE: This transaction includes inputs from multiple wallets (accounts) controlled by this seed. This can be allowed for some script types, but not this one.
+        text=_mft("Inputs from multiple wallets: cannot complete verification for this script type."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.UNSORTED_MULTISIG_KEYS: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Transaction Problem"),
+        text=_mft("This transaction has an output whose keys are not properly sorted. BIP-67 compliance is required."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    # The three descriptor codes are normally raised by VerifyMultisigWalletDescriptorView,
+    # which routes them itself. These entries cover a descriptor that reaches the parser
+    # another way (one already loaded when the psbt arrives).
+    RejectCode.UNSUPPORTED_MULTISIG_DESCRIPTOR: RejectPresentation(
+        screen=WarningScreen,
+        title=_mft("Caution"),
+        headline=_mft("Unsupported Descriptor"),
+        text=_mft("This device can't verify addresses with this descriptor."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.INPUT_DESCRIPTOR_MISMATCH: RejectPresentation(
+        screen=DireWarningScreen,
+        title=_mft("Wrong Descriptor"),
+        headline=_mft("Descriptor Mismatch"),
+        text=_mft("This descriptor is not for the wallet this transaction spends from."),
+        button_label=_mft("Discard transaction"),
+    ),
+
+    RejectCode.CHANGE_DESCRIPTOR_MISMATCH: RejectPresentation(
+        screen=DireWarningScreen,
+        title=_mft("Suspicious Transaction"),
+        headline=_mft("Address Verification Failed"),
+        text=_mft("The descriptor matches the transaction's inputs, but not its change address."),
+        button_label=_mft("Discard transaction"),
+    ),
+
     RejectCode.SEED_CANNOT_SIGN: RejectPresentation(
         # An informational mismatch, not a warning, so it uses the neutral info icon and
         # color rather than WarningScreen's alarming yellow edges.
@@ -611,25 +768,36 @@ class PSBTRefusalView(View):
     """
     code: str = None
 
-    def __init__(self, code: str = None, message: str = None):
+    # Further codes a named subclass also stands for. Each is still drawn from its own
+    # REJECT_PRESENTATION entry; this only decides which View class it routes to.
+    also_codes: tuple = ()
+
+    def __init__(self, code: str = None, message: str = None, **details):
         super().__init__()
         self.code = code if code is not None else self.code
         self.message = message
+        # Upstream's per-error fields (derivation_path, change_num), where the parser
+        # supplied them.
+        self.details = details
         self.presentation = REJECT_PRESENTATION.get(self.code, RejectPresentation())
+
+
+    def get_text(self) -> str:
+        p = self.presentation
+        if p.text is not None:
+            return _(p.text)
+        # The parser's own message, which names the offending value.
+        text = self.message or _("This transaction could not be verified.")
+        if p.tip:
+            # Single newline, not a blank line: the warning screen's text box fits
+            # about five lines and a blank one costs a whole line.
+            text += "\n" + _(p.tip)
+        return text
 
 
     def run(self):
         p = self.presentation
-
-        if p.text is not None:
-            text = _(p.text)
-        else:
-            # The parser's own message, which names the offending value.
-            text = self.message or _("This transaction could not be verified.")
-            if p.tip:
-                # Single newline, not a blank line: the warning screen's text box fits
-                # about five lines and a blank one costs a whole line.
-                text += "\n" + _(p.tip)
+        text = self.get_text()
 
         kwargs = dict(
             title=_(p.title),
@@ -687,18 +855,169 @@ class PSBTSeedCannotSignView(PSBTRefusalView):
     SELECT_DIFFERENT_SEED = ButtonOption("Select a different seed")
 
 
+class PSBTInputAmountVerificationFailedView(PSBTRefusalView):
+    """
+    An input's declared amount is unproven or false, so the fee cannot be trusted. Shows
+    a dire warning and discards the psbt.
+    """
+    code = RejectCode.UTXO_MISMATCH
+    also_codes = (RejectCode.INVALID_WITNESS_UTXO,)
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTMissingInputUtxoView(PSBTRefusalView):
+    """An input is missing the utxo it spends. Malformed rather than hostile."""
+    code = RejectCode.MISSING_UTXO
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTMissingInputScriptView(PSBTRefusalView):
+    """An input commits to a script the psbt did not supply. Malformed rather than hostile."""
+    code = RejectCode.MISSING_INPUT_SCRIPT
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTInputScriptMismatchView(PSBTRefusalView):
+    """
+    An input supplies a script other than the one its scriptPubKey commits to. Treated
+    as an attack: a dire warning, and the psbt is discarded.
+    """
+    code = RejectCode.SCRIPT_HASH_MISMATCH
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTExtraneousInputScriptView(PSBTRefusalView):
+    """
+    An input supplies a redeem or witness script its scriptPubKey doesn't commit to. Not
+    graded as an attack or a mistake.
+    """
+    code = RejectCode.EXTRANEOUS_REDEEM_SCRIPT
+    also_codes = (RejectCode.EXTRANEOUS_WITNESS_SCRIPT,)
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTNegativeFeeView(PSBTRefusalView):
+    """The outputs spend more than the inputs bring in. Malformed rather than hostile."""
+    code = RejectCode.NEGATIVE_FEE
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTMalformedOpReturnView(PSBTRefusalView):
+    """An OP_RETURN script is not made of complete pushes. Malformed rather than hostile."""
+    code = RejectCode.MALFORMED_OP_RETURN
+    DISCARD = ButtonOption("Discard transaction")
+
+
+class PSBTOutputOwnershipContradictionView(PSBTRefusalView):
+    """
+    An output pays a key this seed derives while the psbt attributes it to another
+    wallet. Upstream folds this into its output contradiction error.
+    """
+    code = RejectCode.MISLABELED_OUTPUT_OWNERSHIP
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTSurplusDerivationPathsView(PSBTRefusalView):
+    """An output claims more derivation paths than it can use."""
+    code = RejectCode.SURPLUS_DERIVATIONS
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTMixedDerivationPathTypesView(PSBTRefusalView):
+    """An input or output declares both ecdsa and taproot derivation paths."""
+    code = RejectCode.MIXED_DERIVATION_MAPS
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTInputOwnershipContradictionView(PSBTRefusalView):
+    """
+    An input claims one of this seed's keys, but its committed script doesn't use that
+    key. Treated as an attack: a dire warning, and the psbt is discarded.
+    """
+    code = RejectCode.INPUT_OWNERSHIP_CONTRADICTION
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTUnsupportedDerivationPathView(PSBTRefusalView):
+    """A claim on this seed's master key, or an input path too short for a wallet."""
+    code = RejectCode.UNSUPPORTED_DERIVATION_PATH
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTUnsupportedScriptPathView(PSBTRefusalView):
+    """This seed could only sign through a taproot script path spend (not supported)."""
+    code = RejectCode.UNSUPPORTED_SCRIPT_PATH
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTUnexpectedChangeDerivationPathView(PSBTRefusalView):
+    """
+    An output comes back to this seed at a derivation path the wallet this transaction
+    spends from does not use. The coins are still the seed's, but the coordinator will
+    never scan that path. A dire warning that shows the path, named as a derivation path
+    so the user has a term to search for.
+    """
+    code = RejectCode.UNREACHABLE_CHANGE_PATH
+    DISCARD = ButtonOption("Discard transaction")
+
+    def __init__(self, code: str = None, message: str = None, derivation_path: list[int] = None, **details):
+        super().__init__(code=code, message=message, **details)
+        self.derivation_path = derivation_path
+
+
+    def get_text(self) -> str:
+        if self.derivation_path is None:
+            return super().get_text()
+        # TRANSLATOR_NOTE: Variable is a derivation path such as "m/84'/0'/0'/5/0", shown on its own line, where this transaction sends funds back to the user's seed. "Our" refers to SeedSigner.
+        return _("{}\nfailed our safety checks.").format(bip32.path_to_str(self.derivation_path).replace("h", "'"))
+
+
+
+class PSBTUnverifiableMixedInputBasePathsView(PSBTRefusalView):
+    """Single sig segwit v0 inputs from several wallets, some without a non_witness_utxo."""
+    code = RejectCode.UNVERIFIABLE_MIXED_INPUT_PATHS
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
+class PSBTUnsortedMultisigKeysView(PSBTRefusalView):
+    """A multisig output holding this seed's key lists its keys out of BIP-67 order."""
+    code = RejectCode.UNSORTED_MULTISIG_KEYS
+    DISCARD = ButtonOption("Discard transaction")
+
+
+
 # The named subclasses above, keyed by the code each one fixes. A code without one is
 # rendered by PSBTRefusalView itself; give a code its own subclass when it is worth
 # naming in a flow test or a screenshot, and it lands here automatically.
-REFUSAL_VIEWS = {cls.code: cls for cls in PSBTRefusalView.__subclasses__()}
+REFUSAL_VIEWS = {
+    code: cls
+    for cls in PSBTRefusalView.__subclasses__()
+    for code in (cls.code, *cls.also_codes)
+}
 
 
 def refusal_destination(error: InvalidPSBTError) -> Destination:
     """Where a refused psbt goes: the View for its code, carrying its message."""
     presentation = REJECT_PRESENTATION.get(error.code, RejectPresentation())
+    view_args = dict(code=error.code, message=str(error))
+    if getattr(error, "derivation_path", None) is not None:
+        view_args["derivation_path"] = list(error.derivation_path)
     return Destination(
         REFUSAL_VIEWS.get(error.code, PSBTRefusalView),
-        view_args=dict(code=error.code, message=str(error)),
+        view_args=view_args,
         # Set clear_history to disable returning via BACK button
         clear_history=presentation.clear_history,
     )
@@ -807,7 +1126,7 @@ class PSBTOverviewView(View):
             num_self_transfer_outputs=num_self_transfer_outputs,
             num_change_outputs=num_change_outputs,
             destination_addresses=psbt_parser.destination_addresses,
-            has_op_return=psbt_parser.op_return_data is not None,
+            op_return_amounts=psbt_parser.op_return_amounts,
             is_high_fee_tx=psbt_parser.is_high_fee,
         )
 
@@ -827,11 +1146,8 @@ class PSBTOverviewView(View):
 
 def pending_risk_warnings(psbt_parser: PSBTParser) -> set[str]:
     """The risk warnings PSBTRiskWarningView still has to show."""
-    warnings = psbt_parser.risk_warnings - RiskWarning.INFORMATIONAL
-    if psbt_parser.is_high_fee:
-        # PSBTHighFeeWarningView has already warned about the fee
-        warnings -= {RiskWarning.HIGH_FEE}
-    return warnings
+    # HIGH_FEE has its own screen, PSBTHighFeeWarningView.
+    return psbt_parser.risk_warnings - RiskWarning.INFORMATIONAL - {RiskWarning.HIGH_FEE}
 
 
 
@@ -1007,8 +1323,6 @@ class PSBTRiskWarningView(View):
     """
     # Most severe first; iteration order is the display order.
     RISK_TEXT = {
-        # TRANSLATOR_NOTE: Shown when the miner fee is a large share of what's being spent
-        RiskWarning.HIGH_FEE: _mft("The fee is an unusually large share of this transaction."),
         # TRANSLATOR_NOTE: The fee per byte is high compared to recent blocks.
         RiskWarning.HIGH_FEE_RATE: _mft("The fee rate is high compared to recent blocks."),
         # TRANSLATOR_NOTE: The coordinator did not include the previous transactions that prove the input amounts
@@ -1023,6 +1337,8 @@ class PSBTRiskWarningView(View):
         # TRANSLATOR_NOTE: An output's script (CLTV/CSV) locks the funds it
         # receives, so whoever gets them cannot spend them until later.
         RiskWarning.SCRIPT_TIMELOCK: _mft("An output is time-locked by its script; those funds cannot be spent until later."),
+        # TRANSLATOR_NOTE: Warns that funds are coming back to the user's own wallet (as change or a self-transfer) at an address far beyond the ones this transaction spends from, which their wallet may not look far enough ahead to find.
+        RiskWarning.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW: _mft("Funds return to an address far beyond the ones being spent. Your wallet may not find them."),
         RiskWarning.RBF: _mft("This transaction is marked replaceable (RBF)."),
         # TRANSLATOR_NOTE: Bitcoin sent to an OP_RETURN output can never be spent by anyone
         RiskWarning.OP_RETURN_BURN: _mft("An OP_RETURN output burns bitcoin; it is destroyed, not sent."),
@@ -1158,16 +1474,16 @@ class PSBTMathView(View):
         
         selected_menu_num = self.run_screen(
             PSBTMathScreen,
-            input_amount=psbt_parser.input_amount,
+            input_amount=psbt_parser.verified_input_amount,
             num_inputs=psbt_parser.num_inputs,
-            # An OP_RETURN carrying value is value leaving the wallet with no
-            # recipient. Counting it as spend is what makes
-            # inputs - spend - fee == change hold on screen; left out, the
-            # burned amount silently disappears into the arithmetic.
-            spend_amount=psbt_parser.spend_amount + psbt_parser.op_return_amount,
+            spend_amount=psbt_parser.spend_amount,
             num_recipients=psbt_parser.num_destinations,
             fee_amount=psbt_parser.fee_amount,
             change_amount=psbt_parser.change_amount,
+            # An OP_RETURN carrying value is value leaving the wallet with no
+            # recipient. It gets its own "burned" line so that
+            # inputs - spend - burned - fee == change holds on screen.
+            burn_amount=psbt_parser.op_return_amount,
             is_high_fee_tx=psbt_parser.is_high_fee,
         )
 
@@ -1176,9 +1492,17 @@ class PSBTMathView(View):
 
         if len(psbt_parser.destination_addresses) > 0:
             return Destination(PSBTAddressDetailsView, view_args={"address_num": 0})
-        else:
+
+        elif psbt_parser.num_change_outputs > 0:
             # This is a self-transfer
             return Destination(PSBTChangeDetailsView, view_args={"change_address_num": 0})
+
+        elif psbt_parser.num_op_returns > 0:
+            # No recipient and no change, so every output is an OP_RETURN
+            return Destination(PSBTOpReturnView)
+
+        else:
+            return Destination(PSBTFinalizeView)
 
 
 
@@ -1230,7 +1554,7 @@ class PSBTAddressDetailsView(View):
             # Move on to display change
             return Destination(PSBTChangeDetailsView, view_args={"change_address_num": 0})
 
-        elif psbt_parser.op_return_data:
+        elif psbt_parser.num_op_returns > 0:
             return Destination(PSBTOpReturnView)
 
         else:
@@ -1239,15 +1563,42 @@ class PSBTAddressDetailsView(View):
 
 
 
-class PSBTChangeDetailsView(View):
-    NEXT = ButtonOption("Next")
-    SKIP_VERIFICATION = ButtonOption("Skip verification")
-    VERIFY_MULTISIG = ButtonOption("Verify multisig change")
-
-    def __init__(self, change_address_num):
+class BasePSBTChangeView(View):
+    """
+    Base class for the Views that step through the psbt's change outputs, one
+    change_address_num at a time.
+    """
+    def __init__(self, change_address_num: int):
         super().__init__()
         self.change_address_num = change_address_num
 
+
+    def get_next_destination(self, skip_current_view: bool = False) -> Destination:
+        """
+        Where the flow goes once the user moves on from this change output.
+        skip_current_view leaves this View out of the history, so that BACK from the next
+        screen does not return to it.
+        """
+        psbt_parser: PSBTParser = self.controller.psbt_parser
+        if self.change_address_num < psbt_parser.num_change_outputs - 1:
+            return Destination(PSBTChangeDetailsView, view_args={"change_address_num": self.change_address_num + 1}, skip_current_view=skip_current_view)
+
+        elif psbt_parser.num_op_returns > 0:
+            return Destination(PSBTOpReturnView, skip_current_view=skip_current_view)
+
+        else:
+            # There's no more change to verify. Move on to sign the PSBT.
+            return Destination(PSBTFinalizeView, skip_current_view=skip_current_view)
+
+
+
+class PSBTChangeDetailsView(BasePSBTChangeView):
+    NEXT = ButtonOption("Next")
+    SKIP_VERIFICATION = ButtonOption("Skip verification")
+    VERIFY_MULTISIG = ButtonOption("Verify multisig change")
+    # Its own option rather than relabelling VERIFY_MULTISIG: that is a class attribute,
+    # so relabelling it once relabelled every later change screen too.
+    VERIFY_MULTISIG_ADDR = ButtonOption("Verify multisig addr")
 
     def run(self):
         from seedsigner.gui.screens.psbt_screens import PSBTChangeDetailsScreen
@@ -1257,7 +1608,6 @@ class PSBTChangeDetailsView(View):
             # Should not be able to get here
             return Destination(MainMenuView)
 
-        # Can we verify this change addr?
         change_data = psbt_parser.get_change_data(change_num=self.change_address_num)
         """
             change_data:
@@ -1267,6 +1617,7 @@ class PSBTChangeDetailsView(View):
                 'amount': 397621401,
                 'verified_derivation_path':
                     [2147483696, 2147483649, 2147483648, 2147483650, 1, 0],
+                'address_index_beyond_window': False,
             }
         """
 
@@ -1296,46 +1647,44 @@ class PSBTChangeDetailsView(View):
             title = _("Your Change")
         else:
             title = _("Self-Transfer")
-            self.VERIFY_MULTISIG.button_label = _("Verify multisig addr")
-        # if psbt_parser.num_change_outputs > 1:
-        #     title += f" (#{self.change_address_num + 1})"
 
-        is_change_addr_verified = False
+        render_change_as = PSBTChangeDetailsScreen.RENDER_CHANGE_AS__UNDECORATED
         if psbt_parser.is_multisig:
-            # if the known-good multisig descriptor is already onboard:
-            if self.controller.multisig_wallet_descriptor:
-                is_change_addr_verified = psbt_parser.verify_multisig_output(
-                    self.controller.multisig_wallet_descriptor,
-                    change_num=self.change_address_num,
-                )
-                if not is_change_addr_verified:
-                    self.controller.multisig_wallet_descriptor = None
-                    self.run_screen(
-                        WarningScreen,
-                        title=_("Descriptor mismatch"),
-                        status_icon_name=SeedSignerIconConstants.WARNING,
-                        status_headline=_("Descriptor cleared"),
-                        text=_(
-                            "Loaded multisig wallet descriptor does not match this PSBT. "
-                            "Load the correct descriptor or skip verification to continue."
-                        ),
-                        show_back_button=False,
-                        button_data=[ButtonOption(_("OK"))],
-                    )
-                    return Destination(
-                        PSBTChangeDetailsView,
-                        view_args={"change_address_num": self.change_address_num},
-                        skip_current_view=True,
-                    )
-
+            # Multisig change is verified against the user's descriptor as soon as it is
+            # loaded (VerifyMultisigWalletDescriptorView), inputs first, then every change
+            # output; a descriptor that fails never gets this far. So once a verified
+            # descriptor is recorded, this output has already passed.
+            if psbt_parser.verified_multisig_descriptor is not None:
+                render_change_as = PSBTChangeDetailsScreen.RENDER_CHANGE_AS__VERIFIED
                 button_data = [self.NEXT]
 
             else:
-                # Have the Screen offer to load in the multisig descriptor.
-                button_data = [self.VERIFY_MULTISIG, self.SKIP_VERIFICATION]
+                # Have the Screen offer to load in the multisig descriptor. When the
+                # cosigners resolve, the parser has already verified this change output,
+                # so the descriptor check adds no guarantee; it is still offered, which
+                # keeps the user in the habit of having their descriptor to hand.
+                if is_change_derivation_path:
+                    verify_multisig = self.VERIFY_MULTISIG
+                else:
+                    verify_multisig = self.VERIFY_MULTISIG_ADDR
+                button_data = [verify_multisig, self.SKIP_VERIFICATION]
+
+                if not psbt_parser.are_cosigners_resolved:
+                    # Our key is one of this output's keys, but the other keys could
+                    # belong to anyone. (The fork normally shows such an output as a
+                    # payment until a descriptor identifies it -- see
+                    # PSBTIdentifyChangeView -- so this is a safety net.)
+                    render_change_as = PSBTChangeDetailsScreen.RENDER_CHANGE_AS__WARNING
+                    if is_change_derivation_path:
+                        # TRANSLATOR_NOTE: The amount you're receiving back from the transaction, not yet verified as going to your wallet
+                        title = _("Unverified Change")
+                    else:
+                        title = _("Unverified Self-Transfer")
 
         else:
-            # Single sig
+            # Single sig. PSBTParser already proved the output pays this seed; re-derive
+            # the address here as an independent second check.
+            is_change_addr_verified = False
             try:
                 from embit import script
                 from embit.networks import NETWORKS
@@ -1351,12 +1700,12 @@ class PSBTChangeDetailsView(View):
                 # convert change address to script pubkey to get script type
                 pubkey = script.address_to_scriptpubkey(change_data["address"])
                 script_type = pubkey.script_type()
-                
+
                 # extract derivation path to get wallet and change derivation
                 change_path = bip32.path_to_str(path_ints[-2:])[2:] if len(path_ints) >= 2 else ""
                 wallet_path_list = path_ints[:-2]
                 wallet_path = bip32.path_to_str(wallet_path_list)
-                
+
                 if self.controller.psbt_seed:
                     xpub = self.controller.psbt_seed.get_xpub(
                         wallet_path=wallet_path,
@@ -1392,13 +1741,15 @@ class PSBTChangeDetailsView(View):
 
                 if change_data["address"] == calc_address:
                     is_change_addr_verified = True
-                    button_data = [self.NEXT]
 
             finally:
                 loading_screen.stop()
 
-        if is_change_addr_verified == False and (not psbt_parser.is_multisig or self.controller.multisig_wallet_descriptor is not None):
-            return Destination(PSBTAddressVerificationFailedView, view_args=dict(is_change=is_change_derivation_path, is_multisig=psbt_parser.is_multisig), clear_history=True)
+            if not is_change_addr_verified:
+                return Destination(PSBTAddressVerificationFailedView, view_args=dict(is_change=is_change_derivation_path, is_multisig=False), clear_history=True)
+
+            render_change_as = PSBTChangeDetailsScreen.RENDER_CHANGE_AS__VERIFIED
+            button_data = [self.NEXT]
 
         selected_menu_num = self.run_screen(
             PSBTChangeDetailsScreen,
@@ -1411,28 +1762,96 @@ class PSBTChangeDetailsView(View):
             derivation_path=bip32.path_to_str(path_ints) if path_ints else "",
             is_change_derivation_path=is_change_derivation_path,
             derivation_path_addr_index=derivation_path_addr_index,
-            is_change_addr_verified=is_change_addr_verified,
+            render_change_as=render_change_as,
+            is_address_index_beyond_window=bool(change_data.get("address_index_beyond_window")),
         )
 
         if selected_menu_num == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
 
+        elif button_data[selected_menu_num] == self.SKIP_VERIFICATION and not psbt_parser.are_cosigners_resolved:
+            return Destination(PSBTUnverifiedChangeWarningView, view_args={"change_address_num": self.change_address_num})
+
         elif button_data[selected_menu_num] == self.NEXT or button_data[selected_menu_num] == self.SKIP_VERIFICATION:
-            if self.change_address_num < psbt_parser.num_change_outputs - 1:
-                return Destination(PSBTChangeDetailsView, view_args={"change_address_num": self.change_address_num + 1})
+            return self.get_next_destination()
 
-            elif psbt_parser.op_return_data:
-                return Destination(PSBTOpReturnView)
-
-            else:
-                # There's no more change to verify. Move on to sign the PSBT.
-                return Destination(PSBTFinalizeView)
-            
-        elif button_data[selected_menu_num] == self.VERIFY_MULTISIG:
+        elif button_data[selected_menu_num] in (self.VERIFY_MULTISIG, self.VERIFY_MULTISIG_ADDR):
             from seedsigner.controller import Controller
             from seedsigner.views.seed_views import LoadMultisigWalletDescriptorView
             self.controller.resume_main_flow = Controller.FLOW__PSBT
             return Destination(LoadMultisigWalletDescriptorView)
+
+
+
+class PSBTUnverifiedChangeWarningView(BasePSBTChangeView):
+    """
+    Reached when the user skips verifying a multisig change output in a psbt whose
+    inputs' cosigners are unresolved, for example because the psbt omits the optional
+    global xpubs.
+
+    We proved that our key is one of the output's keys. But the other keys could belong
+    to anyone. Only the user's descriptor can confirm them. The user can continue after
+    acknowledging the risk, or go BACK to the change screen to load the descriptor.
+    """
+    PROCEED_ANYWAY = ButtonOption("Proceed anyway")
+
+    def run(self):
+        psbt_parser: PSBTParser = self.controller.psbt_parser
+        change_data = psbt_parser.get_change_data(change_num=self.change_address_num)
+        if PSBTParser.is_change_branch(change_data["verified_derivation_path"]):
+            status_headline = _("Unverified Change")
+        else:
+            status_headline = _("Unverified Self-Transfer")
+
+        button_data = [self.PROCEED_ANYWAY]
+        selected_menu_num = self.run_screen(
+            DireWarningScreen,
+            title=_("Caution"),
+            status_headline=status_headline,
+            text=_("This address can't be verified as yours unless you scan your descriptor."),
+            button_data=button_data,
+        )
+
+        if selected_menu_num == RET_CODE__BACK_BUTTON:
+            return Destination(BackStackView)
+
+        elif button_data[selected_menu_num] == self.PROCEED_ANYWAY:
+            # The user has accepted the risk. BACK from the next screen returns to the
+            # change screen, not to this warning.
+            return self.get_next_destination(skip_current_view=True)
+
+
+
+class PSBTInputDescriptorMismatchView(View):
+    """
+    Reached when the descriptor the user just loaded does not derive the address of an
+    input this seed owns (RejectCode.INPUT_DESCRIPTOR_MISMATCH).
+
+    The usual cause is the user loading the wrong descriptor, but a forged descriptor
+    fails the same way. We give this the "Dire Warning" level. The back button returns to
+    the prompt to load a descriptor, so the user can try another one. Every descriptor
+    they load faces the same check.
+    """
+    DISCARD = ButtonOption("Discard transaction")
+
+    def run(self):
+        button_data = [self.DISCARD]
+        selected_menu_num = self.run_screen(
+            DireWarningScreen,
+            title=_("Wrong Descriptor"),
+            status_headline=_("Descriptor Mismatch"),
+            text=_("This descriptor is not for the wallet this transaction spends from."),
+            button_data=button_data,
+        )
+
+        if selected_menu_num == RET_CODE__BACK_BUTTON:
+            return Destination(BackStackView)
+
+        elif button_data[selected_menu_num] == self.DISCARD:
+            # We're done with this PSBT. Route back to MainMenuView, which clears all
+            # ephemeral data (except in-memory seeds).
+            # Set clear_history to disable returning via BACK button.
+            return Destination(MainMenuView, clear_history=True)
 
 
 
@@ -1449,8 +1868,11 @@ class PSBTAddressVerificationFailedView(View):
 
     def run(self):
         if self.is_multisig:
+            # The descriptor was checked against this seed's inputs first (see
+            # PSBTParser.verify_multisig_descriptor), so this is not simply the wrong
+            # descriptor: the output pays some other multisig that holds this seed's key.
             # TRANSLATOR_NOTE: Variable is either "change" or "self-transfer".
-            text = _("Transaction's {} address could not be verified from wallet descriptor.").format(_("change") if self.is_change else _("self-transfer"))
+            text = _("The descriptor matches the transaction's inputs, but not its {} address.").format(_("change") if self.is_change else _("self-transfer"))
         else:
             # TRANSLATOR_NOTE: Variable is either "change" or "self-transfer".
             text = _("Transaction's {} address could not be generated from your seed.").format(_("change") if self.is_change else _("self-transfer"))
@@ -1487,20 +1909,26 @@ class PSBTOpReturnView(View):
             # Should not be able to get here
             raise Exception("Routing error")
 
-        title = _("OP_RETURN")
+        if psbt_parser.num_op_returns > 1:
+            # TRANSLATOR_NOTE: Title for one of several OP_RETURN outputs (e.g. "OP_RETURN (#2)"). "OP_RETURN" is a technical term, should probably NOT be translated in most languages
+            title = _("OP_RETURN (#{})").format(self.op_return_num + 1)
+        else:
+            # TRANSLATOR_NOTE: Technical term, should probably NOT be translated in most languages
+            title = _("OP_RETURN")
         button_data = [ButtonOption("Next")]
 
         selected_menu_num = self.run_screen(
             PSBTOpReturnScreen,
             title=title,
             button_data=button_data,
-            op_return_data=psbt_parser.op_return_payloads[self.op_return_num],
+            op_return_data=psbt_parser.op_return_data[self.op_return_num],
+            burn_amount=psbt_parser.op_return_amounts[self.op_return_num],
         )
-        
+
         if selected_menu_num == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
 
-        if self.op_return_num < len(psbt_parser.op_return_payloads) - 1:
+        if self.op_return_num < psbt_parser.num_op_returns - 1:
             return Destination(PSBTOpReturnView, view_args={"op_return_num": self.op_return_num + 1})
 
         return Destination(PSBTFinalizeView)

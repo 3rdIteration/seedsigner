@@ -123,9 +123,10 @@ class TestMaliciousPSBTFlows(FlowTest):
         self.run_sequence(
             self.scan_and_select_seed("TX-01") + [
                 # The refusal redirects out of the overview before any transaction
-                # detail is rendered; PSBTRefusalView draws the screen.
+                # detail is rendered. Upstream's PSBTUnexpectedChangeDerivationPathView
+                # (a PSBTRefusalView) draws the screen, naming the path.
                 FlowStep(psbt_views.PSBTOverviewView, is_redirect=True),
-                FlowStep(psbt_views.PSBTRefusalView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTUnexpectedChangeDerivationPathView, screen_return_value=0),
                 FlowStep(MainMenuView),
             ]
         )

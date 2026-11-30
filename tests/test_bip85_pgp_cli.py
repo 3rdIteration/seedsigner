@@ -7,6 +7,7 @@ import pytest
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "tools"))
 import bip85_pgp
+from gpg_control import SKIP_REASON as GPG_CONTROL_SKIP_REASON, imported_cv25519_is_unreliable
 
 try:
     from pgpy.constants import EllipticCurveOID
@@ -187,6 +188,28 @@ def test_gpg_roundtrip_import_export(primary_type, tmp_path):
     assert "lower 3 bits" not in r.stderr.decode(), (
         f"Cv25519 clamping warning during import: {r.stderr.decode()}"
     )
+
+    if primary_type == "ed25519":
+        # The ed25519 set carries a cv25519 encryption subkey: prove gpg can use it.
+        # Imported cv25519 keys are unreliable on libgcrypt 1.12, even GnuPG's own;
+        # see tests/gpg_control.py.
+        if imported_cv25519_is_unreliable():
+            pytest.skip(GPG_CONTROL_SKIP_REASON)
+        enc = subprocess.run(
+            ["gpg", "--batch", "--trust-model", "always", "--encrypt", "-r", fpr],
+            input=b"bip85 roundtrip",
+            capture_output=True,
+            env=env,
+        )
+        assert enc.returncode == 0, f"Encrypt failed: {enc.stderr.decode()}"
+        dec = subprocess.run(
+            ["gpg", "--batch", "--decrypt"],
+            input=enc.stdout,
+            capture_output=True,
+            env=env,
+        )
+        assert dec.returncode == 0, f"Decrypt failed: {dec.stderr.decode()}"
+        assert dec.stdout == b"bip85 roundtrip"
 
     # Export private key
     r2 = subprocess.run(
