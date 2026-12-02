@@ -369,6 +369,7 @@ class ToolsMenuView(View):
     LUCKFOX_BUILD_TOOLS = ButtonOption("Luckfox Build Tools")
     CLEAR_DESCRIPTOR = ButtonOption("Clear Multisig Descriptor")
     NETWORK_INFO = ButtonOption("Network Info")
+    SEED_TYPO_RECOVERY = ButtonOption("Seed typo recovery (BTCRecover)")
 
     def __init__(self, include_password_generator: bool = True):
         super().__init__()
@@ -389,8 +390,12 @@ class ToolsMenuView(View):
         from seedsigner.hardware.battery_hat import BatteryHat
         battery_calibration_button = self.BATTERY_CALIBRATION if BatteryHat.get_instance().is_enabled() else None
 
+        from seedsigner.helpers import btcrecover_typo
+
         button_data.extend([
             self.KEYBOARD,
+            # Only on SeedSigner OS images that bundle BTCRecover (demo builds).
+            self.SEED_TYPO_RECOVERY if btcrecover_typo.is_available() else None,
             self.ADDRESS_EXPLORER,
             self.VERIFY_ADDRESS,
             self.TEXTQRCODE,
@@ -440,6 +445,10 @@ class ToolsMenuView(View):
 
         elif button_data[selected_menu_num] == self.KEYBOARD:
             return Destination(ToolsCalcFinalWordNumWordsView)
+
+        elif button_data[selected_menu_num] == self.SEED_TYPO_RECOVERY:
+            from seedsigner.views.seed_typo_recovery_views import ToolsSeedTypoRecoveryIntroView
+            return Destination(ToolsSeedTypoRecoveryIntroView)
 
         elif button_data[selected_menu_num] == self.ADDRESS_EXPLORER:
             return Destination(ToolsAddressExplorerSelectSourceView)

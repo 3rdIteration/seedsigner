@@ -1066,11 +1066,14 @@ class SeedTapsignerBackupSummaryView(View):
 
 
 class SeedMnemonicEntryView(View):
-    def __init__(self, cur_word_index: int = 0, is_calc_final_word: bool=False):
+    def __init__(self, cur_word_index: int = 0, is_calc_final_word: bool=False, is_typo_recovery: bool=False):
         super().__init__()
         self.cur_word_index = cur_word_index
         self.cur_word = self.controller.storage.get_pending_mnemonic_word(cur_word_index)
         self.is_calc_final_word = is_calc_final_word
+        # Tools > Seed typo recovery: the mnemonic may contain a typo, so the
+        # checksum is not enforced; the words go to BTCRecover instead.
+        self.is_typo_recovery = is_typo_recovery
 
 
     def run(self):
@@ -1111,9 +1114,14 @@ class SeedMnemonicEntryView(View):
                 SeedMnemonicEntryView,
                 view_args={
                     "cur_word_index": self.cur_word_index + 1,
-                    "is_calc_final_word": self.is_calc_final_word
+                    "is_calc_final_word": self.is_calc_final_word,
+                    "is_typo_recovery": self.is_typo_recovery,
                 }
             )
+        elif self.is_typo_recovery:
+            # Deliberately skip the checksum validation below.
+            from seedsigner.views.seed_typo_recovery_views import ToolsSeedTypoRecoveryScanAddressView
+            return Destination(ToolsSeedTypoRecoveryScanAddressView)
         else:
             # Attempt to finalize the mnemonic
             from seedsigner.models.seed import InvalidSeedException
