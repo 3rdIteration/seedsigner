@@ -1554,3 +1554,94 @@ class ToolsAddressExplorerAddressListScreen(ButtonListScreen):
         self.button_data.append(ButtonOption(button_label, right_icon_name=SeedSignerIconConstants.CHEVRON_RIGHT))
 
         super().__post_init__()
+
+
+
+@dataclass
+class ToolsSeedTypoRecoveryRunningScreen(BaseScreen):
+    """
+    Live progress for a BTCRecover typo-recovery run (see
+    seedsigner.helpers.btcrecover_typo). Polls the job's snapshot, redraws
+    about twice a second and returns when the job finishes. Any button press
+    cancels the run and returns RET_CODE__BACK_BUTTON.
+    """
+    job: Any = None
+    refresh_interval: float = 0.5
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.title_font = Fonts.get_font(GUIConstants.get_top_nav_title_font_name(), GUIConstants.get_top_nav_title_font_size())
+        self.body_font = Fonts.get_font(GUIConstants.get_body_font_name(), GUIConstants.get_body_font_size())
+
+
+    @staticmethod
+    def format_elapsed(elapsed_seconds: float) -> str:
+        elapsed_seconds = int(elapsed_seconds)
+        return f"{elapsed_seconds // 3600:02d}:{(elapsed_seconds % 3600) // 60:02d}:{elapsed_seconds % 60:02d}"
+
+
+    def _draw(self, snapshot):
+        width = self.renderer.canvas_width
+        pad = GUIConstants.EDGE_PADDING
+        line_height = self.body_font.size + GUIConstants.COMPONENT_PADDING
+
+        if snapshot.phase_num:
+            phase_text = _("Phase {}/{}").format(snapshot.phase_num, snapshot.phase_count)
+        else:
+            phase_text = _("Starting BTCRecover...")
+
+        if snapshot.total:
+            count_text = f"{snapshot.done:,} / {snapshot.total:,}"
+        elif snapshot.phase_num:
+            count_text = _("Counting guesses...")
+        else:
+            count_text = ""
+
+        with self.renderer.lock:
+            self.renderer.draw.rectangle((0, 0, width, self.renderer.canvas_height), fill=GUIConstants.BACKGROUND_COLOR)
+            y = pad
+            self.renderer.draw.text((width // 2, y), text=_("Seed typo recovery"), fill=GUIConstants.BODY_FONT_COLOR, font=self.title_font, anchor="mt")
+            y += self.title_font.size + GUIConstants.COMPONENT_PADDING * 2
+
+            for line in (phase_text, count_text):
+                self.renderer.draw.text((pad, y), text=line, fill=GUIConstants.BODY_FONT_COLOR, font=self.body_font, anchor="lt")
+                y += line_height
+
+            # Progress bar for the current phase
+            bar_height = GUIConstants.COMPONENT_PADDING * 2
+            self.renderer.draw.rectangle((pad, y, width - pad, y + bar_height), outline=GUIConstants.BODY_FONT_COLOR)
+            fraction = snapshot.fraction
+            if fraction:
+                fill_to = pad + int((width - 2 * pad) * fraction)
+                self.renderer.draw.rectangle((pad, y, fill_to, y + bar_height), fill=GUIConstants.ACCENT_COLOR)
+            y += bar_height + GUIConstants.COMPONENT_PADDING
+
+            self.renderer.draw.text((pad, y), text=_("Elapsed: ") + self.format_elapsed(snapshot.elapsed), fill=GUIConstants.BODY_FONT_COLOR, font=self.body_font, anchor="lt")
+
+            self.renderer.draw.text(
+                (width // 2, self.renderer.canvas_height - pad),
+                text=_("Press any button to cancel"),
+                fill=GUIConstants.LABEL_FONT_COLOR,
+                font=self.body_font,
+                anchor="mb",
+            )
+            self.renderer.show_image()
+
+
+    def _run(self):
+        last_render = 0.0
+        while True:
+            if self.hw_inputs.has_any_input() or self.hw_inputs.override_ind:
+                self.job.cancel()
+                return RET_CODE__BACK_BUTTON
+
+            if self.job.is_finished:
+                self._draw(self.job.snapshot())
+                return self.job.snapshot().status
+
+            now = time.monotonic()
+            if now - last_render >= self.refresh_interval:
+                self._draw(self.job.snapshot())
+                last_render = now
+
+            time.sleep(0.1)
