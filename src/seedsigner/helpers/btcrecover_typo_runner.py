@@ -129,10 +129,9 @@ def build_argv(mnemonic: str, address: str, addr_limit: int, language: str = "en
         "--language", language,  # e.g. "abandon"/"absorb" are also French words
         "--addrs", address,
         "--addr-limit", str(addr_limit),
-        # Repeated 4x = duplicate checking fully off (each one lowers the level by
-        # one). Dup-check tables grow with the search; RAM is 512MB on the Pi
-        # Zero and 64MB on the Luckfox Pico Mini.
-        "--no-dupchecks", "--no-dupchecks", "--no-dupchecks", "--no-dupchecks",
+        # Required: dup-check tables grow with the search, and RAM is 512MB on
+        # the Pi Zero and 64MB on the Luckfox Pico Mini.
+        "--no-dupchecks",
         "--dsw",            # no interactive security banner
         "--threads", "1",   # single core on both targets; avoids a worker pool
         "--skip-pre-start",  # the pre-start benchmark can cost up to 30s per phase

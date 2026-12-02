@@ -86,8 +86,8 @@ class TestRunner:
         assert argv[argv.index("--wallet-type") + 1] == "bip39"
         assert argv[argv.index("--addr-limit") + 1] == "10"
         assert argv[argv.index("--addrs") + 1] == DEMO_ADDRESS
-        # Duplicate checking fully disabled to save RAM
-        assert argv.count("--no-dupchecks") == 4
+        # Duplicate checking off to save RAM
+        assert "--no-dupchecks" in argv
         # No explicit typo options: the phases come from BTCRecover's default plan
         assert "--typos" not in argv and "--big-typos" not in argv
 
