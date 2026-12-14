@@ -236,7 +236,6 @@ class Controller(Singleton):
     settings: Settings = None
 
     # TODO: Refactor these flow-related attrs that survive across multiple Screens.
-    # TODO: Should all in-memory flow-related attrs get wiped on MainMenuView?
     psbt: PSBT = None
     psbt_seed: Seed = None
     psbt_parser: PSBTParser = None
@@ -584,6 +583,7 @@ class Controller(Singleton):
                     self.psbt_seed = None
                     self.psbt_sign_with_satochip = False
                     self.sign_message_with_satochip = False
+                    self.sign_message_data = None
 
                     # Clear camera entropy data so it cannot be used to
                     # reconstruct seeds after the flow completes.

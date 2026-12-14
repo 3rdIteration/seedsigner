@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-11 08:43-0400\n"
+"POT-Creation-Date: 2026-11-29 22:26-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -162,12 +162,6 @@ msgstr "Seriale (CPU): {system_serial}"
 #: src/seedsigner/gui/screens/settings_screens.py
 msgid "Serial (MicroSD): {microsd_serial}"
 msgstr "Seriale (MicroSD): {microsd_serial}"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/gui/screens/tools_screens.py
-#: src/seedsigner/views/smartcard_views.py
-msgid "Device Filter"
-msgstr "Filtro dispositivi"
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/gui/screens/tools_screens.py
@@ -381,11 +375,6 @@ msgstr "Versione GPG di BIP85"
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/models/settings_definition.py
-msgid "v3 is the latest; use v2 to recreate B9-B10 keys"
-msgstr "v3 è la più recente; usa v2 per ricreare le chiavi B9-B10"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/models/settings_definition.py
 msgid "SLIP39 seeds"
 msgstr "Seed SLIP39"
 
@@ -490,20 +479,6 @@ msgstr ""
 #: src/seedsigner/views/smartcard_views.py
 msgid "I Understand"
 msgstr "Ho capito"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/developer_os_warning.py
-msgid "Development Build"
-msgstr "Build di sviluppo"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/developer_os_warning.py
-msgid ""
-"This SeedSignerOS development build is for testing only.\n"
-"Do NOT use with real seeds or private keys."
-msgstr ""
-"Questa build di sviluppo di SeedSignerOS è solo per test.\n"
-"NON usarla con seed o chiavi private reali."
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/views/gpg_views.py
@@ -1264,11 +1239,6 @@ msgstr "Password salvata su Seedkeeper"
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/views/password_generator_views.py
-msgid "Not enough space on Seedkeeper for password"
-msgstr "Spazio insufficiente sul Seedkeeper per la password"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/password_generator_views.py
 msgid "Failed"
 msgstr "Fallito"
 
@@ -1420,27 +1390,6 @@ msgstr "Verifica il resto multisig"
 #: src/seedsigner/views/psbt_views.py
 msgid "Verify multisig addr"
 msgstr "Verifica indirizzo multisig"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor mismatch"
-msgstr "Descriptor non corrispondente"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor cleared"
-msgstr "Descriptor cancellato"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/psbt_views.py
-msgid "Loaded multisig wallet descriptor does not match this PSBT. Load the correct descriptor or skip verification to continue."
-msgstr "Il wallet descriptor multisig caricato non corrisponde a questo PSBT. Carica quello corretto o salta la verifica."
-
-#. FORK: translated by Claude 2026-07-11
-#. Variable is either "change" or "self-transfer".
-#: src/seedsigner/views/psbt_views.py
-msgid "Transaction's {} address could not be verified from wallet descriptor."
-msgstr "Impossibile verificare l'indirizzo {} della transazione dal wallet descriptor."
 
 #. FORK: translated by Claude 2026-07-11
 #. Variable is either "change" or "self-transfer".
@@ -2310,11 +2259,6 @@ msgstr "Nessun monitor batteria compatibile rilevato"
 #: src/seedsigner/views/settings_views.py src/seedsigner/views/tools_views.py
 msgid "Unavailable"
 msgstr "Non disponibile"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/smartcard_views.py
-msgid "Common Functions"
-msgstr "Funzioni comuni"
 
 #. FORK: translated by Claude 2026-07-11
 #: src/seedsigner/views/smartcard_views.py

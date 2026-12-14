@@ -6,7 +6,9 @@ from embit.ec import PublicKey
 from embit.hashes import tagged_hash
 from embit.networks import NETWORKS
 from embit.psbt import PSBT, DerivationPath, InputScope, OutputScope
+from embit.script import Script
 
+from seedsigner.models.psbt_parser import OPCODES, PSBTParser
 from seedsigner.models.seed import Seed
 
 
@@ -18,6 +20,9 @@ class PSBTTestData:
     seed = Seed("model ensure search plunge galaxy firm exclude brain satoshi meadow cable roast".split())
     multisig_key_2 = Seed("better gown govern speak spawn vendor exercise item uncle odor sound cat".split())
     multisig_key_3 = Seed("sign sword lift deer ocean insect web lazy sick pencil start select".split())
+
+    # The three cosigners of the multisig fixtures' 2-of-3
+    multisig_cosigner_seeds = [seed, multisig_key_2, multisig_key_3]
 
     # Base psbts with various inputs for various wallet script types; outputs have been stripped
     SINGLE_SIG_NATIVE_SEGWIT_1_INPUT = "cHNidP8BADMCAAAAAU4T/0aX9mmNZHyKh+0AHYY+EtdJxndMRra0gn4QPCZdAQAAAAD9////AHAAAABPAQQ1h88DV5lJlYAAAADURWu0eYGA/OFm4Wt3dUJ44H2DzgcPO6J+nF0t9lqMqgLDxbT8Qez0U3W7o1JwT1FQ4fWFAbcK5eJ3NDnETRryMhAPuIL/VAAAgAEAAIAAAACAAAEAiAIAAAAB1Tct22qlCW5iTOZDfXqVu6CKlwdTtrPhbPI7pcTQ/GUBAAAAFxYAFCPpAsYWUNJnTErOjkoChnQylGp6/f///wLNLhoeAQAAABYAFI4lU5EAZIlw/MpX6r3gh1zqazEOAOH1BQAAAAAWABRYjLo+w43NT+5rzgPCNuy79lZjDm4AAAABAR8A4fUFAAAAABYAFFiMuj7Djc1P7mvOA8I27Lv2VmMOAQMEAQAAACIGAvXbqnkmWDXPNEkHznP0l2VFFql2WpgX42yD3Z9fJY/3GA+4gv9UAACAAQAAgAAAAIAAAAAAAwAAAAA="
@@ -277,3 +282,225 @@ def claim_seed_owns_key(scope: InputScope | OutputScope, claimed_derivation_path
         scope.taproot_bip32_derivations[public_key] = (leaf_hashes or [], derivation_path)
     else:
         scope.bip32_derivations[public_key] = derivation_path
+
+
+def set_input_locking_script(inp: InputScope, script_pubkey: Script):
+    """
+    Changes the locking script (the scriptPubKey) of the utxo a segwit input spends.
+    Lets a test make the input commit to a different script or key.
+
+    Edits the witness_utxo and drops the non_witness_utxo. The non_witness_utxo is the
+    previous transaction, which still pays the old scriptPubKey, so it would contradict
+    the edit. Editing it to match would change its txid, and the input would then have
+    to point at the new txid. The witness_utxo alone describes a segwit input's utxo,
+    which is what a coordinator would normally send anyway.
+
+    Fork: the input is also moved to an outpoint derived from the new script. Tests
+    build extra inputs by copying one and relocking it, and the fork refuses a
+    transaction that spends one outpoint twice (RejectCode.INVALID_TRANSACTION), which
+    upstream does not check.
+    """
+    from hashlib import sha256
+
+    inp.witness_utxo.script_pubkey = script_pubkey
+    inp.non_witness_utxo = None
+    inp.txid = sha256(inp.txid + script_pubkey.data).digest()
+
+
+def repoint_at_a_different_quorum(psbt: PSBT, reverse_key_order: bool = False):
+    """
+    Rebuilds the change output's script so it pays a 2-of-3 that still holds the signing
+    seed's key, but with one cosigner swapped for a different seed. That swap makes the
+    output's 2-of-3 a different wallet from the one the inputs spend from.
+
+    The psbt's global xpubs are left as the fixture wrote them: the inputs' three
+    cosigners (the expected behavior for all known coordinators). The outsider's xpub is
+    not added to the global xpubs.
+
+    With reverse_key_order, the script lists the keys in reverse sorted order, so they are
+    out of BIP-67 order.
+    """
+    # Callers pass a psbt whose change output comes first
+    out = psbt.outputs[0]
+
+    seed_fingerprint = root_for_seed(PSBTTestData.seed).my_fingerprint
+
+    # The replacement cosigner will use the same account-level derivation path as the
+    # first xpub.
+    account_derivation_path = list(psbt.xpubs.values())[0].derivation
+
+    # Pick the first entry that isn't the current seed's.
+    for public_key, derivation_path_obj in out.bip32_derivations.items():
+        if derivation_path_obj.fingerprint != seed_fingerprint:
+            displaced_public_key = public_key
+            address_derivation_path = derivation_path_obj.derivation
+            break
+
+    # Build the outsider from a different seed: its account xpub at the shared
+    # account path, then the child key two levels down at the displaced entry's
+    # change/index.
+    outsider_root = root_for_seed(PSBTTestData.recipient_seed)
+    outsider_account = outsider_root.derive(account_derivation_path)
+    outsider_public_key = outsider_account.derive(address_derivation_path[-2:]).get_public_key()
+
+    # Rebuild the multisig script with the outsider's key in place of the displaced
+    # key.
+    original_script = out.witness_script if out.witness_script is not None else out.redeem_script
+    m, n, public_keys = PSBTParser._parse_multisig(original_script)
+    new_pubkey_list = []
+    for public_key in public_keys:
+        if public_key == displaced_public_key:
+            new_pubkey_list.append(outsider_public_key)
+        else:
+            new_pubkey_list.append(public_key)
+
+    # The fixtures are sortedmulti, so keep the keys in lexicographic order, unless the
+    # caller asked for the reverse
+    new_pubkey_list.sort(key=lambda public_key: public_key.sec(), reverse=reverse_key_order)
+    rebuilt_script = script.multisig(m, new_pubkey_list)
+
+    # Swap the displaced cosigner's derivation path entry for the outsider's, so
+    # the psbt describes the rebuilt script truthfully.
+    del out.bip32_derivations[displaced_public_key]
+    out.bip32_derivations[outsider_public_key] = DerivationPath(outsider_root.my_fingerprint, address_derivation_path)
+
+    # Recommit the output to the rebuilt script, through the wrapping the fixture
+    # uses: p2wsh, p2sh-p2wsh, or bare p2sh.
+    if out.witness_script is not None:
+        out.witness_script = rebuilt_script
+        inner_script = script.p2wsh(rebuilt_script)
+    else:
+        inner_script = rebuilt_script
+
+    if out.redeem_script is not None:
+        out.redeem_script = inner_script
+        out.script_pubkey = script.p2sh(inner_script)
+    else:
+        out.script_pubkey = inner_script
+
+
+def repoint_change(psbt: PSBT, derivation_path: str, seed: Seed = None):
+    """
+    Moves the psbt's change output to derivation_path, still paying seed. Lets a test
+    choose where the change comes back to, such as another base path or a distant address
+    index.
+
+    Rebuilds the script the output commits to and the entries describing it, keeping
+    whatever script type the output already had. Callers pass a psbt whose change output
+    comes first. A multisig output is rebuilt from the multisig fixtures' cosigners, so
+    seed applies to single sig only.
+    """
+    if seed is None:
+        seed = PSBTTestData.seed
+    out = psbt.outputs[0]
+
+    # Find the output's multisig script, if it has one. Nested single sig also carries
+    # a redeem_script, which is a p2wpkh.
+    multisig_script = out.witness_script or out.redeem_script
+    is_multisig = multisig_script is not None and multisig_script.script_type() != "p2wpkh"
+
+    # Drop the entries describing the old path
+    out.bip32_derivations.clear()
+    out.taproot_bip32_derivations.clear()
+
+    if is_multisig:
+        # Move every cosigner to the new path
+        cosigner_public_keys = []
+        for cosigner_seed in PSBTTestData.multisig_cosigner_seeds:
+            public_key = root_for_seed(cosigner_seed).derive(derivation_path).get_public_key()
+            cosigner_public_keys.append(public_key)
+            claim_seed_owns_key(out, derivation_path, public_key, seed=cosigner_seed)
+
+        # The fixtures are sortedmulti, so keep the keys in lexicographic order
+        cosigner_public_keys.sort(key=lambda public_key: public_key.sec())
+        multisig_script = script.multisig(2, cosigner_public_keys)
+
+        # Rebuild the scripts the output commits to, wrapped the same way as before
+        # (p2wsh, p2sh, or p2wsh nested in p2sh).
+        if out.witness_script is not None:
+            out.witness_script = multisig_script
+            inner_script = script.p2wsh(multisig_script)
+        else:
+            inner_script = multisig_script
+
+        if out.redeem_script is not None:
+            out.redeem_script = inner_script
+            out.script_pubkey = script.p2sh(inner_script)
+        else:
+            out.script_pubkey = inner_script
+
+    else:
+        # Rebuild the scriptPubKey (and a nested output's redeem_script) for our key
+        # at the new path, keeping the output's script type.
+        public_key = root_for_seed(seed).derive(derivation_path).get_public_key()
+        is_taproot = out.script_pubkey.script_type() == "p2tr"
+
+        if is_taproot:
+            policy_type = "p2tr"
+        elif out.redeem_script is not None:
+            policy_type = "p2sh-p2wpkh"
+            out.redeem_script = script.p2wpkh(public_key)
+        else:
+            policy_type = out.script_pubkey.script_type()
+
+        out.script_pubkey = PSBTParser._build_singlesig_script(policy_type, public_key)
+
+        # Describe the output's new path
+        claim_seed_owns_key(out, derivation_path, public_key, seed=seed, is_taproot=is_taproot)
+
+
+
+def op_return_script(payload: bytes) -> Script:
+    """
+    Build an OP_RETURN scriptPubKey carrying `payload`, using the minimal push encoding
+    that Bitcoin Core emits: a direct push for 75 bytes or fewer, OP_PUSHDATA1 up to 255,
+    OP_PUSHDATA2 up to 65535, and OP_PUSHDATA4 above that.
+    """
+    if len(payload) <= OPCODES.OP_PUSHDATA_MAX_DIRECT:
+        push = bytes([len(payload)])
+    elif len(payload) <= 0xff:
+        push = bytes([OPCODES.OP_PUSHDATA1, len(payload)])
+    elif len(payload) <= 0xffff:
+        push = bytes([OPCODES.OP_PUSHDATA2]) + len(payload).to_bytes(2, "little")
+    else:
+        push = bytes([OPCODES.OP_PUSHDATA4]) + len(payload).to_bytes(4, "little")
+
+    return Script(bytes([OPCODES.OP_RETURN]) + push + payload)
+
+
+def create_op_return_output(payload: bytes, value: int = 0, script_pubkey: Script = None) -> OutputScope:
+    """
+    Create an OP_RETURN OutputScope that can be appended to a PSBT's `outputs`.
+
+    Pass `script_pubkey` to supply a hand-built script (a bare OP_RETURN, several pushes,
+    a deliberately malformed one); otherwise `payload` is wrapped in a minimal push.
+
+    Note that the scriptPubKey and value have to be set on the OutputScope. `PSBT.tx`
+    rebuilds the whole transaction from the scopes on every access and `OutputScope.vout`
+    rebuilds its TransactionOutput, so assigning through `psbt.tx.vout[i]` is silently
+    discarded and would leave a test asserting against the fixture it meant to replace.
+    """
+    output = OutputScope()
+    output.script_pubkey = script_pubkey if script_pubkey is not None else op_return_script(payload)
+    output.value = value
+    return output
+
+
+def create_op_return_psbt(op_return_outputs: list) -> PSBT:
+    """
+    A single-sig native segwit psbt with one change output and the given OP_RETURN
+    OutputScopes (see `create_op_return_output`) appended after it, in order.
+
+    The change output gets whatever is left of the input after the OP_RETURN values and a
+    5,000 sat fee.
+    """
+    psbt = PSBT.parse(a2b_base64(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_1_INPUT))
+    input_amount = sum([inp.utxo.value for inp in psbt.inputs])
+    op_return_amount = sum([output.value for output in op_return_outputs])
+    change_amount = input_amount - op_return_amount - 5_000
+
+    psbt.outputs.clear()
+    psbt.outputs.append(create_output(PSBTTestData.SINGLE_SIG_NATIVE_SEGWIT_CHANGE, change_amount))
+    for output in op_return_outputs:
+        psbt.outputs.append(output)
+    return psbt
