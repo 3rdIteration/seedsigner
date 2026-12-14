@@ -1439,8 +1439,8 @@ class PSBTHighFeeWarningView(View):
         selected_menu_num = self.run_screen(
             DireWarningScreen,
             status_headline=_("High Fee!"),
-            # TRANSLATOR_NOTE: Variable is the percentage of the total output value (excluding change) that the fee exceeds. (e.g. "This transaction has a fee higher than 25% of the total output value (excluding change).")
-            text=_("This transaction has a fee higher than {}% of the total output value (excluding change).").format(self.warning_threshold_percent),
+            # TRANSLATOR_NOTE: Variable is the percentage of the total output value (excluding change) that the fee exceeds. (e.g. "This transaction has a fee higher than 25% of the total output value (excluding change).") If your language uses the percent sign ("%"), your translation must also use two percent signs ("%%") due to python formatting oddities. "{}%%" will be rendered as "25%".
+            text=_("This transaction has a fee higher than {}%% of the total output value (excluding change).").format(self.warning_threshold_percent).replace("%%", "%"),
             button_data=[ButtonOption("Continue")],
         )
 
