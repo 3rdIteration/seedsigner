@@ -376,9 +376,18 @@ def generate_screenshots(locale):
         @contextmanager
         def mock_single_sig_psbt_with_distant_change_loaded():
             with mock_single_sig_psbt_loaded():
-                # Show the change at a large address index, flagged as beyond the window
+                # Show the change at a large address index, flagged as beyond the window.
+                # The view re-derives the address from the path and shows a verification
+                # failure if they differ, so the address moves with the path.
+                from embit import script as embit_script
+                from embit.networks import NETWORKS
                 change_output = controller.psbt_parser.change_data[0]
-                change_output["verified_derivation_path"] = change_output["verified_derivation_path"][:-1] + [20000]
+                change_path = change_output["verified_derivation_path"][:-1] + [20000]
+                change_output["verified_derivation_path"] = change_path
+                network = controller.settings.get_value(SettingsConstants.SETTING__NETWORK)
+                change_output["address"] = embit_script.p2wpkh(
+                    seed_12b.get_root().derive(change_path).key
+                ).address(network=NETWORKS[SettingsConstants.map_network_to_embit(network)])
                 change_output["address_index_beyond_window"] = True
                 yield
 
