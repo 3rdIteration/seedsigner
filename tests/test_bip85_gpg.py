@@ -2652,12 +2652,13 @@ def test_smartpgp_import_filters_subkeys(monkeypatch):
     sc.Exceptions = sc_exc
     sc.System = sc_sys
     sc.util = sc_util
-    sys.modules.update({
+    for name, module in {
         "smartcard": sc,
         "smartcard.Exceptions": sc_exc,
         "smartcard.System": sc_sys,
         "smartcard.util": sc_util,
-    })
+    }.items():
+        monkeypatch.setitem(sys.modules, name, module)
 
     from seedsigner.helpers import smartpgp_import
 
@@ -2739,12 +2740,13 @@ def test_smartpgp_import_bad_admin_pin(monkeypatch):
     sc.Exceptions = sc_exc
     sc.System = sc_sys
     sc.util = sc_util
-    sys.modules.update({
+    for name, module in {
         "smartcard": sc,
         "smartcard.Exceptions": sc_exc,
         "smartcard.System": sc_sys,
         "smartcard.util": sc_util,
-    })
+    }.items():
+        monkeypatch.setitem(sys.modules, name, module)
 
     from seedsigner.helpers import smartpgp_import
 
@@ -3044,12 +3046,13 @@ def test_smartpgp_import_rsa_sets_key_type(monkeypatch):
     sc.Exceptions = sc_exc
     sc.System = sc_sys
     sc.util = sc_util
-    sys.modules.update({
+    for name, module in {
         "smartcard": sc,
         "smartcard.Exceptions": sc_exc,
         "smartcard.System": sc_sys,
         "smartcard.util": sc_util,
-    })
+    }.items():
+        monkeypatch.setitem(sys.modules, name, module)
 
     from seedsigner.helpers import smartpgp_import
 
