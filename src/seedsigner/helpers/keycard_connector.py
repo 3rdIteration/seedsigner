@@ -77,123 +77,6 @@ def get_keycard_class():
     return None
 
 
-def _patch_keycard_sign():
-    """Monkey-patch keycard-py's sign() to tolerate non-canonical DER.
-
-    The ``ecdsa`` library's ``sigdecode_der`` strictly rejects non-minimal
-    integer encodings (extra leading zero padding bytes) on some platforms,
-    causing Keycard signing to fail with::
-
-        UnexpectedDER: Invalid encoding of integer, unnecessary zero padding bytes
-
-    This patch replaces the strict ``sigdecode_der`` call in keycard-py's
-    ``commands.sign`` module with a tolerant parser that strips leading zeros.
-    """
-    try:
-        from keycard.commands import sign as _sign_module
-    except Exception:
-        return  # Already patched or unavailable
-
-    # Skip if already patched
-    if hasattr(_sign_module, "_parse_der_sig"):
-        return
-
-    def _parse_der_int(data):
-        """Parse a DER INTEGER, tolerating non-minimal leading zero padding."""
-        if len(data) < 2 or data[0] != 0x02:
-            raise ValueError("Expected DER INTEGER tag")
-        length = data[1]
-        if len(data) < 2 + length:
-            raise ValueError("DER INTEGER truncated")
-        value_bytes = data[2 : 2 + length]
-        value = int.from_bytes(value_bytes, "big", signed=False)
-        return value, 2 + length
-
-    def _parse_der_sig(der):
-        """Parse a DER ECDSA signature into (r, s), tolerating non-minimal encoding."""
-        if len(der) < 4 or der[0] != 0x30:
-            raise ValueError("Expected DER SEQUENCE tag")
-        body = der[2:]
-        r, consumed = _parse_der_int(body)
-        s, _consumed2 = _parse_der_int(body[consumed:])
-        return r, s
-
-    # Inject helpers into the module namespace so sign() can use them.
-    _sign_module._parse_der_sig = _parse_der_sig  # noqa: SLF001
-
-    # Replace the original sign function with a patched version that uses
-    # our tolerant DER parser instead of ecdsa's strict sigdecode_der.
-    import types as _types
-
-    def _patched_sign(card, digest, p1=None, p2=None, derivation_path=None):
-        from keycard import constants as _constants
-        from keycard.constants import (
-            DerivationOption,
-            DerivationSource,
-            SigningAlgorithm,
-        )
-        from keycard.exceptions import InvalidStateError
-        from keycard.parsing import tlv as _tlv
-        from keycard.parsing.keypath import KeyPath
-        from keycard.parsing.signature_result import SignatureResult
-
-        if p2 != SigningAlgorithm.ECDSA_SECP256K1:
-            raise NotImplementedError("Signature algorithm not supported")
-        if len(digest) != 32:
-            raise ValueError("Digest must be exactly 32 bytes")
-        if p1 != DerivationOption.PINLESS and not card.is_pin_verified:
-            raise InvalidStateError(
-                "PIN must be verified to sign with this derivation option"
-            )
-
-        data = digest
-        source = DerivationSource.MASTER
-        if p1 in (DerivationOption.DERIVE, DerivationOption.DERIVE_AND_MAKE_CURRENT):
-            if not derivation_path:
-                raise ValueError("Derivation path cannot be empty")
-            key_path = KeyPath(derivation_path)
-            data += key_path.data
-            source = key_path.source
-
-        response = card.send_secure_apdu(
-            ins=_constants.INS_SIGN, p1=p1 | source, p2=p2, data=data
-        )
-
-        if response.startswith(b"\xa0"):
-            outer = _tlv.parse_tlv(response)
-            inner = _tlv.parse_tlv(outer[0xA0][0])
-            der_bytes = (
-                b"\x30"
-                + len(inner[0x30][0]).to_bytes(1, "big")
-                + inner[0x30][0]
-            )
-            r, s = _parse_der_sig(der_bytes)
-            pub = inner.get(0x80, [None])[0]
-            return SignatureResult(
-                algo=p2, digest=digest, r=r, s=s, public_key=pub
-            )
-        elif response.startswith(b"\x80"):
-            outer = _tlv.parse_tlv(response)
-            raw = outer[0x80][0]
-            if len(raw) != 65:
-                raise ValueError("Expected 65-byte raw signature (r||s||recId)")
-            return SignatureResult(
-                algo=p2,
-                digest=digest,
-                r=int.from_bytes(raw[:32], "big"),
-                s=int.from_bytes(raw[32:64], "big"),
-                recovery_id=int(raw[64]),
-            )
-
-        raise ValueError("Unexpected SIGN response format")
-
-    _sign_module.sign = _patched_sign  # noqa: SLF001
-
-
-# Apply the monkey-patch at import time so all downstream callers benefit.
-_patch_keycard_sign()
-
-
 def _pin_to_text(pin) -> str:
     if isinstance(pin, str):
         return pin
@@ -326,8 +209,6 @@ class KeycardSatochipConnector:
         self._card = inner["card"]
         self._constants = inner["constants"]
         self._pairing_password = inner["pairing_password"]
-        self._pairing_index = None
-        self._pairing_key = None
         self._secure_open = False
         self._last_path = None
         self._label = None
@@ -376,8 +257,8 @@ class KeycardSatochipConnector:
             return
 
         self._card.select()
-        self._pairing_index, self._pairing_key = self._card.pair(self._pairing_password)
-        self._card.open_secure_channel(self._pairing_index, self._pairing_key)
+        self._card.pair(self._pairing_password)
+        self._card.open_secure_channel()
         self._secure_open = True
 
     def _ensure_pin_verified(self) -> None:
@@ -410,33 +291,9 @@ class KeycardSatochipConnector:
 
     def _pin_tries_from_status(self) -> int | None:
         try:
-            status = getattr(self._card, "status", None)
+            return self._card.status.pin_retry_count
         except Exception:
             return None
-        if not isinstance(status, dict):
-            return None
-
-        direct_keys = (
-            "PIN0_remaining_tries",
-            "pin_remaining_tries",
-            "pin_retry_counter",
-            "pin_retry_count",
-            "pin_tries_left",
-            "pin_attempts_left",
-        )
-        for key in direct_keys:
-            value = status.get(key)
-            if isinstance(value, int):
-                return value
-
-        pin_status = status.get("pin")
-        if isinstance(pin_status, dict):
-            for key in ("remaining_tries", "tries_left", "attempts_left"):
-                value = pin_status.get(key)
-                if isinstance(value, int):
-                    return value
-
-        return None
 
     def _pin_failure_sw(self, fallback_sw: tuple[int, int] = (0x63, 0xC0)) -> tuple[int, int]:
         tries = self._pin_tries_from_status()
@@ -560,36 +417,31 @@ class KeycardSatochipConnector:
         # is present and initialized for further setup/import actions.
         try:
             status = self._card.status
-            if isinstance(status, dict):
-                out.update(status)
+            out["pin_retry_count"] = status.pin_retry_count
+            out["puk_retry_count"] = status.puk_retry_count
+            out["initialized"] = status.has_master_key
         except Exception as exc:
             sw = self._extract_status_word(exc)
             if sw != 0x6985:
                 raise
 
         try:
-            path_indices = self._card.get_key_path
+            path = self._card.get_key_path
         except Exception as exc:
             sw = self._extract_status_word(exc)
             if sw != 0x6985:
                 raise
-            path_indices = None
+            path = None
 
         out["device_initialized"] = True
-        if isinstance(path_indices, list):
-            out["path"] = _path_from_indices(path_indices)
-        key_initialized = bool(
-            out.get(
-                "key_initialized",
-                out.get("initialized", self._last_select_has_key_uid),
-            )
-        ) or bool(self._last_select_has_key_uid)
+        if path is not None:
+            out["path"] = path
+        key_initialized = bool(out.get("initialized") or self._last_select_has_key_uid)
         out["key_initialized"] = key_initialized
-        out["is_seeded"] = bool(out.get("is_seeded", key_initialized))
-        out.setdefault("setup_done", True)
-        pin_tries = self._pin_tries_from_status()
-        if pin_tries is not None:
-            out.setdefault("PIN0_remaining_tries", pin_tries)
+        out["is_seeded"] = key_initialized
+        out["setup_done"] = True
+        if "pin_retry_count" in out:
+            out["PIN0_remaining_tries"] = out["pin_retry_count"]
         return ([], 0x90, 0x00, out)
 
     def card_setup(
@@ -664,8 +516,8 @@ class KeycardSatochipConnector:
                         pin_text,
                         puk_text,
                         self._pairing_password,
-                        duress_pin=duress_text,
-                        pin_limit=pin_limit,
+                        alt_pin=duress_text,
+                        pin_retries=pin_limit,
                     )
                 except TypeError:
                     raise ValueError(
@@ -870,7 +722,7 @@ class KeycardSatochipConnector:
         sw1, sw2 = self._verify_pin_sw()
         if (sw1, sw2) != (0x90, 0x00):
             raise ValueError(f"APDU failed with SW={sw1:02X}{sw2:02X}")
-        from keycard.parsing import tlv as kc_tlv
+        from keycard.parsing.exported_key import ExportedKey
 
         path_str = path.decode("ascii") if isinstance(path, bytes) else str(path)
         if path_str in ("", "m"):
@@ -882,27 +734,17 @@ class KeycardSatochipConnector:
         # DERIVE + EXTENDED_PUBLIC are combined in a single EXPORT KEY APDU.
         self._card.derive_key(path_str)
 
+        export_option = self._constants.KeyExportOption.EXTENDED_PUBLIC
         response = self._card.send_secure_apdu(
             ins=self._constants.INS_EXPORT_KEY,
             p1=self._constants.DerivationOption.CURRENT,
-            p2=self._constants.KeyExportOption.EXTENDED_PUBLIC,
+            p2=export_option,
             data=b"",
         )
-        outer = kc_tlv.parse_tlv(response)
-        tpl = outer.get(0xA1)
-        if not tpl:
-            raise ValueError("Missing keypair template (tag 0xA1) in export response")
-        inner = kc_tlv.parse_tlv(tpl[0])
-        pubkey = inner.get(0x80, [None])[0]
-        chain_code = inner.get(0x82, [None])[0]
-
-        if not pubkey:
-            raise ValueError("Missing public key in export response")
-        if not chain_code:
-            raise ValueError("Missing chain code in export response")
+        key = ExportedKey.parse(response, export_option)
 
         self._last_path = path_str
-        return ECPubkeyCompat(pubkey), chain_code
+        return ECPubkeyCompat(key.public_key), key.chain_code
 
     def card_bip32_get_xpub(self, path, xtype, is_mainnet):
         path_str = path.decode("ascii") if isinstance(path, bytes) else str(path)
