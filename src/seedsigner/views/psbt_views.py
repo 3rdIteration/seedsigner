@@ -1146,13 +1146,24 @@ class PSBTOverviewView(View):
 
 def pending_risk_warnings(psbt_parser: PSBTParser) -> set[str]:
     """The risk warnings PSBTRiskWarningView still has to show."""
-    # HIGH_FEE has its own screen, PSBTHighFeeWarningView.
-    return psbt_parser.risk_warnings - RiskWarning.INFORMATIONAL - {RiskWarning.HIGH_FEE}
+    # HIGH_FEE and the DIRE ones have screens of their own: PSBTHighFeeWarningView and
+    # PSBTDireRiskWarningView.
+    return psbt_parser.risk_warnings - RiskWarning.INFORMATIONAL - {RiskWarning.HIGH_FEE, *RiskWarning.DIRE}
 
 
 
-def post_overview_destination(psbt_parser: PSBTParser, skip_current_view: bool = False, high_fee_acknowledged: bool = False) -> Destination:
-    """Where review continues once the overview (and any interstitial after it) is done."""
+def post_overview_destination(psbt_parser: PSBTParser, skip_current_view: bool = False, high_fee_acknowledged: bool = False, num_dire_acknowledged: int = 0) -> Destination:
+    """
+    Where review continues once the overview (and any interstitial after it) is done.
+    num_dire_acknowledged counts the RiskWarning.DIRE screens already shown.
+    """
+    if num_dire_acknowledged < len(dire_risk_warnings(psbt_parser)):
+        return Destination(
+            PSBTDireRiskWarningView,
+            view_args={"warning_num": num_dire_acknowledged},
+            skip_current_view=skip_current_view,
+        )
+
     if psbt_parser.is_high_fee and not high_fee_acknowledged:
         return Destination(
             PSBTHighFeeWarningView,
@@ -1173,6 +1184,37 @@ def post_overview_destination(psbt_parser: PSBTParser, skip_current_view: bool =
 
     else:
         return Destination(PSBTMathView, skip_current_view=skip_current_view)
+
+
+
+def dire_risk_warnings(psbt_parser: PSBTParser) -> list[tuple]:
+    """
+    One (code, details) per PSBTDireRiskWarningView screen, in the order they are shown.
+    details is the (change path, other base path) pair for an unusual change path.
+    """
+    warnings = []
+    for code in RiskWarning.DIRE:
+        if code not in psbt_parser.risk_warnings:
+            continue
+        if code == RiskWarning.UNUSUAL_CHANGE_PATH:
+            warnings += [(code, paths) for paths in psbt_parser.unusual_change_paths]
+        else:
+            warnings.append((code, None))
+    return warnings
+
+
+
+def shorten_derivation_path(derivation_path: list[int], max_length: int = 28) -> str:
+    """
+    The path as text, with the middle cut out of one too long for a line. It comes from
+    the psbt, which can make it up to 255 levels deep. Both ends are kept: the start says
+    whose account it is, the end says where in it.
+    """
+    text = bip32.path_to_str(list(derivation_path)).replace("h", "'")
+    if len(text) <= max_length:
+        return text
+    tail = (max_length - 3) // 2
+    return text[:max_length - 3 - tail] + "..." + text[-tail:]
 
 
 
@@ -1315,6 +1357,61 @@ class PSBTIdentifyChangeView(View):
 
 
 
+class PSBTDireRiskWarningView(View):
+    """
+    The risk warnings in RiskWarning.DIRE, each on a screen of its own. The user can still
+    continue: an unusual setup can trigger either one honestly.
+    """
+    CONTINUE = ButtonOption("Continue")
+
+    def __init__(self, warning_num: int = 0):
+        super().__init__()
+        self.warning_num = warning_num
+
+
+    def run(self):
+        psbt_parser: PSBTParser = self.controller.psbt_parser
+        if not psbt_parser:
+            # Should not be able to get here
+            return Destination(MainMenuView)
+
+        code, details = dire_risk_warnings(psbt_parser)[self.warning_num]
+        if code == RiskWarning.NETWORK_MISMATCH:
+            # TRANSLATOR_NOTE: Headline when a transaction is for a different bitcoin network (mainnet / testnet) than the one selected in Settings
+            status_headline = _("Wrong Network?")
+            if psbt_parser.network == SettingsConstants.MAINNET:
+                text = _("This transaction spends testnet keys, but Settings is on mainnet.")
+            else:
+                # TRANSLATOR_NOTE: "Real bitcoin" as opposed to worthless testnet coins
+                text = _("This transaction spends mainnet keys (real bitcoin), but Settings is on a test network.")
+
+        else:
+            change_path, other_base_path = details
+            # TRANSLATOR_NOTE: Headline when change goes to a derivation path that differs from the user's other coins
+            status_headline = _("Unusual Change Path")
+            # TRANSLATOR_NOTE: Each variable is a derivation path. The first is where change is going, the second is where the user's other coins in this transaction are.
+            text = _("Change goes to\n{}\nYour other coins are at\n{}").format(
+                shorten_derivation_path(change_path), shorten_derivation_path(other_base_path)
+            )
+
+        selected_menu_num = self.run_screen(
+            DireWarningScreen,
+            status_headline=status_headline,
+            text=text,
+            button_data=[self.CONTINUE],
+        )
+
+        if selected_menu_num == RET_CODE__BACK_BUTTON:
+            return Destination(BackStackView)
+
+        return post_overview_destination(
+            psbt_parser,
+            skip_current_view=True,  # Prevent going BACK to WarningViews
+            num_dire_acknowledged=self.warning_num + 1,
+        )
+
+
+
 class PSBTRiskWarningView(View):
     """
         Everything PSBTParser flagged for review: conditions that don't make the
@@ -1327,6 +1424,8 @@ class PSBTRiskWarningView(View):
         RiskWarning.HIGH_FEE_RATE: _mft("The fee rate is high compared to recent blocks."),
         # TRANSLATOR_NOTE: The coordinator did not include the previous transactions that prove the input amounts
         RiskWarning.UNVERIFIED_INPUT_AMOUNTS: _mft("Input amounts are unproven (no previous transactions); the fee may be higher than shown."),
+        # TRANSLATOR_NOTE: "Script tree" is a technical term: other conditions, besides the user's key, under which a taproot output can be spent
+        RiskWarning.UNVERIFIED_TAPROOT_OUTPUT: _mft("An output may be your change, but its taproot scripts can't be verified. Shown as a payment."),
         RiskWarning.DUST_OUTPUT: _mft("One output is below the dust threshold and may be unspendable."),
         RiskWarning.FUTURE_LOCKTIME: _mft("This transaction cannot confirm until a future date."),
         # TRANSLATOR_NOTE: The transaction is locked years beyond when it was created.
@@ -1452,6 +1551,7 @@ class PSBTHighFeeWarningView(View):
             self.controller.psbt_parser,
             skip_current_view=True,  # Prevent going BACK to WarningViews
             high_fee_acknowledged=True,
+            num_dire_acknowledged=len(dire_risk_warnings(self.controller.psbt_parser)),
         )
 
 
@@ -1733,8 +1833,14 @@ class PSBTChangeDetailsView(BasePSBTChangeView):
                     calc_address = script.p2sh(script.p2wpkh(xpub_key)).address(
                         network=NETWORKS[SettingsConstants.map_network_to_embit(network)]
                     )
+                elif change_data.get("taproot_merkle_root"):
+                    # The wallet's own script tree, matched by PSBTParser
+                    tweaked_key = xpub_key.taproot_tweak(change_data["taproot_merkle_root"])
+                    calc_address = script.Script(b"\x51\x20" + tweaked_key.xonly()).address(
+                        network=NETWORKS[SettingsConstants.map_network_to_embit(network)]
+                    )
                 else:
-                    # single sig so this handles p2wpkh and p2wpkh (and p2tr in the future)
+                    # single sig so this handles p2wpkh, p2pkh, and p2tr without a script tree
                     calc_address = scriptcall(xpub_key).address(
                         network=NETWORKS[SettingsConstants.map_network_to_embit(network)]
                     )
@@ -1764,6 +1870,7 @@ class PSBTChangeDetailsView(BasePSBTChangeView):
             derivation_path_addr_index=derivation_path_addr_index,
             render_change_as=render_change_as,
             is_address_index_beyond_window=bool(change_data.get("address_index_beyond_window")),
+            is_unusual_path=bool(change_data.get("is_unusual_path")),
         )
 
         if selected_menu_num == RET_CODE__BACK_BUTTON:

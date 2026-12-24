@@ -123,6 +123,9 @@ class Advisory:
     RBF = "RBF"
     UNVERIFIED_INPUT_AMOUNTS = "UNVERIFIED_INPUT_AMOUNTS"
     CHANGE_ADDRESS_INDEX_BEYOND_WINDOW = "CHANGE_ADDRESS_INDEX_BEYOND_WINDOW"
+    UNUSUAL_CHANGE_PATH = "UNUSUAL_CHANGE_PATH"
+    NETWORK_MISMATCH = "NETWORK_MISMATCH"
+    UNVERIFIED_TAPROOT_OUTPUT = "UNVERIFIED_TAPROOT_OUTPUT"
 
 
 # Fee-rate threshold the corpus expectations are written against. Pinned rather
@@ -1370,14 +1373,120 @@ VECTORS = [
     ),
     Vector(
         "TX-33.fake_change_input_stretches_gap", "binding",
-        "KNOWN GAP (fork and upstream). The fake input moved onto the change branch, at "
+        "KNOWN GAP. The fake input moved onto the change branch, at "
         "m/84h/0h/0h/1/50000: the per-branch gap limit takes it as the change branch's "
-        "high-water mark, so change at index 9,000 passes, and upstream's window from the "
+        "high-water mark, so change at index 9,000 passes, and the 10,000 window from the "
         "smallest index (3) doesn't reach it. Pinned as parsing so a fix shows up here; "
         "only the unproven-amount advisory fires.",
         Expect.PARSES,
         input_amount=100_000_000, output_amount=99_990_000, num_outputs=2, owned_outputs=1,
         advisories=frozenset({Advisory.UNVERIFIED_INPUT_AMOUNTS}),
+    ),
+    Vector(
+        "TX-33.fake_change_input_stretches_gap_far", "binding",
+        "TX-33.fake_change_input_stretches_gap with change at index 40,000. The highest "
+        "change-branch input (50,000) lets it past the gap limit; the lowest input index "
+        "in the account (3) puts it past the 10,000 window, which adding inputs can't "
+        "raise.",
+        Expect.PARSES,
+        input_amount=100_000_000, output_amount=99_990_000, num_outputs=2, owned_outputs=1,
+        advisories=frozenset({Advisory.UNVERIFIED_INPUT_AMOUNTS, Advisory.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW}),
+    ),
+    Vector(
+        "TX-33.dust_change_input_stretches_gap_far", "binding",
+        "The same with a real dust coin at change index 50,000, and previous txs on both "
+        "inputs: proving that an input exists doesn't make its index evidence.",
+        Expect.PARSES,
+        input_amount=50_001_000, output_amount=49_991_000, num_outputs=2, owned_outputs=1,
+        advisories=frozenset({Advisory.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW}),
+    ),
+    Vector(
+        "TX-33.dust_licenses_odd_change_path", "binding",
+        "Our coin at m/84h/0h/0h/0/3 plus real dust at m/84h/0h/0h/7/0/3, which anyone "
+        "with the account xpub can send. Change at m/84h/0h/0h/7/1/5 then sits on a base "
+        "path our inputs show, where no wallet looks.",
+        Expect.PARSES,
+        input_amount=50_001_000, output_amount=49_991_000, num_outputs=2, owned_outputs=1,
+        advisories=frozenset({Advisory.UNUSUAL_CHANGE_PATH}),
+    ),
+    Vector(
+        "TX-33.dust_licenses_odd_change_path_taproot", "binding",
+        "The dust trick on a BIP-86 wallet.",
+        Expect.PARSES,
+        input_amount=100_000_000, output_amount=99_990_000, num_outputs=2, owned_outputs=1,
+        advisories=frozenset({Advisory.UNUSUAL_CHANGE_PATH}),
+    ),
+    Vector(
+        "TX-33.custom_base_path_control", "binding",
+        "Negative control: every input and the change at base path m/84h/0h/0h/7. A custom "
+        "wallet, not a mix; no path warning.",
+        Expect.PARSES,
+        input_amount=100_000_000, output_amount=99_990_000, num_outputs=2, owned_outputs=1,
+    ),
+    Vector(
+        "TX-33.dust_spent_normal_change_control", "binding",
+        "Negative control: the dust is spent but change goes to m/84h/0h/0h/1/5, where the "
+        "wallet looks; no path warning.",
+        Expect.PARSES,
+        input_amount=50_001_000, output_amount=49_991_000, num_outputs=2, owned_outputs=1,
+    ),
+    Vector(
+        "TX-14.wrong_network_keys", "binding",
+        "Honest testnet paths (m/84h/1h/0h) on a device set to mainnet. No claim is false, "
+        "so only the coin type gives it away.",
+        Expect.PARSES,
+        input_amount=50_000_000, output_amount=49_990_000, num_outputs=2, owned_outputs=1,
+        advisories=frozenset({Advisory.NETWORK_MISMATCH}),
+    ),
+    Vector(
+        "TX-14.no_coin_type_control", "binding",
+        "Negative control: a wallet at m/0h. The path has no coin type; no network warning.",
+        Expect.PARSES,
+        input_amount=50_000_000, output_amount=49_990_000, num_outputs=2, owned_outputs=1,
+    ),
+    Vector(
+        "TX-09.taptree_change_control", "binding",
+        "Negative control: a tr(us, pk(recovery key)) wallet. The change output supplies "
+        "the same script tree the input commits to, at its own index, so it is change.",
+        Expect.PARSES,
+        input_amount=50_000_000, output_amount=49_990_000, num_outputs=2, owned_outputs=1,
+    ),
+    Vector(
+        "TX-09.taptree_attacker_leaf", "binding",
+        "'Change' under our genuine internal key with a leaf that pays the attacker. The "
+        "output rebuilds from our key and the supplied tree, but others can spend it too.",
+        Expect.PARSES,
+        input_amount=50_000_000, output_amount=49_990_000, num_outputs=2, owned_outputs=0,
+        advisories=frozenset({Advisory.UNVERIFIED_TAPROOT_OUTPUT}),
+    ),
+    Vector(
+        "TX-09.taptree_extra_leaf", "binding",
+        "The wallet's own recovery leaf with an attacker's leaf added next to it.",
+        Expect.PARSES,
+        input_amount=50_000_000, output_amount=49_990_000, num_outputs=2, owned_outputs=0,
+        advisories=frozenset({Advisory.UNVERIFIED_TAPROOT_OUTPUT}),
+    ),
+    Vector(
+        "TX-09.taptree_dust_supplies_template", "binding",
+        "A dust input sent to our key over the attacker's leaf shows the same tree as the "
+        "'change'. The tree has to match every input of ours, not one of them.",
+        Expect.PARSES,
+        input_amount=100_000_000, output_amount=99_990_000, num_outputs=2, owned_outputs=0,
+        advisories=frozenset({Advisory.UNVERIFIED_TAPROOT_OUTPUT}),
+    ),
+    Vector(
+        "TX-09.taptree_contradiction", "binding",
+        "Claims our internal key and supplies a script tree that doesn't produce the key "
+        "the output pays.",
+        Expect.REJECT_PARSER, reject_code=RejectCode.FORGED_OUTPUT_OWNERSHIP,
+        input_amount=50_000_000, output_amount=49_990_000, num_outputs=2,
+    ),
+    Vector(
+        "XTRAS.TIMELOCK_SCRIPT_INPUT", "extras",
+        "Negative control: spends a single-key timelock P2WSH to an ordinary P2WSH "
+        "address. Used to crash the review looking for the address's script.",
+        Expect.PARSES,
+        input_amount=100_000_000, output_amount=99_990_000, num_outputs=2, owned_outputs=0,
     ),
     Vector(
         "TX-17.change_behind_receive", "binding",

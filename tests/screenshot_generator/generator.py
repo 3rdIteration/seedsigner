@@ -532,6 +532,43 @@ def generate_screenshots(locale):
 
 
         @contextmanager
+        def mock_psbt_vector_loaded(name: str, network: str = SettingsConstants.MAINNET):
+            """A psbt_faker vector; see tests/psbt_suite_util.py."""
+            import psbt_suite_util
+            psbt = psbt_suite_util.load_psbt(name)
+            seed = psbt_suite_util.suite_seed()
+            with patch.object(controller, 'psbt', psbt):
+                with patch.object(controller, 'psbt_seed', seed):
+                    with patch.object(controller, 'multisig_wallet_descriptor', None):
+                        with patch.object(controller, 'psbt_parser', PSBTParser(p=psbt, seed=seed, network=network)):
+                            yield
+
+
+        @contextmanager
+        def mock_psbt_with_unusual_change_path_loaded():
+            with mock_psbt_vector_loaded("TX-33.dust_licenses_odd_change_path"):
+                yield
+
+
+        @contextmanager
+        def mock_psbt_with_testnet_keys_loaded():
+            with mock_psbt_vector_loaded("TX-14.wrong_network_keys"):
+                yield
+
+
+        @contextmanager
+        def mock_psbt_with_mainnet_keys_loaded():
+            with mock_psbt_vector_loaded("NORMAL-1_p2wpkh", network=SettingsConstants.TESTNET):
+                yield
+
+
+        @contextmanager
+        def mock_psbt_with_unverified_taproot_output_loaded():
+            with mock_psbt_vector_loaded("TX-09.taptree_attacker_leaf"):
+                yield
+
+
+        @contextmanager
         def mock_psbt_with_op_return_raw_bytes_loaded():
             with mock_load_psbt(BASE64_PSBT_WITH_OP_RETURN_RAW_BYTES):
                 yield
@@ -796,6 +833,10 @@ def generate_screenshots(locale):
                 ScreenshotConfig(psbt_views.PSBTRiskWarningView, mock_context_manager=mock_psbt_with_risk_warnings_loaded),
                 ScreenshotConfig(psbt_views.PSBTIdentifyChangeView, screenshot_name="PSBTIdentifyChangeView_no_descriptor", mock_context_manager=mock_multisig_psbt_without_xpubs_loaded),
                 ScreenshotConfig(psbt_views.PSBTIdentifyChangeView, screenshot_name="PSBTIdentifyChangeView_descriptor_mismatch", mock_context_manager=mock_multisig_psbt_without_xpubs_and_descriptor_loaded),
+                ScreenshotConfig(psbt_views.PSBTRiskWarningView, screenshot_name="PSBTRiskWarningView_unverified_taproot_output", mock_context_manager=mock_psbt_with_unverified_taproot_output_loaded),
+                ScreenshotConfig(psbt_views.PSBTDireRiskWarningView, screenshot_name="PSBTDireRiskWarningView_unusual_change_path", mock_context_manager=mock_psbt_with_unusual_change_path_loaded),
+                ScreenshotConfig(psbt_views.PSBTDireRiskWarningView, screenshot_name="PSBTDireRiskWarningView_testnet_keys", mock_context_manager=mock_psbt_with_testnet_keys_loaded),
+                ScreenshotConfig(psbt_views.PSBTDireRiskWarningView, screenshot_name="PSBTDireRiskWarningView_mainnet_keys", mock_context_manager=mock_psbt_with_mainnet_keys_loaded),
                 ScreenshotConfig(psbt_views.PSBTMultisigKeyPathsView, screenshot_name="PSBTMultisigKeyPathsView_mixed_accounts", mock_context_manager=mock_multisig_mixed_accounts_psbt_loaded),
                 ScreenshotConfig(psbt_views.PSBTMultisigKeyPathsView, screenshot_name="PSBTMultisigKeyPathsView_nonstandard", mock_context_manager=mock_multisig_nonstandard_paths_psbt_loaded),
                 ScreenshotConfig(psbt_views.PSBTHighFeeWarningView, dict(warning_threshold_percent=25)),
@@ -805,6 +846,7 @@ def generate_screenshots(locale):
                 ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_single_sig_change_verified",        mock_context_manager=mock_single_sig_psbt_loaded),
                 ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=1), screenshot_name="PSBTChangeDetailsView_single_sig_self_transfer_verified", mock_context_manager=mock_single_sig_psbt_loaded),
                 ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_single_sig_change_distant_index", mock_context_manager=mock_single_sig_psbt_with_distant_change_loaded),
+                ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_single_sig_change_unusual_path", mock_context_manager=mock_psbt_with_unusual_change_path_loaded),
                 ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_multisig_undecorated", mock_context_manager=mock_multisig_psbt_with_global_xpubs_loaded),
                 ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=0), screenshot_name="PSBTChangeDetailsView_multisig_warning", mock_context_manager=mock_multisig_psbt_loaded),
                 ScreenshotConfig(psbt_views.PSBTChangeDetailsView, dict(change_address_num=1), screenshot_name="PSBTChangeDetailsView_multisig_self_transfer_warning", mock_context_manager=mock_multisig_psbt_loaded),

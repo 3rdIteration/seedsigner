@@ -718,6 +718,7 @@ class PSBTChangeDetailsScreen(ButtonListScreen):
     derivation_path_addr_index: int = 0
     render_change_as: int = RENDER_CHANGE_AS__UNDECORATED
     is_address_index_beyond_window: bool = False
+    is_unusual_path: bool = False
 
     def __post_init__(self):
         # Customize defaults
@@ -777,7 +778,15 @@ class PSBTChangeDetailsScreen(ButtonListScreen):
                 value_text=_("Address verified!"),
             ))
 
-        if self.is_address_index_beyond_window:
+        if self.is_unusual_path:
+            status_lines.append(dict(
+                icon_name=SeedSignerIconConstants.WARNING,
+                icon_color=GUIConstants.DIRE_WARNING_COLOR,
+                # TRANSLATOR_NOTE: Calls out that this address is at a derivation path that differs from the user's other coins
+                value_text=_("Unusual path"),
+            ))
+
+        elif self.is_address_index_beyond_window:
             status_lines.append(dict(
                 icon_name=SeedSignerIconConstants.WARNING,
                 icon_color=GUIConstants.WARNING_COLOR,

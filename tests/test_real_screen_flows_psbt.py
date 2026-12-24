@@ -348,7 +348,7 @@ class TestPSBTOpReturn(PSBTFlowTest):
             view.decoder.add_data(self.OP_RETURN_SEEDQR)
 
         self.settings.set_value(
-            SettingsConstants.SETTING__NETWORK, SettingsConstants.MAINNET
+            SettingsConstants.SETTING__NETWORK, SettingsConstants.REGTEST
         )
 
         session = UISession(script=(

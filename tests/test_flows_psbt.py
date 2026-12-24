@@ -56,6 +56,9 @@ class TestPSBTFlows(FlowTest):
         def load_seed_into_decoder(view: scan_views.ScanView):
             view.decoder.add_data("080115060387063104071857067618681125136207731354")
     
+        # A regtest psbt; on mainnet the review would stop to ask about the network
+        self.settings.set_value(SettingsConstants.SETTING__NETWORK, SettingsConstants.REGTEST)
+
         self.run_sequence([
             FlowStep(MainMenuView, button_data_selection=MainMenuView.SCAN),
             FlowStep(scan_views.ScanView, before_run=load_psbt_into_decoder),  # simulate read PSBT; ret val is ignored
@@ -159,6 +162,9 @@ class TestPSBTFlows(FlowTest):
         def load_seed_into_decoder(view: scan_views.ScanView):
             view.decoder.add_data("073318950739065415961602009907670428187212261116")
             
+        # A regtest psbt; on mainnet the review would stop to ask about the network
+        self.settings.set_value(SettingsConstants.SETTING__NETWORK, SettingsConstants.REGTEST)
+
         self.run_sequence([
             FlowStep(MainMenuView, button_data_selection=MainMenuView.SCAN),
             FlowStep(scan_views.ScanView, before_run=load_psbt_into_decoder),  # simulate read PSBT; ret val is ignored
@@ -209,6 +215,9 @@ class TestPSBTFlows(FlowTest):
 
         def load_seed_into_decoder(view: scan_views.ScanView):
             view.decoder.add_data("114006021552133507590698063102151531110102551496")
+
+        # A regtest psbt; on mainnet the review would stop to ask about the network
+        self.settings.set_value(SettingsConstants.SETTING__NETWORK, SettingsConstants.REGTEST)
 
         self.run_sequence([
             FlowStep(MainMenuView, button_data_selection=MainMenuView.SCAN),

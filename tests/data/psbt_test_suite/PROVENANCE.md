@@ -169,3 +169,24 @@ the same way:
   change branch. Still a KNOWN GAP in both, pinned as parsing.
 
 `TX-33.fake_input_stretches_gap` and `_far` (bytes unchanged) are now refused.
+
+## Follow-up of 2026-12-24: planted coins, networks, and script trees
+
+Fourteen vectors for change rules whose evidence is genuine but not the wallet's doing,
+generated the same way (psbt_faker branch `odd-path-network-taptree-vectors`):
+
+* `TX-33.dust_licenses_odd_change_path` and `_taproot`: whoever holds the account xpub
+  can send real dust to our key at an unhardened path below it, and spend it next to our
+  coins to make change there look normal. Flagged `UNUSUAL_CHANGE_PATH`. Controls:
+  `TX-33.custom_base_path_control` (a wallet wholly at one odd path) and
+  `TX-33.dust_spent_normal_change_control`.
+* `TX-33.fake_change_input_stretches_gap_far` and
+  `TX-33.dust_change_input_stretches_gap_far`: change at index 40,000 behind an input at
+  50,000. Flagged by the 10,000 window from the lowest input index.
+  `TX-33.fake_change_input_stretches_gap` (index 9,000) is inside that window and stays a
+  KNOWN GAP.
+* `TX-14.wrong_network_keys`: honest testnet keys on a mainnet device. Flagged
+  `NETWORK_MISMATCH`. Control: `TX-14.no_coin_type_control`.
+* `TX-09.taptree_*`: taproot change whose psbt supplies its script tree. Only
+  `_change_control`, whose tree is the one its input commits to, is change.
+* `XTRAS.TIMELOCK_SCRIPT_INPUT`: a spend from a non-multisig P2WSH, which used to crash.

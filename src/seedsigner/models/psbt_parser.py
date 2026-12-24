@@ -16,6 +16,7 @@ from typing import List
 from seedsigner.models.seed import Seed
 from seedsigner.models.wif import WIFKey
 from seedsigner.models.settings import SettingsConstants
+from seedsigner.models import taproot_tree
 
 logger = logging.getLogger(__name__)
 
@@ -96,8 +97,9 @@ class RiskWarning:
 
     # A change output whose address index is more than CHANGE_ADDRESS_GAP_LIMIT (BIP-44's
     # 20) past the highest input index on its own account and branch
-    # (_change_index_base). RejectCode.CHANGE_INDEX_TOO_FAR refuses past the Change Gap
-    # Limit setting, measured the same way.
+    # (_change_index_base), or more than CHANGE_ADDRESS_INDEX_WINDOW past the lowest one
+    # in its account. RejectCode.CHANGE_INDEX_TOO_FAR refuses past the Change Gap Limit
+    # setting, measured from the highest.
     CHANGE_ADDRESS_INDEX_BEYOND_WINDOW = "CHANGE_ADDRESS_INDEX_BEYOND_WINDOW"
 
     # Value sent to an OP_RETURN, which destroys it. Only reachable when the user
@@ -113,6 +115,28 @@ class RiskWarning:
     # to every input's amount and is not affected. A warning, not a refusal:
     # plenty of honest coordinators still omit the previous transaction.
     UNVERIFIED_INPUT_AMOUNTS = "UNVERIFIED_INPUT_AMOUNTS"
+
+    # Single sig change that lands on one base path while another input of ours, in the
+    # same account, sits at a different one. Whoever holds the account xpub can derive our
+    # keys at any unhardened path below it, send a real coin to one, and spend it next to
+    # the wallet's own coins, which makes that path look like one of ours to the change
+    # rules. A wallet uses a single base path per account, whatever that path is, so a
+    # custom setup is not flagged. See _flag_unusual_change_paths.
+    UNUSUAL_CHANGE_PATH = "UNUSUAL_CHANGE_PATH"
+
+    # The keys being spent belong to another network than the one in Settings, going by
+    # the coin type in their derivation paths. Nothing in a bitcoin transaction names its
+    # network, so the device would show a mainnet spend with testnet addresses.
+    NETWORK_MISMATCH = "NETWORK_MISMATCH"
+
+    # A taproot output claims a key of ours but can't be shown to be change, usually
+    # because it commits to a script tree that differs from (or can't be compared with)
+    # the inputs'. It is shown as a payment; this says why.
+    UNVERIFIED_TAPROOT_OUTPUT = "UNVERIFIED_TAPROOT_OUTPUT"
+
+    # Serious enough for a screen of their own (PSBTDireRiskWarningView), rather than a
+    # line in the list of things to review. In the order they are shown.
+    DIRE = (NETWORK_MISMATCH, UNUSUAL_CHANGE_PATH)
 
     # Recorded, but not worth interrupting the user for. Opt-in RBF is the
     # default in every modern coordinator; an interstitial on every ordinary
@@ -459,10 +483,20 @@ class PSBTParser():
     # BIP-44's address gap limit: a wallet stops scanning a branch after this many
     # consecutive unused addresses. Change more than this past _change_index_base is
     # flagged (RiskWarning.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW); past the Change Gap Limit
-    # setting (default 100) it is refused (RejectCode.CHANGE_INDEX_TOO_FAR). This
-    # replaces upstream's CHANGE_ADDRESS_INDEX_WINDOW (10,000 past the smallest input
-    # index), which flagged nothing the refusal at 100 does not already refuse.
+    # setting (default 100) it is refused (RejectCode.CHANGE_INDEX_TOO_FAR).
     CHANGE_ADDRESS_GAP_LIMIT = 20
+
+    # Upstream's window, kept as a second trigger for the same flag. The gap limit is
+    # measured from the highest input index on the change branch, which an added input at
+    # a high index raises (a fabricated segwit v0 one, or a real coin sent to that
+    # address). Measured from the lowest input index in the account, this can only be
+    # lowered by adding inputs.
+    CHANGE_ADDRESS_INDEX_WINDOW = 10_000
+
+    SINGLE_SIG_POLICY_TYPES = ("p2pkh", "p2sh-p2wpkh", "p2wpkh", "p2tr")
+
+    # Purposes whose second path level is a SLIP-44 coin type (BIP-44, 48, 49, 84, 86, 87)
+    COIN_TYPE_PURPOSES = (44, 48, 49, 84, 86, 87)
 
 
 
@@ -505,6 +539,13 @@ class PSBTParser():
         # are presented as payments until a descriptor identifies them.
         self.unidentified_change_outputs: list[int] = []
 
+        # Output indexes behind RiskWarning.UNVERIFIED_TAPROOT_OUTPUT
+        self.unverified_taproot_outputs: list[int] = []
+
+        # Behind RiskWarning.UNUSUAL_CHANGE_PATH: (change path, base path of another input
+        # of ours in the same account), one per change output that is flagged.
+        self.unusual_change_paths: list[tuple[list[int], list[int]]] = []
+
         # The loaded descriptor once it has been shown to derive this seed's inputs
         # (and, after the outputs are read, every change output). Only then may it
         # identify change. See verify_multisig_descriptor.
@@ -530,6 +571,8 @@ class PSBTParser():
         # The largest verified, non-hardened input address index for each (base path,
         # branch): what change is measured against (_change_index_base).
         self.verified_max_input_index_by_branch: dict[tuple, int] = {}
+        # The smallest one for each base path, either branch
+        self.verified_min_input_index_by_base: dict[tuple, int] = {}
         # (fingerprint, account prefix) for every key the inputs' multisig scripts
         # commit to, cosigners included. What a cosigner's key on a change output
         # is measured against; see _is_reachable_cosigner_derivation. Also what
@@ -825,6 +868,8 @@ class PSBTParser():
             self.verified_multisig_descriptor = self._trusted_descriptor
 
         self._check_key_origins()
+        self._flag_unusual_change_paths()
+        self._flag_network_mismatch()
 
         # Last, so that a more serious finding about this seed's own keys is the
         # one reported.
@@ -1404,6 +1449,7 @@ class PSBTParser():
         self.verified_input_prefixes = set()
         self.verified_max_input_index = -1
         self.verified_max_input_index_by_branch = {}
+        self.verified_min_input_index_by_base = {}
         self.input_key_origins = set()
         # can_verify_derivations is established in parse(), before the ownership
         # scan that also depends on it.
@@ -1467,6 +1513,11 @@ class PSBTParser():
                         key = (tuple(derivation[:-2]), derivation[-2] & 0x7FFFFFFF)
                         self.verified_max_input_index_by_branch[key] = max(
                             self.verified_max_input_index_by_branch.get(key, -1),
+                            derivation[-1],
+                        )
+                        base_path = tuple(derivation[:-2])
+                        self.verified_min_input_index_by_base[base_path] = min(
+                            self.verified_min_input_index_by_base.get(base_path, derivation[-1]),
                             derivation[-1],
                         )
 
@@ -1713,16 +1764,110 @@ class PSBTParser():
 
     def _is_change_address_index_within_window(self, change_derivation_path: List[int]) -> bool:
         """
-        Whether a change output's address index is within CHANGE_ADDRESS_GAP_LIMIT
-        (BIP-44's 20) of _change_index_base: where a wallet scanning with the standard
-        gap limit will still find it. Flagged, not refused. Upstream's name; the rule
-        is the fork's (see CHANGE_ADDRESS_GAP_LIMIT).
+        Whether a wallet is likely to find change at this address index. Flagged, not
+        refused. The index has to be within both:
+          * CHANGE_ADDRESS_GAP_LIMIT (BIP-44's 20) of _change_index_base: where a wallet
+            scanning with the standard gap limit will still find it.
+          * CHANGE_ADDRESS_INDEX_WINDOW of the lowest input index in the account, which an
+            added input can't raise.
         """
         if len(change_derivation_path) < 2:
             return False
+        address_index = change_derivation_path[-1] & 0x7FFFFFFF
+        lowest = self.verified_min_input_index_by_base.get(tuple(change_derivation_path[:-2]), 0)
         return (
-            change_derivation_path[-1] & 0x7FFFFFFF
-        ) <= self._change_index_base(change_derivation_path) + PSBTParser.CHANGE_ADDRESS_GAP_LIMIT
+            address_index <= self._change_index_base(change_derivation_path) + PSBTParser.CHANGE_ADDRESS_GAP_LIMIT
+            and address_index <= lowest + PSBTParser.CHANGE_ADDRESS_INDEX_WINDOW
+        )
+
+
+    @staticmethod
+    def _hardened_account(base_path) -> tuple:
+        """
+        base_path up to its last hardened level: the deepest point an xpub for it can have
+        been exported from without private keys. Everything past it can be derived by
+        anyone holding that xpub.
+        """
+        base_path = tuple(base_path)
+        while base_path and base_path[-1] < bip32.HARDENED_INDEX:
+            base_path = base_path[:-1]
+        return base_path
+
+
+    def _flag_unusual_change_paths(self):
+        """
+        RiskWarning.UNUSUAL_CHANGE_PATH: single sig change at an unhardened base path below
+        an account whose other inputs sit somewhere else.
+
+        The change rules accept any base path our inputs show. For segwit v0 a fabricated
+        input is ruled out by _evaluate_input_base_paths, but a genuine one is not: anyone
+        with the account xpub (m/84h/0h/0h, say) can send dust to our key at
+        m/84h/0h/0h/7/0/3 and spend it along with the wallet's own coins, and change at
+        m/84h/0h/0h/7/1/5 then passes. The coins stay ours, but no wallet looks there.
+
+        Only a mix is flagged. When every input of ours is at one base path, that is how
+        this wallet is set up, however unusual the path. Two hardened accounts are not
+        flagged either: an account xpub can't derive its way into another account.
+
+        A warning rather than a refusal, since an honest wallet could be built this way.
+
+        Multisig is left out: its change is checked against the cosigners' xpubs or the
+        wallet's descriptor, and BIP-45 wallets have an unhardened level in the base path.
+        """
+        self.unusual_change_paths = []
+        if (not self.can_verify_derivations or not isinstance(self.policy, dict)
+                or self.policy.get("type") not in PSBTParser.SINGLE_SIG_POLICY_TYPES):
+            return
+
+        input_base_paths = {
+            tuple(d.derivation[:-2]) for paths in self.verified_input_derivation_paths for d in paths
+        }
+        for change_data in self.change_data:
+            change_path = list(change_data["verified_derivation_path"])
+            base_path = tuple(change_path[:-2])
+            account = PSBTParser._hardened_account(base_path)
+            if base_path == account:
+                # The standard place for it: directly below the hardened account
+                continue
+            others = [
+                other for other in input_base_paths
+                if other != base_path and PSBTParser._hardened_account(other) == account
+            ]
+            if others:
+                change_data["is_unusual_path"] = True
+                # The shortest is the likeliest to be the wallet's real one
+                self.unusual_change_paths.append((change_path, list(min(others, key=lambda path: (len(path), path)))))
+
+        if self.unusual_change_paths:
+            self.risk_warnings.add(RiskWarning.UNUSUAL_CHANGE_PATH)
+
+
+    def _flag_network_mismatch(self):
+        """
+        RiskWarning.NETWORK_MISMATCH: an input key's path has the coin type of a network
+        other than the one in Settings (0h for mainnet, 1h for testnet and regtest).
+
+        The coin type is the only trace of a network in a psbt. Our own paths are checked
+        after they have been re-derived, and embit needs the true path to sign, so a
+        coordinator can't disguise them. Without a seed to re-derive with (a smartcard
+        multisig), the inputs' claimed paths are read instead.
+
+        Paths that don't have a coin type say nothing and are not flagged. A warning rather
+        than a refusal, because some wallets use 0h on every network.
+        """
+        expected = 0 if self.network == SettingsConstants.MAINNET else 1
+        if self.can_verify_derivations:
+            paths = [d.derivation for verified in self.verified_input_derivation_paths for d in verified]
+        else:
+            paths = [path for inp in self.psbt.inputs for path in PSBTParser._scope_derivations(inp)]
+
+        for path in paths:
+            if len(path) < 2 or path[0] - bip32.HARDENED_INDEX not in PSBTParser.COIN_TYPE_PURPOSES:
+                continue
+            coin_type = path[1] - bip32.HARDENED_INDEX
+            if coin_type in (0, 1) and coin_type != expected:
+                self.risk_warnings.add(RiskWarning.NETWORK_MISMATCH)
+                return
 
 
     def _evaluate_input_base_paths(self):
@@ -1817,10 +1962,12 @@ class PSBTParser():
         "presumed" to avoid conveying a false impression of certainty. Single sig carries
         its own note later in this function about its guarantees.
 
-        (note one exception: no taproot mismatch is rejected. A script tree tweaks our
-        internal key, so an honest taproot change output fails to match too, and we cannot
-        yet tell that apart from an output that claims our key but pays someone else. All
-        taproot mismatches pass as EXTERNAL spends and are never considered "change".)
+        (note one exception: a taproot mismatch is only rejected when the psbt supplies the
+        output's script tree. A script tree tweaks our internal key, so an honest taproot
+        change output fails to match too, and without the tree we cannot tell that apart
+        from an output that claims our key but pays someone else. Those mismatches pass as
+        EXTERNAL spends, are never considered "change", and are flagged for review. With
+        the tree, see _match_taproot_tree_change.)
         ******************************************************************************"""
         self.spend_amount = 0
         self.change_amount = 0
@@ -1830,6 +1977,7 @@ class PSBTParser():
         self.op_return_data = []
         self.op_return_amounts = []
         self.risk_warnings = set()
+        self.unverified_taproot_outputs = []
         self.destination_addresses = []
         self.destination_amounts = []
 
@@ -1852,6 +2000,7 @@ class PSBTParser():
                 )
             out_policy = PSBTParser._get_policy(out, vout[i].script_pubkey, self.psbt.xpubs, child_key_derivation_cache)
             is_presumed_change = False
+            taproot_merkle_root = None
 
             # Is this output change? If this output's policy is superficially similar to
             # the spending wallet's policy (e.g. they're both 2-of-3 p2wsh), then it's a
@@ -1925,19 +2074,31 @@ class PSBTParser():
                                 code=RejectCode.SURPLUS_DERIVATIONS,
                             ))
 
+                        elif self.can_verify_derivations and taproot_tree.PSBT_OUT_TAP_TREE in out.unknown:
+                            # The psbt supplies the output's script tree, so whether our
+                            # key is its internal key can be settled, and whether the tree
+                            # is our wallet's can be compared with the inputs.
+                            tree_change_path = self._match_taproot_tree_change(i, out, vout[i].script_pubkey, child_key_derivation_cache)
+                            if tree_change_path is not None:
+                                singlesig_derivation_path = tree_change_path
+                                taproot_merkle_root = taproot_tree.parse_tap_tree(out.unknown[taproot_tree.PSBT_OUT_TAP_TREE]).hash
+                                rebuilt_script_pubkey = vout[i].script_pubkey
+                                # The output's entries for keys in its leaves were compared
+                                # with the inputs' as part of the tree. The path rules
+                                # below are about where the output itself sits.
+                                self.verified_output_derivation_paths[i] = [tree_change_path]
+
                         elif len(taproot_entries) == 1 and internal_key_claims == 1 and self.can_verify_derivations:
                             leaf_hashes, singlesig_derivation_path = taproot_entries[0]
                             seed_public_key = PSBTParser._derive_with_cache_via_derivation_path(self.root, singlesig_derivation_path, child_key_derivation_cache, root_path=self.root_path).get_public_key()
                             rebuilt_script_pubkey = PSBTParser._build_singlesig_script(self.policy["type"], seed_public_key)
                         else:
                             # This output has at least one derivation path entry for a key
-                            # in a script tree leaf. But since we don't yet parse the
-                            # script tree, we can't reconstruct the output's correct
-                            # scriptPubKey. So this output will fail to match its
-                            # scriptPubKey below, at which point it will be considered an
-                            # external spend. This is the best we can do when we cannot
-                            # verify ownership.
-                            # TODO: Support keys in script tree leaves
+                            # in a script tree leaf, but the psbt did not supply the tree,
+                            # so we can't reconstruct the output's correct scriptPubKey. So
+                            # this output will fail to match its scriptPubKey below, at
+                            # which point it will be considered an external spend. This is
+                            # the best we can do when we cannot verify ownership.
                             pass
 
                 else:
@@ -2136,18 +2297,21 @@ class PSBTParser():
                     # a script tree fails the rebuild above even when the psbt claimed
                     # the seed truthfully, and from here that is indistinguishable
                     # from an output that claims our key and pays someone else.
-                    # TODO: Parse PSBT_OUT_TAP_TREE, which embit leaves unparsed in
-                    # the scope's `unknown` map. Its merkle root is what separates the
-                    # two: a tree that tweaks our key to the committed key makes the
-                    # output verifiable change, one that does not is a contradiction to
-                    # refuse here, and an output supplying no tree stays exempt, since
-                    # an omitted optional field is not a contradiction.
+                    # When the psbt supplies the tree (PSBT_OUT_TAP_TREE) the two can be
+                    # told apart, and _match_taproot_tree_change has already done so. An
+                    # output supplying no tree stays exempt, since an omitted optional
+                    # field is not a contradiction. Either way it is shown as a payment,
+                    # flagged with RiskWarning.UNVERIFIED_TAPROOT_OUTPUT.
                     raise InvalidPSBTError(
                         f"Output {i} claims this seed at "
                         f"{bip32.path_to_str(verified_derivation_paths[0].derivation)} but its "
                         f"committed script contradicts that.",
                         code=RejectCode.FORGED_OUTPUT_OWNERSHIP,
                     )
+
+                if (self.policy["type"] == "p2tr" and not is_presumed_change
+                        and verified_derivation_paths != [] and i not in self.held_output_indices):
+                    self.unverified_taproot_outputs.append(i)
 
             if is_presumed_change and not self.held_input_findings:
                 # (Skipped while an input finding is held: its claims were set aside, so
@@ -2266,6 +2430,9 @@ class PSBTParser():
                         and not self._is_change_address_index_within_window(verified_path)
                     ),
                 })
+                if taproot_merkle_root is not None:
+                    # The script tree the output commits to besides our key
+                    self.change_data[-1]["taproot_merkle_root"] = taproot_merkle_root
                 self.change_amount += vout[i].value
 
             else:
@@ -2317,6 +2484,111 @@ class PSBTParser():
         return True
 
 
+    def _match_taproot_tree_change(self, i: int, out: OutputScope, script_pubkey, child_key_derivation_cache: dict) -> DerivationPath | None:
+        """
+        For a taproot output whose psbt supplies its script tree: the derivation path of
+        our internal key if the output is this wallet's change, otherwise None.
+
+        Rebuilding the scriptPubKey from our key and the supplied tree is not enough. It
+        proves our key can spend the output, not that nobody else can: an attacker can put
+        our internal key over a leaf that pays them. So the tree must also be the tree
+        this wallet uses, which the coins being spent show. Each tree is reduced to a
+        template in which every key is replaced by where it comes from (our seed at a base
+        path, or one of the psbt's global xpubs) relative to the address's own branch and
+        index; anything else is compared as is. The output's has to equal the template of
+        EVERY input of ours. One matching input would not do: a real coin the attacker
+        sent to our key over their own leaf would supply it.
+
+        Taproot signatures commit to the scriptPubKey of every input, so an input's tree
+        can't be misdescribed without invalidating the transaction.
+
+        Raises InvalidPSBTError(FORGED_OUTPUT_OWNERSHIP) if the output claims our key as
+        its internal key and the supplied tree shows that it isn't.
+        """
+        internal_entries = [
+            derivation_path_obj
+            for public_key, (leaf_hashes, derivation_path_obj) in out.taproot_bip32_derivations.items()
+            if derivation_path_obj in self.verified_output_derivation_paths[i] and (
+                public_key.xonly() == out.taproot_internal_key.xonly() if out.taproot_internal_key is not None
+                else not leaf_hashes
+            )
+        ]
+        if len(internal_entries) != 1 or len(internal_entries[0].derivation) < 2:
+            # No claim on our seed as the internal key, or one no wallet would make
+            return None
+        change_path = internal_entries[0]
+
+        try:
+            tree = taproot_tree.parse_tap_tree(out.unknown[taproot_tree.PSBT_OUT_TAP_TREE])
+        except taproot_tree.TapTreeError as e:
+            logger.debug("Output %d's script tree can't be read: %s", i, e)
+            return None
+
+        seed_public_key = PSBTParser._derive_with_cache_via_derivation_path(self.root, change_path, child_key_derivation_cache, root_path=self.root_path).get_public_key()
+        if b"\x51\x20" + seed_public_key.taproot_tweak(tree.hash).xonly() != script_pubkey.data:
+            raise InvalidPSBTError(
+                f"Output {i} claims this seed at "
+                f"{bip32.path_to_str(change_path.derivation)} but its script tree "
+                f"contradicts that.",
+                code=RejectCode.FORGED_OUTPUT_OWNERSHIP,
+            )
+
+        try:
+            output_template = self._taproot_tree_template(out, change_path, tree, child_key_derivation_cache)
+            num_checked = 0
+            for inp, verified in zip(self.psbt.inputs, self.verified_input_derivation_paths):
+                if not verified:
+                    # Another party's input
+                    continue
+                if inp.taproot_merkle_root is None:
+                    # Our coin has no script tree. Neither should its change.
+                    return None
+                seed_input_key = PSBTParser._derive_with_cache_via_derivation_path(self.root, verified[0], child_key_derivation_cache, root_path=self.root_path).get_public_key()
+                input_tree = taproot_tree.tree_from_leaf_scripts(inp.taproot_scripts, seed_input_key.xonly(), inp.taproot_merkle_root)
+                if self._taproot_tree_template(inp, verified[0], input_tree, child_key_derivation_cache) != output_template:
+                    return None
+                num_checked += 1
+        except taproot_tree.TapTreeError as e:
+            logger.debug("Output %d's script tree can't be compared with the inputs: %s", i, e)
+            return None
+
+        return change_path if num_checked > 0 else None
+
+
+    def _taproot_tree_template(self, scope: InputScope | OutputScope, internal_path: DerivationPath, tree, child_key_derivation_cache: dict) -> bytes:
+        """
+        taproot_tree.template for one address. A key is named by where it was proven to
+        come from, and by how its branch and index differ from the internal key's: a
+        wallet may keep its leaf keys on other branches (<0;1> for one, <2;3> for the
+        next), but at the same distance from each other on every address.
+        """
+        names = {}
+        seed_fingerprint = self.master_fingerprint or self.root.my_fingerprint
+        for public_key, (_leaf_hashes, derivation_path_obj) in scope.taproot_bip32_derivations.items():
+            path = derivation_path_obj.derivation
+            if len(path) < 2 or path[-1] >= bip32.HARDENED_INDEX or path[-2] >= bip32.HARDENED_INDEX:
+                continue
+            source = None
+            if derivation_path_obj.fingerprint == seed_fingerprint:
+                # Already re-derived (_verify_claimed_derivation_paths)
+                source = ("seed", tuple(path[:-2]))
+            else:
+                for xpub, origin in self.psbt.xpubs.items():
+                    if list(origin.derivation) != list(path[:-2]):
+                        continue
+                    derived = PSBTParser._derive_with_cache_via_indices(xpub, path[-2:], child_key_derivation_cache)
+                    if derived.get_public_key().xonly() == public_key.xonly():
+                        source = ("xpub", xpub.to_base58())
+                        break
+            if source is not None:
+                name = (*source, path[-2] - internal_path.derivation[-2], path[-1] - internal_path.derivation[-1])
+                names[public_key.xonly()] = name
+                # Tapscript's version of a pay-to-pubkey-hash leaf
+                names[hashes.hash160(public_key.xonly())] = ("hash160", *name)
+
+        return taproot_tree.template(tree, names.get)
+
+
     @staticmethod
     def _amount_is_unproven(inp: InputScope) -> bool:
         """
@@ -2349,6 +2621,9 @@ class PSBTParser():
 
         if self.op_return_amount > 0:
             self.risk_warnings.add(RiskWarning.OP_RETURN_BURN)
+
+        if self.unverified_taproot_outputs:
+            self.risk_warnings.add(RiskWarning.UNVERIFIED_TAPROOT_OUTPUT)
 
         if any(c.get("address_index_beyond_window") for c in self.change_data):
             self.risk_warnings.add(RiskWarning.CHANGE_ADDRESS_INDEX_BEYOND_WINDOW)
@@ -2669,6 +2944,14 @@ class PSBTParser():
             and out.redeem_script is None           # Output omits its redeem script
         ):
             return True
+
+        # Script-hash inputs that aren't multisig (a timelock around one key, say) have no
+        # shape to compare beyond the script type, and no keys to look for in an output's
+        # script. Most payments to such an address don't supply the script at all. The
+        # output is a payment; any claim it makes on this seed was already held to its
+        # script in _verify_output_claims_match_scripts.
+        if self.policy["type"] in ("p2wsh", "p2sh-p2wsh", "p2sh") and "m" not in self.policy:
+            return False
 
         # All other outputs must have the same policy shape as the inputs
         for field in ("type", "m", "n"):
@@ -3399,9 +3682,10 @@ class PSBTParser():
         fails), so it would be shown as an ordinary payment with no hint that the
         psbt tried to pass it off as ours.
 
-        Taproot claims are not checked here. A key-path claim can still sit under
-        a script tree this parser does not reconstruct, so a mismatch is not proof
-        of a lie; such outputs are simply never labelled change.
+        Taproot claims are not checked here. A key-path claim can still sit under a script
+        tree, so a mismatch alone is not proof of a lie. _match_taproot_tree_change checks
+        them when the psbt supplies the tree; otherwise such outputs are never labelled
+        change.
         """
         if not self.can_verify_derivations:
             return
