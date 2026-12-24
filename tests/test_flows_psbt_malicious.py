@@ -9,6 +9,7 @@ screen, a signing refusal, and a PSBT that embit cannot parse at all.
 from base import FlowStep, FlowTest
 
 from seedsigner.models.settings import SettingsConstants
+from seedsigner.gui.screens.screen import RET_CODE__BACK_BUTTON
 from seedsigner.views import psbt_views, scan_views
 from seedsigner.views.view import MainMenuView
 
@@ -275,3 +276,98 @@ class TestMaliciousPSBTFlows(FlowTest):
             FlowStep(psbt_views.PSBTOverviewView, screen_return_value=0),
             FlowStep(psbt_views.PSBTMathView, before_run=assert_identified),
         ])
+
+
+    def test_unusual_change_path_has_its_own_warning(self):
+        """
+        The warning names both paths, comes before everything else after the overview, and
+        lets the user continue: a wallet could honestly be built this way.
+        """
+        from seedsigner.models.psbt_parser import RiskWarning
+
+        def assert_warning(view: psbt_views.PSBTDireRiskWarningView):
+            (code, (change_path, other_base_path)), = psbt_views.dire_risk_warnings(self.controller.psbt_parser)
+            assert code == RiskWarning.UNUSUAL_CHANGE_PATH
+            assert psbt_views.shorten_derivation_path(change_path) == "m/84'/0'/0'/7/1/5"
+            assert psbt_views.shorten_derivation_path(other_base_path) == "m/84'/0'/0'"
+
+        self.run_sequence(
+            self.scan_and_select_seed("TX-33.dust_licenses_odd_change_path") + [
+                FlowStep(psbt_views.PSBTOverviewView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTDireRiskWarningView, before_run=assert_warning, button_data_selection=psbt_views.PSBTDireRiskWarningView.CONTINUE),
+                FlowStep(psbt_views.PSBTMathView),
+            ]
+        )
+
+
+    def test_dire_warnings_are_shown_one_by_one_then_the_rest(self):
+        """Wrong network, then the change path, then the ordinary review; BACK skips them all."""
+        self.settings.set_value(SettingsConstants.SETTING__NETWORK, SettingsConstants.TESTNET)
+
+        def assert_warning_num(expected):
+            def _assert(view: psbt_views.PSBTDireRiskWarningView):
+                assert view.warning_num == expected
+            return _assert
+
+        self.run_sequence(
+            self.scan_and_select_seed("TX-33.dust_licenses_odd_change_path_taproot") + [
+                FlowStep(psbt_views.PSBTOverviewView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTDireRiskWarningView, before_run=assert_warning_num(0), screen_return_value=0),
+                FlowStep(psbt_views.PSBTDireRiskWarningView, before_run=assert_warning_num(1), screen_return_value=0),
+                FlowStep(psbt_views.PSBTMathView, screen_return_value=RET_CODE__BACK_BUTTON),
+                FlowStep(psbt_views.PSBTOverviewView),
+            ]
+        )
+
+
+    def test_dire_warning_goes_back_to_the_overview(self):
+        self.run_sequence(
+            self.scan_and_select_seed("TX-14.wrong_network_keys") + [
+                FlowStep(psbt_views.PSBTOverviewView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTDireRiskWarningView, screen_return_value=RET_CODE__BACK_BUTTON),
+                FlowStep(psbt_views.PSBTOverviewView),
+            ]
+        )
+
+
+    def test_taproot_tree_change_is_verified_and_signs(self):
+        """The change screen re-derives the address with the wallet's script tree."""
+        self.run_sequence(
+            self.scan_and_select_seed("TX-09.taptree_change_control") + [
+                FlowStep(psbt_views.PSBTOverviewView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTMathView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTAddressDetailsView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTChangeDetailsView, button_data_selection=psbt_views.PSBTChangeDetailsView.NEXT),
+                FlowStep(psbt_views.PSBTFinalizeView, button_data_selection=psbt_views.PSBTFinalizeView.APPROVE_PSBT),
+                FlowStep(psbt_views.PSBTSignedQRDisplayView),
+                FlowStep(MainMenuView),
+            ]
+        )
+
+
+    def test_unverified_taproot_output_is_explained(self):
+        """Shown as a payment, and the review says that it may have been meant as change."""
+        self.run_sequence(
+            self.scan_and_select_seed("TX-09.taptree_attacker_leaf") + [
+                FlowStep(psbt_views.PSBTOverviewView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTRiskWarningView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTNoChangeWarningView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTMathView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTAddressDetailsView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTAddressDetailsView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTFinalizeView),
+            ]
+        )
+
+
+    def test_timelock_script_input_is_reviewable(self):
+        """
+        Spending from a P2WSH that isn't multisig to an ordinary P2WSH address used to end
+        on the error screen.
+        """
+        self.run_sequence(
+            self.scan_and_select_seed("XTRAS.TIMELOCK_SCRIPT_INPUT") + [
+                FlowStep(psbt_views.PSBTOverviewView, screen_return_value=0),
+                FlowStep(psbt_views.PSBTNoChangeWarningView),
+            ]
+        )
