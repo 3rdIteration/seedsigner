@@ -1,8 +1,12 @@
+import hashlib
 import os
 import json
+import unicodedata
 import pytest
+from types import SimpleNamespace
 from unittest.mock import patch
-from seedsigner.models.seed import InvalidSeedException, Seed, AezeedSeed, ElectrumSeed, Slip39Seed, SeedWordsUnavailableException, XprvSeed
+from seedsigner.models import aezeed
+from seedsigner.models.seed import InvalidSeedException, Seed, AezeedSeed, ElectrumSeed, Slip39Seed, SeedWordsUnavailableException, XprvSeed, decode_unicode_escapes
 from seedsigner.models.decode_qr import DecodeQR, DecodeQRStatus
 import shamir_mnemonic
 
@@ -750,3 +754,85 @@ def test_seed_storage_import_multiple_seed_types_mix_and_match():
 
         assert storage.num_seeds() == len(seeds_in_order)
         assert storage.seeds == seeds_in_order
+
+
+
+class TestPassphraseUnicodeCodes:
+    """ A passphrase is used exactly as given; `\\uXXXX` codes are only converted on request. """
+    MNEMONIC = ("abandon " * 11 + "about").split()
+
+    @pytest.mark.parametrize("text, expected", [
+        (r"caf\u00e9", "café"),
+        (r"\u0041", "A"),
+        (r"\u3042\u3044", "あい"),
+        (r"\ud83d\ude00", "😀"),
+        ("é\\u0041あ😀", "éAあ😀"),
+        # Nothing to convert
+        ("", ""),
+        ("plain", "plain"),
+        ("café あ 😀", "café あ 😀"),
+        (r"C:\temp\new", r"C:\temp\new"),
+        # Malformed codes stay as they are, and so does the rest of the text
+        (r"\u12", r"\u12"),
+        (r"C:\users", r"C:\users"),
+        (r"\u0041 \uzzzz", r"\u0041 \uzzzz"),
+        (r"\ud83d", r"\ud83d"),
+    ])
+    def test_decode_unicode_escapes(self, text, expected):
+        assert decode_unicode_escapes(text) == expected
+
+
+    @pytest.mark.parametrize("passphrase", [r"\u0041", r"caf\u00e9", "\\", r"a\\b\n", "café", "あ😀"])
+    def test_bip39_seed_matches_the_standard(self, passphrase):
+        seed = Seed(mnemonic=self.MNEMONIC)
+        seed.set_passphrase(passphrase)
+
+        def nfkd(text):
+            return unicodedata.normalize("NFKD", text).encode()
+
+        expected = hashlib.pbkdf2_hmac("sha512", nfkd(" ".join(self.MNEMONIC)), b"mnemonic" + nfkd(passphrase), 2048)
+        assert seed.seed_bytes == expected
+        assert seed.passphrase_display == unicodedata.normalize("NFC", passphrase)
+
+        # Screens set the stored passphrase again; that must not change it.
+        seed.set_passphrase(seed.passphrase)
+        assert seed.seed_bytes == expected
+
+
+    def test_electrum_passphrase_is_not_converted(self):
+        mnemonic = "regular reject rare profit once math fringe chase until ketchup century escape".split()
+        seed = ElectrumSeed(mnemonic=mnemonic)
+        seed.set_passphrase(r"\u0041")
+        assert seed.passphrase == r"\u0041"
+
+
+    def test_aezeed_tries_the_text_before_the_converted_codes(self, monkeypatch):
+        """ Aezeed detects a wrong passphrase, so either reading of the codes can be found. """
+        tried = []
+
+        def fake_decode(words, passphrase, word_to_index):
+            tried.append(passphrase)
+            if passphrase != correct:
+                raise aezeed.InvalidPassphraseError()
+            return SimpleNamespace(entropy=b"\x01" * 16)
+
+        monkeypatch.setattr(aezeed, "decode_mnemonic", fake_decode)
+        correct = ""
+        seed = AezeedSeed(mnemonic=self.MNEMONIC)
+
+        tried.clear()
+        correct = r"\u0041"
+        seed.set_passphrase(r"\u0041")
+        assert tried == [r"\u0041"]
+        assert seed.passphrase == r"\u0041"
+
+        tried.clear()
+        correct = "A"
+        seed.set_passphrase(r"\u0041")
+        assert tried == [r"\u0041", "A"]
+        assert seed.passphrase == "A"
+
+        correct = "other"
+        for wrong in ("no codes", r"\u0041"):
+            with pytest.raises(InvalidSeedException):
+                seed.set_passphrase(wrong)

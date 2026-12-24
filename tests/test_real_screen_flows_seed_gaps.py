@@ -328,6 +328,32 @@ class TestPassphraseExitDialog(SeedGapTest):
 
         assert self.controller.storage.pending_seed.passphrase == ""
 
+    def test_unicode_codes_choice_converts_only_when_asked(self):
+        self.settings.set_value(
+            SettingsConstants.SETTING__PASSPHRASE, SettingsConstants.OPTION__ENABLED
+        )
+
+        for choice, expected in (
+            (seed_views.SeedPassphraseUnicodeCodesView.KEEP, r"caf\u00e9"),
+            (seed_views.SeedPassphraseUnicodeCodesView.CONVERT, "caf\u00e9"),
+        ):
+            self.controller.storage.set_pending_seed(Seed(mnemonic=MNEMONIC_12))
+            session = UISession(script=select(choice))
+
+            self.run_sequence(
+                [
+                    FlowStep(
+                        seed_views.SeedAddPassphraseView,
+                        screen_return_value={"passphrase": r"caf\u00e9"},
+                    ),
+                    FlowStep(seed_views.SeedPassphraseUnicodeCodesView, real_screens=True),
+                    FlowStep(seed_views.SeedReviewPassphraseView),
+                ],
+                ui_session=session,
+            )
+
+            assert self.controller.storage.pending_seed.passphrase_display == expected
+
 
 
 class TestBip85InvalidChildIndex(SeedGapTest):

@@ -120,3 +120,49 @@ def test_verify_satochip_message_address_rejects_mismatch():
         verify_satochip_message_address(connector, addr_format, "bc1qnotavalidaddress")
     assert "Satochip card" in str(exc.value)
 
+
+@pytest.mark.parametrize("compact_signature", [
+    b"\x1f" + b"\x00" * 64,                    # all-zero placeholder
+    b"\x1f" + b"\x00" * 32 + b"\x01" * 32,     # r == 0
+    b"\x1f" + b"\x01" * 32 + b"\x00" * 32,     # s == 0
+    b"\x01" * 64,                              # too short
+    b"\x01" * 66,                              # too long
+])
+def test_sign_message_rejects_an_invalid_signature_reported_as_success(compact_signature):
+    connector = DummyConnector()
+    connector.card_sign_message = lambda *args, **kwargs: (None, 0x90, 0x00, compact_signature)
+
+    with pytest.raises(Exception, match="invalid message signature"):
+        sign_message_with_satochip("m/84'/0'/0'/0/0", "hello", connector)
+
+
+def _keycard_connector_returning(signature):
+    from seedsigner.helpers.keycard_connector import KeycardSatochipConnector
+
+    connector = KeycardSatochipConnector.__new__(KeycardSatochipConnector)
+    connector._last_path = "m/84'/0'/0'/0/0"
+    connector._ensure_secure_channel = lambda: None
+    connector._card = SimpleNamespace(sign_with_path=lambda digest, path: signature)
+    return connector
+
+
+def test_keycard_message_signature_is_header_r_s():
+    signature = SimpleNamespace(signature_der=b"", signature=b"\x05" * 64, recovery_id=1)
+    connector = _keycard_connector_returning(signature)
+
+    _der, sw1, sw2, compact = connector.card_sign_message(0xFF, None, b"\x07" * 32)
+
+    assert (sw1, sw2) == (0x90, 0x00)
+    assert compact == bytes([27 + 1 + 4]) + b"\x05" * 64
+
+
+@pytest.mark.parametrize("signature", [
+    SimpleNamespace(signature_der=b""),                                               # no compact form
+    SimpleNamespace(signature_der=b"", signature=b"\x05" * 64, recovery_id=None),     # no recovery id
+    SimpleNamespace(signature_der=b"", signature=b"\x05" * 63, recovery_id=0),        # wrong length
+])
+def test_keycard_raises_rather_than_making_up_a_message_signature(signature):
+    connector = _keycard_connector_returning(signature)
+
+    with pytest.raises(ValueError, match="usable message signature"):
+        connector.card_sign_message(0xFF, None, b"\x07" * 32)

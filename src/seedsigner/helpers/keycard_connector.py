@@ -989,12 +989,11 @@ class KeycardSatochipConnector:
         if compact is not None and len(compact) == 64:
             # keycard-py exposes r||s and the recovery id separately, not as a Bitcoin
             # compact signature. Build header||r||s here: header is 27 + recovery id
-            # (+4 for a compressed key, which every Keycard derivation is). Without this
-            # the length check below never passed and message signing always returned the
-            # all-zero placeholder -- an invalid signature the sign-message QR would show.
+            # (+4 for a compressed key, which every Keycard derivation is).
             recovery_id = getattr(sig, "recovery_id", None)
             if recovery_id is not None:
                 compact = bytes([27 + recovery_id + 4]) + compact
         if not compact or len(compact) != 65:
-            compact = b"\x1f" + b"\x00" * 64
+            # Never substitute a placeholder: the caller would show it as a signature.
+            raise ValueError("Keycard did not return a usable message signature")
         return (list(der), 0x90, 0x00, compact)

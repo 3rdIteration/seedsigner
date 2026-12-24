@@ -9,6 +9,7 @@ from unittest.mock import Mock
 from base import FlowTestInvalidButtonDataSelectionException
 
 from seedsigner.gui.screens.screen import RET_CODE__BACK_BUTTON, ButtonOption
+from seedsigner.models.decode_qr import DecodeQR
 from seedsigner.models.settings import Settings, SettingsConstants
 from seedsigner.models.seed import ElectrumSeed, Seed
 from seedsigner.views.view import MainMenuView, OptionDisabledView, View, NetworkMismatchErrorView
@@ -87,6 +88,44 @@ class TestSeedFlows(FlowTest):
             FlowStep(seed_views.SeedReviewPassphraseView, button_data_selection=seed_views.SeedReviewPassphraseView.DONE),
             FlowStep(seed_views.SeedOptionsView),
         ])
+
+
+    @pytest.mark.parametrize("is_scanned", [False, True])
+    @pytest.mark.parametrize("choice, expected", [
+        (seed_views.SeedPassphraseUnicodeCodesView.KEEP, r"caf\u00e9"),
+        (seed_views.SeedPassphraseUnicodeCodesView.CONVERT, "café"),
+    ])
+    def test_passphrase_with_unicode_codes_asks_the_user(self, is_scanned, choice, expected):
+        """
+        A passphrase containing `\\uXXXX` codes must never be converted without asking,
+        whether it was typed or came from a passphrase QR.
+        """
+        if is_scanned:
+            entry_button = seed_views.SeedFinalizeView.SCAN_PASSPHRASE
+            entry_step = FlowStep(seed_views.SeedScanPassphraseView)
+        else:
+            entry_button = seed_views.SeedFinalizeView.TYPE_PASSPHRASE
+            entry_step = FlowStep(seed_views.SeedAddPassphraseView, screen_return_value=dict(passphrase=r"caf\u00e9"))
+
+        # SeedScanPassphraseView creates its own decoder; have it come up with the QR read
+        class ScannedDecodeQR(DecodeQR):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                if self.is_passphrase:
+                    self.add_data(rb"caf\u00e9")
+
+        with patch("seedsigner.models.decode_qr.DecodeQR", ScannedDecodeQR):
+            self.run_sequence([
+                FlowStep(MainMenuView, button_data_selection=MainMenuView.SCAN),
+                FlowStep(scan_views.ScanView, before_run=load_seed_into_decoder),
+                FlowStep(seed_views.SeedFinalizeView, button_data_selection=entry_button),
+                entry_step,
+                FlowStep(seed_views.SeedPassphraseUnicodeCodesView, button_data_selection=choice),
+                FlowStep(seed_views.SeedReviewPassphraseView, button_data_selection=seed_views.SeedReviewPassphraseView.DONE),
+                FlowStep(seed_views.SeedOptionsView),
+            ])
+
+        assert self.controller.storage.seeds[0].passphrase_display == expected
 
 
     def test_mnemonic_entry_flow(self):

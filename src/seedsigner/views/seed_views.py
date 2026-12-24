@@ -39,7 +39,7 @@ from seedsigner.helpers.tapsigner_backup import (
 )
 from seedsigner.models.encode_qr import CompactSeedQrEncoder, GenericStaticQrEncoder, SeedQrEncoder, SpecterLegacyXPubQrEncoder, StaticXpubQrEncoder, UrXpubQrEncoder
 from seedsigner.models.qr_type import QRType
-from seedsigner.models.seed import Seed, AezeedSeed, Slip39Seed, ElectrumSeed, XprvSeed, InvalidSeedException, SeedWordsUnavailableException
+from seedsigner.models.seed import Seed, AezeedSeed, Slip39Seed, ElectrumSeed, XprvSeed, InvalidSeedException, SeedWordsUnavailableException, decode_unicode_escapes
 from seedsigner.models.settings import Settings, SettingsConstants
 from seedsigner.models.settings_definition import SettingsDefinition
 from seedsigner.models.threads import BaseThread, ThreadsafeCounter
@@ -638,7 +638,7 @@ class SeedKeeperSelectView(View):
 
         if len(secret_passphrase) > 0:
             self.seed.set_passphrase(secret_passphrase)
-            return Destination(SeedReviewPassphraseView)
+            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed)
 
         return Destination(SeedFinalizeView)
 
@@ -1357,7 +1357,7 @@ class SeedAddPassphraseView(View):
         elif len(self.seed.passphrase) > 0:
             if isinstance(self.seed, AezeedSeed):
                 return Destination(SeedFinalizeView)
-            return Destination(SeedReviewPassphraseView)
+            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed)
 
         else:
             if isinstance(self.seed, AezeedSeed) and self.seed.seed_bytes is None:
@@ -1457,7 +1457,7 @@ class SeedScanPassphraseView(View):
                 raise
             if isinstance(self.seed, AezeedSeed):
                 return Destination(SeedFinalizeView)
-            return Destination(SeedReviewPassphraseView)
+            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed)
         elif decoder.is_nonUTF8:
             DireWarningScreen(
                 title=_("Error!"),
@@ -1601,8 +1601,55 @@ class SeedLoadSeedKeeperPassphraseView(View):
                 return Destination(SeedFinalizeView)
             return Destination(SeedAezeedPassphraseModeView)
         if len(self.seed.passphrase) > 0:
-            return Destination(SeedReviewPassphraseView)
+            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed)
         return Destination(SeedFinalizeView)
+
+
+
+class SeedPassphraseUnicodeCodesView(View):
+    """
+    A passphrase that contains `\\uXXXX` codes is ambiguous: they may be meant as the
+    characters they stand for (the only way to enter e.g. `é` on our keyboard) or as the
+    literal text, which is how every other wallet reads them. Each reading is a different
+    wallet, so the user has to choose.
+
+    The passphrase itself isn't shown here; it may be one that has to stay hidden.
+    """
+    KEEP = ButtonOption("Keep as text")
+    CONVERT = ButtonOption("Convert to characters")
+
+    def __init__(self):
+        super().__init__()
+        self.seed = self.controller.storage.get_pending_seed()
+
+
+    @classmethod
+    def get_review_destination(cls, seed: Seed) -> Destination:
+        """ Where to go once a passphrase was entered, scanned, or loaded. """
+        # SLIP-39 passphrases have never been converted, so there's nothing to ask.
+        if not isinstance(seed, Slip39Seed) and decode_unicode_escapes(seed.passphrase) != seed.passphrase:
+            return Destination(cls)
+        return Destination(SeedReviewPassphraseView)
+
+
+    def run(self):
+        button_data = [self.KEEP, self.CONVERT]
+        selected_menu_num = self.run_screen(
+            WarningScreen,
+            title=_("Unicode Codes"),
+            status_headline=None,
+            # TRANSLATOR_NOTE: "\u" is typed literally in codes such as "\u00e9"; do not translate it.
+            text=_("Passphrase has \\u codes. Other wallets read them as plain text."),
+            show_back_button=False,
+            button_data=button_data,
+        )
+
+        if button_data[selected_menu_num] == self.CONVERT:
+            self.seed.set_passphrase(decode_unicode_escapes(self.seed.passphrase))
+
+        return Destination(SeedReviewPassphraseView, skip_current_view=True)
+
+
 
 class SeedReviewPassphraseView(View):
     """

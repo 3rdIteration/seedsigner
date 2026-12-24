@@ -28,7 +28,8 @@ Full user documentation for the fork's features lives in [`docs/`](./docs/README
 * Saving and Loading Seeds & Passphrases in a number of ways
    - Seedkeeper: Supports loading of Seed, Seed+Passphrase in one go, or loading passphrase independently. (Potentially from a different SeedKeeper)
    - Encrypted QR: Supports Krux compatible encrypted seeds
-   - Passphrase QR: Supports loading a passphrase from a plain text QR code
+   - Passphrase QR: Supports loading a passphrase from a plain text QR code, including accented and other non-English characters
+   - Unicode codes: If a passphrase contains codes like `\u00e9`, you choose whether to keep them as text (as other wallets do) or convert them to characters
    - Plaintext QR: Support Exporting Seed as Plaintext QR Code
    - Split passphrase/encryption key QR support (Multi-Factor entry)
 * Saving and Loading Multisig Descriptors to Satochip Seedkeeper Cards 
