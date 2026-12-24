@@ -2489,7 +2489,10 @@ class ToolsSeedkeeperLoadDescriptorView(View):
             
             self.loading_screen.stop()
 
-            return Destination(MultisigWalletDescriptorView, skip_current_view=True)
+            # Checked against the psbt under review, if any, before it is trusted to
+            # identify change.
+            from seedsigner.views.seed_views import VerifyMultisigWalletDescriptorView
+            return Destination(VerifyMultisigWalletDescriptorView, skip_current_view=True)
             
 
         except Exception as e:

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-07-12 08:07-0400\n"
+"POT-Creation-Date: 2026-11-29 22:26-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans_CN\n"
@@ -15,7 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.16.0\n"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/controller.py src/seedsigner/views/view.py
@@ -130,12 +130,6 @@ msgstr "序列号(CPU)：{system_serial}"
 #, python-brace-format
 msgid "Serial (MicroSD): {microsd_serial}"
 msgstr "序列号(MicroSD)：{microsd_serial}"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/gui/screens/tools_screens.py
-#: src/seedsigner/views/smartcard_views.py
-msgid "Device Filter"
-msgstr "设备过滤器"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/gui/screens/tools_screens.py
@@ -313,11 +307,6 @@ msgstr "BIP85 GPG 版本"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/models/settings_definition.py
-msgid "v3 is the latest; use v2 to recreate B9-B10 keys"
-msgstr "v3 为最新版；重建 B9-B10 密钥请用 v2"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/models/settings_definition.py
 msgid "SLIP39 seeds"
 msgstr "SLIP39 助记词"
 
@@ -404,20 +393,6 @@ msgstr ""
 #: src/seedsigner/views/smartcard_views.py
 msgid "I Understand"
 msgstr "我明白"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/developer_os_warning.py
-msgid "Development Build"
-msgstr "开发版本"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/developer_os_warning.py
-msgid ""
-"This SeedSignerOS development build is for testing only.\n"
-"Do NOT use with real seeds or private keys."
-msgstr ""
-"此 SeedSignerOS 开发版本仅供测试。\n"
-"请勿用于真实助记词或私钥。"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/gpg_views.py
@@ -1178,11 +1153,6 @@ msgstr "密码已保存到 Seedkeeper"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/password_generator_views.py
-msgid "Not enough space on Seedkeeper for password"
-msgstr "Seedkeeper 上空间不足，无法保存密码"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/password_generator_views.py
 msgid "Failed"
 msgstr "失败"
 
@@ -1305,21 +1275,6 @@ msgstr "无效的 BIP38！"
 #: src/seedsigner/views/psbt_views.py
 msgid "Could not decrypt BIP38 key."
 msgstr "无法解密 BIP38 密钥。"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor mismatch"
-msgstr "descriptor 不匹配"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/psbt_views.py
-msgid "Descriptor cleared"
-msgstr "已清除 descriptor"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/psbt_views.py
-msgid "Loaded multisig wallet descriptor does not match this PSBT. Load the correct descriptor or skip verification to continue."
-msgstr "载入的多签钱包 descriptor 与此 PSBT 不符。请载入正确的 descriptor 或跳过校验以继续。"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/psbt_views.py
@@ -2027,11 +1982,6 @@ msgstr "未检测到兼容的电池监控器"
 #: src/seedsigner/views/settings_views.py src/seedsigner/views/tools_views.py
 msgid "Unavailable"
 msgstr "不可用"
-
-#. FORK: translated by Claude 2026-07-12
-#: src/seedsigner/views/smartcard_views.py
-msgid "Common Functions"
-msgstr "通用功能"
 
 #. FORK: translated by Claude 2026-07-12
 #: src/seedsigner/views/smartcard_views.py
