@@ -1,4 +1,5 @@
 import logging
+import re
 import unicodedata
 import hashlib
 import hmac
@@ -22,6 +23,28 @@ class InvalidSeedException(Exception):
 
 class SeedWordsUnavailableException(Exception):
     pass
+
+
+def decode_unicode_escapes(text: str) -> str:
+    """
+    Converts typed `\\uXXXX` codes to the characters they stand for, e.g. `\\u00e9` to
+    `é`. Returns `text` unchanged if it has no such code or if any code is malformed.
+
+    A passphrase must never be run through this without asking the user: to every other
+    wallet `\\u00e9` is six ordinary characters, so converting it yields a different seed.
+    """
+    if "\\u" not in text:
+        return text
+    try:
+        # Only `\u` is special; every other backslash is an ordinary character.
+        escaped = re.sub(r"\\(?!u)", r"\\\\", text)
+        decoded = escaped.encode("raw_unicode_escape").decode("unicode_escape")
+        # Join surrogate pairs (`\ud83d\ude00`). A lone surrogate is not a character and
+        # can't be encoded for key derivation, so it raises here.
+        return decoded.encode("utf-16", "surrogatepass").decode("utf-16")
+    except UnicodeError:
+        return text
+
 
 
 class Seed:
@@ -112,14 +135,7 @@ class Seed:
 
 
     def set_passphrase(self, passphrase: str, regenerate_seed: bool = True):
-        import re
         if passphrase:
-            passphrase_save = passphrase
-            passphrase = re.sub(r"\\(?!u)", r"\\\\", passphrase)
-            try:
-                passphrase = bytes(passphrase, encoding="raw_unicode_escape").decode("unicode_escape")
-            except UnicodeDecodeError:
-                passphrase = passphrase_save
             self._passphrase = unicodedata.normalize("NFKD", passphrase)
         else:
             # Passphrase must always have a string value, even if it's just the empty
@@ -220,6 +236,21 @@ class Seed:
 
 
 class AezeedSeed(Seed):
+    def set_passphrase(self, passphrase: str, regenerate_seed: bool = True):
+        """
+        Aezeed can tell a right passphrase from a wrong one, so unlike the other seed types
+        there's no need to ask what `\\uXXXX` codes mean: use the text as is, and only if
+        that is wrong, try it with the codes converted.
+        """
+        try:
+            super().set_passphrase(passphrase, regenerate_seed=regenerate_seed)
+        except InvalidSeedException:
+            decoded = decode_unicode_escapes(passphrase)
+            if decoded == passphrase:
+                raise
+            super().set_passphrase(decoded, regenerate_seed=regenerate_seed)
+
+
     def _generate_seed(self):
         words = self._mnemonic
         # Aezeed uses the same English BIP39 wordlist, but encodes encrypted
@@ -274,14 +305,7 @@ class ElectrumSeed(Seed):
 
 
     def set_passphrase(self, passphrase: str, regenerate_seed: bool = True):
-        import re
         if passphrase:
-            passphrase_save = passphrase
-            passphrase = re.sub(r"\\(?!u)", r"\\\\", passphrase)
-            try:
-                passphrase = bytes(passphrase, encoding="raw_unicode_escape").decode("unicode_escape")
-            except UnicodeDecodeError:
-                passphrase = passphrase_save
             self._passphrase = ElectrumSeed.normalize_electrum_passphrase(passphrase)
         else:
             # Passphrase must always have a string value, even if it's just the empty

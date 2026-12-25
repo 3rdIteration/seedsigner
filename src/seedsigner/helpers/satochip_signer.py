@@ -472,4 +472,8 @@ def sign_message_with_satochip(derivation_path: str, message: str, connector, ti
         raise Exception(
             f"Failed to sign message with Satochip: {format_sw_error(sw1, sw2)}"
         )
+    # header || r || s. Neither r nor s can be zero in a real signature.
+    compsig = bytes(compsig)
+    if len(compsig) != 65 or not any(compsig[1:33]) or not any(compsig[33:]):
+        raise Exception("Card returned an invalid message signature")
     return b2a_base64(compsig).strip().decode()

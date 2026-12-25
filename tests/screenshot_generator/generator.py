@@ -724,6 +724,10 @@ def generate_screenshots(locale):
                 ScreenshotConfig(seed_views.SeedAddPassphraseView, dict(initial_keyboard=SeedAddPassphraseScreen.KEYBOARD__SYMBOLS_1_BUTTON_TEXT), screenshot_name="SeedAddPassphraseView_symbols_1"),
                 ScreenshotConfig(seed_views.SeedAddPassphraseView, dict(initial_keyboard=SeedAddPassphraseScreen.KEYBOARD__SYMBOLS_2_BUTTON_TEXT), screenshot_name="SeedAddPassphraseView_symbols_2"),
                 ScreenshotConfig(seed_views.SeedAddPassphraseExitDialogView),
+                ScreenshotConfig(seed_views.SeedPassphraseUnicodeCodesView),
+                ScreenshotConfig(seed_views.SeedPassphraseCheckFingerprintView, screenshot_name="SeedPassphraseCheckFingerprintView_characters"),
+                ScreenshotConfig(seed_views.SeedPassphraseCheckFingerprintView, dict(reason=seed_views.SeedPassphraseCheckFingerprintView.REASON__CODES_KEPT),      screenshot_name="SeedPassphraseCheckFingerprintView_codes_kept"),
+                ScreenshotConfig(seed_views.SeedPassphraseCheckFingerprintView, dict(reason=seed_views.SeedPassphraseCheckFingerprintView.REASON__CODES_CONVERTED), screenshot_name="SeedPassphraseCheckFingerprintView_codes_converted"),
                 ScreenshotConfig(seed_views.SeedReviewPassphraseView),
                 
                 ScreenshotConfig(seed_views.SeedOptionsView, dict(seed=seed_12)),
