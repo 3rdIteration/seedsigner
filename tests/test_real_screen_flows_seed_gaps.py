@@ -338,7 +338,7 @@ class TestPassphraseExitDialog(SeedGapTest):
             (seed_views.SeedPassphraseUnicodeCodesView.CONVERT, "caf\u00e9"),
         ):
             self.controller.storage.set_pending_seed(Seed(mnemonic=MNEMONIC_12))
-            session = UISession(script=select(choice))
+            session = UISession(script=select(choice) + select(0))
 
             self.run_sequence(
                 [
@@ -347,6 +347,7 @@ class TestPassphraseExitDialog(SeedGapTest):
                         screen_return_value={"passphrase": r"caf\u00e9"},
                     ),
                     FlowStep(seed_views.SeedPassphraseUnicodeCodesView, real_screens=True),
+                    FlowStep(seed_views.SeedPassphraseCheckFingerprintView, real_screens=True),
                     FlowStep(seed_views.SeedReviewPassphraseView),
                 ],
                 ui_session=session,

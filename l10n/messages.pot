@@ -3908,6 +3908,28 @@ msgid "Passphrase has \\u codes. Other wallets read them as plain text."
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
+msgid ""
+"Wrong fingerprint or no funds? Go back, re-enter the passphrase and "
+"choose \"Convert to characters\"."
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid ""
+"Wrong fingerprint or no funds? Go back, re-enter the passphrase and "
+"choose \"Keep as text\"."
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid ""
+"Passphrase has non-English characters. Wrong fingerprint or no funds? Go "
+"back and compare it with your other wallet."
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Check Fingerprint"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
 msgid "Keep seed"
 msgstr ""
 

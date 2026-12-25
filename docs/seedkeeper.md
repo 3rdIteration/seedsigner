@@ -90,6 +90,9 @@ seed and its passphrase live on separate cards (or one card and one SeedQR). Whe
 passphrase entry screen is shown, choose the **Load from SeedKeeper** option to fetch a
 passphrase from the card, or use the **Save Password to Card** menu item to store one.
 
+If it has accents or other non-English characters, see
+[Passphrases with non-English characters](./passphrases.md).
+
 ## Saving and loading a multisig descriptor
 
 Descriptors are how a watch-only wallet tells SeedSigner about a multisig wallet.

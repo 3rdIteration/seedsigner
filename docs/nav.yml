@@ -46,6 +46,7 @@ sections:
     desc: Descriptors, SLIP-39, BIP85, SeedQR and seed recovery.
     pages:
       - multisig_descriptors.md
+      - passphrases.md
       - slip39.md
       - bip85.md
       - seed_qr/README.md

@@ -638,7 +638,7 @@ class SeedKeeperSelectView(View):
 
         if len(secret_passphrase) > 0:
             self.seed.set_passphrase(secret_passphrase)
-            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed)
+            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed, is_loaded=True)
 
         return Destination(SeedFinalizeView)
 
@@ -1439,7 +1439,7 @@ class SeedScanPassphraseView(View):
             self.seed.passphrase_source_requests_blind = False
             if isinstance(self.seed, Slip39Seed):
                 self.controller.storage.get_pending_seed().set_slip39_passphrase(passphrase)
-                return Destination(SeedReviewPassphraseView)
+                return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed, is_loaded=True)
             try:
                 self.controller.storage.get_pending_seed().set_passphrase(passphrase)
             except InvalidSeedException as e:
@@ -1457,7 +1457,7 @@ class SeedScanPassphraseView(View):
                 raise
             if isinstance(self.seed, AezeedSeed):
                 return Destination(SeedFinalizeView)
-            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed)
+            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed, is_loaded=True)
         elif decoder.is_nonUTF8:
             DireWarningScreen(
                 title=_("Error!"),
@@ -1578,7 +1578,7 @@ class SeedLoadSeedKeeperPassphraseView(View):
         if isinstance(self.seed, Slip39Seed):
             self.seed.set_slip39_passphrase(secret_passphrase)
             if len(self.seed.passphrase) > 0:
-                return Destination(SeedReviewPassphraseView)
+                return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed, is_loaded=True)
             return Destination(SeedFinalizeView)
 
         try:
@@ -1601,7 +1601,7 @@ class SeedLoadSeedKeeperPassphraseView(View):
                 return Destination(SeedFinalizeView)
             return Destination(SeedAezeedPassphraseModeView)
         if len(self.seed.passphrase) > 0:
-            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed)
+            return SeedPassphraseUnicodeCodesView.get_review_destination(self.seed, is_loaded=True)
         return Destination(SeedFinalizeView)
 
 
@@ -1624,11 +1624,17 @@ class SeedPassphraseUnicodeCodesView(View):
 
 
     @classmethod
-    def get_review_destination(cls, seed: Seed) -> Destination:
-        """ Where to go once a passphrase was entered, scanned, or loaded. """
+    def get_review_destination(cls, seed: Seed, is_loaded: bool = False) -> Destination:
+        """
+        Where to go once a passphrase was entered.
+
+        is_loaded: it came from a QR code or a SeedKeeper, so the user hasn't seen it yet.
+        """
         # SLIP-39 passphrases have never been converted, so there's nothing to ask.
         if not isinstance(seed, Slip39Seed) and decode_unicode_escapes(seed.passphrase) != seed.passphrase:
             return Destination(cls)
+        if is_loaded and not seed.passphrase.isascii():
+            return Destination(SeedPassphraseCheckFingerprintView)
         return Destination(SeedReviewPassphraseView)
 
 
@@ -1646,6 +1652,50 @@ class SeedPassphraseUnicodeCodesView(View):
 
         if button_data[selected_menu_num] == self.CONVERT:
             self.seed.set_passphrase(decode_unicode_escapes(self.seed.passphrase))
+            reason = SeedPassphraseCheckFingerprintView.REASON__CODES_CONVERTED
+        else:
+            reason = SeedPassphraseCheckFingerprintView.REASON__CODES_KEPT
+
+        return Destination(SeedPassphraseCheckFingerprintView, view_args=dict(reason=reason), skip_current_view=True)
+
+
+
+class SeedPassphraseCheckFingerprintView(View):
+    """
+    Non-English characters are where wallets disagree about a passphrase, and a passphrase
+    that's read differently opens a different, empty wallet without any error. So before the
+    Review screen shows the fingerprint, explain what to do if it isn't the expected one.
+    """
+    REASON__CHARACTERS = "characters"
+    REASON__CODES_KEPT = "codes_kept"
+    REASON__CODES_CONVERTED = "codes_converted"
+
+    CONTINUE = ButtonOption("Continue")
+
+    def __init__(self, reason: str = REASON__CHARACTERS):
+        super().__init__()
+        self.reason = reason
+
+
+    def run(self):
+        # The Review screen's back button clears the passphrase, so "go back" is always
+        # followed by entering it again.
+        if self.reason == self.REASON__CODES_KEPT:
+            text = _("Wrong fingerprint or no funds? Go back, re-enter the passphrase and choose \"Convert to characters\".")
+        elif self.reason == self.REASON__CODES_CONVERTED:
+            text = _("Wrong fingerprint or no funds? Go back, re-enter the passphrase and choose \"Keep as text\".")
+        else:
+            text = _("Passphrase has non-English characters. Wrong fingerprint or no funds? Go back and compare it with your other wallet.")
+
+        self.run_screen(
+            WarningScreen,
+            title=_("Check Fingerprint"),
+            status_icon_size=0,  # Leave the room to the text
+            status_headline=None,
+            text=text,
+            show_back_button=False,
+            button_data=[self.CONTINUE],
+        )
 
         return Destination(SeedReviewPassphraseView, skip_current_view=True)
 

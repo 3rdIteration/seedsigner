@@ -11,7 +11,7 @@ from base import FlowTestInvalidButtonDataSelectionException
 from seedsigner.gui.screens.screen import RET_CODE__BACK_BUTTON, ButtonOption
 from seedsigner.models.decode_qr import DecodeQR
 from seedsigner.models.settings import Settings, SettingsConstants
-from seedsigner.models.seed import ElectrumSeed, Seed
+from seedsigner.models.seed import ElectrumSeed, Seed, Slip39Seed
 from seedsigner.views.view import MainMenuView, OptionDisabledView, View, NetworkMismatchErrorView
 from seedsigner.views import seed_views, scan_views, settings_views
 from binascii import hexlify
@@ -19,6 +19,11 @@ from binascii import hexlify
 
 def load_seed_into_decoder(view: scan_views.ScanView):
     view.decoder.add_data("0000" * 11 + "0003")
+
+
+def make_slip39_seed():
+    shares = shamir_mnemonic.generate_mnemonics(1, [(1, 1)], bytes(range(16)))[0]
+    return Slip39Seed(mnemonics=shares)
 
 
 def load_xprv_into_decoder(view: scan_views.ScanView):
@@ -121,11 +126,75 @@ class TestSeedFlows(FlowTest):
                 FlowStep(seed_views.SeedFinalizeView, button_data_selection=entry_button),
                 entry_step,
                 FlowStep(seed_views.SeedPassphraseUnicodeCodesView, button_data_selection=choice),
+                FlowStep(seed_views.SeedPassphraseCheckFingerprintView),
                 FlowStep(seed_views.SeedReviewPassphraseView, button_data_selection=seed_views.SeedReviewPassphraseView.DONE),
                 FlowStep(seed_views.SeedOptionsView),
             ])
 
         assert self.controller.storage.seeds[0].passphrase_display == expected
+
+
+    @pytest.mark.parametrize("passphrase, is_warned", [("café", True), ("あ😀", True), ("plain \\ text!", False)])
+    def test_scanned_passphrase_with_non_english_characters_warns(self, passphrase, is_warned):
+        """ The user must learn what to do about a wrong fingerprint before being shown it. """
+        class ScannedDecodeQR(DecodeQR):
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                if self.is_passphrase:
+                    self.add_data(passphrase.encode())
+
+        with patch("seedsigner.models.decode_qr.DecodeQR", ScannedDecodeQR):
+            self.run_sequence(
+                [
+                    FlowStep(MainMenuView, button_data_selection=MainMenuView.SCAN),
+                    FlowStep(scan_views.ScanView, before_run=load_seed_into_decoder),
+                    FlowStep(seed_views.SeedFinalizeView, button_data_selection=seed_views.SeedFinalizeView.SCAN_PASSPHRASE),
+                    FlowStep(seed_views.SeedScanPassphraseView),
+                ]
+                + ([FlowStep(seed_views.SeedPassphraseCheckFingerprintView)] if is_warned else [])
+                # Backing out, as the warning says to, clears the passphrase but keeps the seed
+                + [
+                    FlowStep(seed_views.SeedReviewPassphraseView, screen_return_value=RET_CODE__BACK_BUTTON),
+                    FlowStep(seed_views.SeedFinalizeView),
+                ]
+            )
+
+        assert self.controller.storage.get_pending_seed().passphrase == ""
+
+
+    @pytest.mark.parametrize("make_seed, passphrase, is_loaded, expected", [
+        (lambda: Seed(["abandon"] * 11 + ["about"]), "café", True, seed_views.SeedPassphraseCheckFingerprintView),
+        (lambda: Seed(["abandon"] * 11 + ["about"]), "café", False, seed_views.SeedReviewPassphraseView),
+        (lambda: Seed(["abandon"] * 11 + ["about"]), "plain", True, seed_views.SeedReviewPassphraseView),
+        (lambda: Seed(["abandon"] * 11 + ["about"]), r"\u00e9", True, seed_views.SeedPassphraseUnicodeCodesView),
+        (lambda: Seed(["abandon"] * 11 + ["about"]), r"\u00e9", False, seed_views.SeedPassphraseUnicodeCodesView),
+        # SLIP-39 never converted codes, but other wallets can still read characters differently
+        (make_slip39_seed, r"\u00e9", True, seed_views.SeedReviewPassphraseView),
+        (make_slip39_seed, "café", True, seed_views.SeedPassphraseCheckFingerprintView),
+    ])
+    def test_passphrase_review_destination(self, make_seed, passphrase, is_loaded, expected):
+        seed = make_seed()
+        if hasattr(seed, "set_slip39_passphrase"):
+            seed.set_slip39_passphrase(passphrase)
+        else:
+            seed.set_passphrase(passphrase)
+
+        destination = seed_views.SeedPassphraseUnicodeCodesView.get_review_destination(seed, is_loaded=is_loaded)
+        assert destination.View_cls == expected
+
+
+    @pytest.mark.parametrize("reason", ["characters", "codes_kept", "codes_converted"])
+    def test_wrong_fingerprint_instructions(self, reason):
+        """ Each case names the action that opens the other wallet. """
+        view = seed_views.SeedPassphraseCheckFingerprintView(reason=reason)
+        with patch.object(view, "run_screen") as run_screen:
+            destination = view.run()
+
+        text = run_screen.call_args.kwargs["text"]
+        assert "Wrong fingerprint" in text
+        assert (seed_views.SeedPassphraseUnicodeCodesView.CONVERT.button_label in text) == (reason == "codes_kept")
+        assert (seed_views.SeedPassphraseUnicodeCodesView.KEEP.button_label in text) == (reason == "codes_converted")
+        assert destination.View_cls == seed_views.SeedReviewPassphraseView
 
 
     def test_mnemonic_entry_flow(self):
