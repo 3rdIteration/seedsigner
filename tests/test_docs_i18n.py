@@ -76,3 +76,21 @@ def test_staged_page(tmp_path):
     assert "../img/guide/" not in page
     assert '{: id="verify-the-applet"}' in page     # links to #verify-the-applet still work
     assert "**Herramientas →" in page and "**Tools" not in page
+    assert page.split("\n> ")[1].startswith("**Generado por IA:**")
+    assert "({{ site.i18n_root }}/quickstarts/01-install-applets-diy-javacard.html)" in page
+
+
+@needs_translations
+def test_every_translated_page_says_it_is_ai_generated(tmp_path):
+    labels = {}
+    for locale in docs_i18n.po_locales():
+        docs_i18n.stage_locale(docs_i18n.DOCS, tmp_path / locale, locale)
+        notice = docs_i18n.translations(locale)[docs_i18n.SITE_STRINGS["ai_notice"]].split(":**")[0].split("：**")[0]
+        labels[locale] = notice
+        for page in (tmp_path / locale).rglob("*.md"):
+            source = docs_i18n.DOCS / page.relative_to(tmp_path / locale)
+            text = page.read_text(encoding="utf-8")
+            # Pages that are still in English keep the English title
+            if source.read_text(encoding="utf-8").split("\n")[0] not in text:
+                assert notice in text[:1200], page
+    assert len(labels) == 25

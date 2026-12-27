@@ -72,6 +72,10 @@ default, at the root; the others are in a folder each (`/es/`, `/ja/`, ...).
   does the same.
 * **Building locally:** see `tools/build_docs_site.sh`.
 
+* Every translated page starts with an "AI generated" notice that links to the English page
+  (`SITE_STRINGS["ai_notice"]` in `tools/docs_i18n.py`).
+
+
 To translate more pages, copy the `msgid`s from `docs.pot` into the locale's `.po` file.
 
 

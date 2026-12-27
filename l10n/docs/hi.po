@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"POT-Creation-Date: 2026-12-27 17:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -30,6 +30,10 @@ msgstr "विषय-सूची"
 #: tools/docs_i18n.py
 msgid "Repository on GitHub"
 msgstr "GitHub पर रिपॉज़िटरी"
+
+#: tools/docs_i18n.py
+msgid "**AI generated:** this translation was made by AI and may contain mistakes. If in doubt, follow the [English version](ENGLISH_PAGE)."
+msgstr "**AI द्वारा निर्मित:** यह अनुवाद AI ने किया है और इसमें ग़लतियाँ हो सकती हैं। संदेह होने पर [अंग्रेज़ी संस्करण](ENGLISH_PAGE) देखें।"
 
 #: tools/docs_i18n.py
 msgid "This page is not fully translated yet. Untranslated parts are shown in English."

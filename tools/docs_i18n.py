@@ -79,6 +79,9 @@ SITE_STRINGS = {
     "search": "Search the documentation",
     "toc": "Table of contents",
     "repository": "Repository on GitHub",
+    # The build points ENGLISH_PAGE at the same page on the English site
+    "ai_notice": "**AI generated:** this translation was made by AI and may contain mistakes. "
+                 "If in doubt, follow the [English version](ENGLISH_PAGE).",
     "notice": "This page is not fully translated yet. Untranslated parts are shown in English.",
 }
 
@@ -507,6 +510,13 @@ def title_pages(entries: list, docs: Path):
         title_pages(entry.get("pages", []), docs)
 
 
+def add_notices(text: str, notices: list) -> str:
+    """Put the notices right below the page's title."""
+    title = re.match(r"\s*#{1,2}\s[^\n]*\n(\{:[^\n]*\n)?", text)
+    end = title.end() if title else 0
+    return text[:end] + "".join(f"\n> {notice}\n" for notice in notices) + "\n" + text[end:]
+
+
 def stage_locale(docs: Path, out: Path, locale: str) -> int:
     """Write the translated markdown tree; returns the number of fully translated pages."""
     done = translations(locale)
@@ -548,11 +558,15 @@ def stage_locale(docs: Path, out: Path, locale: str) -> int:
 
         text = fix_targets(text, page, docs, locale, translated)
 
+        notices = []
+        if translated:
+            english = "{{ site.i18n_root }}/" + relative.with_suffix(".html").as_posix().replace("README.html", "")
+            notices.append(tr(SITE_STRINGS["ai_notice"]).replace("ENGLISH_PAGE", english))
         if all(m in done for m in messages):
             complete += 1
         else:
-            notice = "\n> " + tr(SITE_STRINGS["notice"]) + "\n"
-            text = re.sub(r"\A(\s*#\s[^\n]*\n)", lambda m: m[1] + notice, text, count=1)
+            notices.append(tr(SITE_STRINGS["notice"]))
+        text = add_notices(text, notices)
         target = out / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
