@@ -1988,6 +1988,22 @@ def test_rebuild_bip85_key(monkeypatch):
 
     monkeypatch.setattr(gpg_views, "bip85_verify_existing", fake_verify)
 
+    # The real spinner redraws in a tight loop, and the mocked renderer records every
+    # call: gigabytes of `method_calls` by the time the RSA subkeys are derived.
+    class DummyLoading:
+        def __init__(self, text=""):
+            pass
+
+        def start(self):
+            pass
+
+        def stop(self):
+            pass
+
+    monkeypatch.setattr(
+        "seedsigner.gui.screens.screen.LoadingScreenThread", DummyLoading
+    )
+
     view = gpg_views.ToolsGPGRebuildBip85KeyView()
     try:
         view.run()
