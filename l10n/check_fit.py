@@ -7,6 +7,8 @@ and direct ``WarningScreen(text=_(...))`` calls), builds the real Screen with
 each locale's text and reports:
 
     BODY      body text taller than the space above the buttons
+    WIDE      a run of body text with no space to wrap at is wider than the
+              screen (Thai: add spaces between phrases)
     HEADLINE  status headline wider than the screen, so its ends are cut off
 
 LargeIconStatusScreen already shrinks text that is too long, so anything listed
@@ -146,6 +148,9 @@ def measure(dialog, gettext) -> list:
             over = natural.height - body.height
             if over > 0:
                 problems.append(("BODY", over, text))
+            over = max(line["text_width"] for line in body.text_lines) - (screen.canvas_width - 2 * screen.text_edge_padding)
+            if over > 0:
+                problems.append(("WIDE", over, text))
     return problems
 
 
