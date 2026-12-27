@@ -12,7 +12,7 @@ from seedsigner.gui.screens import (
     LargeIconStatusScreen,
     WarningScreen,
 )
-from seedsigner.gui.screens.screen import ButtonOption, LoadingScreenThread
+from seedsigner.gui.screens.screen import ButtonOption, ButtonOptionWithoutTranslation, LoadingScreenThread
 from seedsigner.hardware.microsd import MicroSD
 from seedsigner.views.view import View, Destination, BackStackView, MainMenuView
 
@@ -40,7 +40,7 @@ class ToolsMicroSDMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="MicroSD Tools",
+            title=_("MicroSD Tools"),
             is_button_text_centered=False,
             button_data=button_data
         )
@@ -51,9 +51,9 @@ class ToolsMicroSDMenuView(View):
         if MicroSD.is_desktop_mode():
             self.run_screen(
                 WarningScreen,
-                title="Unavailable",
+                title=_("Unavailable"),
                 status_headline=None,
-                text="MicroSD tools are not supported on desktop.",
+                text=_("MicroSD tools are not supported on desktop."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -81,9 +81,9 @@ class ToolsMicroSDFlashView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools read from the microSD card and may leak loaded secrets.",
+                text=_("These tools read from the microSD card and may leak loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")]
             )
@@ -99,11 +99,11 @@ class ToolsMicroSDFlashView(View):
 
         microsd_images_buttons = []
         for file in microsd_images:
-            microsd_images_buttons.append(ButtonOption(file))
+            microsd_images_buttons.append(ButtonOptionWithoutTranslation(file))
 
         selected_file_num = self.run_screen(
             ButtonListScreen,
-            title="Select Image",
+            title=_("Select Image"),
             is_button_text_centered=False,
             button_data=microsd_images_buttons
         )
@@ -121,7 +121,7 @@ class ToolsMicroSDFlashView(View):
             if len(data.stderr) > 1:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text="data.stderr",
                     show_back_button=False,
@@ -130,9 +130,9 @@ class ToolsMicroSDFlashView(View):
 
             ret = self.run_screen(
                 WarningScreen,
-                title="Notice",
+                title=_("Notice"),
                 status_headline=None,
-                text="Insert MicroSD to be Flashed",
+                text=_("Insert MicroSD to be Flashed"),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")]
             )
@@ -140,7 +140,7 @@ class ToolsMicroSDFlashView(View):
             if ret == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Flashing MicroSD\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Flashing MicroSD") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             # Unmount everything
@@ -181,7 +181,7 @@ class ToolsMicroSDFlashView(View):
             if inNum != outNum:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=data.stderr,
                     show_back_button=False,
@@ -190,9 +190,9 @@ class ToolsMicroSDFlashView(View):
             else:
                 ret = self.run_screen(
                     LargeIconStatusScreen,
-                    title="Success",
+                    title=_("Success"),
                     status_headline=None,
-                    text="MicroSD Flashed",
+                    text=_("MicroSD Flashed"),
                     show_back_button=False,
                     button_data=[ButtonOption("Verify"), ButtonOption("Skip Verification")]
                 )
@@ -214,9 +214,9 @@ class ToolsMicroSDVerifyWarningView(View):
     def run(self):
         ret = self.run_screen(
             WarningScreen,
-            title="Checksum Note",
+            title=_("Checksum Note"),
             status_headline=None,
-            text="Verification test will\nonly pass for freshly\nflashed (or Read Only)\nMicroSD Cards.",
+            text=_("Verification test will\nonly pass for freshly\nflashed (or Read Only)\nMicroSD Cards."),
             show_back_button=True,
             button_data=[ButtonOption("Continue")]
         )
@@ -254,15 +254,15 @@ class ToolsMicroSDVerifyView(View):
         if microsd_dev is None:
             self.run_screen(
                 WarningScreen,
-                title="No MicroSD Card",
+                title=_("No MicroSD Card"),
                 status_headline=None,
-                text="No MicroSD card detected.",
+                text=_("No MicroSD card detected."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
             return Destination(MainMenuView)
 
-        self.loading_screen = LoadingScreenThread(text="Reading MicroSD\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Reading MicroSD") + "\n\n\n\n\n\n")
         self.loading_screen.start()
 
         dd_cmd = ["dd", f"if={microsd_dev}", "of=/tmp/img.img", "bs=1M", "count=26"]
@@ -281,8 +281,8 @@ class ToolsMicroSDVerifyView(View):
             image_name = self.known_checksums[checksum]
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
-                status_headline="Matched Checksum",
+                title=_("Success"),
+                status_headline=_("Matched Checksum"),
                 text=image_name[:20] + "\n" + image_name[20:40] + "\n" + image_name[40:60],
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")]
@@ -293,7 +293,7 @@ class ToolsMicroSDVerifyView(View):
 
             self.run_screen(
                 WarningScreen,
-                title="Unfamilliar Checksum",
+                title=_("Unfamiliar Checksum"),
                 status_headline=None,
                 text=formatted_checksum,
                 show_back_button=False,
@@ -317,9 +317,9 @@ class ToolsMicroSDWipeZeroView(View):
 
         wipe_selection = self.run_screen(
                 LargeIconStatusScreen,
-                title="Wipe MicroSD",
+                title=_("Wipe MicroSD"),
                 status_headline=None,
-                text="Select amount to wipe (Larger takes longer)",
+                text=_("Select amount to wipe (Larger takes longer)"),
                 status_icon_size=0,
                 show_back_button=True,
                 button_data=button_data,
@@ -336,9 +336,9 @@ class ToolsMicroSDWipeZeroView(View):
 
         ret = self.run_screen(
             WarningScreen,
-            title="Notice",
+            title=_("Notice"),
             status_headline=None,
-            text="Insert MicroSD to be Wiped",
+            text=_("Insert MicroSD to be Wiped"),
             show_back_button=True,
             button_data=[ButtonOption("Continue")]
         )
@@ -346,7 +346,7 @@ class ToolsMicroSDWipeZeroView(View):
         if ret == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
 
-        self.loading_screen = LoadingScreenThread(text="Wiping MicroSD\n\n\n\n\n\n(This takes a while)")
+        self.loading_screen = LoadingScreenThread(text=_("Wiping MicroSD") + "\n\n\n\n\n\n" + _("(This takes a while)"))
         self.loading_screen.start()
 
         # Unmount everything
@@ -386,7 +386,7 @@ class ToolsMicroSDWipeZeroView(View):
         if inNum != outNum:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=data.stderr,
                 show_back_button=False,
@@ -395,9 +395,9 @@ class ToolsMicroSDWipeZeroView(View):
         else:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="MicroSD Wiped",
+                text=_("MicroSD Wiped"),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")]
             )
@@ -419,9 +419,9 @@ class ToolsMicroSDWipeRandomView(View):
 
         wipe_selection = self.run_screen(
                 LargeIconStatusScreen,
-                title="Wipe MicroSD",
+                title=_("Wipe MicroSD"),
                 status_headline=None,
-                text="Select amount to wipe (Larger takes longer)",
+                text=_("Select amount to wipe (Larger takes longer)"),
                 status_icon_size=0,
                 show_back_button=True,
                 button_data=button_data,
@@ -438,9 +438,9 @@ class ToolsMicroSDWipeRandomView(View):
 
         ret = self.run_screen(
             WarningScreen,
-            title="Notice",
+            title=_("Notice"),
             status_headline=None,
-            text="Insert MicroSD to be Wiped",
+            text=_("Insert MicroSD to be Wiped"),
             show_back_button=True,
             button_data=[ButtonOption("Continue")]
         )
@@ -448,7 +448,7 @@ class ToolsMicroSDWipeRandomView(View):
         if ret == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
 
-        self.loading_screen = LoadingScreenThread(text="Wiping MicroSD\n\n\n\n\n\n(This takes a while)")
+        self.loading_screen = LoadingScreenThread(text=_("Wiping MicroSD") + "\n\n\n\n\n\n" + _("(This takes a while)"))
         self.loading_screen.start()
 
         dd_cmd = ["dd", f"if=/dev/urandom", f"of={microsd_dev}", "bs=1M"] + wipesize_cmd_string.split()
@@ -480,7 +480,7 @@ class ToolsMicroSDWipeRandomView(View):
         if inNum != outNum:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=data.stderr,
                 show_back_button=False,
@@ -489,9 +489,9 @@ class ToolsMicroSDWipeRandomView(View):
         else:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="MicroSD Wiped",
+                text=_("MicroSD Wiped"),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")]
             )

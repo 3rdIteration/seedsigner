@@ -53,9 +53,9 @@ class PSBTSelectSeedView(View):
                 return True
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -223,7 +223,7 @@ class PSBTSelectSeedView(View):
                     logger.exception("Failed to parse PSBT with %s data", card_label)
                     self.run_screen(
                         WarningScreen,
-                        title="Failed",
+                        title=_("Failed"),
                         status_headline=None,
                         text=str(e),
                     )
@@ -274,7 +274,7 @@ class PSBTSelectSeedView(View):
                     loading_stopped = True
                     self.run_screen(
                         WarningScreen,
-                        title="Failed",
+                        title=_("Failed"),
                         status_headline=None,
                         text=str(e),
                     )
@@ -307,7 +307,7 @@ class PSBTSelectSeedView(View):
                     loading_stopped = True
                     self.run_screen(
                         WarningScreen,
-                        title="Failed",
+                        title=_("Failed"),
                         status_headline=None,
                         text=str(e),
                     )
@@ -482,12 +482,12 @@ class RejectPresentation:
       string because the table sits above the Views it points at.
     """
     screen: type = None
-    title: str = "Invalid PSBT"
+    title: str = _mft("Invalid PSBT")
     headline: str = None
     text: str = None
     icon: str = None
     color: str = None
-    button_label: str = "Done"
+    button_label: str = _mft("Done")
     tip: str = None
     clear_psbt: bool = True
     clear_history: bool = True
@@ -2134,8 +2134,7 @@ class PSBTFinalizeView(View):
                         title=_("Signing Timeout"),
                         status_headline=None,
                         text=(
-                            f"{card_label} signing timed out at {current_timeout}s.\n\n"
-                            "Retry with a higher timeout?"
+                            _("{} signing timed out at {}s.\n\nRetry with a higher timeout?").format(card_label, current_timeout)
                         ),
                         button_data=[ButtonOption("Retry (higher timeout)"), ButtonOption("Cancel")],
                     )

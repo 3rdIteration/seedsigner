@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner 0.8.8\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 10:20-0500\n"
+"POT-Creation-Date: 2026-12-27 13:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -252,8 +252,8 @@ msgid "{title} {page}/{total}"
 msgstr ""
 
 #: src/seedsigner/gui/screens/screen.py src/seedsigner/views/gpg_views.py
-#: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
-#: src/seedsigner/views/smartcard_views.py
+#: src/seedsigner/views/psbt_views.py src/seedsigner/views/scan_views.py
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
 msgid "Done"
 msgstr ""
 
@@ -304,10 +304,12 @@ msgstr ""
 msgid "Classified Info!"
 msgstr ""
 
-#: src/seedsigner/gui/screens/screen.py
+#: src/seedsigner/gui/screens/screen.py src/seedsigner/views/gpg_views.py
+#: src/seedsigner/views/microsd_views.py
 #: src/seedsigner/views/password_generator_views.py
 #: src/seedsigner/views/psbt_views.py src/seedsigner/views/scan_views.py
-#: src/seedsigner/views/seed_views.py src/seedsigner/views/view.py
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
+#: src/seedsigner/views/view.py
 msgid "Error"
 msgstr ""
 
@@ -509,6 +511,7 @@ msgid ""
 msgstr ""
 
 #: src/seedsigner/gui/screens/seed_screens.py
+#: src/seedsigner/views/smartcard_views.py
 msgid "Descriptor Loaded"
 msgstr ""
 
@@ -523,6 +526,10 @@ msgstr ""
 
 #: src/seedsigner/gui/screens/seed_screens.py
 msgid "Review Message"
+msgstr ""
+
+#: src/seedsigner/gui/screens/seed_screens.py
+msgid "Message (pt {}/{})"
 msgstr ""
 
 #. Short for "Next step"
@@ -557,6 +564,7 @@ msgid "Review Mnemonic ID"
 msgstr ""
 
 #: src/seedsigner/gui/screens/seed_screens.py
+#: src/seedsigner/gui/screens/tools_screens.py
 msgid "The QR codes output in both modes may differ, but both are valid QR codes."
 msgstr ""
 
@@ -572,6 +580,10 @@ msgstr ""
 #: src/seedsigner/gui/screens/settings_screens.py
 #: src/seedsigner/views/settings_views.py
 msgid "No options available"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "PBKDF2 Iter.(in units of 10k)"
 msgstr ""
 
 #. Short for "Input/Output"; screen to make sure the buttons and camera are
@@ -614,6 +626,50 @@ msgstr ""
 #: src/seedsigner/gui/screens/settings_screens.py
 #: src/seedsigner/views/settings_views.py
 msgid "Battery Info"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Load Voltage: --"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Current: --"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Power: --"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Percent: --%"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Curve: --"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Load Voltage: {} V"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Current: {} A"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Power: {} W"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Percent: {}%"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Curve: {}"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "Curve: default"
 msgstr ""
 
 #: src/seedsigner/gui/screens/settings_screens.py
@@ -668,6 +724,14 @@ msgstr ""
 #: src/seedsigner/gui/screens/settings_screens.py
 #: src/seedsigner/views/settings_views.py
 msgid "Version"
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "fork: "
+msgstr ""
+
+#: src/seedsigner/gui/screens/settings_screens.py
+msgid "commit: "
 msgstr ""
 
 #: src/seedsigner/gui/screens/settings_screens.py
@@ -843,6 +907,16 @@ msgstr ""
 msgid "Text to Encode"
 msgstr ""
 
+#: src/seedsigner/gui/screens/tools_screens.py
+msgid "Transcribe Text QR"
+msgstr ""
+
+#: src/seedsigner/gui/screens/tools_screens.py
+msgid ""
+"Optionally scan your transcribed text QR code to confirm that it reads "
+"back correctly."
+msgstr ""
+
 #. Insert the number of addrs displayed per screen (e.g. "Next 10")
 #: src/seedsigner/gui/screens/tools_screens.py
 msgid "Next {}"
@@ -986,6 +1060,7 @@ msgstr ""
 
 #: src/seedsigner/helpers/hardening.py
 #: src/seedsigner/models/settings_definition.py
+#: src/seedsigner/views/smartcard_views.py
 msgid "Disabled"
 msgstr ""
 
@@ -1061,7 +1136,269 @@ msgstr ""
 msgid "Probe error"
 msgstr ""
 
+#: src/seedsigner/helpers/iso7816.py
+msgid "State of non-volatile memory unchanged"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "State of non-volatile memory change is expected"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Wrong length"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Security status not satisfied"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Conditions of use not satisfied"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Incorrect parameters in the data field"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "File not found"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Record not found"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Not enough memory space"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Incorrect parameters P1 P2"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Referenced data not found"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Wrong parameters P1 P2"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Feature not supported for this applet"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Class not supported"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Unknown error, no precise diagnosis"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py src/seedsigner/views/gpg_views.py
+#: src/seedsigner/views/microsd_views.py
+#: src/seedsigner/views/password_generator_views.py
+#: src/seedsigner/views/psbt_views.py src/seedsigner/views/scan_views.py
+#: src/seedsigner/views/smartcard_views.py src/seedsigner/views/tools_views.py
+msgid "Success"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "No memory left on card"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Operation not allowed"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Card setup not done"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Feature unsupported"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Secret not found"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Invalid signature"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Identity blocked"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Invalid parameter"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Incorrect P1"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Incorrect P2"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Lock error"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Export not allowed"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Import data too long"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Wrong MAC during import"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Wrong secret type"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Wrong unlock counter"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Wrong unlock code"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Incorrect keyslot state"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Unknown protocol media"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Card internal error"
+msgstr ""
+
+#. Inserts the number of PIN tries left before the card locks
+#: src/seedsigner/helpers/iso7816.py src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"PIN is incorrect.\n"
+"Attempts remaining: {}"
+msgstr ""
+
+#: src/seedsigner/helpers/iso7816.py
+msgid "Unknown status word: {}"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "(empty)"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "Record {}:"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "  Type: Text"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "  Text: {}"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "  Language: {}"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "  Type: Android App Launch"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "  Package: {}"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "  Error: {}"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "  Type: {}"
+msgstr ""
+
+#: src/seedsigner/helpers/ndef_helper.py
+msgid "  Data: {}..."
+msgstr ""
+
+#: src/seedsigner/helpers/passport_backup.py
+msgid "Backup code must include exactly 20 digits."
+msgstr ""
+
+#: src/seedsigner/helpers/passport_backup.py
+#: src/seedsigner/helpers/tapsigner_backup.py
+msgid "Backup file not found."
+msgstr ""
+
+#: src/seedsigner/helpers/passport_backup.py
+msgid "p7zip (7za) is not installed."
+msgstr ""
+
+#: src/seedsigner/helpers/passport_backup.py
+msgid "Unable to decrypt backup."
+msgstr ""
+
+#: src/seedsigner/helpers/passport_backup.py
+msgid "Backup content is empty."
+msgstr ""
+
+#: src/seedsigner/helpers/passport_backup.py
+msgid "Mnemonic not found in backup."
+msgstr ""
+
+#: src/seedsigner/helpers/passport_backup.py
+msgid "Mnemonic value is invalid."
+msgstr ""
+
+#: src/seedsigner/helpers/passport_backup.py
+msgid "Unsupported mnemonic length in backup."
+msgstr ""
+
+#: src/seedsigner/helpers/satochip_signer.py
+msgid ""
+"Satochip authentikey is unavailable. Verify the card PIN has been entered"
+" and that the card has been initialised with current firmware."
+msgstr ""
+
+#: src/seedsigner/helpers/satochip_signer.py
+msgid "Address isn't on this Satochip card. Use the matching card before signing."
+msgstr ""
+
+#: src/seedsigner/helpers/satochip_signer.py
+msgid "Satochip signing timed out"
+msgstr ""
+
+#: src/seedsigner/helpers/satochip_signer.py
+msgid "Failed to sign message with Satochip: {}"
+msgstr ""
+
 #: src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "PIN is incorrect."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Incorrect PIN"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/smartcard_views.py
 msgid "2FA Enabled"
 msgstr ""
 
@@ -1069,6 +1406,13 @@ msgstr ""
 msgid ""
 "Signing while 2FA is enabled\n"
 "is not currently supported."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid ""
+"Not enough space on Seedkeeper\n"
+"Requires {} bytes\n"
+"{} bytes free"
 msgstr ""
 
 #: src/seedsigner/helpers/seedkeeper_utils.py
@@ -1092,6 +1436,116 @@ msgid "Not supported by this Seedkeeper applet"
 msgstr ""
 
 #: src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid PIN"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "PIN must contain digits only."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "PIN must be exactly {} digits."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "PIN must be between {} and {} characters."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Confirm {}"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "PIN Mismatch"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"PINs did not match.\n"
+"Please try again."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Connecting to Card"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/settings_views.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Failure"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid ""
+"No smartcard detected\n"
+"\n"
+"Insert a card and try again."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card PIN"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Unable to Connect"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid ""
+"Unable to find {}\n"
+"(or Applet)\n"
+"\n"
+"Try Re-Inserting Card"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Verifying PIN"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py src/seedsigner/views/gpg_views.py
+#: src/seedsigner/views/password_generator_views.py
+#: src/seedsigner/views/psbt_views.py src/seedsigner/views/smartcard_views.py
+msgid "Failed"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Card Uninitialised"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid ""
+"Initialize Keycard first\n"
+"using keycard-cli."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Set a device PIN to complete Card Setup"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "New Card PIN"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Confirm Card PIN"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Duress PIN?"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid ""
+"Optional decoy-wallet PIN.\n"
+"Cannot be added later."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
 msgid "Set Duress PIN"
 msgstr ""
 
@@ -1100,7 +1554,151 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Duress PIN"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Confirm Duress PIN"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid ""
+"Duress PIN must differ\n"
+"from the main PIN."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Card Setup"
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "PIN set. Import seed next."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Applet is not on the card, nothing to uninstall."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid ""
+"Multiple readers connected, please run with a single reader "
+"connected/activated."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Wrong key. Repeated wrong tries can brick the card."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Unable to detect Card and/or Reader."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Applet is already installed."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Incompatible Javacard."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Not enough space on Javacard for Applet..."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid ""
+"Applet installation failed, perhaps try with a different Smartcard "
+"Interface..."
+msgstr ""
+
+#: src/seedsigner/helpers/seedkeeper_utils.py
+msgid "Unable to complete secure connection... (App or reader may need restart)"
+msgstr ""
+
+#: src/seedsigner/helpers/tapsigner_backup.py
+msgid "Unable to decrypt backup. Check backup key."
+msgstr ""
+
+#: src/seedsigner/helpers/tapsigner_backup.py
+msgid "Backup key must be 32 hex characters."
+msgstr ""
+
+#: src/seedsigner/helpers/tapsigner_backup.py
+msgid "Backup key is not valid hex."
+msgstr ""
+
+#: src/seedsigner/helpers/tapsigner_backup.py
+msgid "Backup file is empty."
+msgstr ""
+
+#: src/seedsigner/models/seed.py
+msgid "Generating Seed"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "Unsupported SettingsQR version: {}"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "{} cannot be empty"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "{} = '{}' is not valid"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "Disabling USB Ports"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "Enabling USB Ports"
+msgstr ""
+
+#: src/seedsigner/models/settings.py src/seedsigner/views/microsd_views.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Notice"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid ""
+"Enabling USB ports on this device requires a device restart (Full power "
+"cycle)"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "Unable to detect RPi Model"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid ""
+"Enabling USB ports on this device likely requires a restart (Full power "
+"cycle)"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "Starting OpenCT"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "Stopping OpenCT"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "Enabling PN532"
+msgstr ""
+
+#: src/seedsigner/models/settings.py
+msgid "Disabling PN532"
+msgstr ""
+
+#: src/seedsigner/models/settings.py src/seedsigner/views/settings_views.py
+msgid "Restarting PCSC"
+msgstr ""
+
 #: src/seedsigner/models/settings_definition.py
+#: src/seedsigner/views/smartcard_views.py
 msgid "Enabled"
 msgstr ""
 
@@ -1327,6 +1925,14 @@ msgid "Denomination display"
 msgstr ""
 
 #: src/seedsigner/models/settings_definition.py
+msgid "Smartcard Interfaces"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "Cache Smartcard Pin"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
 msgid "Smartcard PIN Attempts"
 msgstr ""
 
@@ -1423,7 +2029,32 @@ msgid "Compact SeedQR"
 msgstr ""
 
 #: src/seedsigner/models/settings_definition.py
+msgid "PlaintextQR"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+#: src/seedsigner/views/scan_views.py
+msgid "EncryptedQR"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "Encryption Mode"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "Encryption Iter.(PBKDF2)"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
 msgid "Ambiguous QR"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "WIF keys"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "BIP38 keys"
 msgstr ""
 
 #: src/seedsigner/models/settings_definition.py
@@ -1522,6 +2153,34 @@ msgstr ""
 msgid "Show partner logos"
 msgstr ""
 
+#: src/seedsigner/models/settings_definition.py
+msgid "Satochip tx sign timeout"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "Satochip message sign timeout"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "Satochip pre-sign dummies"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "Satochip post-sign dummies"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "Satochip in-tx dummies"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "Satochip dummy prob"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "Keycard sign timeout"
+msgstr ""
+
 #. Hardware settings option to specify the screen driver (e.g. st7789 vs
 #. ili9341)
 #: src/seedsigner/models/settings_definition.py
@@ -1581,6 +2240,14 @@ msgid "Unhardened Build"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
+msgid "Selected subkeys use different key types"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Selected subkeys use different key curves"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
 msgid "File Operations"
 msgstr ""
 
@@ -1626,10 +2293,11 @@ msgid "Missing packages"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py src/seedsigner/views/settings_views.py
+#: src/seedsigner/views/smartcard_views.py
 msgid "MicroSD"
 msgstr ""
 
-#: src/seedsigner/views/gpg_views.py
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
 msgid "No card detected"
 msgstr ""
 
@@ -1637,7 +2305,7 @@ msgstr ""
 msgid "Insert a microSD card and try again."
 msgstr ""
 
-#: src/seedsigner/views/gpg_views.py
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
 msgid "Saved"
 msgstr ""
 
@@ -1645,7 +2313,7 @@ msgstr ""
 msgid "Saved to {filename}"
 msgstr ""
 
-#: src/seedsigner/views/gpg_views.py
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
 msgid "Save failed"
 msgstr ""
 
@@ -1670,7 +2338,25 @@ msgid "BIP85 Metadata"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
+msgid ""
+"No secret keys found\n"
+"in the GPG keyring."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
 msgid "Subkeys"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Fpr: {}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
+msgid "Type: {}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Key Details"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py src/seedsigner/views/scan_views.py
@@ -1679,11 +2365,67 @@ msgid "Back"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
-msgid "uiduidfpr"
+msgid "No subkeys found."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/resign_views.py
+msgid "Sign"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Encrypt"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Auth"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Caps: {}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Subkey Details"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "At least two keys required"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Signing Key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Target Key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Key cross certified"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to cross certify"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No private keys found"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
 msgid "Export Bundle"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
+msgid "Select Keys"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Select at least two keys"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to export keys"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1694,12 +2436,39 @@ msgstr ""
 msgid "Animated QR"
 msgstr ""
 
+#: src/seedsigner/views/gpg_views.py
+msgid "Export to"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/microsd_views.py
+#: src/seedsigner/views/password_generator_views.py
+#: src/seedsigner/views/psbt_views.py src/seedsigner/views/seed_views.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "WARNING"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "These tools write data to the microSD card and may expose loaded secrets."
+msgstr ""
+
 #: src/seedsigner/views/gpg_views.py src/seedsigner/views/microsd_views.py
 #: src/seedsigner/views/password_generator_views.py
 #: src/seedsigner/views/psbt_views.py src/seedsigner/views/resign_views.py
 #: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
 #: src/seedsigner/views/view.py
 msgid "Continue"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Saved as {}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Encoding..."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "QR codes required for this export: {}"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1726,6 +2495,32 @@ msgstr ""
 msgid "To Seedkeeper"
 msgstr ""
 
+#: src/seedsigner/views/gpg_views.py
+msgid "BIP85 data saved"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to save BIP85 data"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
+msgid "Result"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "BIP85 data too large for Seedkeeper v1"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+#: src/seedsigner/views/password_generator_views.py
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
+msgid "Not Enough Space"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
+msgid "Saving Secret"
+msgstr ""
+
 #: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
 msgid "From MicroSD"
 msgstr ""
@@ -1736,6 +2531,67 @@ msgstr ""
 
 #: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
 msgid "From Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "BIP85 data loaded"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to load BIP85 data"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Unsupported QR format"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/seed_views.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Listing Secrets"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No BIP85 Data"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No BIP85 data on Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Select BIP85 Data"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Loading BIP85 Data"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No BIP85 data loaded"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No matching seeds"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "BIP85 data missing UIDs"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Selected seed/index failed validation"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Rebuilding BIP85 GPG key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "BIP85 key rebuilt"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to import key"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1759,7 +2615,37 @@ msgid "Export Subkey Secrets"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
-msgid "fprcaps"
+msgid "Select Key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No subkeys found"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Subkey revoked"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to revoke"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Revoking subkeys is usually preferred\n"
+"over deleting them."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Subkey deleted"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to delete"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Select Subkey"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1779,7 +2665,31 @@ msgid "Never"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
-msgid "fpr"
+msgid "Set Expiry"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Expiry changed"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to change expiry"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Signing"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Encryption"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "{} Subkey"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No subkeys selected"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1792,6 +2702,22 @@ msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
 msgid "Smartcard"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Export As"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to export"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Passphrase"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to protect export"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1815,19 +2741,69 @@ msgid "Delete User ID"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
-msgid "uid"
+msgid "Name"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
-msgid "Encrypt"
+msgid "Email"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "User ID added"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to add User ID"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No user IDs found"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Select User ID"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "User ID updated"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to update User ID"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Primary UID set"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to set primary UID"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "User ID revoked"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to revoke User ID"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Revocation is almost always\n"
+"preferable to deleting."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "User ID deleted"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to delete User ID"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py src/seedsigner/views/scan_views.py
 msgid "Decrypt"
-msgstr ""
-
-#: src/seedsigner/views/gpg_views.py src/seedsigner/views/resign_views.py
-msgid "Sign"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1859,11 +2835,112 @@ msgid "Scan QR"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
+msgid "Message Source"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Message"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Unnamed"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No messages found"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Select Message"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/seed_views.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Loading Secret"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Unreadable Message"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "This Data secret is not stored as text and can't be used as a message."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to export signing key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to export key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Incorrect passphrase or\n"
+"unsupported key type"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to encrypt message"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to save file"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
 msgid "Load File"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/psbt_views.py
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
+msgid "These tools load data from the microSD card and may expose loaded secrets."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No files found in microsd-images."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Select File"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to load file"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to decrypt message"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
 msgid "Load Key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/settings_views.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Warning"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Missing public key to verify signature"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Valid Signature from\n"
+"{}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Unverified Signature from\n"
+"{}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Decrypted Message"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1878,11 +2955,31 @@ msgid "Show as QR"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
+msgid "Message too large for Seedkeeper v1"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Message saved to Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to save message"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
 msgid "Public Key"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
 msgid "Private Key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Import"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Export"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1902,7 +2999,15 @@ msgid "Change User PIN"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
-msgid "Encrypting File"
+msgid "No card info"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
+msgid "Card Info"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Generating key"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1910,11 +3015,223 @@ msgid "(May take a while)"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
+msgid "Key generated on card"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Admin PIN Required"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Admin PIN is needed for changing keys and editing card settings."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Current Admin PIN"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "New Admin PIN"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Admin PIN change failed"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "PIN updated. Please remove and re-insert the card."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Insert Card"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Remove and re-insert the smartcard, then press Continue."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "User PIN Required"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "User PIN is needed for signing and using on-card keys."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Current User PIN"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "New User PIN"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "User PIN change failed"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Failed to load file:\n"
+"{}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No public keys found"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Select Recipient"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Sign with"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Encrypting File"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to encrypt file"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
 msgid "Decrypting File"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
+msgid "Missing private key to decrypt"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to decrypt file"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
 msgid "Check SHA256Sum"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Importing GPG Keys"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Can't find\n"
+"corresponding file for\n"
+"this signature..."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Checking Signature"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "GPG not found"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"File has text outside\n"
+"the signed block"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Invalid Signature\n"
+"for file..."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Signing key not found.\n"
+"Import the public key first."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No GPG signature found in file"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Check Failed"
+msgstr ""
+
+#. Shown after a list of multisig cosigner paths that was cut short, e.g. "+3
+#. more"
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/seed_views.py
+msgid "+{} more"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Valid signature from a key not associated with {}.\n"
+"Key belongs to: {}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Signature valid, but from an unknown key not trusted for {}."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Valid Signature(s) from\n"
+"{}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Checking SHA256"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/microsd_views.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "(This takes a while)"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Incorrect SHA256 for {}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Matched SHA256 for {}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No files from this checksum list found..."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Signing File"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to sign file"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Signature saved as {}.sig"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Generating Manifest"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to sign manifest"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Manifest saved as {} and {}.sig"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Future Date"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Key date {} is in the future.\n"
+"Update system time?"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1926,6 +3243,36 @@ msgid "From File"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
+msgid "Import GPG Pubkey"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Pubkey imported"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Imported: {}\n"
+"Not Changed: {}"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Listing Keys"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No Keys"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No GPG public keys on Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/smartcard_views.py
+msgid "Loading Key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
 msgid "Generate New"
 msgstr ""
 
@@ -1934,11 +3281,182 @@ msgid "Derive BIP85"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
+msgid "Import GPG Privkey"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Privkey imported"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to decrypt key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "No GPG private keys on Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Load a seed before using\n"
+"BIP85 GPG tools."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"BIP85 GPG key derivation\n"
+"is experimental.\n"
+"Record your SeedSigner Version."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+#: src/seedsigner/views/password_generator_views.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Select Seed"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Choose seed for BIP85 key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Key Index"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Key Type"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "This key type can't be exported to SmartPGP cards."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Generating an RSA 2048 key can take around 3 minutes on a Pi Zero.\n"
+"NIST or Brainpool keys are faster and smaller."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Generating an RSA 3072 key can take around 15 minutes on a Pi Zero.\n"
+"NIST or Brainpool keys are faster and smaller."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"Generating an RSA 4096 key can take around an hour on a Pi Zero.\n"
+"NIST or Brainpool keys are faster and smaller."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Expiration YYYY-MM-DD"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Invalid expiration date"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Generating BIP85 GPG key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "BIP85 GPG key imported"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Required seed not loaded"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Selected seed/index mismatch"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Generating subkeys"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Subkeys added"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to add subkeys"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid ""
+"No GPG key types enabled.\n"
+"Enable types in Settings."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Generating GPG key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "GPG key generated"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
 msgid "Seedkeeper"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
 msgid "OpenGPG Card"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Pubkey too large for Seedkeeper v1"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Pubkey saved to Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to protect key"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Privkey too large for Seedkeeper v1"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Privkey saved to Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Default PINs"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Card uses default PINs. You'll set new Admin and User PINs before import."
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Admin PIN"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Unsupported key type"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Incorrect admin PIN"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Failed to set card key type"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Importing key to card"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Key imported to card"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1951,6 +3469,10 @@ msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
 msgid "Discard text?"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py
+msgid "Your current text entry will be erased"
 msgstr ""
 
 #: src/seedsigner/views/gpg_views.py
@@ -1985,7 +3507,8 @@ msgstr ""
 msgid "Confirm Text QR Code"
 msgstr ""
 
-#: src/seedsigner/views/gpg_views.py src/seedsigner/views/seed_views.py
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/scan_views.py
+#: src/seedsigner/views/seed_views.py
 msgid "Error!"
 msgstr ""
 
@@ -2011,6 +3534,16 @@ msgstr ""
 msgid "Your transcribed text QR code could not be read!"
 msgstr ""
 
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/scan_views.py
+#: src/seedsigner/views/seed_views.py
+msgid "Invalid Text QR Code"
+msgstr ""
+
+#: src/seedsigner/views/gpg_views.py src/seedsigner/views/scan_views.py
+#: src/seedsigner/views/seed_views.py
+msgid "Non UTF-8 data detected."
+msgstr ""
+
 #: src/seedsigner/views/gpg_views.py
 msgid "Edit & Generate QR code"
 msgstr ""
@@ -2020,7 +3553,44 @@ msgid "Decoded Text"
 msgstr ""
 
 #: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
+msgid "Bias Test"
+msgstr ""
+
+#: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
+msgid "Test uses a limited number of signatures; an occasional failure is normal."
+msgstr ""
+
+#: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
 msgid "Run Test"
+msgstr ""
+
+#: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
+#: src/seedsigner/views/view.py
+msgid "Testing"
+msgstr ""
+
+#: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
+msgid "PASS"
+msgstr ""
+
+#: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
+msgid "WARN"
+msgstr ""
+
+#: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
+msgid "FAIL"
+msgstr ""
+
+#: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
+msgid "ABORT"
+msgstr ""
+
+#: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
+msgid "Status: {}"
+msgstr ""
+
+#: src/seedsigner/views/keycard_bias.py src/seedsigner/views/satochip_bias.py
+msgid "Details saved to microSD"
 msgstr ""
 
 #: src/seedsigner/views/microsd_views.py
@@ -2039,12 +3609,78 @@ msgstr ""
 msgid "Wipe (Random)"
 msgstr ""
 
+#: src/seedsigner/views/microsd_views.py src/seedsigner/views/tools_views.py
+msgid "MicroSD Tools"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py src/seedsigner/views/scan_views.py
+#: src/seedsigner/views/settings_views.py src/seedsigner/views/tools_views.py
+msgid "Unavailable"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "MicroSD tools are not supported on desktop."
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "These tools read from the microSD card and may leak loaded secrets."
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Select Image"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Insert MicroSD to be Flashed"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Flashing MicroSD"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "MicroSD Flashed"
+msgstr ""
+
 #: src/seedsigner/views/microsd_views.py src/seedsigner/views/seed_views.py
 msgid "Verify"
 msgstr ""
 
 #: src/seedsigner/views/microsd_views.py
+#: src/seedsigner/views/smartcard_views.py
 msgid "Skip Verification"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Checksum Note"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid ""
+"Verification test will\n"
+"only pass for freshly\n"
+"flashed (or Read Only)\n"
+"MicroSD Cards."
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "No MicroSD Card"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "No MicroSD card detected."
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Reading MicroSD"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Matched Checksum"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Unfamiliar Checksum"
 msgstr ""
 
 #: src/seedsigner/views/microsd_views.py
@@ -2057,6 +3693,26 @@ msgstr ""
 
 #: src/seedsigner/views/microsd_views.py
 msgid "All"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Wipe MicroSD"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Select amount to wipe (Larger takes longer)"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Insert MicroSD to be Wiped"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "Wiping MicroSD"
+msgstr ""
+
+#: src/seedsigner/views/microsd_views.py
+msgid "MicroSD Wiped"
 msgstr ""
 
 #: src/seedsigner/views/password_generator_views.py
@@ -2122,6 +3778,22 @@ msgid "No"
 msgstr ""
 
 #: src/seedsigner/views/password_generator_views.py
+msgid "Lowercase?"
+msgstr ""
+
+#: src/seedsigner/views/password_generator_views.py
+msgid "Uppercase?"
+msgstr ""
+
+#: src/seedsigner/views/password_generator_views.py
+msgid "Numbers?"
+msgstr ""
+
+#: src/seedsigner/views/password_generator_views.py
+msgid "Specials?"
+msgstr ""
+
+#: src/seedsigner/views/password_generator_views.py
 msgid "Select Options"
 msgstr ""
 
@@ -2130,12 +3802,12 @@ msgid "Choose at least one character set."
 msgstr ""
 
 #: src/seedsigner/views/password_generator_views.py
-#: src/seedsigner/views/tools_views.py
+#: src/seedsigner/views/smartcard_views.py src/seedsigner/views/tools_views.py
 msgid "System RNG health check failed."
 msgstr ""
 
 #: src/seedsigner/views/password_generator_views.py
-#: src/seedsigner/views/tools_views.py
+#: src/seedsigner/views/smartcard_views.py src/seedsigner/views/tools_views.py
 msgid "System RNG Error"
 msgstr ""
 
@@ -2227,15 +3899,7 @@ msgid "Camera entropy didn't appear random enough. Please try again."
 msgstr ""
 
 #: src/seedsigner/views/password_generator_views.py
-msgid "WARNING"
-msgstr ""
-
-#: src/seedsigner/views/password_generator_views.py
 msgid "Load a seed before using BIP85."
-msgstr ""
-
-#: src/seedsigner/views/password_generator_views.py
-msgid "Select Seed"
 msgstr ""
 
 #: src/seedsigner/views/password_generator_views.py
@@ -2267,10 +3931,6 @@ msgid "Password Name"
 msgstr ""
 
 #: src/seedsigner/views/password_generator_views.py
-msgid "Not Enough Space"
-msgstr ""
-
-#: src/seedsigner/views/password_generator_views.py
 msgid ""
 "Saving Secret\n"
 "\n"
@@ -2281,16 +3941,7 @@ msgid ""
 msgstr ""
 
 #: src/seedsigner/views/password_generator_views.py
-#: src/seedsigner/views/psbt_views.py
-msgid "Success"
-msgstr ""
-
-#: src/seedsigner/views/password_generator_views.py
 msgid "Password saved to Seedkeeper"
-msgstr ""
-
-#: src/seedsigner/views/password_generator_views.py
-msgid "Failed"
 msgstr ""
 
 #: src/seedsigner/views/password_generator_views.py
@@ -2421,6 +4072,10 @@ msgstr ""
 
 #: src/seedsigner/views/psbt_views.py
 msgid "Could not decrypt BIP38 key."
+msgstr ""
+
+#: src/seedsigner/views/psbt_views.py src/seedsigner/views/scan_views.py
+msgid "Invalid PSBT"
 msgstr ""
 
 #. Points the user at the setting that controls this check
@@ -2863,6 +4518,13 @@ msgid "Signing Timeout"
 msgstr ""
 
 #: src/seedsigner/views/psbt_views.py
+msgid ""
+"{} signing timed out at {}s.\n"
+"\n"
+"Retry with a higher timeout?"
+msgstr ""
+
+#: src/seedsigner/views/psbt_views.py
 msgid "Retry (higher timeout)"
 msgstr ""
 
@@ -3080,7 +4742,7 @@ msgstr ""
 msgid "Reading secret..."
 msgstr ""
 
-#: src/seedsigner/views/resign_views.py
+#: src/seedsigner/views/resign_views.py src/seedsigner/views/smartcard_views.py
 msgid "SeedKeeper"
 msgstr ""
 
@@ -3491,6 +5153,10 @@ msgid "Wrong QR Type"
 msgstr ""
 
 #: src/seedsigner/views/scan_views.py
+msgid "{}, received \"{}\" format"
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py
 msgid "BIP39"
 msgstr ""
 
@@ -3503,11 +5169,11 @@ msgid "Select Seed Type"
 msgstr ""
 
 #: src/seedsigner/views/scan_views.py
-msgid "Invalid PSBT"
+msgid "This transaction could not be read. It may be corrupted or malformed."
 msgstr ""
 
 #: src/seedsigner/views/scan_views.py
-msgid "This transaction could not be read. It may be corrupted or malformed."
+msgid "Setting the system time is not supported on desktop."
 msgstr ""
 
 #: src/seedsigner/views/scan_views.py
@@ -3583,10 +5249,6 @@ msgid "CompactSeedQR"
 msgstr ""
 
 #: src/seedsigner/views/scan_views.py
-msgid "EncryptedQR"
-msgstr ""
-
-#: src/seedsigner/views/scan_views.py
 msgid "xprv"
 msgstr ""
 
@@ -3605,6 +5267,10 @@ msgid "Scan encryption key"
 msgstr ""
 
 #: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
+msgid "Input Encryption Key"
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
 msgid "Edit encryption key"
 msgstr ""
 
@@ -3613,11 +5279,45 @@ msgid "Discard encryption key"
 msgstr ""
 
 #: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
+msgid "Discard encryption key?"
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
+msgid "Your current key entry will be erased"
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid Key"
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
+msgid "Key length is too long."
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
 msgid "Proceed"
 msgstr ""
 
 #: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
 msgid "Scan & Append Another"
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py src/seedsigner/views/seed_views.py
+#: src/seedsigner/views/tools_views.py
+msgid "Processing..."
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py
+msgid "decryption failure"
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py
+msgid "Review your encryption key."
+msgstr ""
+
+#: src/seedsigner/views/scan_views.py src/seedsigner/views/smartcard_views.py
+msgid "Unknown error"
 msgstr ""
 
 #: src/seedsigner/views/scan_views.py
@@ -3707,6 +5407,42 @@ msgstr ""
 
 #: src/seedsigner/views/seed_views.py
 msgid "Load a Seed"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
+msgid "Unsupported BIP-39 wordlist: {}. Only English is supported."
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Listing Seeds"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
+msgid "Unnamed Secret"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
+msgid "No Secrets to Load"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "No BIP39 Secrets to Load from Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
+msgid "Select Secret"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Loading Seed"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Selected Seedkeeper data entry is not an xprv"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Unsupported secret type: {}, subtype: {}"
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
@@ -3883,11 +5619,7 @@ msgid "You have not entered a passphrase yet."
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
-msgid "Invalid Text QR Code"
-msgstr ""
-
-#: src/seedsigner/views/seed_views.py
-msgid "Non UTF-8 data detected."
+msgid "No Password Secrets to Load from Seedkeeper"
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
@@ -3953,6 +5685,10 @@ msgstr ""
 msgid "{} of {} needed"
 msgstr ""
 
+#: src/seedsigner/views/seed_views.py
+msgid "Combining Shares"
+msgstr ""
+
 #: src/seedsigner/views/seed_views.py src/seedsigner/views/settings_views.py
 #: src/seedsigner/views/smartcard_views.py
 msgid "Try Again"
@@ -3964,6 +5700,34 @@ msgstr ""
 
 #: src/seedsigner/views/seed_views.py
 msgid "Checksum failure; not a valid SLIP-39 share."
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Share {}"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Select Share"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "No SLIP39 Shares on SeedKeeper"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Num Shares"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Threshold"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "The requested threshold must not exceed the number of shares."
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Multi-Share with threshold of 1 not allowed."
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
@@ -4137,12 +5901,20 @@ msgstr ""
 msgid "Verification Error"
 msgstr ""
 
-#: src/seedsigner/views/seed_views.py
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
 msgid "Backup Verified"
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
 msgid "All mnemonic backup words were successfully verified!"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Standard: {}x{}"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Compact: {}x{}"
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
@@ -4158,27 +5930,11 @@ msgid "Never photograph or scan it into a device that connects to the internet."
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
-msgid "Input Encryption Key"
-msgstr ""
-
-#: src/seedsigner/views/seed_views.py
-msgid "Discard encryption key?"
-msgstr ""
-
-#: src/seedsigner/views/seed_views.py
-msgid "Your current key entry will be erased"
-msgstr ""
-
-#: src/seedsigner/views/seed_views.py
-msgid "Invalid Key"
-msgstr ""
-
-#: src/seedsigner/views/seed_views.py
-msgid "Key length is too long."
-msgstr ""
-
-#: src/seedsigner/views/seed_views.py
 msgid "Input from Camera"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Additional Entropy for {} mode"
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
@@ -4207,10 +5963,6 @@ msgstr ""
 
 #: src/seedsigner/views/seed_views.py
 msgid "Your current mnemonic ID entry will be erased"
-msgstr ""
-
-#: src/seedsigner/views/seed_views.py src/seedsigner/views/tools_views.py
-msgid "Processing..."
 msgstr ""
 
 #: src/seedsigner/views/seed_views.py
@@ -4254,12 +6006,6 @@ msgstr ""
 msgid "Skip 10"
 msgstr ""
 
-#. Shown after a list of multisig cosigner paths that was cut short, e.g. "+3
-#. more"
-#: src/seedsigner/views/seed_views.py
-msgid "+{} more"
-msgstr ""
-
 #: src/seedsigner/views/seed_views.py
 msgid "Next 100"
 msgstr ""
@@ -4268,7 +6014,7 @@ msgstr ""
 msgid "Expanded Search"
 msgstr ""
 
-#: src/seedsigner/views/seed_views.py
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
 msgid "Not Found"
 msgstr ""
 
@@ -4343,6 +6089,30 @@ msgstr ""
 msgid "Verification Failed"
 msgstr ""
 
+#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
+msgid "Secret Label"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Seed Label"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "SeedKeeper v1 cannot store xprv seeds."
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Saving Seed"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Secret Saved"
+msgstr ""
+
+#: src/seedsigner/views/seed_views.py
+msgid "Secret Successfully Saved to Seedkeeper"
+msgstr ""
+
 #: src/seedsigner/views/settings_views.py
 msgid "Hardware"
 msgstr ""
@@ -4396,6 +6166,18 @@ msgstr ""
 msgid "Dev Options"
 msgstr ""
 
+#: src/seedsigner/views/settings_views.py
+msgid "PBKDF2 Iterations Error"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "out of range"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "Value must be between {} and {}"
+msgstr ""
+
 #. Title of a warning dialog when configuring a setting that requires at least
 #. one option to be selected.
 #: src/seedsigner/views/settings_views.py
@@ -4423,11 +6205,75 @@ msgid "Settings updated in temporary memory"
 msgstr ""
 
 #: src/seedsigner/views/settings_views.py
-msgid "No compatible battery monitor detected"
+msgid "Found Readers:"
 msgstr ""
 
-#: src/seedsigner/views/settings_views.py src/seedsigner/views/tools_views.py
-msgid "Unavailable"
+#: src/seedsigner/views/settings_views.py
+msgid "No Smartcard readers found..."
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "PCSC Failure"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "Unable to list readers (A restart may help, possibly faulty reader)"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid ""
+"Unable to establish PCSC context (A restart may help, possibly faulty "
+"reader)"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "Scanning for Smart Card"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "No Smartcard detected..."
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "Found SmartCard"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "Scanning for NFC Tag"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "NFC Failure"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid ""
+"ERROR: Unable to open NFC device.\n"
+"(May not be connected)"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "ERROR: Unable to init NFC device."
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "Found NFC Tag"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "NFC Conflict"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "Can't scan when IFD-NFC Active"
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "Warning: No NFC Tag Detected."
+msgstr ""
+
+#: src/seedsigner/views/settings_views.py
+msgid "No compatible battery monitor detected"
 msgstr ""
 
 #: src/seedsigner/views/settings_views.py
@@ -4468,6 +6314,10 @@ msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
 msgid "DIY Tools"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py src/seedsigner/views/tools_views.py
+msgid "Smartcard Tools"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4511,7 +6361,245 @@ msgid "Custom (HEX)"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "NDEF Configuration"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seedkeeper app link set"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "NDEF cleared"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "NDEF Record Type"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Enter Text"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid Text"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Text cannot be empty"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Language Code (e.g., en)"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Text record set"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Failed to Create Record"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Enter URI"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid URI"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "URI cannot be empty"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "URI record set"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Android Package Name"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid Package"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Package name cannot be empty"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Android app record set"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "NDEF HEX"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid NDEF"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Hex value required"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "NDEF updated"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Decode NDEF"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unable to decode NDEF payload"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Decoded NDEF"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid hex string"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Wrong Card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "SeedKeeper required to save NDEF"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Empty NDEF"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No NDEF data to save"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Save NDEF Label"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Saving NDEF to\n"
+"SeedKeeper"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"NDEF saved\n"
+"ID: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Connect to SeedKeeper to load NDEF"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Reading SeedKeeper\n"
+"Secrets"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No NDEF Secrets"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No NDEF_ prefixed secrets found"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Secret {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Select NDEF"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Loading NDEF\n"
+"from SeedKeeper"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "NDEF loaded and set"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Version: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Remaining PIN tries: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Not done"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid " (seeded)"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid " (unseeded)"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Setup: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Blocked"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Genuine Check"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Cannot identify card.\n"
+"Re-present and try again."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card changed during retry; re-enter PIN for this card."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Genuine check failed: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card is genuine"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card is NOT genuine"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Genuine: Error ({})"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "New PIN"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PIN Updated"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid PIN entered, select another and try again."
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4527,7 +6615,135 @@ msgid "NFC Blocked"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "NFC Policy"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Once blocked, NFC can only be re-enabled via Factory Reset"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "NFC policy applied successfully!"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Cannot set the NFC policy through the NFC interface, use contact "
+"interface instead"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Cannot set the NFC policy: NFC interface is BLOCKED, a factory reset is "
+"required to reenable NFC!"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"FACTORY RESET WITHOUT A WORKING BACKUP WILL LEAD TO UNRECOVERABLE LOSS OF"
+" FUNDS"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Satochip below version v0.12-0.4 do not support factory reset!"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unsupported card type: {} (Try again)"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card Factory Reset"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Aborted"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Factory Reset Aborted"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Sending Command"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Remove and re-insert the smartcard to continue factory reset."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Card Re-Inserted"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card select failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Exception"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Factory Reset Failed (setup not done)"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card not found. Please re-insert and try again."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "RESET ABORTED: you must remove card after each reset!"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "REMAINING COUNTER: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Instruction not supported - error code: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Are you sure that you want to perform a factory reset?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Factory Reset"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Enter wrong PIN multiple times to continue Factory Reset."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Enter PIN"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"\n"
+"{} TRIES REMAINING!"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Enter wrong PUK to continue Factory Reset."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Enter PUK"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "New Label"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Set Label Failed..."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Label Updated"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4563,14 +6779,6 @@ msgid "Card Settings"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
-msgid "Card Info"
-msgstr ""
-
-#: src/seedsigner/views/smartcard_views.py
-msgid "Genuine Check"
-msgstr ""
-
-#: src/seedsigner/views/smartcard_views.py
 msgid "Change PIN"
 msgstr ""
 
@@ -4591,7 +6799,209 @@ msgid "Factory Reset Card"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "SeedKeeper Settings"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"{} bytes free\n"
+"({} KiB)"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seedkeeper Free Space"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Insert Source Card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Insert the source Seedkeeper card to copy secrets from, then press "
+"Continue."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Reading Source Card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Exportable Secrets"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Source card has no secrets that can be cloned."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Secrets ready: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Skipped (locked): {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Source Ready"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Insert Destination Card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Insert the destination Seedkeeper card to copy secrets to, then press "
+"Continue."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Destination Seedkeeper applet not found. Re-insert a Seedkeeper card to "
+"retry."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Writing Destination Card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Clone Complete"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Imported: {}\n"
+"Skipped Existing: {}\n"
+"Skipped Unsupported: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Clone Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unable to write to destination card."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Exit to Home"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Clone Another Card?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Pass:"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seed:"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Descriptor:"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Data:"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Secrets to Load from Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "failed to convert entropy: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "failed to decode passphrase bytes: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Secret Text"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Password Imported"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Password Import Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Secret deletion is not supported on Seedkeeper v1"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Delete Confirmation"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "This will delete this secret, this cannot be un-done"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Deleting Secret"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Secret Deleted"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Retrieving List of Secrets"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Descriptors"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Multisig Descriptors to Load from Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Select Descriptor"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Loading Descriptor"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unreadable Descriptor"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "This descriptor is not stored as text and can't be loaded."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Multisig Descriptor Loaded"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Nothing to save..."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Descriptor Label"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Saving Secrets"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Multisig Descriptor Exported.\n"
+"Exported: {}\n"
+"Skipped: {}"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4608,6 +7018,30 @@ msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
 msgid "Load PSBT"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Satochip Settings"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Reading master key..."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Could not read master key:\n"
+"{}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Invalid master key:\n"
+"{}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Master Fingerprint"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4639,7 +7073,91 @@ msgid "Check signing bias"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "KeyCard Advanced"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Benchmarking"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "sigs verified"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "sigs NOT verified"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Benchmark signing failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Benchmark"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PIN update failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "New PUK"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PUK Updated"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PUK update failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid PUK"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PUK must be at least 4 chars"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PIN Unblocked"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PIN unblock failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "New Name"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Name Updated"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Name update failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Remove key from card?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Remove"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seed Removed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Remove seed failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Factory reset without backup loses funds."
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4647,11 +7165,39 @@ msgid "Reset"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Factory reset failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No PSBT files found in psbt/."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Select PSBT"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Enable 2FA"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Satochip Advanced"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Already Seeded"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "{} card already contains a seed."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seed to Import"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unsupported"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4661,11 +7207,170 @@ msgid ""
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Importing Secret"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Keycard blocked seed import (SW=6985).\n"
+"Try Factory Reset Card, then retry import."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Import failed with SW={}{}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Import failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Status check failed with SW={}{}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card did not report a seeded key after import"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seed Imported"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seed Import Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Already Enabled"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "2FA is already enabled on this card."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Enable 2FA?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Signing will require a code from your phone app. Losing it can lock you "
+"out."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Enable"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Scan with the Satochip 2FA app before proceeding.\n"
+"You will not see this code again."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Confirm"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "You scanned the pairing code. Enable 2FA on this card?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Enabling 2FA"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Enable 2FA Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Cancelled"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "2FA was not enabled. Remove the code from your phone app if you added it."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Load Descriptor"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"There is no backup for this card. If it's lost or destroyed, funds are "
+"unrecoverable."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This slot is already sealed. No backup exists: if the card is lost or "
+"destroyed, funds are gone."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unseal Slot"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Once unsealed, this slot\n"
+"can never be re-sealed."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Min: {}s\n"
+"Avg: {}s\n"
+"Max: {}s"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Uninitialized"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Sealed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unsealed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unknown"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Slot {} - {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Key Required"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This card needs its\n"
+"ownership key."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Restore Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Key Nickname"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Cannot Identify Card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Can't identify card ID\n"
+"(Normal for some readers)"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4677,7 +7382,35 @@ msgid "Retry"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Already Claimed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This card has an owner.\n"
+"Taking ownership erases their key."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Take Ownership"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Transferring Ownership"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Transfer Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card Unclaimed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This Satodime has no owner.\n"
+"Claim it for this device?"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4685,11 +7418,73 @@ msgid "Claim Card"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Claiming Card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Claim Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Ownership Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Claim the card first."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Ownership Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Back this up now. It can\n"
+"never be shown again."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Not Theft Proof"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"A contact reader can unseal\n"
+"this card without this key."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "If You Lose It"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Without this key, a contact reader is needed to reclaim ownership. NFC-"
+"only cards are locked."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Finalise Claim"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Back Up Ownership Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Show QR Code"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Skip Backup?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Skip Anyway"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Verify Backup"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4701,6 +7496,32 @@ msgid "Show QR Again"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Keep it safe and private."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Match"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"That is not this card's\n"
+"ownership key."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Insert a microSD card\n"
+"and try again."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Anyone with this microSD\n"
+"can read the code."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Load Ownership Key from MicroSD"
 msgstr ""
 
@@ -4709,7 +7530,53 @@ msgid "Scan Ownership Key"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Not a Backup"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"That is not a Satodime\n"
+"ownership key."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Blank Card ID"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This key can't be matched\n"
+"to the card automatically."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Key named '{}' belongs\n"
+"to a different Satodime."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"That code belongs to a\n"
+"different Satodime."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Load Anyway"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Ownership Key Set"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Loaded for this session."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"No backup on this microSD\n"
+"for this Satodime."
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4722,6 +7589,14 @@ msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
 msgid "Transfer Ownership"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Fetching Slots"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No slots found"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4749,7 +7624,17 @@ msgid "Reset Slot"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
-msgid "Back Up Ownership Key"
+msgid "Slot {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unknown State"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This slot is in\n"
+"an unknown state."
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4757,7 +7642,187 @@ msgid "Restore Ownership Key"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Satodime Settings"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Matching Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"No key named '{}'\n"
+"is cached this session."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"The card only reveals it\n"
+"when first claimed."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Cannot Re-Seal"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seal As"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Backup"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Seal Slot"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"System RNG entropy too low.\n"
+"Try again later."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Sealing Slot"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seal Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Slot {} sealed {}\n"
+"{}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This slot cannot be unsealed\n"
+"from its current state."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unsealing Slot"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unseal Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Slot {} is now unsealed.\n"
+"It can never be re-sealed."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Not Bitcoin"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Signing only works with\n"
+"Bitcoin slots."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Sign & Unseal"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This slot cannot be used\n"
+"to sign from its current state."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Read Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Not Loadable"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Only an unsealed Bitcoin\n"
+"slot can be loaded."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Key Loaded"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Slot {} BTC\n"
+"{}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unsupported Coin"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This slot holds a coin\n"
+"SeedSigner can't address."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Address"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Could not read an address\n"
+"for this slot."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Unseal this slot first to\n"
+"view its private key."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"No private key format\n"
+"is known for this coin."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Reading Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Only an unsealed slot\n"
+"can be reset."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"This permanently erases the slot's private key.\n"
+"Funds are lost unless you backed up the key."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Resetting Slot"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Slot {} reset.\n"
+"It can be sealed again."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Ownership released.\n"
+"New owner must set up card."
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4774,6 +7839,66 @@ msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
 msgid "Wipe Seed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Seed Found"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No seed data found on Specter Javacard."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Wipe Seed?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Delete stored seed data from card?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Wiping Seed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seed Wiped"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Seed data deleted from Specter Javacard"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Wipe Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Set New PIN"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PIN cannot be empty."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PIN Set"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card PIN has been set."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Current PIN"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "PIN Changed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card PIN has been changed."
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4797,7 +7922,128 @@ msgid "Mount Status"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Javacard DIY"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"DIY tools filesystem not found.\n"
+"\n"
+"Required to build applets."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Mounted"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Hash mismatch"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Not present on card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Pinned hashes missing"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No pinned hash for arch"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Mount failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "MicroSD not mounted"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No mount events since boot."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Hash found on microSD"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No mnemonic data found on card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card Locked"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"PIN attempts exhausted. Reinstall Specter-DIY applet.\n"
+"No factory reset available."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid BIP39 entropy length"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Non-Numeric PIN"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Specter-DIY hardware supports PIN digits 0-9.\n"
+"Use this PIN anyway?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Enter Different PIN"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid {} Length"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Keycard {} must be exactly {} digits."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Non-Numeric {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Keycard {} must contain digits 0-9 only."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "{} Mismatch"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Entries did not match.\n"
+"Please try again."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Key must be 32 hex characters"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No key data provided"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Single key cannot be mixed with key set"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Key set requires ENC, MAC, and DEK"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unrecognized key format"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4821,11 +8067,75 @@ msgid "Clear Loaded Keys"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
+msgid "Javacard Keys"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Loading Mnemonic"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Mnemonic Found"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No data found on Specter Javacard."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Stored data could not be decoded as Specter-DIY mnemonic"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid Mnemonic"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Stored data is not a valid BIP39 mnemonic."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Load Failed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No BIP39 Seed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Load a BIP39 seed before saving."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Create PIN"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Overwrite Data?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card already has data. Overwrite it?"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
 msgid "Overwrite"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
 msgid "Abort Save"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Saving Mnemonic"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Mnemonic saved to Specter Javacard"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Save Failed"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4842,6 +8152,203 @@ msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
 msgid "Generate Key Set"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Keys Loaded"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Keys Already Loaded"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Loading a key will overwrite the currently loaded key. Ensure it is "
+"backed up if you used it to lock cards."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Single Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Single key loaded"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "ENC Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "MAC Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "DEK Key"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Key set loaded"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Missing File"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "{} not found on MicroSD"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid File"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Keys loaded from MicroSD"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Keys Found"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No javacard keys stored on Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Loading Keys"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid Keys"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Keys loaded from Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Single key generated"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Key set generated"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Keys Loaded"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Load keys before saving."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Saved to {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Key data too large for Seedkeeper v1"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Secret Name"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid Name"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Secret name cannot be empty."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Saving Keys"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Keys saved to Seedkeeper"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Failed to save keys"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Load keys before unlocking."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "This will set the card back to the default dev key."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Unlocking Card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Missing key: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Key {} contains invalid hex characters"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Card Unlocked"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Load keys before locking."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Make sure you have saved these keys before locking."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Locking Card"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No keys are currently loaded."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Ensure any keys used to lock a card are saved before clearing."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Cleared"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Loaded keys cleared."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Building Applets"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Applets Built"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Applets Found"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"No .cap files found.\n"
+"\n"
+"Place .cap files in javacard-cap/ on the MicroSD card."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Select Applet"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
@@ -4862,6 +8369,62 @@ msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
 msgid "64 KB"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Select Storage"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Installing Applet"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Applet Installed\n"
+"Serial: {}"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Applet Installed"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Info"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "NDEF applet was automatically skipped to avoid conflicts."
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Uninstalling Applet"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Mis-Installed Applet Uninstalled"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid ""
+"Uninstalling an applet will wipe ALL data associated with it. (This "
+"cannot be undone)"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Checking Installed Applets"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Smartcard Error"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "Applet Uninstalled"
+msgstr ""
+
+#: src/seedsigner/views/smartcard_views.py
+msgid "No Applets to Uninstall"
 msgstr ""
 
 #: src/seedsigner/views/tools_views.py
@@ -4901,19 +8464,15 @@ msgid "Password Generator"
 msgstr ""
 
 #: src/seedsigner/views/tools_views.py
-msgid "Smartcard Tools"
-msgstr ""
-
-#: src/seedsigner/views/tools_views.py
-msgid "MicroSD Tools"
-msgstr ""
-
-#: src/seedsigner/views/tools_views.py
 msgid "Clear Multisig Descriptor"
 msgstr ""
 
 #: src/seedsigner/views/tools_views.py src/seedsigner/views/view.py
 msgid "Tools"
+msgstr ""
+
+#: src/seedsigner/views/tools_views.py
+msgid "Multisig Descriptor Cleared"
 msgstr ""
 
 #: src/seedsigner/views/tools_views.py
@@ -5062,10 +8621,6 @@ msgstr ""
 
 #: src/seedsigner/views/view.py
 msgid "Flash Applet"
-msgstr ""
-
-#: src/seedsigner/views/view.py
-msgid "Testing"
 msgstr ""
 
 #: src/seedsigner/views/view.py

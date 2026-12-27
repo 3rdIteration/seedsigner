@@ -107,7 +107,7 @@ class ToolsPasswordGeneratorTypeView(View):
             (ButtonOption("Hex"), PASSWORD_TYPE_HEX),
             (ButtonOption("Dice Rolls"), PASSWORD_TYPE_DICE_ROLLS),
         ]
-        button_data = [button for button, _ in options]
+        button_data = [button for button, _unused in options]
         selected_menu_num = self.run_screen(
             ButtonListScreen,
             title=_("Password Type"),
@@ -192,16 +192,16 @@ class ToolsPasswordRandomOptionsView(View):
 
     def run(self):
         while True:
-            lower = self._prompt_choice("Lowercase?")
+            lower = self._prompt_choice(_("Lowercase?"))
             if lower is None:
                 return Destination(BackStackView)
-            upper = self._prompt_choice("Uppercase?")
+            upper = self._prompt_choice(_("Uppercase?"))
             if upper is None:
                 return Destination(BackStackView)
-            digits = self._prompt_choice("Numbers?")
+            digits = self._prompt_choice(_("Numbers?"))
             if digits is None:
                 return Destination(BackStackView)
-            special = self._prompt_choice("Specials?")
+            special = self._prompt_choice(_("Specials?"))
             if special is None:
                 return Destination(BackStackView)
             random_options = {
@@ -468,7 +468,7 @@ class ToolsPasswordWordSeparatorView(View):
             title=_("Separator"),
             is_button_text_centered=False,
             selected_button=1,
-            button_data=[button for button, _ in separator_options],
+            button_data=[button for button, _unused in separator_options],
         )
         if selected_menu_num == RET_CODE__BACK_BUTTON:
             _clear_password_entropy_cache(self.controller)

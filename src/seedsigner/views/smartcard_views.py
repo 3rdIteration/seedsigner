@@ -23,6 +23,7 @@ from embit.descriptor import Descriptor
 from embit import ec, script, networks
 from gettext import gettext as _
 
+from seedsigner.helpers.l10n import mark_for_translation as _mft
 from seedsigner.gui.components import (
     FontAwesomeIconConstants,
     GUIConstants,
@@ -41,7 +42,7 @@ from seedsigner.gui.screens.tools_screens import (
     ToolsTextQRTextEntryScreen,
     ToolsTextQRReviewTextScreen,
 )
-from seedsigner.gui.screens.screen import ButtonOption
+from seedsigner.gui.screens.screen import ButtonOption, ButtonOptionWithoutTranslation
 from seedsigner.hardware.microsd import MicroSD
 from seedsigner.helpers import embit_utils, ndef_helper, satodime_coins, seedkeeper_utils
 from seedsigner.helpers.satochip_signer import (
@@ -130,7 +131,7 @@ class ToolsSmartcardMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Smartcard Tools",
+            title=_("Smartcard Tools"),
             is_button_text_centered=False,
             button_data=button_data
         )
@@ -232,7 +233,7 @@ class ToolsCommonNdefView(View):
 
             selected_menu_num = self.run_screen(
                 ButtonListScreen,
-                title="NDEF Configuration",
+                title=_("NDEF Configuration"),
                 is_button_text_centered=False,
                 button_data=button_data,
                 show_back_button=True,
@@ -247,10 +248,10 @@ class ToolsCommonNdefView(View):
                 return self._view_ndef(connector)
 
             if selected == self.SET_SEEDKEEPER_NDEF:
-                return self._set_ndef(connector, self._SEEDKEEPER_APP_NDEF_HEX, "Seedkeeper app link set")
+                return self._set_ndef(connector, self._SEEDKEEPER_APP_NDEF_HEX, _("Seedkeeper app link set"))
 
             if selected == self.CLEAR_NDEF:
-                return self._set_ndef(connector, self._EMPTY_NDEF_HEX, "NDEF cleared")
+                return self._set_ndef(connector, self._EMPTY_NDEF_HEX, _("NDEF cleared"))
 
             if selected == self.SET_CUSTOM_NDEF:
                 return self._set_custom_ndef_flow(connector)
@@ -273,7 +274,7 @@ class ToolsCommonNdefView(View):
 
             selected_menu_num = self.run_screen(
                 ButtonListScreen,
-                title="NDEF Record Type",
+                title=_("NDEF Record Type"),
                 is_button_text_centered=False,
                 button_data=button_data,
                 show_back_button=True,
@@ -299,7 +300,7 @@ class ToolsCommonNdefView(View):
     def _create_text_record(self, connector):
         """Create and set a Text NDEF record."""
         # Get text content
-        ret = seed_screens.SeedAddPassphraseScreen(title="Enter Text").display()
+        ret = seed_screens.SeedAddPassphraseScreen(title=_("Enter Text")).display()
         if isinstance(ret, dict) and "is_back_button" in ret:
             return Destination(self.__class__)
 
@@ -307,15 +308,15 @@ class ToolsCommonNdefView(View):
         if not text:
             self.run_screen(
                 WarningScreen,
-                title="Invalid Text",
+                title=_("Invalid Text"),
                 status_headline=None,
-                text="Text cannot be empty",
+                text=_("Text cannot be empty"),
                 show_back_button=True,
             )
             return Destination(self.__class__)
 
         # Get language (optional, default to "en")
-        ret = seed_screens.SeedAddPassphraseScreen(title="Language Code (e.g., en)").display()
+        ret = seed_screens.SeedAddPassphraseScreen(title=_("Language Code (e.g., en)")).display()
         if isinstance(ret, dict) and "is_back_button" in ret:
             language = "en"
         else:
@@ -324,11 +325,11 @@ class ToolsCommonNdefView(View):
         try:
             ndef_bytes = ndef_helper.create_text_record(text, language)
             ndef_hex = ndef_bytes.hex().upper()
-            return self._set_ndef(connector, ndef_hex, "Text record set")
+            return self._set_ndef(connector, ndef_hex, _("Text record set"))
         except Exception as e:
             self.run_screen(
                 WarningScreen,
-                title="Failed to Create Record",
+                title=_("Failed to Create Record"),
                 status_headline=None,
                 text=str(e)[:100],
                 show_back_button=True,
@@ -338,7 +339,7 @@ class ToolsCommonNdefView(View):
     def _create_uri_record(self, connector):
         """Create and set a URI NDEF record."""
         # Get URI
-        ret = seed_screens.SeedAddPassphraseScreen(title="Enter URI").display()
+        ret = seed_screens.SeedAddPassphraseScreen(title=_("Enter URI")).display()
         if isinstance(ret, dict) and "is_back_button" in ret:
             return Destination(self.__class__)
 
@@ -346,9 +347,9 @@ class ToolsCommonNdefView(View):
         if not uri:
             self.run_screen(
                 WarningScreen,
-                title="Invalid URI",
+                title=_("Invalid URI"),
                 status_headline=None,
-                text="URI cannot be empty",
+                text=_("URI cannot be empty"),
                 show_back_button=True,
             )
             return Destination(self.__class__)
@@ -356,11 +357,11 @@ class ToolsCommonNdefView(View):
         try:
             ndef_bytes = ndef_helper.create_uri_record(uri)
             ndef_hex = ndef_bytes.hex().upper()
-            return self._set_ndef(connector, ndef_hex, "URI record set")
+            return self._set_ndef(connector, ndef_hex, _("URI record set"))
         except Exception as e:
             self.run_screen(
                 WarningScreen,
-                title="Failed to Create Record",
+                title=_("Failed to Create Record"),
                 status_headline=None,
                 text=str(e)[:100],
                 show_back_button=True,
@@ -370,7 +371,7 @@ class ToolsCommonNdefView(View):
     def _create_android_app_record(self, connector):
         """Create and set an Android App Launch NDEF record."""
         # Get package name
-        ret = seed_screens.SeedAddPassphraseScreen(title="Android Package Name").display()
+        ret = seed_screens.SeedAddPassphraseScreen(title=_("Android Package Name")).display()
         if isinstance(ret, dict) and "is_back_button" in ret:
             return Destination(self.__class__)
 
@@ -378,9 +379,9 @@ class ToolsCommonNdefView(View):
         if not package_name:
             self.run_screen(
                 WarningScreen,
-                title="Invalid Package",
+                title=_("Invalid Package"),
                 status_headline=None,
-                text="Package name cannot be empty",
+                text=_("Package name cannot be empty"),
                 show_back_button=True,
             )
             return Destination(self.__class__)
@@ -388,11 +389,11 @@ class ToolsCommonNdefView(View):
         try:
             ndef_bytes = ndef_helper.create_android_app_record(package_name)
             ndef_hex = ndef_bytes.hex().upper()
-            return self._set_ndef(connector, ndef_hex, "Android app record set")
+            return self._set_ndef(connector, ndef_hex, _("Android app record set"))
         except Exception as e:
             self.run_screen(
                 WarningScreen,
-                title="Failed to Create Record",
+                title=_("Failed to Create Record"),
                 status_headline=None,
                 text=str(e)[:100],
                 show_back_button=True,
@@ -401,7 +402,7 @@ class ToolsCommonNdefView(View):
 
     def _set_ndef_hex(self, connector):
         """Set NDEF from raw hex input."""
-        ret = seed_screens.SeedAddPassphraseScreen(title="NDEF HEX").display()
+        ret = seed_screens.SeedAddPassphraseScreen(title=_("NDEF HEX")).display()
         if isinstance(ret, dict) and "is_back_button" in ret:
             return Destination(self.__class__)
 
@@ -409,14 +410,14 @@ class ToolsCommonNdefView(View):
         if not ndef_hex:
             self.run_screen(
                 WarningScreen,
-                title="Invalid NDEF",
+                title=_("Invalid NDEF"),
                 status_headline=None,
-                text="Hex value required",
+                text=_("Hex value required"),
                 show_back_button=True,
             )
             return Destination(self.__class__)
 
-        return self._set_ndef(connector, ndef_hex, "NDEF updated")
+        return self._set_ndef(connector, ndef_hex, _("NDEF updated"))
 
     def _view_ndef(self, connector):
         try:
@@ -427,13 +428,13 @@ class ToolsCommonNdefView(View):
                 # Use card_get_ndef_v2 for Satodime to get policy data
                 result = connector.card_get_ndef_v2()
                 if len(result) == 5:
-                    _, sw1, sw2, ndef_bytes, policy_data = result
+                    _unused, sw1, sw2, ndef_bytes, policy_data = result
                 else:
-                    _, sw1, sw2, ndef_bytes = result[:4]
+                    _unused, sw1, sw2, ndef_bytes = result[:4]
                     policy_data = None
             else:
                 # Use card_get_ndef for Seedkeeper
-                _, sw1, sw2, ndef_bytes = connector.card_get_ndef()
+                _unused, sw1, sw2, ndef_bytes = connector.card_get_ndef()
                 policy_data = None
 
             if sw1 != 0x90 or sw2 != 0x00:
@@ -445,7 +446,7 @@ class ToolsCommonNdefView(View):
             # First screen: raw hex with explicit decode action.
             selected = self.run_screen(
                 ToolsTextQRReviewTextScreen,
-                title="NDEF HEX",
+                title=_("NDEF HEX"),
                 textToEncode=ndef_hex,
                 max_lines=6,
                 visible_space=False,
@@ -459,7 +460,7 @@ class ToolsCommonNdefView(View):
             try:
                 decoded_display = ndef_helper.decode_ndef_for_display(ndef_payload)
             except Exception:
-                decoded_display = "Unable to decode NDEF payload"
+                decoded_display = _("Unable to decode NDEF payload")
 
             if policy_data and card_type == "Satodime":
                 decoded_display = decoded_display + "\n\nPolicy:\n" + str(policy_data)
@@ -467,7 +468,7 @@ class ToolsCommonNdefView(View):
             # Second screen: decoded record details only.
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Decoded NDEF",
+                title=_("Decoded NDEF"),
                 status_headline=None,
                 text=decoded_display,
                 status_icon_size=0,
@@ -477,7 +478,7 @@ class ToolsCommonNdefView(View):
         except Exception as e:
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 text=str(e)[:100],
                 show_back_button=True,
@@ -491,22 +492,22 @@ class ToolsCommonNdefView(View):
         except ValueError:
             self.run_screen(
                 WarningScreen,
-                title="Invalid NDEF",
+                title=_("Invalid NDEF"),
                 status_headline=None,
-                text="Invalid hex string",
+                text=_("Invalid hex string"),
                 show_back_button=True,
             )
             return Destination(BackStackView)
 
         try:
             card_ndef_bytes = self._to_card_ndef_bytes(ndef_bytes)
-            _, sw1, sw2 = connector.card_set_ndef(card_ndef_bytes)
+            _unused, sw1, sw2 = connector.card_set_ndef(card_ndef_bytes)
             if sw1 != 0x90 or sw2 != 0x00:
                 raise RuntimeError(format_sw_error(sw1, sw2))
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
                 text=success_text,
                 show_back_button=False,
@@ -515,7 +516,7 @@ class ToolsCommonNdefView(View):
         except Exception as e:
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 text=str(e)[:100],
                 show_back_button=True,
@@ -535,9 +536,9 @@ class ToolsCommonNdefView(View):
             if card_type != "SeedKeeper":
                 self.run_screen(
                     WarningScreen,
-                    title="Wrong Card",
+                    title=_("Wrong Card"),
                     status_headline=None,
-                    text="SeedKeeper required to save NDEF",
+                    text=_("SeedKeeper required to save NDEF"),
                     show_back_button=True,
                 )
                 return Destination(self.__class__)
@@ -545,11 +546,11 @@ class ToolsCommonNdefView(View):
             if card_type == "Satodime":
                 result = connector.card_get_ndef_v2()
                 if len(result) == 5:
-                    _, sw1, sw2, ndef_bytes, policy_data = result
+                    _unused, sw1, sw2, ndef_bytes, policy_data = result
                 else:
-                    _, sw1, sw2, ndef_bytes = result[:4]
+                    _unused, sw1, sw2, ndef_bytes = result[:4]
             else:
-                _, sw1, sw2, ndef_bytes = connector.card_get_ndef()
+                _unused, sw1, sw2, ndef_bytes = connector.card_get_ndef()
             
             if sw1 != 0x90 or sw2 != 0x00:
                 raise RuntimeError(format_sw_error(sw1, sw2))
@@ -557,16 +558,16 @@ class ToolsCommonNdefView(View):
             if not ndef_bytes or len(ndef_bytes) == 0:
                 self.run_screen(
                     WarningScreen,
-                    title="Empty NDEF",
+                    title=_("Empty NDEF"),
                     status_headline=None,
-                    text="No NDEF data to save",
+                    text=_("No NDEF data to save"),
                     show_back_button=True,
                 )
                 return Destination(self.__class__)
             
             # Prompt user for a label
             ret = seed_screens.SeedAddPassphraseScreen(
-                title="Save NDEF Label",
+                title=_("Save NDEF Label"),
                 is_button_text_centered=True,
             ).display()
             
@@ -595,7 +596,7 @@ class ToolsCommonNdefView(View):
             except Exception as e:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=str(e)[:100],
                     show_back_button=True,
@@ -605,7 +606,7 @@ class ToolsCommonNdefView(View):
             if not fits:
                 self.run_screen(
                     WarningScreen,
-                    title="Not Enough Space",
+                    title=_("Not Enough Space"),
                     status_headline=None,
                     text=seedkeeper_utils.format_seedkeeper_space_error(required_bytes, free_bytes),
                     show_back_button=True,
@@ -613,7 +614,7 @@ class ToolsCommonNdefView(View):
                 return Destination(self.__class__)
             
             # Save to SeedKeeper
-            loading_screen = LoadingScreenThread(text="Saving NDEF to\nSeedKeeper\n\n\n\n")
+            loading_screen = LoadingScreenThread(text=_("Saving NDEF to\nSeedKeeper") + "\n\n\n\n")
             loading_screen.start()
             
             (sid, fingerprint) = ndef_helper.save_ndef_to_seedkeeper(
@@ -624,9 +625,9 @@ class ToolsCommonNdefView(View):
             
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"NDEF saved\nID: {sid}",
+                text=_("NDEF saved\nID: {}").format(sid),
                 show_back_button=False,
             )
             return Destination(self.__class__)
@@ -637,7 +638,7 @@ class ToolsCommonNdefView(View):
                 loading_screen.stop()
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 # 200 rather than 100: the mapped messages below are bounded and
                 # the longest (the v1 out-of-space advice) would be cut mid-sentence.
@@ -658,15 +659,15 @@ class ToolsCommonNdefView(View):
             if card_type != "SeedKeeper":
                 self.run_screen(
                     WarningScreen,
-                    title="Wrong Card",
+                    title=_("Wrong Card"),
                     status_headline=None,
-                    text="Connect to SeedKeeper to load NDEF",
+                    text=_("Connect to SeedKeeper to load NDEF"),
                     show_back_button=True,
                 )
                 return Destination(self.__class__)
             
             # Get list of NDEF secrets from SeedKeeper
-            loading_screen = LoadingScreenThread(text="Reading SeedKeeper\nSecrets\n\n\n\n")
+            loading_screen = LoadingScreenThread(text=_("Reading SeedKeeper\nSecrets") + "\n\n\n\n")
             loading_screen.start()
             
             (response, sw1, sw2, headers) = connector.seedkeeper_list_secrets()
@@ -683,22 +684,22 @@ class ToolsCommonNdefView(View):
             if not ndef_secrets:
                 self.run_screen(
                     WarningScreen,
-                    title="No NDEF Secrets",
+                    title=_("No NDEF Secrets"),
                     status_headline=None,
-                    text="No NDEF_ prefixed secrets found",
+                    text=_("No NDEF_ prefixed secrets found"),
                     show_back_button=True,
                 )
                 return Destination(self.__class__)
             
             # Create button list for selection
             button_data = [
-                ButtonOption(h.get("label", f"Secret {h['id']}"))
+                ButtonOptionWithoutTranslation(h.get("label") or _("Secret {}").format(h["id"]))
                 for h in ndef_secrets
             ]
             
             selected_num = self.run_screen(
                 ButtonListScreen,
-                title="Select NDEF",
+                title=_("Select NDEF"),
                 is_button_text_centered=False,
                 button_data=button_data,
                 show_back_button=True,
@@ -711,7 +712,7 @@ class ToolsCommonNdefView(View):
             secret_id = selected_secret["id"]
             
             # Load the secret
-            loading_screen = LoadingScreenThread(text="Loading NDEF\nfrom SeedKeeper\n\n\n\n")
+            loading_screen = LoadingScreenThread(text=_("Loading NDEF\nfrom SeedKeeper") + "\n\n\n\n")
             loading_screen.start()
             
             ndef_bytes = ndef_helper.load_ndef_from_seedkeeper(connector, secret_id)
@@ -721,7 +722,7 @@ class ToolsCommonNdefView(View):
             
             # Convert to hex and set on card
             ndef_hex = ndef_bytes.hex().upper()
-            return self._set_ndef(connector, ndef_hex, "NDEF loaded and set")
+            return self._set_ndef(connector, ndef_hex, _("NDEF loaded and set"))
         
         except Exception as e:
             logger.exception("Load NDEF from SeedKeeper failed")
@@ -729,7 +730,7 @@ class ToolsCommonNdefView(View):
                 loading_screen.stop()
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 text=str(e)[:100],
                 show_back_button=True,
@@ -760,7 +761,7 @@ class ToolsSmartcardInfoView(View):
         info_lines = []
 
         card_type = getattr(Satochip_Connector, "card_type", "Unknown")
-        info_lines.append(f"Type: {card_type}")
+        info_lines.append(_("Type: {}").format(card_type))
 
         uid = getattr(Satochip_Connector, "UID_SHA1", None)
         if not seedkeeper_utils.is_usable_uid(uid):
@@ -775,29 +776,29 @@ class ToolsSmartcardInfoView(View):
 
         version = f"{status.get('protocol_major_version', 0)}.{status.get('protocol_minor_version', 0)}-" \
                   f"{status.get('applet_major_version', 0)}.{status.get('applet_minor_version', 0)}"
-        info_lines.append(f"Version: {version}")
+        info_lines.append(_("Version: {}").format(version))
 
         pin0 = status.get("PIN0_remaining_tries")
         if pin0 is not None:
-            info_lines.append(f"Remaining PIN tries: {pin0}")
+            info_lines.append(_("Remaining PIN tries: {}").format(pin0))
 
         setup_done = status.get("setup_done")
         if setup_done is not None:
-            setup_str = "Done" if setup_done else "Not done"
+            setup_str = _("Done") if setup_done else _("Not done")
             if card_type == "Satochip" and "is_seeded" in status:
-                setup_str += " (seeded)" if status["is_seeded"] else " (unseeded)"
-            info_lines.append(f"Setup: {setup_str}")
+                setup_str += _(" (seeded)") if status["is_seeded"] else _(" (unseeded)")
+            info_lines.append(_("Setup: {}").format(setup_str))
 
         nfc_policy = status.get("nfc_policy")
         if nfc_policy is not None:
-            nfc_map = {0: "Enabled", 1: "Disabled", 2: "Blocked"}
+            nfc_map = {0: _("Enabled"), 1: _("Disabled"), 2: _("Blocked")}
             info_lines.append(f"NFC: {nfc_map.get(nfc_policy, str(nfc_policy))}")
 
         text = "\n".join(info_lines)
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Card Info",
+            title=_("Card Info"),
             status_headline=None,
             text=text,
             status_icon_name="",
@@ -830,13 +831,13 @@ class ToolsSmartcardGenuineCheckView(View):
                 # sentinel UID would fail with a spurious certificate mismatch.
                 self.run_screen(
                     ErrorScreen,
-                    title="Genuine Check",
+                    title=_("Genuine Check"),
                     status_headline=None,
-                    text="Cannot identify card.\nRe-present and try again.",
+                    text=_("Cannot identify card.\nRe-present and try again."),
                 )
                 return Destination(BackStackView)
 
-            is_genuine, _, _, _, txt_error = Satochip_Connector.card_verify_authenticity()
+            is_genuine, _unused, _unused, _unused, txt_error = Satochip_Connector.card_verify_authenticity()
 
             # Workaround for occasional incorrect UID calculation in pysatochip
             # basically just try to connect again, using the PIN entered on the first attempt
@@ -856,10 +857,10 @@ class ToolsSmartcardGenuineCheckView(View):
                         Satochip_Connector.set_pin(0, temp_pin)
                     elif temp_pin:
                         can_retry_authenticity = False
-                        txt_error = "Card changed during retry; re-enter PIN for this card."
+                        txt_error = _("Card changed during retry; re-enter PIN for this card.")
 
                     if Satochip_Connector and can_retry_authenticity:
-                        is_genuine, _, _, _, txt_error = (
+                        is_genuine, _unused, _unused, _unused, txt_error = (
                             Satochip_Connector.card_verify_authenticity()
                         )
                 except Exception:
@@ -868,30 +869,30 @@ class ToolsSmartcardGenuineCheckView(View):
             if txt_error:
                 self.run_screen(
                     ErrorScreen,
-                    title="Genuine Check",
+                    title=_("Genuine Check"),
                     status_headline=None,
-                    text=f"Genuine check failed: {txt_error}",
+                    text=_("Genuine check failed: {}").format(txt_error),
                 )
             elif is_genuine:
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Genuine Check",
+                    title=_("Genuine Check"),
                     status_headline=None,
-                    text="Card is genuine",
+                    text=_("Card is genuine"),
                 )
             else:
                 self.run_screen(
                     WarningScreen,
-                    title="Genuine Check",
+                    title=_("Genuine Check"),
                     status_headline=None,
-                    text="Card is NOT genuine",
+                    text=_("Card is NOT genuine"),
                 )
         except Exception as e:
             self.run_screen(
                 ErrorScreen,
-                title="Genuine Check",
+                title=_("Genuine Check"),
                 status_headline=None,
-                text=f"Genuine: Error ({e})",
+                text=_("Genuine: Error ({})").format(e),
             )
 
         return Destination(BackStackView)
@@ -911,7 +912,7 @@ class ToolsSatochipChangePinView(View):
         if not Satochip_Connector:
             return Destination(BackStackView)
 
-        new_pin_str = seedkeeper_utils.prompt_for_new_pin(self, "New PIN")
+        new_pin_str = seedkeeper_utils.prompt_for_new_pin(self, _("New PIN"))
 
         if new_pin_str is None:
             return Destination(BackStackView)
@@ -922,9 +923,9 @@ class ToolsSatochipChangePinView(View):
             logger.info("Success: Pin Changed")
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"PIN Updated",
+                text=_("PIN Updated"),
                 show_back_button=False,
             )
             # Update cached pin
@@ -934,9 +935,9 @@ class ToolsSatochipChangePinView(View):
             logger.info("Failure: Pin Change Failed")
             self.run_screen(
                 WarningScreen,
-                title="Invalid PIN",
+                title=_("Invalid PIN"),
                 status_headline=None,
-                text=f"Invalid PIN entered, select another and try again.",
+                text=_("Invalid PIN entered, select another and try again."),
                 show_back_button=True,
             )
         
@@ -962,7 +963,7 @@ class ToolsSatochipChangeNFCView(View):
 
         nfc_policy = self.run_screen(
             ButtonListScreen,
-            title="NFC Policy",
+            title=_("NFC Policy"),
             is_button_text_centered=False,
             button_data=button_data,
             show_back_button=True,
@@ -976,9 +977,9 @@ class ToolsSatochipChangeNFCView(View):
         if (nfc_policy == 2):
             ret = self.run_screen(
                 WarningScreen,
-                title="Warning",
+                title=_("Warning"),
                 status_headline=None,
-                text="Once blocked, NFC can only be re-enabled via Factory Reset",
+                text=_("Once blocked, NFC can only be re-enabled via Factory Reset"),
                 show_back_button=True,
             )
             if ret == RET_CODE__BACK_BUTTON:
@@ -990,17 +991,17 @@ class ToolsSatochipChangeNFCView(View):
             logger.info("Success: NFC Policy Changed")
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"NFC policy applied successfully!",
+                text=_("NFC policy applied successfully!"),
                 show_back_button=False,
             )
             return Destination(BackStackView)
     
         else:
             error_messages = {
-                0x9C48: "Cannot set the NFC policy through the NFC interface, use contact interface instead",
-                0x9C49: "Cannot set the NFC policy: NFC interface is BLOCKED, a factory reset is required to reenable NFC!",
+                0x9C48: _("Cannot set the NFC policy through the NFC interface, use contact interface instead"),
+                0x9C49: _("Cannot set the NFC policy: NFC interface is BLOCKED, a factory reset is required to reenable NFC!"),
             }
 
             status_word = (sw1 << 8) | sw2
@@ -1012,7 +1013,7 @@ class ToolsSatochipChangeNFCView(View):
             )
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 text=failed_string,
                 show_back_button=True,
@@ -1029,9 +1030,9 @@ class ToolsSatochipFactoryResetView(View):
 
         ret = self.run_screen(
                 DireWarningScreen,
-                title="Warning",
+                title=_("Warning"),
                 status_headline=None,
-                text="FACTORY RESET WITHOUT A WORKING BACKUP WILL LEAD TO UNRECOVERABLE LOSS OF FUNDS",
+                text=_("FACTORY RESET WITHOUT A WORKING BACKUP WILL LEAD TO UNRECOVERABLE LOSS OF FUNDS"),
                 show_back_button=True,
             )
         if ret == RET_CODE__BACK_BUTTON:
@@ -1083,9 +1084,9 @@ class ToolsSatochipFactoryResetView(View):
                 print("Satochip below version v0.12-0.4 do not support factory reset!")
                 ret = self.run_screen(
                     WarningScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
-                    text="Satochip below version v0.12-0.4 do not support factory reset!",
+                    text=_("Satochip below version v0.12-0.4 do not support factory reset!"),
                     show_back_button=True,
                 )
 
@@ -1093,26 +1094,26 @@ class ToolsSatochipFactoryResetView(View):
             print(f"Unsupported card type: {Satochip_Connector.card_type}")
             ret = self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text=f"Unsupported card type: {Satochip_Connector.card_type} (Try again)",
+                text=_("Unsupported card type: {} (Try again)").format(Satochip_Connector.card_type),
                 show_back_button=True,
             )
 
         if resetStatus:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"Card Factory Reset",
+                text=_("Card Factory Reset"),
                 show_back_button=False,
             )
         else:
             ret = self.run_screen(
                 WarningScreen,
-                title="Aborted",
+                title=_("Aborted"),
                 status_headline=None,
-                text="Factory Reset Aborted",
+                text=_("Factory Reset Aborted"),
                 show_back_button=True,
             )
 
@@ -1171,12 +1172,12 @@ class ToolsSatochipFactoryResetView(View):
         remaining_string = ""
         try:
             while(True):
-                self.loading_screen = LoadingScreenThread(text="Sending Command")
+                self.loading_screen = LoadingScreenThread(text=_("Sending Command"))
                 ret = self.run_screen(
                     DireWarningScreen,
-                    title="Warning",
+                    title=_("Warning"),
                     status_headline=None,
-                    text="Remove and re-insert the smartcard to continue factory reset." + remaining_string,
+                    text=_("Remove and re-insert the smartcard to continue factory reset.") + remaining_string,
                     show_back_button=True,
                     button_data=[ButtonOption("Card Re-Inserted")]
                 )
@@ -1206,7 +1207,7 @@ class ToolsSatochipFactoryResetView(View):
                             apdu = [0x00, 0xA4, 0x04, 0x00, len(CardConnector.SEEDKEEPER_AID)] + CardConnector.SEEDKEEPER_AID
                             (response, sw1, sw2) = Satochip_Connector.cardservice.connection.transmit(apdu)
                             if not (sw1 == 0x90 and sw2 == 0x00):
-                                raise Exception("Card select failed")
+                                raise Exception(_("Card select failed"))
 
                         # Send the legacy factory-reset signal directly to
                         # avoid any automatic retries or secure-channel
@@ -1219,7 +1220,7 @@ class ToolsSatochipFactoryResetView(View):
                         self.loading_screen.stop()
                         self.run_screen(
                             WarningScreen,
-                            title="Exception",
+                            title=_("Exception"),
                             status_headline=None,
                             text=str(e)[:100],
                             show_back_button=True,
@@ -1230,9 +1231,9 @@ class ToolsSatochipFactoryResetView(View):
                         print("Factory Reset Failed (setup not done)")
                         self.run_screen(
                             WarningScreen,
-                            title="Failure",
+                            title=_("Failure"),
                             status_headline=None,
-                            text="Factory Reset Failed (setup not done)",
+                            text=_("Factory Reset Failed (setup not done)"),
                             show_back_button=True,
                         )
                         #print("In addition to the factory-reset command, you also need to add the '--enablefactoryreset' argument to enable it")
@@ -1240,7 +1241,7 @@ class ToolsSatochipFactoryResetView(View):
                     if sw1 == 0x00 and sw2 == 0x00:
                         print("Card not found, retrying...")
                         Satochip_Connector.card_disconnect()
-                        remaining_string = "\nCard not found. Please re-insert and try again."
+                        remaining_string = "\n" + _("Card not found. Please re-insert and try again.")
                         continue
                     if sw1 == 0xFF and sw2 == 0x00:
                         Satochip_Connector.card_disconnect()
@@ -1251,14 +1252,14 @@ class ToolsSatochipFactoryResetView(View):
                         print("RESET ABORTED: you must remove card after each reset!")
                         self.run_screen(
                             WarningScreen,
-                            title="Failure",
+                            title=_("Failure"),
                             status_headline=None,
-                            text="RESET ABORTED: you must remove card after each reset!",
+                            text=_("RESET ABORTED: you must remove card after each reset!"),
                             show_back_button=True,
                         )
                         break
                     elif sw1 == 0xFF and sw2 > 0x00:
-                        remaining_string = "\nREMAINING COUNTER: " + str(sw2)
+                        remaining_string = "\n" + _("REMAINING COUNTER: {}").format(sw2)
                         print("Remaining counter: " + str(sw2))
                         print("Please remove and reinsert card, then confirm that you want to continue...")
                         Satochip_Connector.card_disconnect()
@@ -1267,9 +1268,9 @@ class ToolsSatochipFactoryResetView(View):
                         print("Unknown error" + str(hex(256 * sw1 + sw2)))
                         self.run_screen(
                             WarningScreen,
-                            title="Failure",
+                            title=_("Failure"),
                             status_headline=None,
-                            text="Unknown error" + str(hex(256 * sw1 + sw2)),
+                            text=_("Unknown error") + " " + str(hex(256 * sw1 + sw2)),
                             show_back_button=True,
                         )
                         break
@@ -1278,9 +1279,9 @@ class ToolsSatochipFactoryResetView(View):
                         print("Instruction not supported - error code: " + str(hex(256 * sw1 + sw2)))
                         self.run_screen(
                             WarningScreen,
-                            title="Failure",
+                            title=_("Failure"),
                             status_headline=None,
-                            text="Instruction not supported - error code: " + str(hex(256 * sw1 + sw2)),
+                            text=_("Instruction not supported - error code: {}").format(hex(256 * sw1 + sw2)),
                             show_back_button=True,
                         )
                         break
@@ -1314,9 +1315,9 @@ class ToolsSatochipFactoryResetView(View):
         pinRemaining = -1
         ret = self.run_screen(
                 DireWarningScreen,
-                title="Warning",
+                title=_("Warning"),
                 status_headline=None,
-                text="Are you sure that you want to perform a factory reset?",
+                text=_("Are you sure that you want to perform a factory reset?"),
                 show_back_button=True,
                 button_data=[ButtonOption("Yes")]
             )
@@ -1330,16 +1331,16 @@ class ToolsSatochipFactoryResetView(View):
         while(doReset):
             ret = self.run_screen(
                 DireWarningScreen,
-                title="Factory Reset",
+                title=_("Factory Reset"),
                 status_headline=None,
-                text="Enter wrong PIN multiple times to continue Factory Reset." + remaining_string,
+                text=_("Enter wrong PIN multiple times to continue Factory Reset.") + remaining_string,
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
             if ret == RET_CODE__BACK_BUTTON:
                 return resetStatus
 
-            pin = seedkeeper_utils.prompt_for_pin(self, "Enter PIN")
+            pin = seedkeeper_utils.prompt_for_pin(self, _("Enter PIN"))
 
             if pin is None:
                 return Destination(ToolsSmartcardMenuView)
@@ -1358,7 +1359,7 @@ class ToolsSatochipFactoryResetView(View):
                 pinRemaining = 0
                 break
             except WrongPinError as ex:
-                remaining_string = f"\n{ex.pin_left} TRIES REMAINING!"
+                remaining_string = _("\n{} TRIES REMAINING!").format(ex.pin_left)
                 print(ex)
                 print(f"pinRemaining: {ex.pin_left}")
             except Exception as ex:
@@ -1370,16 +1371,16 @@ class ToolsSatochipFactoryResetView(View):
         while(doReset):
             ret = self.run_screen(
                 DireWarningScreen,
-                title="Factory Reset",
+                title=_("Factory Reset"),
                 status_headline=None,
-                text="Enter wrong PUK to continue Factory Reset." + remaining_string,
+                text=_("Enter wrong PUK to continue Factory Reset.") + remaining_string,
                 show_back_button=True,
             )
             if ret == RET_CODE__BACK_BUTTON:
                 return resetStatus
 
             puk = seed_screens.SeedAddPassphraseScreen(
-                title="Enter PUK",
+                title=_("Enter PUK"),
                 initial_keyboard=seed_screens.SeedAddPassphraseScreen.KEYBOARD__DIGITS_BUTTON_TEXT,
             ).display()
 
@@ -1410,7 +1411,7 @@ class ToolsSatochipFactoryResetView(View):
                 break
 
             except WrongPinError as ex:
-                remaining_string = f"\n{ex.pin_left} TRIES REMAINING!"
+                remaining_string = _("\n{} TRIES REMAINING!").format(ex.pin_left)
                 pukRemaining = ex.pin_left
                 print(ex)
                 print(f"pinRemaining: {ex.pin_left}")
@@ -1440,7 +1441,7 @@ class ToolsSatochipChangeLabelView(View):
         if not Satochip_Connector:
             return Destination(BackStackView)
 
-        NewLabel = seed_screens.SeedAddPassphraseScreen(title="New Label").display()
+        NewLabel = seed_screens.SeedAddPassphraseScreen(title=_("New Label")).display()
 
         if "is_back_button" in NewLabel:
             return Destination(BackStackView)
@@ -1452,18 +1453,18 @@ class ToolsSatochipChangeLabelView(View):
                 logger.info("ERROR: Set Label Failed")
                 self.run_screen(
                     WarningScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
-                    text=f"Set Label Failed...",
+                    text=_("Set Label Failed..."),
                     show_back_button=True,
                 )
             else:
                 logger.info("Device Label Updated")
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Success",
+                    title=_("Success"),
                     status_headline=None,
-                    text=f"Label Updated",
+                    text=_("Label Updated"),
                     show_back_button=False,
                 )
         except Exception as e:
@@ -1471,7 +1472,7 @@ class ToolsSatochipChangeLabelView(View):
             logger.info("Set Label Failed:", str(e))
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 text=str(e)[:100],
                 show_back_button=True,
@@ -1503,7 +1504,7 @@ class ToolsSeedkeeperView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="SeedKeeper",
+            title=_("SeedKeeper"),
             is_button_text_centered=False,
             button_data=button_data
         )
@@ -1565,7 +1566,7 @@ class ToolsSeedkeeperCardSettingsView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="SeedKeeper Settings",
+            title=_("SeedKeeper Settings"),
             is_button_text_centered=False,
             button_data=button_data
         )
@@ -1616,7 +1617,7 @@ class ToolsSeedkeeperFreeSpaceView(View):
                 # 0x6D00, so free space simply cannot be reported for them.
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=seedkeeper_utils.describe_seedkeeper_error(exc, connector),
                     show_back_button=True,
@@ -1624,11 +1625,11 @@ class ToolsSeedkeeperFreeSpaceView(View):
                 return Destination(BackStackView)
 
             free_kib = free_bytes / 1024
-            text = f"{free_bytes} bytes free\n({free_kib:.1f} KiB)"
+            text = _("{} bytes free\n({} KiB)").format(free_bytes, f"{free_kib:.1f}")
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Seedkeeper Free Space",
+                title=_("Seedkeeper Free Space"),
                 status_headline=None,
                 text=text,
                 show_back_button=True,
@@ -1638,7 +1639,7 @@ class ToolsSeedkeeperFreeSpaceView(View):
         except Exception as exc:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(exc),
                 show_back_button=True,
@@ -1660,11 +1661,11 @@ class ToolsSeedkeeperCloneSecretsView(View):
         try:
             insert_prompt = self.run_screen(
                 LargeIconStatusScreen,
-                title="Insert Source Card",
+                title=_("Insert Source Card"),
                 status_headline=None,
                 text=(
-                    "Insert the source Seedkeeper card to copy secrets from, "
-                    "then press Continue."
+                    _("Insert the source Seedkeeper card to copy secrets from, "
+                    "then press Continue.")
                 ),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
@@ -1682,7 +1683,7 @@ class ToolsSeedkeeperCloneSecretsView(View):
             if not connector:
                 return None
 
-            loading_screen = LoadingScreenThread(text="Reading Source Card\n\n\n\n\n\n")
+            loading_screen = LoadingScreenThread(text=_("Reading Source Card") + "\n\n\n\n\n\n")
             loading_screen.start()
 
             headers = connector.seedkeeper_list_secret_headers()
@@ -1715,20 +1716,20 @@ class ToolsSeedkeeperCloneSecretsView(View):
             if not exportable_secrets:
                 self.run_screen(
                     WarningScreen,
-                    title="No Exportable Secrets",
+                    title=_("No Exportable Secrets"),
                     status_headline=None,
-                    text="Source card has no secrets that can be cloned.",
+                    text=_("Source card has no secrets that can be cloned."),
                     show_back_button=False,
                 )
                 return None
 
-            summary_lines = [f"Secrets ready: {len(exportable_secrets)}"]
+            summary_lines = [_("Secrets ready: {}").format(len(exportable_secrets))]
             if skipped_unexportable:
-                summary_lines.append(f"Skipped (locked): {skipped_unexportable}")
+                summary_lines.append(_("Skipped (locked): {}").format(skipped_unexportable))
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Source Ready",
+                title=_("Source Ready"),
                 status_headline=None,
                 text="\n".join(summary_lines),
                 show_back_button=False,
@@ -1741,7 +1742,7 @@ class ToolsSeedkeeperCloneSecretsView(View):
                 loading_screen.stop()
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(exc),
                 show_back_button=True,
@@ -1762,11 +1763,11 @@ class ToolsSeedkeeperCloneSecretsView(View):
         try:
             insert_prompt = self.run_screen(
                 LargeIconStatusScreen,
-                title="Insert Destination Card",
+                title=_("Insert Destination Card"),
                 status_headline=None,
                 text=(
-                    "Insert the destination Seedkeeper card to copy secrets to, "
-                    "then press Continue."
+                    _("Insert the destination Seedkeeper card to copy secrets to, "
+                    "then press Continue.")
                 ),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
@@ -1783,11 +1784,11 @@ class ToolsSeedkeeperCloneSecretsView(View):
 
             if not connector:
                 return False, (
-                    "Destination Seedkeeper applet not found. "
-                    "Re-insert a Seedkeeper card to retry."
+                    _("Destination Seedkeeper applet not found. "
+                    "Re-insert a Seedkeeper card to retry.")
                 )
 
-            loading_screen = LoadingScreenThread(text="Writing Destination Card\n\n\n\n\n\n")
+            loading_screen = LoadingScreenThread(text=_("Writing Destination Card") + "\n\n\n\n\n\n")
             loading_screen.start()
 
             dest_headers = connector.seedkeeper_list_secret_headers()
@@ -1868,12 +1869,10 @@ class ToolsSeedkeeperCloneSecretsView(View):
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Clone Complete",
+                title=_("Clone Complete"),
                 status_headline=None,
                 text=(
-                    f"Imported: {imported}\n"
-                    f"Skipped Existing: {skipped_existing}\n"
-                    f"Skipped Unsupported: {skipped_unsupported}"
+                    _("Imported: {}\nSkipped Existing: {}\nSkipped Unsupported: {}").format(imported, skipped_existing, skipped_unsupported)
                 ),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")],
@@ -1904,9 +1903,9 @@ class ToolsSeedkeeperCloneSecretsView(View):
             if result is False:
                 retry_choice = self.run_screen(
                     WarningScreen,
-                    title="Clone Failed",
+                    title=_("Clone Failed"),
                     status_headline=None,
-                    text=error_message or "Unable to write to destination card.",
+                    text=error_message or _("Unable to write to destination card."),
                     show_back_button=False,
                     button_data=[ButtonOption("Try Again"), ButtonOption("Exit to Home")],
                 )
@@ -1921,7 +1920,7 @@ class ToolsSeedkeeperCloneSecretsView(View):
 
             choice = self.run_screen(
                 ButtonListScreen,
-                title="Clone Another Card?",
+                title=_("Clone Another Card?"),
                 is_button_text_centered=False,
                 button_data=[ButtonOption("Yes"), ButtonOption("No")],
                 show_back_button=True,
@@ -1940,7 +1939,7 @@ class ToolsSeedkeeperViewSecretsView(View):
         from embit import bip39
 
         if wordlist not in (None, "english"):
-            raise ValueError(f"Unsupported BIP-39 wordlist: {wordlist}. Only English is supported.")
+            raise ValueError(_("Unsupported BIP-39 wordlist: {}. Only English is supported.").format(wordlist))
 
         return bip39.mnemonic_from_bytes(bytes(entropy_bytes))  # str
 
@@ -1956,7 +1955,7 @@ class ToolsSeedkeeperViewSecretsView(View):
             if not Satochip_Connector:
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Listing Secrets\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Listing Secrets") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             headers = Satochip_Connector.seedkeeper_list_secret_headers()
@@ -1971,17 +1970,17 @@ class ToolsSeedkeeperViewSecretsView(View):
                 subtype = header['subtype']
                 label = stype
                 if stype == "Password":
-                    label = "Pass:" + header['label']
+                    label = _("Pass:") + header['label']
                 elif stype == "BIP39 mnemonic": # Older Seedkeeper v1 BIP39 seeds
-                    label = "Seed:" + header['label']
+                    label = _("Seed:") + header['label']
                 elif stype == 'Masterseed' and subtype==0x01: # Newer SeedKeeper V2 Seeds
-                    label = "Seed:" + header['label']
+                    label = _("Seed:") + header['label']
                 elif stype == "2FA secret":
                     label = "2FA:" + header['label']
                 elif stype == "Descriptor":
-                    label = "Descriptor:" + header['label']
+                    label = _("Descriptor:") + header['label']
                 elif stype == "Data":
-                    label = "Data:" + header['label']
+                    label = _("Data:") + header['label']
                 else: 
                     label = header['label']
                 origin = SEEDKEEPER_DIC_ORIGIN.get(header['origin'], hex(header['origin']))  # hex(header['origin'])
@@ -1994,24 +1993,24 @@ class ToolsSeedkeeperViewSecretsView(View):
                 fingerprint = header['fingerprint']
 
                 if export_rights == 'Plaintext export allowed':
-                    if len(label) == 0: label = "Unnamed Secret"
+                    if len(label) == 0: label = _("Unnamed Secret")
                     headers_parsed.append((sid, label))
-                    button_data.append(ButtonOption(label))
+                    button_data.append(ButtonOptionWithoutTranslation(label))
 
             logger.debug("headers_parsed: %s", headers_parsed)
             if len(headers_parsed) < 1:
                 self.run_screen(
                 WarningScreen,
-                title="No Secrets to Load",
+                title=_("No Secrets to Load"),
                 status_headline=None,
-                text=f"No Secrets to Load from Seedkeeper",
+                text=_("No Secrets to Load from Seedkeeper"),
                 show_back_button=False,
                 )   
                 return Destination(BackStackView)
 
             selected_menu_num = self.run_screen(
                 ButtonListScreen,
-                title="Select Secret",
+                title=_("Select Secret"),
                 is_button_text_centered=False,
                 button_data=button_data,
                 show_back_button=True,
@@ -2020,7 +2019,7 @@ class ToolsSeedkeeperViewSecretsView(View):
             if selected_menu_num == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Loading Secret\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Loading Secret") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             secret_dict = Satochip_Connector.seedkeeper_export_secret(headers_parsed[selected_menu_num][0], None)
@@ -2073,7 +2072,7 @@ class ToolsSeedkeeperViewSecretsView(View):
 
                 except Exception as ex:
                     logger.info(f"Error during entropy conversion: {ex}")
-                    bip39_mnemonic = f"failed to convert entropy: {entropy_bytes.hex()}"
+                    bip39_mnemonic = _("failed to convert entropy: {}").format(entropy_bytes.hex())
 
                 passphrase_size= secret_raw_bytes[offset]
                 offset+=1
@@ -2084,7 +2083,7 @@ class ToolsSeedkeeperViewSecretsView(View):
                     passphrase = passphrase_bytes.decode("utf-8")
                 except Exception as ex:
                     logger.info(f"Error during passphrase decoding: {ex}")
-                    passphrase = f"failed to decode passphrase bytes: {passphrase_bytes.hex()}"
+                    passphrase = _("failed to decode passphrase bytes: {}").format(passphrase_bytes.hex())
 
                 secret_dict['secret']= f'BIP39 mnemonic: "{bip39_mnemonic}" \nPassphrase: "{passphrase}"'  
 
@@ -2160,7 +2159,7 @@ class ToolsSeedkeeperViewSecretsView(View):
                 pass
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=True,
@@ -2187,11 +2186,11 @@ class ToolsSeedkeeperImportPasswordView(View):
     def run(self):
         from seedsigner.gui.screens.screen import LoadingScreenThread
 
-        secret_label = seed_screens.SeedAddPassphraseScreen(title="Secret Label").display()
+        secret_label = seed_screens.SeedAddPassphraseScreen(title=_("Secret Label")).display()
         if "is_back_button" in secret_label:
             return Destination(BackStackView)
 
-        secret_text = seed_screens.SeedAddPassphraseScreen(title="Secret Text").display()
+        secret_text = seed_screens.SeedAddPassphraseScreen(title=_("Secret Text")).display()
         if "is_back_button" in secret_text:
             return Destination(BackStackView)
 
@@ -2211,7 +2210,7 @@ class ToolsSeedkeeperImportPasswordView(View):
         except Exception as e:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -2222,7 +2221,7 @@ class ToolsSeedkeeperImportPasswordView(View):
         if not fits:
             self.run_screen(
                 WarningScreen,
-                title="Not Enough Space",
+                title=_("Not Enough Space"),
                 status_headline=None,
                 text=seedkeeper_utils.format_seedkeeper_space_error(required_bytes, free_bytes),
                 show_back_button=False,
@@ -2230,7 +2229,7 @@ class ToolsSeedkeeperImportPasswordView(View):
             )
             return Destination(BackStackView)
         try:
-            self.loading_screen = LoadingScreenThread(text="Saving Secret\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Saving Secret") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             (sid, fingerprint) = Satochip_Connector.seedkeeper_import_secret(secret_dic)
@@ -2240,9 +2239,9 @@ class ToolsSeedkeeperImportPasswordView(View):
             logger.info("Imported - SID:", sid, " Fingerprint:", fingerprint)
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"Password Imported",
+                text=_("Password Imported"),
                 show_back_button=False,
             )
         except Exception as e:
@@ -2250,10 +2249,10 @@ class ToolsSeedkeeperImportPasswordView(View):
             self.loading_screen.stop()
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 text=seedkeeper_utils.describe_seedkeeper_error(
-                    e, Satochip_Connector, fallback="Password Import Failed"
+                    e, Satochip_Connector, fallback=_("Password Import Failed")
                 ),
                 show_back_button=False,
             )
@@ -2276,9 +2275,9 @@ class ToolsSeedkeeperDeleteSecretView(View):
             # for v1, secret deletion is not supported
             status = Satochip_Connector.card_get_status()[3]
             if status['protocol_minor_version'] == 1:
-                raise ValueError("Secret deletion is not supported on Seedkeeper v1")
+                raise ValueError(_("Secret deletion is not supported on Seedkeeper v1"))
 
-            self.loading_screen = LoadingScreenThread(text="Listing Secrets\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Listing Secrets") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             headers = Satochip_Connector.seedkeeper_list_secret_headers()
@@ -2293,17 +2292,17 @@ class ToolsSeedkeeperDeleteSecretView(View):
                 subtype = header['subtype']
                 label = stype
                 if stype == "Password":
-                    label = "Pass:" + header['label']
+                    label = _("Pass:") + header['label']
                 elif stype == "BIP39 mnemonic": # Older Seedkeeper v1 BIP39 seeds
-                    label = "Seed:" + header['label']
+                    label = _("Seed:") + header['label']
                 elif stype == 'Masterseed' and subtype==0x01: # Newer SeedKeeper V2 Seeds
-                    label = "Seed:" + header['label']
+                    label = _("Seed:") + header['label']
                 elif stype == "2FA secret":
                     label = "2FA:" + header['label']
                 elif stype == "Descriptor":
-                    label = "Descriptor:" + header['label']
+                    label = _("Descriptor:") + header['label']
                 elif stype == "Data":
-                    label = "Data:" + header['label']
+                    label = _("Data:") + header['label']
                 else: 
                     label = header['label']
                 origin = SEEDKEEPER_DIC_ORIGIN.get(header['origin'], hex(header['origin']))  # hex(header['origin'])
@@ -2316,24 +2315,24 @@ class ToolsSeedkeeperDeleteSecretView(View):
                 fingerprint = header['fingerprint']
 
                 if export_rights == 'Plaintext export allowed':
-                    if len(label) == 0: label = "Unnamed Secret"
+                    if len(label) == 0: label = _("Unnamed Secret")
                     headers_parsed.append((sid, label))
-                    button_data.append(ButtonOption(label))
+                    button_data.append(ButtonOptionWithoutTranslation(label))
 
             logger.debug("headers_parsed: %s", headers_parsed)
             if len(headers_parsed) < 1:
                 self.run_screen(
                 WarningScreen,
-                title="No Secrets to Load",
+                title=_("No Secrets to Load"),
                 status_headline=None,
-                text=f"No Secrets to Load from Seedkeeper",
+                text=_("No Secrets to Load from Seedkeeper"),
                 show_back_button=False,
                 )   
                 return Destination(BackStackView)
 
             selected_menu_num = self.run_screen(
                 ButtonListScreen,
-                title="Select Secret",
+                title=_("Select Secret"),
                 is_button_text_centered=False,
                 button_data=button_data,
                 show_back_button=True,
@@ -2343,14 +2342,14 @@ class ToolsSeedkeeperDeleteSecretView(View):
                 return Destination(BackStackView)
 
             warning_screen_num = DireWarningScreen(
-                status_headline="Delete Confirmation",
-                text="This will delete this secret, this cannot be un-done",
+                status_headline=_("Delete Confirmation"),
+                text=_("This will delete this secret, this cannot be un-done"),
             ).display()
 
             if warning_screen_num == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Deleting Secret\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Deleting Secret") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             result = Satochip_Connector.seedkeeper_reset_secret(headers_parsed[selected_menu_num][0])
@@ -2358,7 +2357,7 @@ class ToolsSeedkeeperDeleteSecretView(View):
             self.loading_screen.stop()
 
             LargeIconStatusScreen(
-                text="Secret Deleted",
+                text=_("Secret Deleted"),
             ).display()
 
             return Destination(BackStackView)
@@ -2368,7 +2367,7 @@ class ToolsSeedkeeperDeleteSecretView(View):
             self.loading_screen.stop()
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=seedkeeper_utils.describe_seedkeeper_error(e, Satochip_Connector),
                 show_back_button=True,
@@ -2385,7 +2384,7 @@ class ToolsSeedkeeperLoadDescriptorView(View):
             if not Satochip_Connector:
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Retrieving List of Secrets\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Retrieving List of Secrets") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             headers = Satochip_Connector.seedkeeper_list_secret_headers()
@@ -2411,7 +2410,7 @@ class ToolsSeedkeeperLoadDescriptorView(View):
                     # Check for Seedkeeper V1 style Descriptors
                     if "msig_desc_" in label:
                         multisig_descriptor_secrets.append((sid, label.replace("msig_desc_", "")))
-                        button_data.append(ButtonOption(label.replace("msig_desc_", "")))
+                        button_data.append(ButtonOptionWithoutTranslation(label.replace("msig_desc_", "")))
 
                     if "xpub_" in label:
                         xpub_secrets.append((sid, label))
@@ -2419,7 +2418,7 @@ class ToolsSeedkeeperLoadDescriptorView(View):
                     # Check for Seedkeeper V2 Style Descriptors
                     if stype == "Descriptor": 
                         multisig_descriptor_secrets.append((sid, label))
-                        button_data.append(ButtonOption(label))
+                        button_data.append(ButtonOptionWithoutTranslation(label))
 
             logger.debug("Found %d multisig descriptor secrets", len(multisig_descriptor_secrets))
             logger.debug("Found %d xpub secrets", len(xpub_secrets))
@@ -2429,16 +2428,16 @@ class ToolsSeedkeeperLoadDescriptorView(View):
             if len(multisig_descriptor_secrets) < 1:
                 self.run_screen(
                 WarningScreen,
-                title="No Descriptors",
+                title=_("No Descriptors"),
                 status_headline=None,
-                text=f"No Multisig Descriptors to Load from Seedkeeper",
+                text=_("No Multisig Descriptors to Load from Seedkeeper"),
                 show_back_button=False,
                 )   
                 return Destination(BackStackView)
 
             selected_menu_num = self.run_screen(
                 ButtonListScreen,
-                title="Select Descriptor",
+                title=_("Select Descriptor"),
                 is_button_text_centered=False,
                 button_data=button_data,
                 show_back_button=True,
@@ -2447,7 +2446,7 @@ class ToolsSeedkeeperLoadDescriptorView(View):
             if selected_menu_num == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
             
-            self.loading_screen = LoadingScreenThread(text="Loading Descriptor\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Loading Descriptor") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             secret_dict = Satochip_Connector.seedkeeper_export_secret(multisig_descriptor_secrets[selected_menu_num][0], None)
@@ -2461,9 +2460,9 @@ class ToolsSeedkeeperLoadDescriptorView(View):
                     self.loading_screen.stop()
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
-                        status_headline="Unreadable Descriptor",
-                        text="This descriptor is not stored as text and can't be loaded.",
+                        title=_("Error"),
+                        status_headline=_("Unreadable Descriptor"),
+                        text=_("This descriptor is not stored as text and can't be loaded."),
                         show_back_button=True,
                     )
                     return Destination(BackStackView)
@@ -2500,7 +2499,7 @@ class ToolsSeedkeeperLoadDescriptorView(View):
             logger.info(e)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=True,
@@ -2522,9 +2521,9 @@ class ToolsSeedkeeperSaveDescriptorView(View):
                 # No descriptor loaded, can't proceed further
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
-                    status_headline="No Multisig Descriptor Loaded",
-                    text="Nothing to save...",
+                    title=_("Error"),
+                    status_headline=_("No Multisig Descriptor Loaded"),
+                    text=_("Nothing to save..."),
                     show_back_button=True,
                 )
         
@@ -2536,7 +2535,7 @@ class ToolsSeedkeeperSaveDescriptorView(View):
             logger.debug("descriptor_string: %s", descriptor_string)
 
             # Prompt for Descriptor Name
-            ret = seed_screens.SeedAddPassphraseScreen(title="Descriptor Label").display()
+            ret = seed_screens.SeedAddPassphraseScreen(title=_("Descriptor Label")).display()
 
             if "is_back_button" in ret:
                 return Destination(BackStackView)
@@ -2547,7 +2546,7 @@ class ToolsSeedkeeperSaveDescriptorView(View):
             if not Satochip_Connector:
                 return Destination(BackStackView)
             
-            self.loading_screen = LoadingScreenThread(text="Saving Secrets\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Saving Secrets") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             status = Satochip_Connector.card_get_status()[3]
@@ -2594,10 +2593,10 @@ class ToolsSeedkeeperSaveDescriptorView(View):
                 if export_rights == 'Plaintext export allowed':
                     if "msig_desc_" in label:
                         multisig_descriptor_secrets.append((sid, label.replace("msig_desc_", "")))
-                        button_data.append(ButtonOption(label.replace("msig_desc_", "")))
+                        button_data.append(ButtonOptionWithoutTranslation(label.replace("msig_desc_", "")))
 
                     if "xpub_" in label:
-                        xpub_labels.append(ButtonOption(label))
+                        xpub_labels.append(ButtonOptionWithoutTranslation(label))
 
                     # Check for Seedkeeper V2 Style Descriptors
                     if stype == "Descriptor": 
@@ -2655,7 +2654,7 @@ class ToolsSeedkeeperSaveDescriptorView(View):
                     self.loading_screen.stop()
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
                         text=str(e),
                         show_back_button=True,
@@ -2666,7 +2665,7 @@ class ToolsSeedkeeperSaveDescriptorView(View):
                     self.loading_screen.stop()
                     self.run_screen(
                         WarningScreen,
-                        title="Not Enough Space",
+                        title=_("Not Enough Space"),
                         status_headline=None,
                         text=seedkeeper_utils.format_seedkeeper_space_error(required_bytes, free_bytes),
                         show_back_button=True,
@@ -2680,9 +2679,9 @@ class ToolsSeedkeeperSaveDescriptorView(View):
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="Multisig Descriptor Exported." + "\nExported:" + str(secrets_imported) + "\nSkipped:" + str(secrets_skipped),
+                text=_("Multisig Descriptor Exported.\nExported: {}\nSkipped: {}").format(secrets_imported, secrets_skipped),
                 show_back_button=False,
             )
 
@@ -2691,7 +2690,7 @@ class ToolsSeedkeeperSaveDescriptorView(View):
             logger.info(e)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=seedkeeper_utils.describe_seedkeeper_error(e, Satochip_Connector),
                 show_back_button=True,
@@ -2774,7 +2773,7 @@ class ToolsSatochipCardSettingsView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Satochip Settings",
+            title=_("Satochip Settings"),
             is_button_text_centered=False,
             button_data=button_data
         )
@@ -2826,7 +2825,7 @@ class ToolsSmartcardViewFingerprintView(View):
         network = self.settings.get_value(SettingsConstants.SETTING__NETWORK)
         is_mainnet = network == SettingsConstants.MAINNET
 
-        loading = LoadingScreenThread(text="Reading master key...")
+        loading = LoadingScreenThread(text=_("Reading master key..."))
         loading.start()
         try:
             master_xpub = Satochip_Connector.card_bip32_get_xpub("", "p2wpkh", is_mainnet)
@@ -2834,9 +2833,9 @@ class ToolsSmartcardViewFingerprintView(View):
             loading.stop()
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text=f"Could not read master key:\n{str(e)[:80]}",
+                text=_("Could not read master key:\n{}").format(str(e)[:80]),
                 show_back_button=True,
             )
             return Destination(BackStackView)
@@ -2848,16 +2847,16 @@ class ToolsSmartcardViewFingerprintView(View):
         except Exception as e:
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text=f"Invalid master key:\n{str(e)[:80]}",
+                text=_("Invalid master key:\n{}").format(str(e)[:80]),
                 show_back_button=True,
             )
             return Destination(BackStackView)
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Master Fingerprint",
+            title=_("Master Fingerprint"),
             status_headline=None,
             text=fingerprint_hex,
             show_back_button=True,
@@ -2953,7 +2952,7 @@ class ToolsKeycardAdvancedView(View):
         button_data = [self.BENCHMARK, self.BENCHMARK_MESSAGE, self.BIAS_TEST]
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="KeyCard Advanced",
+            title=_("KeyCard Advanced"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -3065,7 +3064,7 @@ class ToolsKeycardBenchmarkSignView(View):
         durations: list[float] = []
         error: str | None = None
         sigs_verified = False
-        loading = LoadingScreenThread(text="Benchmarking\n\n\n\n\n\n")
+        loading = LoadingScreenThread(text=_("Benchmarking") + "\n\n\n\n\n\n")
         loading.start()
         try:
             for i in range(self.NUM_SAMPLES):
@@ -3108,24 +3107,14 @@ class ToolsKeycardBenchmarkSignView(View):
                 max_time,
                 len(durations),
             )
-            verify_note = "sigs verified" if sigs_verified else "sigs NOT verified"
-            text = (
-                "Min: {min_time:.3f}s\n"
-                "Avg: {avg:.3f}s\n"
-                "Max: {max_time:.3f}s\n"
-                "({verify_note})"
-            ).format(
-                min_time=min_time,
-                avg=avg,
-                max_time=max_time,
-                verify_note=verify_note,
-            )
+            verify_note = _("sigs verified") if sigs_verified else _("sigs NOT verified")
+            text = _format_benchmark_times(min_time, avg, max_time) + f"\n({verify_note})"
         else:
-            text = error or "Benchmark signing failed"
+            text = error or _("Benchmark signing failed")
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Benchmark",
+            title=_("Benchmark"),
             status_headline=None,
             text=text,
             show_back_button=False,
@@ -3156,7 +3145,7 @@ class ToolsKeycardBenchmarkMessageSignView(View):
         durations: list[float] = []
         error: str | None = None
         sigs_verified = False
-        loading = LoadingScreenThread(text="Benchmarking\n\n\n\n\n\n")
+        loading = LoadingScreenThread(text=_("Benchmarking") + "\n\n\n\n\n\n")
         loading.start()
         try:
             for i in range(self.NUM_SAMPLES):
@@ -3210,25 +3199,15 @@ class ToolsKeycardBenchmarkMessageSignView(View):
                 max_time,
                 len(durations),
             )
-            verify_note = "sigs verified" if sigs_verified else "sigs NOT verified"
-            text = (
-                "Min: {min_time:.3f}s\n"
-                "Avg: {avg:.3f}s\n"
-                "Max: {max_time:.3f}s\n"
-                "(addr 0-{last_idx}, {verify_note})"
-            ).format(
-                min_time=min_time,
-                avg=avg,
-                max_time=max_time,
-                last_idx=(len(durations) - 1) * self.ADDRESS_STEP,
-                verify_note=verify_note,
-            )
+            verify_note = _("sigs verified") if sigs_verified else _("sigs NOT verified")
+            last_idx = (len(durations) - 1) * self.ADDRESS_STEP
+            text = _format_benchmark_times(min_time, avg, max_time) + f"\n(0-{last_idx}, {verify_note})"
         else:
-            text = error or "Benchmark signing failed"
+            text = error or _("Benchmark signing failed")
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Benchmark",
+            title=_("Benchmark"),
             status_headline=None,
             text=text,
             show_back_button=False,
@@ -3246,7 +3225,7 @@ class ToolsKeycardChangePinView(View):
         if not connector:
             return Destination(BackStackView)
 
-        new_pin_str = _prompt_keycard_new_pin(self, "New PIN")
+        new_pin_str = _prompt_keycard_new_pin(self, _("New PIN"))
         if new_pin_str is None:
             return Destination(BackStackView)
 
@@ -3256,9 +3235,9 @@ class ToolsKeycardChangePinView(View):
             self.controller.Satochip_PIN = new_pin
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="PIN Updated",
+                text=_("PIN Updated"),
                 show_back_button=False,
             )
         else:
@@ -3272,9 +3251,9 @@ class ToolsKeycardChangePinView(View):
             else:
                 self.run_screen(
                     WarningScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
-                    text="PIN update failed",
+                    text=_("PIN update failed"),
                     show_back_button=True,
                 )
         return Destination(BackStackView)
@@ -3292,7 +3271,7 @@ class ToolsKeycardChangePukView(View):
 
         # The Keycard applet rejects anything other than exactly 12 digits
         # with 0x6A80, so validate locally for a clear error message.
-        new_puk_str = _prompt_keycard_new_puk(self, "New PUK")
+        new_puk_str = _prompt_keycard_new_puk(self, _("New PUK"))
         if new_puk_str is None:
             return Destination(BackStackView)
 
@@ -3300,17 +3279,17 @@ class ToolsKeycardChangePukView(View):
         if sw1 == 0x90 and sw2 == 0x00:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="PUK Updated",
+                text=_("PUK Updated"),
                 show_back_button=False,
             )
         else:
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text="PUK update failed",
+                text=_("PUK update failed"),
                 show_back_button=True,
             )
         return Destination(BackStackView)
@@ -3337,14 +3316,14 @@ class ToolsKeycardUnblockPinView(View):
         if len(puk_str) < 4:
             self.run_screen(
                 WarningScreen,
-                title="Invalid PUK",
+                title=_("Invalid PUK"),
                 status_headline=None,
-                text="PUK must be at least 4 chars",
+                text=_("PUK must be at least 4 chars"),
                 show_back_button=True,
             )
             return Destination(BackStackView)
 
-        new_pin_str = _prompt_keycard_new_pin(self, "New PIN")
+        new_pin_str = _prompt_keycard_new_pin(self, _("New PIN"))
         if new_pin_str is None:
             return Destination(BackStackView)
 
@@ -3357,9 +3336,9 @@ class ToolsKeycardUnblockPinView(View):
             self.controller.Satochip_PIN = list(new_pin_str.encode("utf-8"))
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="PIN Unblocked",
+                text=_("PIN Unblocked"),
                 show_back_button=False,
             )
         else:
@@ -3373,9 +3352,9 @@ class ToolsKeycardUnblockPinView(View):
             else:
                 self.run_screen(
                     WarningScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
-                    text="PIN unblock failed",
+                    text=_("PIN unblock failed"),
                     show_back_button=True,
                 )
         return Destination(BackStackView)
@@ -3391,7 +3370,7 @@ class ToolsKeycardSetNameView(View):
         if not connector:
             return Destination(BackStackView)
 
-        ret = seed_screens.SeedAddPassphraseScreen(title="New Name").display()
+        ret = seed_screens.SeedAddPassphraseScreen(title=_("New Name")).display()
         if "is_back_button" in ret:
             return Destination(BackStackView)
         label = ret.get("passphrase", "")
@@ -3400,9 +3379,9 @@ class ToolsKeycardSetNameView(View):
         if sw1 == 0x90 and sw2 == 0x00:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="Name Updated",
+                text=_("Name Updated"),
                 show_back_button=False,
             )
         else:
@@ -3416,9 +3395,9 @@ class ToolsKeycardSetNameView(View):
             else:
                 self.run_screen(
                     WarningScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
-                    text="Name update failed",
+                    text=_("Name update failed"),
                     show_back_button=True,
                 )
         return Destination(BackStackView)
@@ -3436,9 +3415,9 @@ class ToolsKeycardRemoveSeedView(View):
 
         ret = self.run_screen(
             DireWarningScreen,
-            title="Warning",
+            title=_("Warning"),
             status_headline=None,
-            text="Remove key from card?",
+            text=_("Remove key from card?"),
             show_back_button=True,
             button_data=[ButtonOption("Remove")],
         )
@@ -3449,17 +3428,17 @@ class ToolsKeycardRemoveSeedView(View):
         if sw1 == 0x90 and sw2 == 0x00:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="Seed Removed",
+                text=_("Seed Removed"),
                 show_back_button=False,
             )
         else:
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text="Remove seed failed",
+                text=_("Remove seed failed"),
                 show_back_button=True,
             )
         return Destination(BackStackView)
@@ -3477,9 +3456,9 @@ class ToolsKeycardFactoryResetView(View):
 
         ret = self.run_screen(
             DireWarningScreen,
-            title="Warning",
+            title=_("Warning"),
             status_headline=None,
-            text="Factory reset without backup loses funds.",
+            text=_("Factory reset without backup loses funds."),
             show_back_button=True,
             button_data=[ButtonOption("Reset")],
         )
@@ -3492,17 +3471,17 @@ class ToolsKeycardFactoryResetView(View):
             self.controller.Satochip_Connector = None
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="Card Factory Reset",
+                text=_("Card Factory Reset"),
                 show_back_button=False,
             )
         else:
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text="Factory reset failed",
+                text=_("Factory reset failed"),
                 show_back_button=True,
             )
         return Destination(BackStackView)
@@ -3522,9 +3501,9 @@ class ToolsSatochipLoadPsbtView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -3539,7 +3518,7 @@ class ToolsSatochipLoadPsbtView(View):
             logger.exception("Failed to access PSBT directory", exc_info=e)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -3559,18 +3538,18 @@ class ToolsSatochipLoadPsbtView(View):
         if not psbt_files:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No PSBT files found in psbt/.",
+                text=_("No PSBT files found in psbt/."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
             return Destination(BackStackView)
 
-        button_data = [ButtonOption(path.name) for path in psbt_files]
+        button_data = [ButtonOptionWithoutTranslation(path.name) for path in psbt_files]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select PSBT",
+            title=_("Select PSBT"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -3590,7 +3569,7 @@ class ToolsSatochipLoadPsbtView(View):
             logger.exception("Failed to load PSBT from microSD", exc_info=e)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -3627,7 +3606,7 @@ class ToolsSatochipAdvancedView(View):
         button_data = [self.ENABLE_2FA, self.BENCHMARK, self.BENCHMARK_MESSAGE, self.BIAS_TEST]
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Satochip Advanced",
+            title=_("Satochip Advanced"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -3660,9 +3639,9 @@ class ToolsSatochipBenchmarkSignView(View):
 
         timeout = 5.0
         durations: list[float] = []
-        loading = LoadingScreenThread(text="Benchmarking\n\n\n\n\n\n")
+        loading = LoadingScreenThread(text=_("Benchmarking") + "\n\n\n\n\n\n")
         loading.start()
-        for _ in range(20):
+        for _unused in range(20):
             tx_hash = os.urandom(32)
             start = time.monotonic()
             try:
@@ -3689,17 +3668,13 @@ class ToolsSatochipBenchmarkSignView(View):
                 max_time,
                 len(durations),
             )
-            text = (
-                "Min: {min_time:.3f}s\n"
-                "Avg: {avg:.3f}s\n"
-                "Max: {max_time:.3f}s"
-            ).format(min_time=min_time, avg=avg, max_time=max_time)
+            text = _format_benchmark_times(min_time, avg, max_time)
         else:
-            text = "Benchmark signing failed"
+            text = _("Benchmark signing failed")
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Benchmark",
+            title=_("Benchmark"),
             status_headline=None,
             text=text,
             show_back_button=False,
@@ -3725,16 +3700,16 @@ class ToolsSatochipBenchmarkMessageSignView(View):
 
         durations: list[float] = []
         error: str | None = None
-        loading = LoadingScreenThread(text="Benchmarking\n\n\n\n\n\n")
+        loading = LoadingScreenThread(text=_("Benchmarking") + "\n\n\n\n\n\n")
         loading.start()
         try:
             try:
-                key, _ = _get_extended_key(connector, path)
+                key, _unused = _get_extended_key(connector, path)
             except Exception as exc:
                 logger.warning("Benchmark message signing failed: %s", exc)
                 error = str(exc)
             else:
-                for _ in range(20):
+                for _unused in range(20):
                     message = os.urandom(16).hex()
                     start = time.monotonic()
                     try:
@@ -3765,17 +3740,13 @@ class ToolsSatochipBenchmarkMessageSignView(View):
                 max_time,
                 len(durations),
             )
-            text = (
-                "Min: {min_time:.3f}s\n"
-                "Avg: {avg:.3f}s\n"
-                "Max: {max_time:.3f}s"
-            ).format(min_time=min_time, avg=avg, max_time=max_time)
+            text = _format_benchmark_times(min_time, avg, max_time)
         else:
-            text = error or "Benchmark signing failed"
+            text = error or _("Benchmark signing failed")
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Benchmark",
+            title=_("Benchmark"),
             status_headline=None,
             text=text,
             show_back_button=False,
@@ -3819,7 +3790,7 @@ class ToolsSatochipImportSeedView(View):
                 WarningScreen,
                 title=_("Already Seeded"),
                 status_headline=None,
-                text=_(f"{card_name} card already contains a seed."),
+                text=_("{} card already contains a seed.").format(card_name),
                 show_back_button=False,
             )
             return Destination(BackStackView)
@@ -3849,7 +3820,7 @@ class ToolsSatochipImportSeedView(View):
         
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Seed to Import",
+            title=_("Seed to Import"),
             button_data=button_data,
             is_button_text_centered=False,
             is_bottom_list=True,
@@ -3868,7 +3839,7 @@ class ToolsSatochipImportSeedView(View):
             if isinstance(seeds[selected_menu_num], XprvSeed):
                 self.run_screen(
                     WarningScreen,
-                    title="Unsupported",
+                    title=_("Unsupported"),
                     status_headline=None,
                     text=_("xprv cannot init Satochip.\nUse BIP39, SLIP39, or Electrum."),
                     show_back_button=False,
@@ -3876,7 +3847,7 @@ class ToolsSatochipImportSeedView(View):
                 return Destination(BackStackView)
 
             try:
-                self.loading_screen = LoadingScreenThread(text="Importing Secret\n\n\n\n\n\n")
+                self.loading_screen = LoadingScreenThread(text=_("Importing Secret") + "\n\n\n\n\n\n")
                 self.loading_screen.start()
 
                 result = Satochip_Connector.card_bip32_import_seed(seeds[selected_menu_num].seed_bytes)
@@ -3887,42 +3858,42 @@ class ToolsSatochipImportSeedView(View):
                     if (sw1, sw2) != (0x90, 0x00):
                         if (sw1, sw2) == (0x69, 0x85):
                             raise ValueError(
-                                "Keycard blocked seed import (SW=6985).\n"
-                                "Try Factory Reset Card, then retry import."
+                                _("Keycard blocked seed import (SW=6985).\n"
+                                "Try Factory Reset Card, then retry import.")
                             )
-                        raise ValueError(f"Import failed with SW={sw1:02X}{sw2:02X}")
+                        raise ValueError(_("Import failed with SW={}{}").format(f"{sw1:02X}", f"{sw2:02X}"))
                 elif result is None:
                     # pysatochip's CardConnector returns the authentikey on
                     # success and None otherwise; it raises CardError itself for
                     # 9C17 (already seeded) and 9C0F (invalid parameter).
-                    raise ValueError("Import failed")
+                    raise ValueError(_("Import failed"))
 
                 _status_resp, status_sw1, status_sw2, post_status = Satochip_Connector.card_get_status()
                 if (status_sw1, status_sw2) != (0x90, 0x00):
-                    raise ValueError(f"Status check failed with SW={status_sw1:02X}{status_sw2:02X}")
+                    raise ValueError(_("Status check failed with SW={}{}").format(f"{status_sw1:02X}", f"{status_sw2:02X}"))
 
                 if not (post_status.get("is_seeded") or post_status.get("key_initialized")):
-                    raise ValueError("Card did not report a seeded key after import")
+                    raise ValueError(_("Card did not report a seeded key after import"))
 
                 self.loading_screen.stop()
 
                 logger.info("Seed Successfully Imported")
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Success",
+                    title=_("Success"),
                     status_headline=None,
-                    text=f"Seed Imported",
+                    text=_("Seed Imported"),
                     show_back_button=False,
                 )
             except Exception as e:
                 self.loading_screen.stop()
                 logger.exception("Satochip Import Failed: %s", e)
-                error_text = str(e) or "Seed Import Failed"
+                error_text = str(e) or _("Seed Import Failed")
                 if len(error_text) > 120:
                     error_text = error_text[:120]
                 self.run_screen(
                     WarningScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
                     text=error_text,
                     show_back_button=False,
@@ -3963,9 +3934,9 @@ class ToolsSatochipEnable2FAView(View):
         if getattr(Satochip_Connector, "needs_2FA", False):
             self.run_screen(
                 WarningScreen,
-                title="Already Enabled",
+                title=_("Already Enabled"),
                 status_headline=None,
-                text="2FA is already enabled on this card.",
+                text=_("2FA is already enabled on this card."),
                 show_back_button=False,
             )
             return Destination(BackStackView)
@@ -3975,9 +3946,9 @@ class ToolsSatochipEnable2FAView(View):
         # risk spelled out before generating or writing any key.
         confirm = self.run_screen(
             WarningScreen,
-            title="Enable 2FA?",
+            title=_("Enable 2FA?"),
             status_headline=None,
-            text="Signing will require a code from your phone app. Losing it can lock you out.",
+            text=_("Signing will require a code from your phone app. Losing it can lock you out."),
             show_back_button=False,
             button_data=[ButtonOption("Enable"), ButtonOption("Cancel")],
         )
@@ -3991,9 +3962,9 @@ class ToolsSatochipEnable2FAView(View):
         try:
             self.run_screen(
                 WarningScreen,
-                title="Warning",
+                title=_("Warning"),
                 status_headline=None,
-                text="Scan with the Satochip 2FA app before proceeding.\nYou will not see this code again.",
+                text=_("Scan with the Satochip 2FA app before proceeding.\nYou will not see this code again."),
                 show_back_button=False,
             )
 
@@ -4010,33 +3981,33 @@ class ToolsSatochipEnable2FAView(View):
             # Final gate immediately before the irreversible write.
             confirm = self.run_screen(
                 WarningScreen,
-                title="Confirm",
+                title=_("Confirm"),
                 status_headline=None,
-                text="You scanned the pairing code. Enable 2FA on this card?",
+                text=_("You scanned the pairing code. Enable 2FA on this card?"),
                 show_back_button=False,
                 button_data=[ButtonOption("Enable"), ButtonOption("Cancel")],
             )
             if confirm != 0:
                 return self._show_2fa_cancelled()
 
-            with LoadingScreenThread(text="Enabling 2FA\n\n\n\n\n\n"):
+            with LoadingScreenThread(text=_("Enabling 2FA") + "\n\n\n\n\n\n"):
                 Satochip_Connector.card_set_2FA_key(key, 0)
 
             logger.info("Success: 2FA Key Imported and Enabled")
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="2FA Enabled",
+                text=_("2FA Enabled"),
                 show_back_button=False,
             )
         except Exception as e:
             logger.info("Enable 2fa failed:", str(e))
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text=f"Enable 2FA Failed",
+                text=_("Enable 2FA Failed"),
                 show_back_button=False,
             )
 
@@ -4045,9 +4016,9 @@ class ToolsSatochipEnable2FAView(View):
     def _show_2fa_cancelled(self):
         self.run_screen(
             WarningScreen,
-            title="Cancelled",
+            title=_("Cancelled"),
             status_headline=None,
-            text="2FA was not enabled. Remove the code from your phone app if you added it.",
+            text=_("2FA was not enabled. Remove the code from your phone app if you added it."),
             show_back_button=False,
         )
         return Destination(BackStackView)
@@ -4108,7 +4079,7 @@ class SatochipExportXpubScriptTypeView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Export Xpub",
+            title=_("Export Xpub"),
             is_button_text_centered=False,
             button_data=button_data,
             is_bottom_list=True,
@@ -4310,7 +4281,7 @@ class SatochipExportXpubDetailsView(View):
             loading.stop()
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 text=str(e),
             )
@@ -4472,7 +4443,7 @@ class SatochipLoadDescriptorScriptTypeView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Load Descriptor",
+            title=_("Load Descriptor"),
             is_button_text_centered=False,
             button_data=button_data,
             is_bottom_list=True,
@@ -4554,7 +4525,7 @@ class SatochipLoadDescriptorDetailsView(View):
             loading.stop()
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 text=str(e),
             )
@@ -4587,7 +4558,7 @@ class SatochipLoadDescriptorDetailsView(View):
             fingerprint=fingerprint_hex,
             derivation_path=derivation_path,
             xpub=xpub_base58,
-            button_label="Confirm",
+            button_label=_("Confirm"),
         )
 
         if selected_menu_num != 0:
@@ -4604,9 +4575,9 @@ class SatochipLoadDescriptorDetailsView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="Descriptor Loaded",
+            text=_("Descriptor Loaded"),
             show_back_button=False,
         )
 
@@ -4684,13 +4655,13 @@ def _satodime_slot_slip44(slot_status) -> int:
 # card is lost or destroyed, the funds sitting on that slot's address are gone. Both
 # the seal and re-seal guards below say this loudly.
 SATODIME_NO_BACKUP_WARNING = (
-    "There is no backup for this card. If it's lost or destroyed, funds are unrecoverable."
+    _mft("There is no backup for this card. If it's lost or destroyed, funds are unrecoverable.")
 )
 
 # The re-seal refusal needs both facts in one message; kept as its own constant so the
 # combined text stays within the warning screen's 4-line budget.
 SATODIME_RESEAL_REFUSAL_TEXT = (
-    "This slot is already sealed. No backup exists: if the card is lost or destroyed, funds are gone."
+    _mft("This slot is already sealed. No backup exists: if the card is lost or destroyed, funds are gone.")
 )
 
 
@@ -4703,9 +4674,9 @@ def _satodime_unseal_warning(view, confirm_label: str) -> bool:
     """
     selected = view.run_screen(
         DireWarningScreen,
-        title="Unseal Slot",
+        title=_("Unseal Slot"),
         status_headline=None,
-        text="Once unsealed, this slot\ncan never be re-sealed.",
+        text=_("Once unsealed, this slot\ncan never be re-sealed."),
         show_back_button=True,
         button_data=[ButtonOption(confirm_label)],
     )
@@ -4725,9 +4696,9 @@ def _satodime_require_rng_health(view) -> bool:
 
     view.run_screen(
         WarningScreen,
-        title="System RNG Error",
+        title=_("System RNG Error"),
         status_headline=None,
-        text=view.controller.hardware_rng_failure_reason or "System RNG health check failed.",
+        text=view.controller.hardware_rng_failure_reason or _("System RNG health check failed."),
         show_back_button=False,
         button_data=[ButtonOption("I Understand")],
     )
@@ -4741,6 +4712,10 @@ SATODIME_SLOT_UNINITIALIZED = "uninitialized"
 SATODIME_SLOT_SEALED = "sealed"
 SATODIME_SLOT_UNSEALED = "unsealed"
 SATODIME_SLOT_UNKNOWN = "unknown"
+
+
+def _format_benchmark_times(min_time: float, avg: float, max_time: float) -> str:
+    return _("Min: {}s\nAvg: {}s\nMax: {}s").format(f"{min_time:.3f}", f"{avg:.3f}", f"{max_time:.3f}")
 
 
 def _satodime_slot_state(slot_status) -> str:
@@ -4762,20 +4737,20 @@ def _satodime_slot_state(slot_status) -> str:
 
 def _satodime_state_label(state: str) -> str:
     if state == SATODIME_SLOT_UNINITIALIZED:
-        return "Uninitialized"
+        return _("Uninitialized")
     if state == SATODIME_SLOT_SEALED:
-        return "Sealed"
+        return _("Sealed")
     if state == SATODIME_SLOT_UNSEALED:
-        return "Unsealed"
-    return "Unknown"
+        return _("Unsealed")
+    return _("Unknown")
 
 
 def _satodime_slot_label(key_nbr, state, coin, address) -> str:
     """One line for the slot list: true state, coin, and the address when it has one."""
-    label = f"Slot {key_nbr} - {_satodime_state_label(state)}"
+    label = _("Slot {} - {}").format(key_nbr, _satodime_state_label(state))
     if state in (SATODIME_SLOT_SEALED, SATODIME_SLOT_UNSEALED):
         if coin is None:
-            return label + " - Unsupported"
+            return label + " - " + _("Unsupported")
         label += f" - {coin.symbol}"
         if address:
             label += f" - {address}"
@@ -4917,9 +4892,9 @@ def _satodime_handle_unlock_error(view, sw1: int, sw2: int):
 
     selected = view.run_screen(
         WarningScreen,
-        title="Key Required",
+        title=_("Key Required"),
         status_headline=None,
-        text="This card needs its\nownership key.",
+        text=_("This card needs its\nownership key."),
         show_back_button=True,
         button_data=[ButtonOption("Restore Key")],
     )
@@ -4935,7 +4910,7 @@ def _satodime_prompt_nickname(view, initial: str = "") -> str | None:
     cancels the surrounding workflow. Real screens return a dict; a mocked run_screen
     returns an int, which is treated as "cancelled".
     """
-    ret = view.run_screen(ToolsTextQRTextEntryScreen, textToEncode=initial or "", title="Key Nickname")
+    ret = view.run_screen(ToolsTextQRTextEntryScreen, textToEncode=initial or "", title=_("Key Nickname"))
     if not isinstance(ret, dict) or "is_back_button" in ret:
         return None
     entered = (ret.get("textToEncode") or "").strip()
@@ -4993,9 +4968,9 @@ class ToolsSatodimeClaimView(View):
             while True:
                 selected = self.run_screen(
                     WarningScreen,
-                    title="Cannot Identify Card",
+                    title=_("Cannot Identify Card"),
                     status_headline=None,
-                    text="Can't identify card ID\n(Normal for some readers)",
+                    text=_("Can't identify card ID\n(Normal for some readers)"),
                     show_back_button=True,
                     button_data=[ButtonOption("Use Nickname Only"), ButtonOption("Retry")],
                 )
@@ -5021,9 +4996,9 @@ class ToolsSatodimeClaimView(View):
             # funds survive -- only the NFC gate changes), so confirm before doing it.
             selected = self.run_screen(
                 DireWarningScreen,
-                title="Already Claimed",
+                title=_("Already Claimed"),
                 status_headline=None,
-                text="This card has an owner.\nTaking ownership erases their key.",
+                text=_("This card has an owner.\nTaking ownership erases their key."),
                 show_back_button=True,
                 button_data=[ButtonOption("Take Ownership")],
             )
@@ -5034,7 +5009,7 @@ class ToolsSatodimeClaimView(View):
             if redirect:
                 return redirect
 
-            self.loading_screen = LoadingScreenThread(text="Transferring Ownership")
+            self.loading_screen = LoadingScreenThread(text=_("Transferring Ownership"))
             self.loading_screen.start()
             try:
                 (_response, sw1, sw2) = Satochip_Connector.satodime_initiate_ownership_transfer()
@@ -5056,7 +5031,7 @@ class ToolsSatodimeClaimView(View):
                     return redirect
                 self.run_screen(
                     WarningScreen,
-                    title="Transfer Failed",
+                    title=_("Transfer Failed"),
                     status_headline=None,
                     text=transfer_error,
                     show_back_button=True,
@@ -5072,16 +5047,16 @@ class ToolsSatodimeClaimView(View):
             # takes the card away from whoever it was being handed to.
             selected = self.run_screen(
                 WarningScreen,
-                title="Card Unclaimed",
+                title=_("Card Unclaimed"),
                 status_headline=None,
-                text="This Satodime has no owner.\nClaim it for this device?",
+                text=_("This Satodime has no owner.\nClaim it for this device?"),
                 show_back_button=False,
                 button_data=[ButtonOption("Claim Card"), ButtonOption("Cancel")],
             )
             if selected != 0:
                 return Destination(BackStackView)
 
-        self.loading_screen = LoadingScreenThread(text="Claiming Card")
+        self.loading_screen = LoadingScreenThread(text=_("Claiming Card"))
         self.loading_screen.start()
         try:
             (_response, sw1, sw2) = seedkeeper_utils.claim_satodime_ownership(Satochip_Connector)
@@ -5096,7 +5071,7 @@ class ToolsSatodimeClaimView(View):
         if claim_error is not None:
             self.run_screen(
                 WarningScreen,
-                title="Claim Failed",
+                title=_("Claim Failed"),
                 status_headline=None,
                 text=claim_error,
                 show_back_button=True,
@@ -5160,9 +5135,9 @@ class ToolsSatodimeBackupUnlockView(View):
         if not secret:
             self.run_screen(
                 WarningScreen,
-                title="No Ownership Key",
+                title=_("No Ownership Key"),
                 status_headline=None,
-                text="Claim the card first.",
+                text=_("Claim the card first."),
                 show_back_button=True,
             )
             return Destination(BackStackView)
@@ -5182,9 +5157,9 @@ class ToolsSatodimeBackupUnlockView(View):
 
         self.run_screen(
             DireWarningScreen,
-            title="Ownership Key",
+            title=_("Ownership Key"),
             status_headline=None,
-            text="Back this up now. It can\nnever be shown again.",
+            text=_("Back this up now. It can\nnever be shown again."),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -5193,9 +5168,9 @@ class ToolsSatodimeBackupUnlockView(View):
         # proximity protection, not theft protection.
         self.run_screen(
             WarningScreen,
-            title="Not Theft Proof",
+            title=_("Not Theft Proof"),
             status_headline=None,
-            text="A contact reader can unseal\nthis card without this key.",
+            text=_("A contact reader can unseal\nthis card without this key."),
             show_back_button=False,
             button_data=[ButtonOption("I Understand")],
         )
@@ -5204,9 +5179,9 @@ class ToolsSatodimeBackupUnlockView(View):
         # out before reading it at skip time have already lost the key.
         self.run_screen(
             DireWarningScreen,
-            title="If You Lose It",
+            title=_("If You Lose It"),
             status_headline=None,
-            text="Without this key, a contact reader is needed to reclaim ownership. NFC-only cards are locked.",
+            text=_("Without this key, a contact reader is needed to reclaim ownership. NFC-only cards are locked."),
             show_back_button=False,
             button_data=[ButtonOption("I Understand")],
         )
@@ -5217,13 +5192,13 @@ class ToolsSatodimeBackupUnlockView(View):
             # every pass so saving one mid-flow flips the button without re-entering this
             # view (save -> back here -> "Finalise Claim").
             if self._microsd_backup_matches(card_id, secret):
-                exit_label = "Finalise Claim" if self.from_claim else "Done"
+                exit_label = _("Finalise Claim") if self.from_claim else _("Done")
             else:
-                exit_label = "Skip Verification"
+                exit_label = _("Skip Verification")
 
             selected = self.run_screen(
                 ButtonListScreen,
-                title="Back Up Ownership Key",
+                title=_("Back Up Ownership Key"),
                 is_button_text_centered=False,
                 button_data=[
                     ButtonOption("Show QR Code"),
@@ -5243,9 +5218,9 @@ class ToolsSatodimeBackupUnlockView(View):
                     return Destination(BackStackView)
                 confirm = self.run_screen(
                     DireWarningScreen,
-                    title="Skip Backup?",
+                    title=_("Skip Backup?"),
                     status_headline=None,
-                    text="Without this key, a contact reader is needed to reclaim ownership. NFC-only cards are locked.",
+                    text=_("Without this key, a contact reader is needed to reclaim ownership. NFC-only cards are locked."),
                     show_back_button=True,
                     button_data=[ButtonOption("Skip Anyway")],
                 )
@@ -5259,7 +5234,7 @@ class ToolsSatodimeBackupUnlockView(View):
 
                 scan_selected = self.run_screen(
                     ButtonListScreen,
-                    title="Verify Backup",
+                    title=_("Verify Backup"),
                     is_button_text_centered=False,
                     button_data=[ButtonOption("Scan It Back"), ButtonOption("Show QR Again")],
                     show_back_button=True,  # back returns to the save-method chooser
@@ -5271,18 +5246,18 @@ class ToolsSatodimeBackupUnlockView(View):
                 if self._scan_matches(payload):
                     self.run_screen(
                         LargeIconStatusScreen,
-                        title="Backup Verified",
+                        title=_("Backup Verified"),
                         status_headline=None,
-                        text="Keep it safe and private.",
+                        text=_("Keep it safe and private."),
                         show_back_button=False,
                     )
                     return Destination(BackStackView)
 
                 self.run_screen(
                     WarningScreen,
-                    title="No Match",
+                    title=_("No Match"),
                     status_headline=None,
-                    text="That is not this card's\nownership key.",
+                    text=_("That is not this card's\nownership key."),
                     show_back_button=False,
                     button_data=[ButtonOption("Try Again")],
                 )
@@ -5338,9 +5313,9 @@ class ToolsSatodimeBackupUnlockView(View):
         if not MicroSD.get_instance().is_inserted:
             self.run_screen(
                 WarningScreen,
-                title="MicroSD",
-                status_headline="No card detected",
-                text="Insert a microSD card\nand try again.",
+                title=_("MicroSD"),
+                status_headline=_("No card detected"),
+                text=_("Insert a microSD card\nand try again."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -5354,8 +5329,8 @@ class ToolsSatodimeBackupUnlockView(View):
         except OSError as e:
             self.run_screen(
                 WarningScreen,
-                title="MicroSD",
-                status_headline="Save failed",
+                title=_("MicroSD"),
+                status_headline=_("Save failed"),
                 text=str(e)[:100],
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
@@ -5364,9 +5339,9 @@ class ToolsSatodimeBackupUnlockView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Saved",
+            title=_("Saved"),
             status_headline=None,
-            text="Anyone with this microSD\ncan read the code.",
+            text=_("Anyone with this microSD\ncan read the code."),
             show_back_button=False,
             button_data=[ButtonOption("OK")],
         )
@@ -5397,7 +5372,7 @@ class ToolsSatodimeRestoreUnlockView(View):
         if card_id and self._microsd_has_backup(card_id):
             selected = self.run_screen(
                 ButtonListScreen,
-                title="Ownership Key",
+                title=_("Ownership Key"),
                 is_button_text_centered=False,
                 button_data=[self.LOAD_MICROSD, self.SCAN],
                 show_back_button=True,
@@ -5417,9 +5392,9 @@ class ToolsSatodimeRestoreUnlockView(View):
         if parsed is None:
             self.run_screen(
                 WarningScreen,
-                title="Not a Backup",
+                title=_("Not a Backup"),
                 status_headline=None,
-                text="That is not a Satodime\nownership key.",
+                text=_("That is not a Satodime\nownership key."),
                 show_back_button=True,
             )
             return Destination(BackStackView)
@@ -5440,14 +5415,14 @@ class ToolsSatodimeRestoreUnlockView(View):
             # key simply cannot be matched automatically, so say that instead of
             # accusing the user of scanning the wrong backup.
             if not card_id:
-                title = "Blank Card ID"
-                text = "This key can't be matched\nto the card automatically."
+                title = _("Blank Card ID")
+                text = _("This key can't be matched\nto the card automatically.")
             elif nickname:
-                title = "Wrong Card"
-                text = f"Key named '{nickname[:16]}' belongs\nto a different Satodime."
+                title = _("Wrong Card")
+                text = _("Key named '{}' belongs\nto a different Satodime.").format(nickname[:16])
             else:
-                title = "Wrong Card"
-                text = "That code belongs to a\ndifferent Satodime."
+                title = _("Wrong Card")
+                text = _("That code belongs to a\ndifferent Satodime.")
             selected = self.run_screen(
                 DireWarningScreen,
                 title=title,
@@ -5465,9 +5440,9 @@ class ToolsSatodimeRestoreUnlockView(View):
         seedkeeper_utils.cache_satodime_unlock_secret(self.controller, card_id, secret)
         self.run_screen(
             LargeIconStatusScreen,
-            title="Ownership Key Set",
+            title=_("Ownership Key Set"),
             status_headline=None,
-            text="Loaded for this session.",
+            text=_("Loaded for this session."),
             show_back_button=False,
         )
         return Destination(BackStackView)
@@ -5520,9 +5495,9 @@ class ToolsSatodimeRestoreUnlockView(View):
         if not MicroSD.get_instance().is_inserted:
             self.run_screen(
                 WarningScreen,
-                title="MicroSD",
-                status_headline="No card detected",
-                text="Insert a microSD card\nand try again.",
+                title=_("MicroSD"),
+                status_headline=_("No card detected"),
+                text=_("Insert a microSD card\nand try again."),
                 show_back_button=True,
             )
             return None
@@ -5537,9 +5512,9 @@ class ToolsSatodimeRestoreUnlockView(View):
         except OSError:
             self.run_screen(
                 WarningScreen,
-                title="Not Found",
+                title=_("Not Found"),
                 status_headline=None,
-                text="No backup on this microSD\nfor this Satodime.",
+                text=_("No backup on this microSD\nfor this Satodime."),
                 show_back_button=True,
             )
             return None
@@ -5612,7 +5587,7 @@ class ToolsSatodimeSlotsView(View):
         if redirect:
             return redirect
 
-        self.loading_screen = LoadingScreenThread(text="Fetching Slots\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Fetching Slots") + "\n\n\n\n\n\n")
         self.loading_screen.start()
         try:
             is_testnet = _satodime_is_testnet(self)
@@ -5623,9 +5598,9 @@ class ToolsSatodimeSlotsView(View):
         if not self.controller.satodime_slot_cache["slots"]:
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text="No slots found",
+                text=_("No slots found"),
                 show_back_button=True,
             )
             return Destination(BackStackView)
@@ -5684,9 +5659,9 @@ class ToolsSatodimeSlotMenuView(View):
         if state == SATODIME_SLOT_UNKNOWN:
             self.run_screen(
                 WarningScreen,
-                title=f"Slot {self.slot}",
-                status_headline="Unknown State",
-                text="This slot is in\nan unknown state.",
+                title=_("Slot {}").format(self.slot),
+                status_headline=_("Unknown State"),
+                text=_("This slot is in\nan unknown state."),
                 show_back_button=True,
             )
             return Destination(BackStackView)
@@ -5715,7 +5690,7 @@ class ToolsSatodimeSlotMenuView(View):
 
         selected = self.run_screen(
             ButtonListScreen,
-            title=f"Slot {self.slot}",
+            title=_("Slot {}").format(self.slot),
             is_button_text_centered=False,
             button_data=actions,
             show_back_button=True,
@@ -5767,7 +5742,7 @@ class ToolsSatodimeCardSettingsView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Satodime Settings",
+            title=_("Satodime Settings"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -5808,9 +5783,9 @@ class ToolsSatodimeReshowUnlockView(View):
             while True:
                 selected = self.run_screen(
                     WarningScreen,
-                    title="Cannot Identify Card",
+                    title=_("Cannot Identify Card"),
                     status_headline=None,
-                    text="Can't identify card ID\n(Normal for some readers)",
+                    text=_("Can't identify card ID\n(Normal for some readers)"),
                     show_back_button=True,
                     button_data=[ButtonOption("Use Nickname Only"), ButtonOption("Retry")],
                 )
@@ -5837,9 +5812,9 @@ class ToolsSatodimeReshowUnlockView(View):
                 if not found:
                     self.run_screen(
                         WarningScreen,
-                        title="No Matching Key",
+                        title=_("No Matching Key"),
                         status_headline=None,
-                        text=f"No key named '{nickname[:16]}'\nis cached this session.",
+                        text=_("No key named '{}'\nis cached this session.").format(nickname[:16]),
                         show_back_button=True,
                     )
                     continue
@@ -5850,9 +5825,9 @@ class ToolsSatodimeReshowUnlockView(View):
         if not cached_secret:
             self.run_screen(
                 WarningScreen,
-                title="No Ownership Key",
+                title=_("No Ownership Key"),
                 status_headline=None,
-                text="The card only reveals it\nwhen first claimed.",
+                text=_("The card only reveals it\nwhen first claimed."),
                 show_back_button=True,
             )
             return Destination(BackStackView)
@@ -5894,7 +5869,7 @@ class ToolsSatodimeSealSlotView(View):
             # funds on the old address.
             self.run_screen(
                 DireWarningScreen,
-                title="Cannot Re-Seal",
+                title=_("Cannot Re-Seal"),
                 status_headline=None,
                 text=SATODIME_RESEAL_REFUSAL_TEXT,
                 show_back_button=True,
@@ -5913,10 +5888,10 @@ class ToolsSatodimeSealSlotView(View):
         # explorer -- so an untagged slot shows up there as an unknown asset.
         coin_choice = self.run_screen(
             ButtonListScreen,
-            title="Seal As",
+            title=_("Seal As"),
             is_button_text_centered=False,
             button_data=[
-                ButtonOption(f"{c.symbol} - {c.display_name}")
+                ButtonOptionWithoutTranslation(f"{c.symbol} - {c.display_name}")
                 for c in satodime_coins.SEALABLE_COINS
             ],
             show_back_button=True,
@@ -5929,7 +5904,7 @@ class ToolsSatodimeSealSlotView(View):
         # card is lost or destroyed, the funds on this fresh address are gone.
         selected = self.run_screen(
             DireWarningScreen,
-            title="No Backup",
+            title=_("No Backup"),
             status_headline=None,
             text=SATODIME_NO_BACKUP_WARNING,
             show_back_button=True,
@@ -5953,13 +5928,13 @@ class ToolsSatodimeSealSlotView(View):
         try:
             _ensure_entropy_quality(
                 entropy,
-                "System RNG entropy too low.\nTry again later.",
+                _("System RNG entropy too low.\nTry again later."),
                 min_entropy=4.0,
             )
         except ValueError as e:
             self.run_screen(
                 WarningScreen,
-                title="System RNG Error",
+                title=_("System RNG Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -5967,9 +5942,9 @@ class ToolsSatodimeSealSlotView(View):
             )
             return self._done()
 
-        self.loading_screen = LoadingScreenThread(text="Sealing Slot\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Sealing Slot") + "\n\n\n\n\n\n")
         self.loading_screen.start()
-        (_, sw1, sw2, _, pub_comp) = Satochip_Connector.satodime_seal_key(self.slot, entropy)
+        (_unused, sw1, sw2, _unused, pub_comp) = Satochip_Connector.satodime_seal_key(self.slot, entropy)
         self.loading_screen.stop()
 
         if sw1 != 0x90 or sw2 != 0x00:
@@ -5981,7 +5956,7 @@ class ToolsSatodimeSealSlotView(View):
             if sw1 == 0x9C and sw2 == 0x52:
                 self.run_screen(
                     DireWarningScreen,
-                    title="Cannot Re-Seal",
+                    title=_("Cannot Re-Seal"),
                     status_headline=None,
                     text=SATODIME_RESEAL_REFUSAL_TEXT,
                     show_back_button=True,
@@ -5990,7 +5965,7 @@ class ToolsSatodimeSealSlotView(View):
             else:
                 self.run_screen(
                     WarningScreen,
-                    title="Seal Failed",
+                    title=_("Seal Failed"),
                     status_headline=None,
                     text=format_sw_error(sw1, sw2),
                     show_back_button=True,
@@ -6012,9 +5987,9 @@ class ToolsSatodimeSealSlotView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text=f"Slot {self.slot} sealed {coin.symbol}\n{address}",
+            text=_("Slot {} sealed {}\n{}").format(self.slot, coin.symbol, address),
             show_back_button=False,
         )
 
@@ -6052,19 +6027,19 @@ class ToolsSatodimeUnsealSlotView(View):
         if state != SATODIME_SLOT_SEALED:
             self.run_screen(
                 WarningScreen,
-                title=f"Slot {self.slot}",
+                title=_("Slot {}").format(self.slot),
                 status_headline=None,
-                text="This slot cannot be unsealed\nfrom its current state.",
+                text=_("This slot cannot be unsealed\nfrom its current state."),
                 show_back_button=True,
             )
             return self._done()
 
-        if not _satodime_unseal_warning(self, "Unseal Slot"):
+        if not _satodime_unseal_warning(self, _("Unseal Slot")):
             return self._done()
 
-        self.loading_screen = LoadingScreenThread(text="Unsealing Slot\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Unsealing Slot") + "\n\n\n\n\n\n")
         self.loading_screen.start()
-        (_, sw1, sw2, _, _priv_list) = Satochip_Connector.satodime_unseal_key(self.slot)
+        (_unused, sw1, sw2, _unused, _priv_list) = Satochip_Connector.satodime_unseal_key(self.slot)
         self.loading_screen.stop()
 
         if sw1 != 0x90 or sw2 != 0x00:
@@ -6073,7 +6048,7 @@ class ToolsSatodimeUnsealSlotView(View):
                 return redirect
             self.run_screen(
                 WarningScreen,
-                title="Unseal Failed",
+                title=_("Unseal Failed"),
                 status_headline=None,
                 text=format_sw_error(sw1, sw2),
                 show_back_button=True,
@@ -6089,9 +6064,9 @@ class ToolsSatodimeUnsealSlotView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Unsealed",
+            title=_("Unsealed"),
             status_headline=None,
-            text=f"Slot {self.slot} is now unsealed.\nIt can never be re-sealed.",
+            text=_("Slot {} is now unsealed.\nIt can never be re-sealed.").format(self.slot),
             show_back_button=False,
         )
 
@@ -6133,34 +6108,34 @@ class ToolsSatodimeSignTxView(View):
         if coin is None or coin.slip44 != satodime_coins.SLIP44_BTC:
             self.run_screen(
                 WarningScreen,
-                title="Not Bitcoin",
+                title=_("Not Bitcoin"),
                 status_headline=None,
-                text="Signing only works with\nBitcoin slots.",
+                text=_("Signing only works with\nBitcoin slots."),
                 show_back_button=True,
             )
             return self._done()
 
         if state == SATODIME_SLOT_SEALED:
-            if not _satodime_unseal_warning(self, "Sign & Unseal"):
+            if not _satodime_unseal_warning(self, _("Sign & Unseal")):
                 return self._done()
-            loading_text = "Unsealing Slot\n\n\n\n\n\n"
+            loading_text = _("Unsealing Slot") + "\n\n\n\n\n\n"
             fetcher = lambda: Satochip_Connector.satodime_unseal_key(self.slot)
         elif state == SATODIME_SLOT_UNSEALED:
-            loading_text = "Loading Key\n\n\n\n\n\n"
+            loading_text = _("Loading Key") + "\n\n\n\n\n\n"
             fetcher = lambda: Satochip_Connector.satodime_get_privkey(self.slot)
         else:
             self.run_screen(
                 WarningScreen,
-                title=f"Slot {self.slot}",
+                title=_("Slot {}").format(self.slot),
                 status_headline=None,
-                text="This slot cannot be used\nto sign from its current state.",
+                text=_("This slot cannot be used\nto sign from its current state."),
                 show_back_button=True,
             )
             return self._done()
 
         self.loading_screen = LoadingScreenThread(text=loading_text)
         self.loading_screen.start()
-        (_, sw1, sw2, _, priv_list) = fetcher()
+        (_unused, sw1, sw2, _unused, priv_list) = fetcher()
         self.loading_screen.stop()
 
         if sw1 != 0x90 or sw2 != 0x00:
@@ -6169,7 +6144,7 @@ class ToolsSatodimeSignTxView(View):
                 return redirect
             self.run_screen(
                 WarningScreen,
-                title="Read Failed",
+                title=_("Read Failed"),
                 status_headline=None,
                 text=format_sw_error(sw1, sw2),
                 show_back_button=True,
@@ -6222,22 +6197,22 @@ class ToolsSatodimeLoadKeyView(View):
                 or coin.slip44 != satodime_coins.SLIP44_BTC):
             self.run_screen(
                 WarningScreen,
-                title="Not Loadable",
+                title=_("Not Loadable"),
                 status_headline=None,
-                text="Only an unsealed Bitcoin\nslot can be loaded.",
+                text=_("Only an unsealed Bitcoin\nslot can be loaded."),
                 show_back_button=True,
             )
             return self._done()
 
-        self.loading_screen = LoadingScreenThread(text="Loading Key\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Loading Key") + "\n\n\n\n\n\n")
         self.loading_screen.start()
-        (_, sw1, sw2, _, priv_list) = Satochip_Connector.satodime_get_privkey(self.slot)
+        (_unused, sw1, sw2, _unused, priv_list) = Satochip_Connector.satodime_get_privkey(self.slot)
         self.loading_screen.stop()
 
         if sw1 != 0x90 or sw2 != 0x00:
             self.run_screen(
                 WarningScreen,
-                title="Read Failed",
+                title=_("Read Failed"),
                 status_headline=None,
                 text=format_sw_error(sw1, sw2),
                 show_back_button=True,
@@ -6261,9 +6236,9 @@ class ToolsSatodimeLoadKeyView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Key Loaded",
+            title=_("Key Loaded"),
             status_headline=None,
-            text=f"Slot {self.slot} BTC\n{address}",
+            text=_("Slot {} BTC\n{}").format(self.slot, address),
             show_back_button=False,
         )
 
@@ -6290,17 +6265,17 @@ class ToolsSatodimeViewAddressView(View):
             if coin is None:
                 self.run_screen(
                     WarningScreen,
-                    title=f"Slot {self.slot}",
-                    status_headline="Unsupported Coin",
-                    text="This slot holds a coin\nSeedSigner can't address.",
+                    title=_("Slot {}").format(self.slot),
+                    status_headline=_("Unsupported Coin"),
+                    text=_("This slot holds a coin\nSeedSigner can't address."),
                     show_back_button=True,
                 )
             else:
                 self.run_screen(
                     WarningScreen,
-                    title=f"Slot {self.slot}",
-                    status_headline="No Address",
-                    text="Could not read an address\nfor this slot.",
+                    title=_("Slot {}").format(self.slot),
+                    status_headline=_("No Address"),
+                    text=_("Could not read an address\nfor this slot."),
                     show_back_button=True,
                 )
             return self._done()
@@ -6339,9 +6314,9 @@ class ToolsSatodimeViewPrivateKeyView(View):
         if state != SATODIME_SLOT_UNSEALED:
             self.run_screen(
                 WarningScreen,
-                title=f"Slot {self.slot}",
+                title=_("Slot {}").format(self.slot),
                 status_headline=None,
-                text="Unseal this slot first to\nview its private key.",
+                text=_("Unseal this slot first to\nview its private key."),
                 show_back_button=True,
             )
             return self._done()
@@ -6350,22 +6325,22 @@ class ToolsSatodimeViewPrivateKeyView(View):
             # No known format for this slot's coin; refuse rather than guess.
             self.run_screen(
                 WarningScreen,
-                title=f"Slot {self.slot}",
-                status_headline="Unsupported Coin",
-                text="No private key format\nis known for this coin.",
+                title=_("Slot {}").format(self.slot),
+                status_headline=_("Unsupported Coin"),
+                text=_("No private key format\nis known for this coin."),
                 show_back_button=True,
             )
             return self._done()
 
-        self.loading_screen = LoadingScreenThread(text="Reading Key\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Reading Key") + "\n\n\n\n\n\n")
         self.loading_screen.start()
-        (_, sw1, sw2, _, priv_list) = Satochip_Connector.satodime_get_privkey(self.slot)
+        (_unused, sw1, sw2, _unused, priv_list) = Satochip_Connector.satodime_get_privkey(self.slot)
         self.loading_screen.stop()
 
         if sw1 != 0x90 or sw2 != 0x00:
             self.run_screen(
                 WarningScreen,
-                title="Read Failed",
+                title=_("Read Failed"),
                 status_headline=None,
                 text=format_sw_error(sw1, sw2),
                 show_back_button=True,
@@ -6412,9 +6387,9 @@ class ToolsSatodimeResetSlotView(View):
         if state != SATODIME_SLOT_UNSEALED:
             self.run_screen(
                 WarningScreen,
-                title=f"Slot {self.slot}",
+                title=_("Slot {}").format(self.slot),
                 status_headline=None,
-                text="Only an unsealed slot\ncan be reset.",
+                text=_("Only an unsealed slot\ncan be reset."),
                 show_back_button=True,
             )
             return self._done()
@@ -6423,18 +6398,18 @@ class ToolsSatodimeResetSlotView(View):
         # it loudly: the private key itself is gone for good.
         selected = self.run_screen(
             DireWarningScreen,
-            title="Reset Slot",
+            title=_("Reset Slot"),
             status_headline=None,
-            text="This permanently erases the slot's private key.\nFunds are lost unless you backed up the key.",
+            text=_("This permanently erases the slot's private key.\nFunds are lost unless you backed up the key."),
             show_back_button=True,
             button_data=[ButtonOption("Reset Slot")],
         )
         if selected == RET_CODE__BACK_BUTTON:
             return self._done()
 
-        self.loading_screen = LoadingScreenThread(text="Resetting Slot\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Resetting Slot") + "\n\n\n\n\n\n")
         self.loading_screen.start()
-        (_, sw1, sw2) = Satochip_Connector.satodime_reset_key(self.slot)
+        (_unused, sw1, sw2) = Satochip_Connector.satodime_reset_key(self.slot)
         self.loading_screen.stop()
 
         if sw1 != 0x90 or sw2 != 0x00:
@@ -6443,7 +6418,7 @@ class ToolsSatodimeResetSlotView(View):
                 return redirect
             self.run_screen(
                 WarningScreen,
-                title="Read Failed",
+                title=_("Read Failed"),
                 status_headline=None,
                 text=format_sw_error(sw1, sw2),
                 show_back_button=True,
@@ -6458,9 +6433,9 @@ class ToolsSatodimeResetSlotView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Reset",
+            title=_("Reset"),
             status_headline=None,
-            text=f"Slot {self.slot} reset.\nIt can be sealed again.",
+            text=_("Slot {} reset.\nIt can be sealed again.").format(self.slot),
             show_back_button=False,
         )
 
@@ -6479,17 +6454,17 @@ class ToolsSatodimeTransferOwnershipView(View):
         if redirect:
             return redirect
 
-        self.loading_screen = LoadingScreenThread(text="Sending Command\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Sending Command") + "\n\n\n\n\n\n")
         self.loading_screen.start()
-        (_, sw1, sw2) = Satochip_Connector.satodime_initiate_ownership_transfer()
+        (_unused, sw1, sw2) = Satochip_Connector.satodime_initiate_ownership_transfer()
         self.loading_screen.stop()
 
         if sw1 == 0x90 and sw2 == 0x00:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="Ownership released.\nNew owner must set up card.",
+                text=_("Ownership released.\nNew owner must set up card."),
                 show_back_button=False,
             )
         else:
@@ -6498,7 +6473,7 @@ class ToolsSatodimeTransferOwnershipView(View):
                 return redirect
             self.run_screen(
                 WarningScreen,
-                title="Transfer Failed",
+                title=_("Transfer Failed"),
                 status_headline=None,
                 text=format_sw_error(sw1, sw2),
                 show_back_button=True,
@@ -6556,9 +6531,9 @@ class ToolsJavacardWipeMnemonicView(View):
             if not existing_data:
                 self.run_screen(
                     WarningScreen,
-                    title="No Seed Found",
+                    title=_("No Seed Found"),
                     status_headline=None,
-                    text="No seed data found on Specter Javacard.",
+                    text=_("No seed data found on Specter Javacard."),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -6566,32 +6541,32 @@ class ToolsJavacardWipeMnemonicView(View):
 
             confirm = self.run_screen(
                 WarningScreen,
-                title="Wipe Seed?",
+                title=_("Wipe Seed?"),
                 status_headline=None,
-                text="Delete stored seed data from card?",
+                text=_("Delete stored seed data from card?"),
                 show_back_button=False,
                 button_data=[ButtonOption("Wipe Seed"), ButtonOption("Cancel")],
             )
             if confirm != 0:
                 return Destination(BackStackView)
 
-            loading = LoadingScreenThread(text="Wiping Seed\n\n\n\n\n\n")
+            loading = LoadingScreenThread(text=_("Wiping Seed") + "\n\n\n\n\n\n")
             loading.start()
             memory_applet.store_data(secure_channel, b"")
             loading.stop()
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Seed Wiped",
+                title=_("Seed Wiped"),
                 status_headline=None,
-                text="Seed data deleted from Specter Javacard",
+                text=_("Seed data deleted from Specter Javacard"),
                 show_back_button=False,
             )
             return Destination(BackStackView)
         except Exception as exc:
             self.run_screen(
                 WarningScreen,
-                title="Wipe Failed",
+                title=_("Wipe Failed"),
                 status_headline=None,
                 text=str(exc),
                 show_back_button=False,
@@ -6631,15 +6606,15 @@ class ToolsSpecterDIYChangePinView(View):
 
             if pin_status in ("disabled", "no_pin"):
                 # PIN is not set; prompt user to set a new PIN
-                new_pin = _prompt_specter_new_pin(self, "Set New PIN")
+                new_pin = _prompt_specter_new_pin(self, _("Set New PIN"))
                 if new_pin is None:
                     return Destination(BackStackView)
                 if not new_pin:
                     self.run_screen(
                         WarningScreen,
-                        title="Invalid PIN",
+                        title=_("Invalid PIN"),
                         status_headline=None,
-                        text="PIN cannot be empty.",
+                        text=_("PIN cannot be empty."),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -6647,16 +6622,16 @@ class ToolsSpecterDIYChangePinView(View):
                 secure_applet.set_pin(secure_channel, new_pin.encode("utf-8"))
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="PIN Set",
+                    title=_("PIN Set"),
                     status_headline=None,
-                    text="Card PIN has been set.",
+                    text=_("Card PIN has been set."),
                     show_back_button=False,
                 )
                 return Destination(BackStackView)
 
             # PIN is set; prompt for the current PIN once, then the new PIN.
             ret = seed_screens.SeedAddPassphraseScreen(
-                title="Current PIN",
+                title=_("Current PIN"),
                 initial_keyboard=seed_screens.SeedAddPassphraseScreen.KEYBOARD__DIGITS_BUTTON_TEXT,
             ).display()
             if isinstance(ret, dict) and "is_back_button" in ret:
@@ -6665,23 +6640,23 @@ class ToolsSpecterDIYChangePinView(View):
             if not old_pin:
                 self.run_screen(
                     WarningScreen,
-                    title="Invalid PIN",
+                    title=_("Invalid PIN"),
                     status_headline=None,
-                    text="PIN cannot be empty.",
+                    text=_("PIN cannot be empty."),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
                 return Destination(BackStackView)
 
-            new_pin = _prompt_specter_new_pin(self, "New PIN")
+            new_pin = _prompt_specter_new_pin(self, _("New PIN"))
             if new_pin is None:
                 return Destination(BackStackView)
             if not new_pin:
                 self.run_screen(
                     WarningScreen,
-                    title="Invalid PIN",
+                    title=_("Invalid PIN"),
                     status_headline=None,
-                    text="PIN cannot be empty.",
+                    text=_("PIN cannot be empty."),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -6696,16 +6671,16 @@ class ToolsSpecterDIYChangePinView(View):
                 raise
             self.run_screen(
                 LargeIconStatusScreen,
-                title="PIN Changed",
+                title=_("PIN Changed"),
                 status_headline=None,
-                text="Card PIN has been changed.",
+                text=_("Card PIN has been changed."),
                 show_back_button=False,
             )
             return Destination(BackStackView)
         except Exception as exc:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(exc),
                 show_back_button=False,
@@ -6743,7 +6718,7 @@ class ToolsSatochipDIYView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Javacard DIY",
+            title=_("Javacard DIY"),
             is_button_text_centered=False,
             button_data=button_data
         )
@@ -6766,9 +6741,9 @@ class ToolsSatochipDIYView(View):
             if not os.path.exists(ant_path):
                 self.run_screen(
                     WarningScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
-                    text="DIY tools filesystem not found.\n\nRequired to build applets.",
+                    text=_("DIY tools filesystem not found.\n\nRequired to build applets."),
                     show_back_button=False,
                 )
                 return Destination(self.__class__)
@@ -6810,13 +6785,13 @@ class ToolsDIYMountStatusView(View):
     }
 
     _STATUS_HEADLINES = {
-        "OK": "Mounted",
-        "REFUSED_HASH_MISMATCH": "Hash mismatch",
-        "NOT_PRESENT": "Not present on card",
-        "HASH_FILE_MISSING": "Pinned hashes missing",
-        "NO_PINNED_HASH": "No pinned hash for arch",
-        "MOUNT_FAILED": "Mount failed",
-        "MICROSD_MOUNT_FAILED": "MicroSD not mounted",
+        "OK": _mft("Mounted"),
+        "REFUSED_HASH_MISMATCH": _mft("Hash mismatch"),
+        "NOT_PRESENT": _mft("Not present on card"),
+        "HASH_FILE_MISSING": _mft("Pinned hashes missing"),
+        "NO_PINNED_HASH": _mft("No pinned hash for arch"),
+        "MOUNT_FAILED": _mft("Mount failed"),
+        "MICROSD_MOUNT_FAILED": _mft("MicroSD not mounted"),
     }
 
     def run(self):
@@ -6826,10 +6801,10 @@ class ToolsDIYMountStatusView(View):
             # No log file (or no complete block yet): nothing to report since boot.
             self.run_screen(
                 LargeIconStatusScreen,
-                title="DIY Tools",
+                title=_("DIY Tools"),
                 status_icon_name=SeedSignerIconConstants.INFO,
                 status_color=GUIConstants.INFO_COLOR,
-                text="No mount events since boot.",
+                text=_("No mount events since boot."),
                 show_back_button=True,
             )
             return Destination(BackStackView)
@@ -6841,7 +6816,7 @@ class ToolsDIYMountStatusView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="DIY Tools",
+            title=_("DIY Tools"),
             status_icon_name=icon_name,
             status_color=color,
             status_headline=headline,
@@ -6856,10 +6831,10 @@ class ToolsDIYMountStatusView(View):
             if computed:
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="DIY Tools",
+                    title=_("DIY Tools"),
                     status_icon_size=0,
                     status_color=color,
-                    status_headline="Hash found on microSD",
+                    status_headline=_("Hash found on microSD"),
                     text=_truncate_hash_middle(computed),
                     show_back_button=True,
                 )
@@ -6926,7 +6901,7 @@ def _get_specter_card_api():
 def _normalize_bip39_mnemonic_text(text: str) -> str:
     mnemonic = " ".join((text or "").strip().lower().split())
     if not mnemonic:
-        raise ValueError("No mnemonic data found on card")
+        raise ValueError(_("No mnemonic data found on card"))
     words = mnemonic.split(" ")
     if len(words) not in (12, 15, 18, 21, 24):
         raise ValueError("Stored data is not a 12/15/18/21/24-word mnemonic")
@@ -6936,11 +6911,11 @@ def _normalize_bip39_mnemonic_text(text: str) -> str:
 def _show_specter_card_bricked_warning(parent_view) -> None:
     parent_view.run_screen(
         WarningScreen,
-        title="Card Locked",
+        title=_("Card Locked"),
         status_headline=None,
         text=(
-            "PIN attempts exhausted. Reinstall Specter-DIY applet.\n"
-            "No factory reset available."
+            _("PIN attempts exhausted. Reinstall Specter-DIY applet.\n"
+            "No factory reset available.")
         ),
         show_back_button=False,
         button_data=[ButtonOption("I Understand")],
@@ -6997,7 +6972,7 @@ def _specter_aead_encrypt(key: bytes, adata: bytes, plaintext: bytes) -> bytes:
 
 def _serialize_specter_plaintext_blob(entropy: bytes) -> bytes:
     if len(entropy) not in (16, 20, 24, 28, 32):
-        raise ValueError("Invalid BIP39 entropy length")
+        raise ValueError(_("Invalid BIP39 entropy length"))
 
     adata = b"sdiy\x00" + (b"\x00" * 4)
     key = b"\xcc" * 32
@@ -7022,14 +6997,13 @@ def _show_specter_incorrect_pin_warning(parent_view, secure_applet, secure_chann
         pass
 
     if isinstance(attempts_left, int):
-        attempt_word = "attempt" if attempts_left == 1 else "attempts"
-        text = f"PIN is incorrect.\n{attempts_left} {attempt_word} remaining."
+        text = _("PIN is incorrect.\nAttempts remaining: {}").format(attempts_left)
     else:
-        text = "PIN is incorrect."
+        text = _("PIN is incorrect.")
 
     parent_view.run_screen(
         WarningScreen,
-        title="Incorrect PIN",
+        title=_("Incorrect PIN"),
         status_headline=None,
         text=text,
         show_back_button=False,
@@ -7052,11 +7026,11 @@ def _prompt_specter_pin_once(parent_view, title: str) -> str | None:
 
         selected = parent_view.run_screen(
             WarningScreen,
-            title="Non-Numeric PIN",
+            title=_("Non-Numeric PIN"),
             status_headline=None,
             text=(
-                "Specter-DIY hardware supports PIN digits 0-9.\n"
-                "Use this PIN anyway?"
+                _("Specter-DIY hardware supports PIN digits 0-9.\n"
+                "Use this PIN anyway?")
             ),
             show_back_button=False,
             button_data=[ButtonOption("Continue"), ButtonOption("Enter Different PIN")],
@@ -7072,7 +7046,7 @@ def _prompt_specter_new_pin(parent_view, title: str) -> str | None:
         if pin is None:
             return None
 
-        confirm = _prompt_specter_pin_once(parent_view, f"Confirm {title}")
+        confirm = _prompt_specter_pin_once(parent_view, _("Confirm {}").format(title))
         if confirm is None:
             return None
 
@@ -7081,9 +7055,9 @@ def _prompt_specter_new_pin(parent_view, title: str) -> str | None:
 
         parent_view.run_screen(
             WarningScreen,
-            title="PIN Mismatch",
+            title=_("PIN Mismatch"),
             status_headline=None,
-            text="PINs did not match.\nPlease try again.",
+            text=_("PINs did not match.\nPlease try again."),
             show_back_button=False,
             button_data=[ButtonOption("I Understand")],
         )
@@ -7105,9 +7079,9 @@ def _prompt_keycard_digits_once(parent_view, title: str, *, length: int, label: 
 
             parent_view.run_screen(
                 WarningScreen,
-                title=f"Invalid {label} Length",
+                title=_("Invalid {} Length").format(label),
                 status_headline=None,
-                text=f"Keycard {label} must be exactly {length} digits.",
+                text=_("Keycard {} must be exactly {} digits.").format(label, length),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7115,9 +7089,9 @@ def _prompt_keycard_digits_once(parent_view, title: str, *, length: int, label: 
 
         parent_view.run_screen(
             WarningScreen,
-            title=f"Non-Numeric {label}",
+            title=_("Non-Numeric {}").format(label),
             status_headline=None,
-            text=f"Keycard {label} must contain digits 0-9 only.",
+            text=_("Keycard {} must contain digits 0-9 only.").format(label),
             show_back_button=False,
             button_data=[ButtonOption("I Understand")],
         )
@@ -7131,7 +7105,7 @@ def _prompt_keycard_new_digits(parent_view, title: str, *, length: int, label: s
             return None
 
         confirm = _prompt_keycard_digits_once(
-            parent_view, f"Confirm {title}", length=length, label=label
+            parent_view, _("Confirm {}").format(title), length=length, label=label
         )
         if confirm is None:
             return None
@@ -7141,9 +7115,9 @@ def _prompt_keycard_new_digits(parent_view, title: str, *, length: int, label: s
 
         parent_view.run_screen(
             WarningScreen,
-            title=f"{label} Mismatch",
+            title=_("{} Mismatch").format(label),
             status_headline=None,
-            text=f"{label}s did not match.\nPlease try again.",
+            text=_("Entries did not match.\nPlease try again."),
             show_back_button=False,
             button_data=[ButtonOption("I Understand")],
         )
@@ -7168,7 +7142,7 @@ def _unlock_specter_card_if_needed(parent_view, secure_applet, secure_channel) -
         return True
 
     ret = seed_screens.SeedAddPassphraseScreen(
-        title="Card PIN",
+        title=_("Card PIN"),
         initial_keyboard=seed_screens.SeedAddPassphraseScreen.KEYBOARD__DIGITS_BUTTON_TEXT,
     ).display()
     if isinstance(ret, dict) and "is_back_button" in ret:
@@ -7177,9 +7151,9 @@ def _unlock_specter_card_if_needed(parent_view, secure_applet, secure_channel) -
     if not pin:
         parent_view.run_screen(
             WarningScreen,
-            title="Invalid PIN",
+            title=_("Invalid PIN"),
             status_headline=None,
-            text="PIN cannot be empty.",
+            text=_("PIN cannot be empty."),
             show_back_button=False,
             button_data=[ButtonOption("I Understand")],
         )
@@ -7199,15 +7173,15 @@ def _normalize_javacard_key(value: str) -> str:
     if cleaned.lower().startswith("0x"):
         cleaned = cleaned[2:]
     if len(cleaned) != 32:
-        raise ValueError("Key must be 32 hex characters")
+        raise ValueError(_("Key must be 32 hex characters"))
     if not re.fullmatch(r"[0-9a-fA-F]+", cleaned):
-        raise ValueError("Key must be 32 hex characters")
+        raise ValueError(_("Key must be 32 hex characters"))
     return cleaned.upper()
 
 
 def _parse_javacard_keys(text: str) -> dict:
     if not text:
-        raise ValueError("No key data provided")
+        raise ValueError(_("No key data provided"))
 
     labels = {
         "key": "key",
@@ -7247,11 +7221,11 @@ def _parse_javacard_keys(text: str) -> dict:
     if labeled:
         if "key" in labeled:
             if any(k in labeled for k in ("enc", "mac", "dek")):
-                raise ValueError("Single key cannot be mixed with key set")
+                raise ValueError(_("Single key cannot be mixed with key set"))
             return {"type": "single", "key": labeled["key"]}
         missing = [k for k in ("enc", "mac", "dek") if k not in labeled]
         if missing:
-            raise ValueError("Key set requires ENC, MAC, and DEK")
+            raise ValueError(_("Key set requires ENC, MAC, and DEK"))
         return {
             "type": "set",
             "enc": labeled["enc"],
@@ -7269,7 +7243,7 @@ def _parse_javacard_keys(text: str) -> dict:
             "dek": _normalize_javacard_key(tokens[2]),
         }
 
-    raise ValueError("Unrecognized key format")
+    raise ValueError(_("Unrecognized key format"))
 
 
 def _format_javacard_keys(keys: dict) -> str:
@@ -7316,7 +7290,7 @@ class ToolsJavacardKeysView(View):
         ]
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Javacard Keys",
+            title=_("Javacard Keys"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -7352,16 +7326,16 @@ class ToolsJavacardLoadMnemonicView(View):
             if not _unlock_specter_card_if_needed(self, secure_applet, secure_channel):
                 return Destination(BackStackView)
 
-            loading = LoadingScreenThread(text="Loading Mnemonic\n\n\n\n\n\n")
+            loading = LoadingScreenThread(text=_("Loading Mnemonic") + "\n\n\n\n\n\n")
             loading.start()
             raw = memory_applet.get_data(secure_channel)
             loading.stop()
             if not raw:
                 self.run_screen(
                     WarningScreen,
-                    title="No Mnemonic Found",
+                    title=_("No Mnemonic Found"),
                     status_headline=None,
-                    text="No data found on Specter Javacard.",
+                    text=_("No data found on Specter Javacard."),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7375,7 +7349,7 @@ class ToolsJavacardLoadMnemonicView(View):
                     from embit import bip39
                     mnemonic_text = bip39.mnemonic_from_bytes(entropy)
             if not mnemonic_text:
-                raise ValueError("Stored data could not be decoded as Specter-DIY mnemonic")
+                raise ValueError(_("Stored data could not be decoded as Specter-DIY mnemonic"))
 
             mnemonic_text = _normalize_bip39_mnemonic_text(mnemonic_text)
             mnemonic_words = mnemonic_text.split(" ")
@@ -7389,9 +7363,9 @@ class ToolsJavacardLoadMnemonicView(View):
         except InvalidSeedException:
             self.run_screen(
                 WarningScreen,
-                title="Invalid Mnemonic",
+                title=_("Invalid Mnemonic"),
                 status_headline=None,
-                text="Stored data is not a valid BIP39 mnemonic.",
+                text=_("Stored data is not a valid BIP39 mnemonic."),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7399,7 +7373,7 @@ class ToolsJavacardLoadMnemonicView(View):
         except Exception as exc:
             self.run_screen(
                 WarningScreen,
-                title="Load Failed",
+                title=_("Load Failed"),
                 status_headline=None,
                 text=str(exc),
                 show_back_button=False,
@@ -7431,9 +7405,9 @@ class ToolsJavacardSaveMnemonicView(View):
         if not bip39_seeds:
             self.run_screen(
                 WarningScreen,
-                title="No BIP39 Seed",
+                title=_("No BIP39 Seed"),
                 status_headline=None,
-                text="Load a BIP39 seed before saving.",
+                text=_("Load a BIP39 seed before saving."),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7442,12 +7416,12 @@ class ToolsJavacardSaveMnemonicView(View):
         selected_seed = bip39_seeds[0][1]
         if len(bip39_seeds) > 1:
             options = []
-            for _, seed in bip39_seeds:
+            for _unused, seed in bip39_seeds:
                 fingerprint = seed.get_fingerprint(self.settings.get_value(SettingsConstants.SETTING__NETWORK))
                 options.append(ButtonOption(fingerprint, SeedSignerIconConstants.FINGERPRINT))
             selected = self.run_screen(
                 ButtonListScreen,
-                title="Select Seed",
+                title=_("Select Seed"),
                 is_button_text_centered=False,
                 button_data=options,
                 show_back_button=True,
@@ -7475,15 +7449,15 @@ class ToolsJavacardSaveMnemonicView(View):
             existing_data = memory_applet.get_data(secure_channel)
 
             if status.get("status") in ("disabled", "no_pin") and not existing_data:
-                new_pin = _prompt_specter_new_pin(self, "Create PIN")
+                new_pin = _prompt_specter_new_pin(self, _("Create PIN"))
                 if new_pin is None:
                     return Destination(BackStackView)
                 if not new_pin:
                     self.run_screen(
                         WarningScreen,
-                        title="Invalid PIN",
+                        title=_("Invalid PIN"),
                         status_headline=None,
-                        text="PIN cannot be empty.",
+                        text=_("PIN cannot be empty."),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -7493,9 +7467,9 @@ class ToolsJavacardSaveMnemonicView(View):
             if existing_data:
                 overwrite = self.run_screen(
                     WarningScreen,
-                    title="Overwrite Data?",
+                    title=_("Overwrite Data?"),
                     status_headline=None,
-                    text="Card already has data. Overwrite it?",
+                    text=_("Card already has data. Overwrite it?"),
                     show_back_button=False,
                     button_data=[ButtonOption("Overwrite"), ButtonOption("Abort Save")],
                 )
@@ -7505,23 +7479,23 @@ class ToolsJavacardSaveMnemonicView(View):
             entropy = bip39.mnemonic_to_bytes(mnemonic_text)
             payload = _serialize_specter_plaintext_blob(entropy)
 
-            loading = LoadingScreenThread(text="Saving Mnemonic\n\n\n\n\n\n")
+            loading = LoadingScreenThread(text=_("Saving Mnemonic") + "\n\n\n\n\n\n")
             loading.start()
             memory_applet.store_data(secure_channel, payload)
             loading.stop()
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Saved",
+                title=_("Saved"),
                 status_headline=None,
-                text="Mnemonic saved to Specter Javacard",
+                text=_("Mnemonic saved to Specter Javacard"),
                 show_back_button=False,
             )
             return Destination(BackStackView)
         except Exception as exc:
             self.run_screen(
                 WarningScreen,
-                title="Save Failed",
+                title=_("Save Failed"),
                 status_headline=None,
                 text=str(exc),
                 show_back_button=False,
@@ -7552,7 +7526,7 @@ class ToolsJavacardLoadKeysView(View):
     def _show_loaded(self, key_type: str):
         self.run_screen(
             LargeIconStatusScreen,
-            title="Keys Loaded",
+            title=_("Keys Loaded"),
             status_headline=None,
             text=key_type,
             show_back_button=False,
@@ -7567,7 +7541,7 @@ class ToolsJavacardLoadKeysView(View):
         except ValueError as exc:
             self.run_screen(
                 WarningScreen,
-                title="Invalid Key",
+                title=_("Invalid Key"),
                 status_headline=None,
                 text=str(exc),
                 show_back_button=False,
@@ -7582,11 +7556,11 @@ class ToolsJavacardLoadKeysView(View):
         if self.controller.javacard_keys:
             self.run_screen(
                 WarningScreen,
-                title="Keys Already Loaded",
+                title=_("Keys Already Loaded"),
                 status_headline=None,
                 text=(
-                    "Loading a key will overwrite the currently loaded key. "
-                    "Ensure it is backed up if you used it to lock cards."
+                    _("Loading a key will overwrite the currently loaded key. "
+                    "Ensure it is backed up if you used it to lock cards.")
                 ),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
@@ -7602,7 +7576,7 @@ class ToolsJavacardLoadKeysView(View):
         ]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Load Keys",
+            title=_("Load Keys"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -7611,25 +7585,25 @@ class ToolsJavacardLoadKeysView(View):
 
         choice = button_data[selected]
         if choice == self.ENTER_SINGLE:
-            key = self._prompt_key("Single Key")
+            key = self._prompt_key(_("Single Key"))
             if key is None:
                 return Destination(BackStackView)
             self.controller.javacard_keys = {"type": "single", "key": key}
-            self._show_loaded("Single key loaded")
+            self._show_loaded(_("Single key loaded"))
             return Destination(BackStackView)
 
         if choice == self.ENTER_SET:
-            enc = self._prompt_key("ENC Key")
+            enc = self._prompt_key(_("ENC Key"))
             if enc is None:
                 return Destination(BackStackView)
-            mac = self._prompt_key("MAC Key")
+            mac = self._prompt_key(_("MAC Key"))
             if mac is None:
                 return Destination(BackStackView)
-            dek = self._prompt_key("DEK Key")
+            dek = self._prompt_key(_("DEK Key"))
             if dek is None:
                 return Destination(BackStackView)
             self.controller.javacard_keys = {"type": "set", "enc": enc, "mac": mac, "dek": dek}
-            self._show_loaded("Key set loaded")
+            self._show_loaded(_("Key set loaded"))
             return Destination(BackStackView)
 
         if choice == self.FROM_MICROSD:
@@ -7637,9 +7611,9 @@ class ToolsJavacardLoadKeysView(View):
             if not key_path.exists():
                 self.run_screen(
                     WarningScreen,
-                    title="Missing File",
+                    title=_("Missing File"),
                     status_headline=None,
-                    text=f"{JAVACARD_KEYS_MICROSD_FILENAME} not found on MicroSD",
+                    text=_("{} not found on MicroSD").format(JAVACARD_KEYS_MICROSD_FILENAME),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7649,7 +7623,7 @@ class ToolsJavacardLoadKeysView(View):
             except Exception as exc:
                 self.run_screen(
                     WarningScreen,
-                    title="Invalid File",
+                    title=_("Invalid File"),
                     status_headline=None,
                     text=str(exc),
                     show_back_button=False,
@@ -7657,14 +7631,14 @@ class ToolsJavacardLoadKeysView(View):
                 )
                 return Destination(BackStackView)
             self.controller.javacard_keys = keys
-            self._show_loaded("Keys loaded from MicroSD")
+            self._show_loaded(_("Keys loaded from MicroSD"))
             return Destination(BackStackView)
 
         if choice == self.FROM_SEEDKEEPER:
             Satochip_Connector = seedkeeper_utils.init_satochip(self, init_card_filter=["seedkeeper"])
             if not Satochip_Connector:
                 return Destination(BackStackView)
-            loading = LoadingScreenThread(text="Listing Secrets\n\n\n\n\n\n")
+            loading = LoadingScreenThread(text=_("Listing Secrets") + "\n\n\n\n\n\n")
             loading.start()
             headers = Satochip_Connector.seedkeeper_list_secret_headers()
             loading.stop()
@@ -7682,14 +7656,14 @@ class ToolsJavacardLoadKeysView(View):
                 ):
                     entries.append(header)
                     display_label = label[len(JAVACARD_KEYS_SEEDKEEPER_PREFIX):] or label
-                    buttons.append(ButtonOption(display_label))
+                    buttons.append(ButtonOptionWithoutTranslation(display_label))
 
             if not entries:
                 self.run_screen(
                     WarningScreen,
-                    title="No Keys Found",
+                    title=_("No Keys Found"),
                     status_headline=None,
-                    text="No javacard keys stored on Seedkeeper",
+                    text=_("No javacard keys stored on Seedkeeper"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7697,7 +7671,7 @@ class ToolsJavacardLoadKeysView(View):
 
             selected = self.run_screen(
                 ButtonListScreen,
-                title="Select Keys",
+                title=_("Select Keys"),
                 is_button_text_centered=False,
                 button_data=buttons,
                 show_back_button=True,
@@ -7705,7 +7679,7 @@ class ToolsJavacardLoadKeysView(View):
             if selected == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
 
-            loading = LoadingScreenThread(text="Loading Keys\n\n\n\n\n\n")
+            loading = LoadingScreenThread(text=_("Loading Keys") + "\n\n\n\n\n\n")
             loading.start()
             secret_dict = Satochip_Connector.seedkeeper_export_secret(entries[selected]["id"], None)
             loading.stop()
@@ -7715,7 +7689,7 @@ class ToolsJavacardLoadKeysView(View):
             except Exception as exc:
                 self.run_screen(
                     WarningScreen,
-                    title="Invalid Keys",
+                    title=_("Invalid Keys"),
                     status_headline=None,
                     text=str(exc),
                     show_back_button=False,
@@ -7724,13 +7698,13 @@ class ToolsJavacardLoadKeysView(View):
                 return Destination(BackStackView)
 
             self.controller.javacard_keys = keys
-            self._show_loaded("Keys loaded from Seedkeeper")
+            self._show_loaded(_("Keys loaded from Seedkeeper"))
             return Destination(BackStackView)
 
         if choice == self.GENERATE_SINGLE:
             key = secrets.token_bytes(16).hex().upper()
             self.controller.javacard_keys = {"type": "single", "key": key}
-            self._show_loaded("Single key generated")
+            self._show_loaded(_("Single key generated"))
             return Destination(BackStackView)
 
         keys = {
@@ -7740,7 +7714,7 @@ class ToolsJavacardLoadKeysView(View):
             "dek": secrets.token_bytes(16).hex().upper(),
         }
         self.controller.javacard_keys = keys
-        self._show_loaded("Key set generated")
+        self._show_loaded(_("Key set generated"))
         return Destination(BackStackView)
 
 
@@ -7752,9 +7726,9 @@ class ToolsJavacardSaveKeysView(View):
         if not self.controller.javacard_keys:
             self.run_screen(
                 WarningScreen,
-                title="No Keys Loaded",
+                title=_("No Keys Loaded"),
                 status_headline=None,
-                text="Load keys before saving.",
+                text=_("Load keys before saving."),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7770,7 +7744,7 @@ class ToolsJavacardSaveKeysView(View):
         button_data = [self.TO_MICROSD, self.TO_SEEDKEEPER]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Save Keys",
+            title=_("Save Keys"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -7787,7 +7761,7 @@ class ToolsJavacardSaveKeysView(View):
             except Exception as exc:
                 self.run_screen(
                     WarningScreen,
-                    title="Save Failed",
+                    title=_("Save Failed"),
                     status_headline=None,
                     text=str(exc),
                     show_back_button=False,
@@ -7797,9 +7771,9 @@ class ToolsJavacardSaveKeysView(View):
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Saved",
+                title=_("Saved"),
                 status_headline=None,
-                text=f"Saved to {JAVACARD_KEYS_MICROSD_FILENAME}",
+                text=_("Saved to {}").format(JAVACARD_KEYS_MICROSD_FILENAME),
                 show_back_button=False,
             )
             return Destination(BackStackView)
@@ -7814,9 +7788,9 @@ class ToolsJavacardSaveKeysView(View):
             if len(data_bytes) > 255:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Key data too large for Seedkeeper v1",
+                    text=_("Key data too large for Seedkeeper v1"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7825,16 +7799,16 @@ class ToolsJavacardSaveKeysView(View):
         else:
             secret_list = list(len(data_bytes).to_bytes(2, "big")) + list(data_bytes)
 
-        ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title="Secret Name").display()
+        ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title=_("Secret Name")).display()
         if "is_back_button" in ret_dict:
             return Destination(BackStackView)
         entered_name = ret_dict["textToEncode"].strip()
         if not entered_name:
             self.run_screen(
                 WarningScreen,
-                title="Invalid Name",
+                title=_("Invalid Name"),
                 status_headline=None,
-                text="Secret name cannot be empty.",
+                text=_("Secret name cannot be empty."),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7852,7 +7826,7 @@ class ToolsJavacardSaveKeysView(View):
         except Exception as exc:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(exc),
                 show_back_button=False,
@@ -7863,7 +7837,7 @@ class ToolsJavacardSaveKeysView(View):
         if not fits:
             self.run_screen(
                 WarningScreen,
-                title="Not Enough Space",
+                title=_("Not Enough Space"),
                 status_headline=None,
                 text=seedkeeper_utils.format_seedkeeper_space_error(required_bytes, free_bytes),
                 show_back_button=False,
@@ -7872,12 +7846,12 @@ class ToolsJavacardSaveKeysView(View):
             return Destination(BackStackView)
 
         try:
-            loading = LoadingScreenThread(text="Saving Keys\n\n\n\n\n\n")
+            loading = LoadingScreenThread(text=_("Saving Keys") + "\n\n\n\n\n\n")
             loading.start()
             Satochip_Connector.seedkeeper_import_secret(secret_dic)
             loading.stop()
             screen = LargeIconStatusScreen
-            msg = "Keys saved to Seedkeeper"
+            msg = _("Keys saved to Seedkeeper")
         except UnexpectedSW12Error as exc:
             loading.stop()
             screen = WarningScreen
@@ -7885,11 +7859,11 @@ class ToolsJavacardSaveKeysView(View):
         except Exception:
             loading.stop()
             screen = WarningScreen
-            msg = "Failed to save keys"
+            msg = _("Failed to save keys")
 
         self.run_screen(
             screen,
-            title="Result",
+            title=_("Result"),
             status_headline=None,
             text=msg,
             show_back_button=False,
@@ -7905,9 +7879,9 @@ class ToolsJavacardUnlockCardView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="No Keys Loaded",
+                title=_("No Keys Loaded"),
                 status_headline=None,
-                text="Load keys before unlocking.",
+                text=_("Load keys before unlocking."),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7915,9 +7889,9 @@ class ToolsJavacardUnlockCardView(View):
 
         confirm = self.run_screen(
             WarningScreen,
-            title="Unlock Card",
+            title=_("Unlock Card"),
             status_headline=None,
-            text="This will set the card back to the default dev key.",
+            text=_("This will set the card back to the default dev key."),
             show_back_button=True,
             button_data=[ButtonOption("Continue")],
         )
@@ -7929,7 +7903,7 @@ class ToolsJavacardUnlockCardView(View):
             import pygp
             # The spinner must stop before any result screen is drawn, so
             # the `with` block covers only the card operations.
-            with LoadingScreenThread(text="Unlocking Card") as self.loading_screen:
+            with LoadingScreenThread(text=_("Unlocking Card")) as self.loading_screen:
                 pygp.terminal()
                 pygp.card()
         
@@ -7946,14 +7920,14 @@ class ToolsJavacardUnlockCardView(View):
                 # Validate keys
                 for key_name, key_value in [('enc', enc_key), ('mac', mac_key), ('dek', dek_key)]:
                     if not key_value:
-                        raise ValueError(f"Missing key: {key_name}")
+                        raise ValueError(_("Missing key: {}").format(key_name))
                     if not isinstance(key_value, str):
                         raise TypeError(f"Key {key_name} is not a string: {type(key_value)}")
                     # Validate hex format
                     try:
                         int(key_value, 16)
                     except ValueError:
-                        raise ValueError(f"Key {key_name} contains invalid hex characters")
+                        raise ValueError(_("Key {} contains invalid hex characters").format(key_name))
         
                 # Unlock: authenticate with the LOADED keys and set back to DEFAULT
                 pygp.auth(enc_key=enc_key, mac_key=mac_key, dek_key=dek_key, keysetversion="00", securitylevel=pygp.SECURITY_LEVEL_C_DEC_C_MAC)
@@ -7969,9 +7943,9 @@ class ToolsJavacardUnlockCardView(View):
             logger.error(f"Unlocking Card failed: {str(e)}")
 
         if unlocking_error:
-            self.run_screen(WarningScreen, title="Failed", status_headline=None, text=unlocking_error, show_back_button=False)
+            self.run_screen(WarningScreen, title=_("Failed"), status_headline=None, text=unlocking_error, show_back_button=False)
         else:
-            self.run_screen(LargeIconStatusScreen, title="Success", status_headline=None, text="Card Unlocked", show_back_button=False)
+            self.run_screen(LargeIconStatusScreen, title=_("Success"), status_headline=None, text=_("Card Unlocked"), show_back_button=False)
 
         seedkeeper_utils.restart_pn532(self.settings.get_value(SettingsConstants.SETTING__SMARTCARD_INTERFACES))
 
@@ -7985,9 +7959,9 @@ class ToolsJavacardLockCardView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="No Keys Loaded",
+                title=_("No Keys Loaded"),
                 status_headline=None,
-                text="Load keys before locking.",
+                text=_("Load keys before locking."),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7995,9 +7969,9 @@ class ToolsJavacardLockCardView(View):
 
         confirm = self.run_screen(
             WarningScreen,
-            title="Lock Card",
+            title=_("Lock Card"),
             status_headline=None,
-            text="Make sure you have saved these keys before locking.",
+            text=_("Make sure you have saved these keys before locking."),
             show_back_button=True,
             button_data=[ButtonOption("Continue")],
         )
@@ -8009,7 +7983,7 @@ class ToolsJavacardLockCardView(View):
             import pygp
             # The spinner must stop before any result screen is drawn, so
             # the `with` block covers only the card operations.
-            with LoadingScreenThread(text="Locking Card") as self.loading_screen:
+            with LoadingScreenThread(text=_("Locking Card")) as self.loading_screen:
                 pygp.terminal()
                 pygp.card()
         
@@ -8026,14 +8000,14 @@ class ToolsJavacardLockCardView(View):
                 # Validate keys
                 for key_name, key_value in [('enc', enc_key), ('mac', mac_key), ('dek', dek_key)]:
                     if not key_value:
-                        raise ValueError(f"Missing key: {key_name}")
+                        raise ValueError(_("Missing key: {}").format(key_name))
                     if not isinstance(key_value, str):
                         raise TypeError(f"Key {key_name} is not a string: {type(key_value)}")
                     # Validate hex format
                     try:
                         int(key_value, 16)
                     except ValueError:
-                        raise ValueError(f"Key {key_name} contains invalid hex characters")
+                        raise ValueError(_("Key {} contains invalid hex characters").format(key_name))
         
                 # Lock: authenticate with DEFAULT keys and set to the LOADED keys
                 DEFAULT_GP_KEY = "404142434445464748494A4B4C4D4E4F"
@@ -8049,9 +8023,9 @@ class ToolsJavacardLockCardView(View):
             logger.error(f"Locking Card failed: {str(e)}")
 
         if locking_error:
-            self.run_screen(WarningScreen, title="Failed", status_headline=None, text=locking_error, show_back_button=False)
+            self.run_screen(WarningScreen, title=_("Failed"), status_headline=None, text=locking_error, show_back_button=False)
         else:
-            self.run_screen(LargeIconStatusScreen, title="Success", status_headline=None, text="Card Locked", show_back_button=False)
+            self.run_screen(LargeIconStatusScreen, title=_("Success"), status_headline=None, text=_("Card Locked"), show_back_button=False)
 
         seedkeeper_utils.restart_pn532(self.settings.get_value(SettingsConstants.SETTING__SMARTCARD_INTERFACES))
 
@@ -8063,9 +8037,9 @@ class ToolsJavacardClearKeysView(View):
         if not self.controller.javacard_keys:
             self.run_screen(
                 WarningScreen,
-                title="No Keys Loaded",
+                title=_("No Keys Loaded"),
                 status_headline=None,
-                text="No keys are currently loaded.",
+                text=_("No keys are currently loaded."),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -8073,9 +8047,9 @@ class ToolsJavacardClearKeysView(View):
 
         confirm = self.run_screen(
             WarningScreen,
-            title="Clear Loaded Keys",
+            title=_("Clear Loaded Keys"),
             status_headline=None,
-            text="Ensure any keys used to lock a card are saved before clearing.",
+            text=_("Ensure any keys used to lock a card are saved before clearing."),
             show_back_button=True,
             button_data=[ButtonOption("Continue")],
         )
@@ -8085,9 +8059,9 @@ class ToolsJavacardClearKeysView(View):
         self.controller.javacard_keys = None
         self.run_screen(
             LargeIconStatusScreen,
-            title="Cleared",
+            title=_("Cleared"),
             status_headline=None,
-            text="Loaded keys cleared.",
+            text=_("Loaded keys cleared."),
             show_back_button=False,
         )
         return Destination(BackStackView)
@@ -8290,7 +8264,7 @@ class ToolsDIYBuildAppletsView(View):
         from seedsigner.gui.screens.screen import LoadingScreenThread
         from seedsigner.hardware.microsd import MicroSD
 
-        self.loading_screen = LoadingScreenThread(text="Building Applets\n\n\n\n\n\n(This takes a while)")
+        self.loading_screen = LoadingScreenThread(text=_("Building Applets") + "\n\n\n\n\n\n" + _("(This takes a while)"))
         self.loading_screen.start()
 
         microsd_dir = MicroSD.get_microsd_dir()
@@ -8344,15 +8318,15 @@ class ToolsDIYBuildAppletsView(View):
         if "BUILD SUCCESSFUL" in data.stdout:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"Applets Built",
+                text=_("Applets Built"),
                 show_back_button=False,
             )
         else:
             self.run_screen(
                 WarningScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
                 text=data.stderr.replace("\n", " "),
                 show_back_button=False,
@@ -8420,18 +8394,18 @@ class ToolsDIYInstallAppletView(View):
         if not cap_entries:
             self.run_screen(
                 WarningScreen,
-                title="No Applets Found",
+                title=_("No Applets Found"),
                 status_headline=None,
-                text="No .cap files found.\n\nPlace .cap files in javacard-cap/ on the MicroSD card.",
+                text=_("No .cap files found.\n\nPlace .cap files in javacard-cap/ on the MicroSD card."),
                 show_back_button=False,
             )
             return Destination(BackStackView)
 
-        cap_file_buttons = [ButtonOption(entry[0]) for entry in cap_entries]
+        cap_file_buttons = [ButtonOptionWithoutTranslation(entry[0]) for entry in cap_entries]
 
         selected_file_num = self.run_screen(
             ButtonListScreen,
-            title="Select Applet",
+            title=_("Select Applet"),
             is_button_text_centered=False,
             button_data=cap_file_buttons,
         )
@@ -8453,7 +8427,7 @@ class ToolsDIYInstallAppletView(View):
 
             selected_storage_num = self.run_screen(
                 ButtonListScreen,
-                title="Select Storage",
+                title=_("Select Storage"),
                 is_button_text_centered=False,
                 button_data=storage_options,
                 selected_button=1,
@@ -8466,7 +8440,7 @@ class ToolsDIYInstallAppletView(View):
             storage_param = selected_option.return_data or "1FFF"
 
         cap_path = None
-        self.loading_screen = LoadingScreenThread(text="Installing Applet")
+        self.loading_screen = LoadingScreenThread(text=_("Installing Applet"))
         self.loading_screen.start()
         try:
             import pygp
@@ -8499,13 +8473,13 @@ class ToolsDIYInstallAppletView(View):
                 aid = f"D276000124010304C0FE{serial_hex}0000"
                 logger.info("SmartPGP AID: %s", aid)
                 result = pygp.install_capfile(cap_path, instance_aids=[aid])
-                success_text = f"Applet Installed\nSerial: {serial_hex}"
+                success_text = _("Applet Installed\nSerial: {}").format(serial_hex)
             elif "seedkeeper" in applet_file.lower():
                 result = pygp.install_capfile(cap_path, application_specific_parameters=storage_param)
-                success_text = "Applet Installed"
+                success_text = _("Applet Installed")
             else:
                 result = pygp.install_capfile(cap_path)
-                success_text = "Applet Installed"
+                success_text = _("Applet Installed")
             
             # Handle both old return format (list) and new format (dict)
             if isinstance(result, dict):
@@ -8520,13 +8494,13 @@ class ToolsDIYInstallAppletView(View):
             if ndef_conflict_detected:
                 self.run_screen(
                     WarningScreen,
-                    title="Info",
+                    title=_("Info"),
                     status_headline=None,
-                    text="NDEF applet was automatically skipped to avoid conflicts.",
+                    text=_("NDEF applet was automatically skipped to avoid conflicts."),
                     show_back_button=False,
                 )
             
-            self.run_screen(LargeIconStatusScreen, title="Success", status_headline=None, text=success_text, show_back_button=False)
+            self.run_screen(LargeIconStatusScreen, title=_("Success"), status_headline=None, text=success_text, show_back_button=False)
             
         except BaseException as e:
             # PyGP <=0.2a raised bare BaseException, so `except Exception` let
@@ -8534,7 +8508,7 @@ class ToolsDIYInstallAppletView(View):
             self.loading_screen.stop()
             error_msg = seedkeeper_utils.pygp_format_error(e)[:100]
             logger.error(f"Install failed: {str(e)}")
-            self.run_screen(WarningScreen, title="Failed", status_headline=None, text=error_msg, show_back_button=False)
+            self.run_screen(WarningScreen, title=_("Failed"), status_headline=None, text=error_msg, show_back_button=False)
             # Try to uninstall if it failed partially. cap_path is only bound
             # once the applet file has been chosen; a failure before that (e.g.
             # pygp.card() surfacing SCARD_E_NOT_TRANSACTED) would otherwise
@@ -8542,7 +8516,7 @@ class ToolsDIYInstallAppletView(View):
             if cap_path is not None and ("0x6444" in str(e) or "0x6F00" in str(e) or "SCARD_E_NOT_TRANSACTED" in str(e)):
                 rollback_ok = False
                 try:
-                    with LoadingScreenThread(text="Uninstalling Applet") as self.loading_screen:
+                    with LoadingScreenThread(text=_("Uninstalling Applet")) as self.loading_screen:
                         pkg_aid = pygp.get_cap_info(cap_path).get_aid()
                         pygp.delete_package(pkg_aid)
                     rollback_ok = True
@@ -8550,7 +8524,7 @@ class ToolsDIYInstallAppletView(View):
                     logger.error(f"Rollback failed: {str(rollback_error)}")
 
                 if rollback_ok:
-                    self.run_screen(WarningScreen, title="Failed", status_headline=None, text="Mis-Installed Applet Uninstalled", show_back_button=False)
+                    self.run_screen(WarningScreen, title=_("Failed"), status_headline=None, text=_("Mis-Installed Applet Uninstalled"), show_back_button=False)
 
         finally:
             seedkeeper_utils.restart_pn532(self.settings.get_value(SettingsConstants.SETTING__SMARTCARD_INTERFACES))
@@ -8566,9 +8540,9 @@ class ToolsDIYUninstallAppletView(View):
 
         ret = self.run_screen(
             WarningScreen,
-            title="Warning",
+            title=_("Warning"),
             status_headline=None,
-            text="Uninstalling an applet will wipe ALL data associated with it. (This cannot be undone)",
+            text=_("Uninstalling an applet will wipe ALL data associated with it. (This cannot be undone)"),
             show_back_button=True,
         )
 
@@ -8582,7 +8556,7 @@ class ToolsDIYUninstallAppletView(View):
             import pygp
             # The spinner must stop before any result screen is drawn, so the
             # `with` block covers only the card operations.
-            with LoadingScreenThread(text="Checking Installed Applets") as self.loading_screen:
+            with LoadingScreenThread(text=_("Checking Installed Applets")) as self.loading_screen:
                 pygp.terminal()
                 pygp.card()
             
@@ -8625,7 +8599,7 @@ class ToolsDIYUninstallAppletView(View):
             logger.error(f"Smartcard error: {error_message}")
 
         if error_message:
-            self.run_screen(WarningScreen, title="Smartcard Error", status_headline=None, text=error_message[:100], show_back_button=False)
+            self.run_screen(WarningScreen, title=_("Smartcard Error"), status_headline=None, text=error_message[:100], show_back_button=False)
             return Destination(BackStackView)
 
         if package_aids is not None:
@@ -8697,13 +8671,13 @@ class ToolsDIYUninstallAppletView(View):
                 if aid == '5361746F43686970': name="Satochip"
                 if aid == '5361746F44696D65': name="SatoDime"
 
-                installed_applets_list.append(ButtonOption(name))
+                installed_applets_list.append(ButtonOptionWithoutTranslation(name))
                 installed_applets_aids.append(aid)
 
             if len(installed_applets_list) > 0:
                 selected_applet_num = self.run_screen(
                     ButtonListScreen,
-                    title="Select Applet",
+                    title=_("Select Applet"),
                     is_button_text_centered=False,
                     button_data=installed_applets_list
                 )
@@ -8717,7 +8691,7 @@ class ToolsDIYUninstallAppletView(View):
                 try:
                     # The spinner must stop before any result screen is drawn,
                     # so the `with` block covers only the card operations.
-                    with LoadingScreenThread(text="Uninstalling Applet") as self.loading_screen:
+                    with LoadingScreenThread(text=_("Uninstalling Applet")) as self.loading_screen:
                         pygp.terminal()
                         pygp.card()
 
@@ -8748,7 +8722,7 @@ class ToolsDIYUninstallAppletView(View):
                 if uninstall_error:
                     self.run_screen(
                         WarningScreen,
-                        title="Failed",
+                        title=_("Failed"),
                         status_headline=None,
                         text=uninstall_error,
                         show_back_button=False,
@@ -8756,18 +8730,18 @@ class ToolsDIYUninstallAppletView(View):
                 else:
                     self.run_screen(
                         LargeIconStatusScreen,
-                        title="Success",
+                        title=_("Success"),
                         status_headline=None,
-                        text="Applet Uninstalled",
+                        text=_("Applet Uninstalled"),
                         show_back_button=False,
                     )
 
             else:
                 self.run_screen(
                     WarningScreen,
-                    title="Notice",
+                    title=_("Notice"),
                     status_headline=None,
-                    text="No Applets to Uninstall",
+                    text=_("No Applets to Uninstall"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")]
                 )

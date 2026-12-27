@@ -73,7 +73,7 @@ class SettingPBFDK2IterationsScreen(KeyboardScreen):
         # themselves rather than their codes.
         self.custom_additional_keys = [Keyboard.KEY_BACKSPACE_5]
 
-        self.title = "PBKDF2 Iter.(in units of 10k)"
+        self.title = _("PBKDF2 Iter.(in units of 10k)")
         self.user_input = ""
 
         # Specify the keys in the keyboard
@@ -414,7 +414,7 @@ class BatteryInfoScreen(BaseTopNavScreen):
 
         start_y = self.top_nav.height + 2 * GUIConstants.COMPONENT_PADDING
         self.voltage_text = TextArea(
-            text="Load Voltage: --",
+            text=_("Load Voltage: --"),
             is_text_centered=True,
             screen_y=start_y,
             font_size=self.info_font_size,
@@ -423,7 +423,7 @@ class BatteryInfoScreen(BaseTopNavScreen):
 
         start_y += self.voltage_text.height + GUIConstants.COMPONENT_PADDING
         self.current_text = TextArea(
-            text="Current: --",
+            text=_("Current: --"),
             is_text_centered=True,
             screen_y=start_y,
             font_size=self.info_font_size,
@@ -432,7 +432,7 @@ class BatteryInfoScreen(BaseTopNavScreen):
 
         start_y += self.current_text.height + GUIConstants.COMPONENT_PADDING
         self.power_text = TextArea(
-            text="Power: --",
+            text=_("Power: --"),
             is_text_centered=True,
             screen_y=start_y,
             font_size=self.info_font_size,
@@ -441,7 +441,7 @@ class BatteryInfoScreen(BaseTopNavScreen):
 
         start_y += self.power_text.height + GUIConstants.COMPONENT_PADDING
         self.percent_text = TextArea(
-            text="Percent: --%",
+            text=_("Percent: --%"),
             is_text_centered=True,
             screen_y=start_y,
             font_size=self.info_font_size,
@@ -450,7 +450,7 @@ class BatteryInfoScreen(BaseTopNavScreen):
 
         start_y += self.percent_text.height + GUIConstants.COMPONENT_PADDING
         self.curve_text = TextArea(
-            text="Curve: --",
+            text=_("Curve: --"),
             is_text_centered=True,
             screen_y=start_y,
             font_size=self.info_font_size,
@@ -500,26 +500,26 @@ class BatteryInfoScreen(BaseTopNavScreen):
                     percent = self.battery_hat.get_percent()
                 with self.screen.renderer.lock:
                     if voltage is not None:
-                        voltage_text = f"Load Voltage: {voltage:.3f} V"
+                        voltage_text = _("Load Voltage: {} V").format(f"{voltage:.3f}")
                     else:
-                        voltage_text = "Load Voltage: --"
+                        voltage_text = _("Load Voltage: --")
                     if current is not None:
-                        current_text = f"Current: {current/1000:.3f} A"
+                        current_text = _("Current: {} A").format(f"{current / 1000:.3f}")
                     else:
-                        current_text = "Current: --"
+                        current_text = _("Current: --")
                     if power is not None:
-                        power_text = f"Power: {power:.3f} W"
+                        power_text = _("Power: {} W").format(f"{power:.3f}")
                     else:
-                        power_text = "Power: --"
+                        power_text = _("Power: --")
                     if percent is not None:
-                        percent_text = f"Percent: {percent:.1f}%"
+                        percent_text = _("Percent: {}%").format(f"{percent:.1f}")
                     else:
-                        percent_text = "Percent: --%"
+                        percent_text = _("Percent: --%")
                     curve_label = self.battery_hat.get_curve_label()
                     if curve_label:
-                        curve_text = f"Curve: {curve_label}"
+                        curve_text = _("Curve: {}").format(curve_label)
                     else:
-                        curve_text = "Curve: default"
+                        curve_text = _("Curve: default")
                     self.screen._replace_info_text("voltage_text", voltage_text)
                     self.screen._replace_info_text("current_text", current_text)
                     self.screen._replace_info_text("power_text", power_text)
@@ -787,7 +787,7 @@ class VersionScreen(BaseTopNavScreen):
                 # right-align the labels
                 screen_x = commit_label_width - fork_label_width
             self.components.append(TextArea(
-                text=f"fork: ",
+                text=_("fork: "),
                 is_text_centered=False,
                 font_color=GUIConstants.LABEL_FONT_COLOR,
                 screen_x=screen_x,
@@ -806,7 +806,7 @@ class VersionScreen(BaseTopNavScreen):
 
         if self.short_commit_hash:
             self.components.append(TextArea(
-                text=f"commit: ",
+                text=_("commit: "),
                 is_text_centered=False,
                 font_color=GUIConstants.LABEL_FONT_COLOR,
                 screen_y=screen_y,

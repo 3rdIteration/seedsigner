@@ -125,7 +125,7 @@ class ScanView(View):
         return Destination(
             ErrorView,
             view_args=dict(
-                title="Error",
+                title=_("Error"),
                 status_headline=_("QR Scanner Unavailable"),
                 text=_("QR scanning backend missing. Install zbar (or OpenCV on desktop) and restart."),
                 button_text=_("Back"),
@@ -163,9 +163,12 @@ class ScanView(View):
                 # `seed__compactseedqr` as "seed: compactseedqr").
                 # TODO: cleanup l10n presentation
                 return Destination(ErrorView, view_args=dict(
-                    title="Error",
+                    title=_("Error"),
                     status_headline=_("Wrong QR Type"),
-                    text=_(self.invalid_qr_type_message) + f""", received "{self.decoder.qr_type.replace("__", ": ").replace("_", " ")}\" format""",
+                    text=_("{}, received \"{}\" format").format(
+                        _(self.invalid_qr_type_message),
+                        self.decoder.qr_type.replace("__", ": ").replace("_", " "),
+                    ),
                     button_text=_("Back"),
                     next_destination=Destination(BackStackView, skip_current_view=True),
                 ))
@@ -308,9 +311,9 @@ class ScanView(View):
                     if MicroSD.is_desktop_mode():
                         self.run_screen(
                             WarningScreen,
-                            title="Unavailable",
+                            title=_("Unavailable"),
                             status_headline=None,
-                            text="Setting the system time is not supported on desktop.",
+                            text=_("Setting the system time is not supported on desktop."),
                             show_back_button=False,
                             button_data=[ButtonOption("OK")],
                         )
@@ -325,7 +328,7 @@ class ScanView(View):
                         self.controller.reset_screensaver_timeout()
                         self.run_screen(
                             LargeIconStatusScreen,
-                            title="Success",
+                            title=_("Success"),
                             status_headline=None,
                             text=_("Time set to:") + f" {dt.strftime('%Y-%m-%d %H:%M:%S')}",
                             show_back_button=False,
@@ -334,7 +337,7 @@ class ScanView(View):
                         return Destination(
                             ErrorView,
                             view_args=dict(
-                                title="Error",
+                                title=_("Error"),
                                 status_headline=_("Set Time Failed"),
                                 text=str(e),
                                 button_text=_("Back"),
@@ -346,7 +349,7 @@ class ScanView(View):
                     return Destination(
                         ErrorView,
                         view_args=dict(
-                            title="Error",
+                            title=_("Error"),
                             status_headline=_("Invalid Time"),
                             text=_("Could not parse time from QR"),
                             button_text=_("Back"),
@@ -650,7 +653,7 @@ class ScanEncryptedQREncryptionKeyView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Input Encryption Key",
+            title=_("Input Encryption Key"),
             show_back_button=False,
             button_data=button_data,
         )
@@ -711,9 +714,9 @@ class ScanEncryptedQRTypeEncryptionKeyExitDialogView(View):
         
         selected_menu_num = self.run_screen(
             WarningScreen,
-            title="Discard encryption key?",
+            title=_("Discard encryption key?"),
             status_headline=None,
-            text=f"Your current key entry will be erased",
+            text=_("Your current key entry will be erased"),
             show_back_button=False,
             button_data=button_data
         )
@@ -755,10 +758,10 @@ class ScanEncryptedQRScanEncryptionKeyView(View):
             )
         elif decoder.is_nonUTF8:
             DireWarningScreen(
-                title="Error!",
+                title=_("Error!"),
                 show_back_button=False,
-                status_headline="Invalid Text QR Code",
-                text=f"Non UTF-8 data detected."
+                status_headline=_("Invalid Text QR Code"),
+                text=_("Non UTF-8 data detected.")
             ).display()
             return Destination(BackStackView)
         else:
@@ -774,10 +777,10 @@ class ScanEncryptedQRReviewEncryptionKeyView(View):
     def run(self):
         if len(self.encryption_key) > 200:
             WarningScreen(
-                title="Error",
+                title=_("Error"),
                 show_back_button=False,
-                status_headline="Invalid Key",
-                text="Key length is too long.",
+                status_headline=_("Invalid Key"),
+                text=_("Key length is too long."),
             ).display()
             return Destination(BackStackView)
 
@@ -906,7 +909,7 @@ class ScanDecryptEncryptedQRView(View):
 
     def run(self):
         from seedsigner.gui.screens.screen import LoadingScreenThread
-        self.loading_screen = LoadingScreenThread(text="Processing...")
+        self.loading_screen = LoadingScreenThread(text=_("Processing..."))
         self.loading_screen.start()
 
         status = DecodeQRStatus.INVALID
@@ -929,10 +932,10 @@ class ScanDecryptEncryptedQRView(View):
                 return Destination(ScanInvalidQRTypeView)
             if not word_bytes:
                 WarningScreen(
-                    title="Error",
+                    title=_("Error"),
                     show_back_button=False,
-                    status_headline="decryption failure",
-                    text="Review your encryption key.",
+                    status_headline=_("decryption failure"),
+                    text=_("Review your encryption key."),
                 ).display()
                 return Destination(BackStackView)
 
@@ -942,10 +945,10 @@ class ScanDecryptEncryptedQRView(View):
         else:
             self.controller.storage2.clear_encryptedqr()
             WarningScreen(
-                title="Error",
+                title=_("Error"),
                 show_back_button=False,
-                status_headline="decryption failure",
-                text="Unknown error",
+                status_headline=_("decryption failure"),
+                text=_("Unknown error"),
             ).display()
             return Destination(BackStackView)
 

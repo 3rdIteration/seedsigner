@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from gettext import gettext as _
+from seedsigner.helpers.l10n import mark_for_translation as _mft
 from binascii import b2a_base64
 import dataclasses
 import hashlib
@@ -34,12 +36,12 @@ class SignResult:
 
 
 _MISSING_AUTHENTIKEY_ERROR = (
-    "Satochip authentikey is unavailable. Verify the card PIN has been entered and "
-    "that the card has been initialised with current firmware."
+    _mft("Satochip authentikey is unavailable. Verify the card PIN has been entered and "
+    "that the card has been initialised with current firmware.")
 )
 
 _ADDRESS_MISMATCH_ERROR = (
-    "Address isn't on this Satochip card. Use the matching card before signing."
+    _mft("Address isn't on this Satochip card. Use the matching card before signing.")
 )
 
 
@@ -60,7 +62,7 @@ def _ensure_satochip_authentikey(connector) -> None:
 
     authentikey = get_authentikey()
     if getattr(parser, "authentikey", None) is None and authentikey is None:
-        raise Exception(_MISSING_AUTHENTIKEY_ERROR)
+        raise Exception(_(_MISSING_AUTHENTIKEY_ERROR))
 
 
 def _get_extended_key(connector, path):
@@ -71,7 +73,7 @@ def _get_extended_key(connector, path):
         return connector.card_bip32_get_extendedkey(path)
     except AttributeError as exc:
         if "_pubkey" in str(exc):
-            raise Exception(_MISSING_AUTHENTIKEY_ERROR) from exc
+            raise Exception(_(_MISSING_AUTHENTIKEY_ERROR)) from exc
         raise
 
 
@@ -121,7 +123,7 @@ def verify_satochip_message_address(connector, addr_format: dict, expected_addre
     )
 
     if derived_address != expected_address:
-        raise Exception(_ADDRESS_MISMATCH_ERROR)
+        raise Exception(_(_ADDRESS_MISMATCH_ERROR))
 
 
 # secp256k1 group order, for low-S normalization.
@@ -467,9 +469,9 @@ def sign_message_with_satochip(derivation_path: str, message: str, connector, ti
             connector.card_sign_message, timeout, 0xFF, key, message_payload
         )
     except TimeoutError:
-        raise Exception("Satochip signing timed out")
+        raise Exception(_("Satochip signing timed out"))
     if sw1 != 0x90 or sw2 != 0x00 or not compsig:
         raise Exception(
-            f"Failed to sign message with Satochip: {format_sw_error(sw1, sw2)}"
+            _("Failed to sign message with Satochip: {}").format(format_sw_error(sw1, sw2))
         )
     return b2a_base64(compsig).strip().decode()

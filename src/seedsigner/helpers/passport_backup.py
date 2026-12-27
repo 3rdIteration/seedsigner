@@ -1,3 +1,4 @@
+from gettext import gettext as _
 import json
 import subprocess
 from dataclasses import dataclass
@@ -20,7 +21,7 @@ class PassportBackupDetails:
 def _format_backup_code(code: str) -> str:
     digits = [c for c in code if c in "0123456789"]
     if len(digits) != 20:
-        raise PassportBackupError("Backup code must include exactly 20 digits.")
+        raise PassportBackupError(_("Backup code must include exactly 20 digits."))
 
     parts = ["".join(digits[i : i + 4]) for i in range(0, 20, 4)]
     return "-".join(parts)
@@ -28,7 +29,7 @@ def _format_backup_code(code: str) -> str:
 
 def _extract_backup_text(path: Path, password: str) -> str:
     if not path.is_file():
-        raise PassportBackupError("Backup file not found.")
+        raise PassportBackupError(_("Backup file not found."))
 
     try:
         proc = subprocess.run(
@@ -38,10 +39,10 @@ def _extract_backup_text(path: Path, password: str) -> str:
             stderr=subprocess.PIPE,
         )
     except FileNotFoundError as exc:
-        raise PassportBackupError("p7zip (7za) is not installed.") from exc
+        raise PassportBackupError(_("p7zip (7za) is not installed.")) from exc
 
     if proc.returncode != 0:
-        msg = proc.stderr.decode(errors="ignore").strip() or "Unable to decrypt backup."
+        msg = proc.stderr.decode(errors="ignore").strip() or _("Unable to decrypt backup.")
         raise PassportBackupError(msg)
 
     return proc.stdout.decode("utf-8", errors="ignore")
@@ -49,7 +50,7 @@ def _extract_backup_text(path: Path, password: str) -> str:
 
 def _parse_backup_text(text: str) -> PassportBackupDetails:
     if not text.strip():
-        raise PassportBackupError("Backup content is empty.")
+        raise PassportBackupError(_("Backup content is empty."))
 
     values: dict[str, object] = {}
     for raw_line in text.splitlines():
@@ -73,13 +74,13 @@ def _parse_backup_text(text: str) -> PassportBackupDetails:
 
     mnemonic = values.get("mnemonic")
     if not mnemonic:
-        raise PassportBackupError("Mnemonic not found in backup.")
+        raise PassportBackupError(_("Mnemonic not found in backup."))
     if not isinstance(mnemonic, str):
-        raise PassportBackupError("Mnemonic value is invalid.")
+        raise PassportBackupError(_("Mnemonic value is invalid."))
 
     words = mnemonic.split()
     if len(words) not in (12, 18, 24):
-        raise PassportBackupError("Unsupported mnemonic length in backup.")
+        raise PassportBackupError(_("Unsupported mnemonic length in backup."))
 
     return PassportBackupDetails(
         mnemonic=words,

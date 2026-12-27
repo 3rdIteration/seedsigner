@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:26-0500\n"
+"POT-Creation-Date: 2026-12-27 13:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -207,18 +207,6 @@ msgid "Set Duress PIN"
 msgstr "Nastavit nátlakový PIN"
 
 #. FORK: translated by Claude 2026-07-10
-#. QR code format option; "default" = this is the format most wallets use
-#: src/seedsigner/models/settings_definition.py
-msgid "Animated (default)"
-msgstr "Animovaný (výchozí)"
-
-#. FORK: translated by Claude 2026-07-10
-#. QR code format option (static = single frame, not animated)
-#: src/seedsigner/models/settings_definition.py
-msgid "Static"
-msgstr "Statický"
-
-#. FORK: translated by Claude 2026-07-10
 #. QR code format option: old format that Specter Desktop used to use
 #: src/seedsigner/models/settings_definition.py
 msgid "Specter legacy"
@@ -265,19 +253,6 @@ msgid "30 minutes"
 msgstr "30 minut"
 
 #. FORK: translated by Claude 2026-07-10
-#. MicroSD notification duration setting - Display notification for 5 seconds
-#: src/seedsigner/models/settings_definition.py
-msgid "5 seconds"
-msgstr "5 sekund"
-
-#. FORK: translated by Claude 2026-07-10
-#. MicroSD notification duration setting - Display notification until the SD
-#. card is removed
-#: src/seedsigner/models/settings_definition.py
-msgid "Until SD removed"
-msgstr "Do vyjmutí SD"
-
-#. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/models/settings_definition.py
 msgid "Aezeed Passphrase"
 msgstr "Aezeed bezpečnostní fráze"
@@ -311,11 +286,6 @@ msgstr "Časovač smazání"
 #: src/seedsigner/models/settings_definition.py
 msgid "Seed word lengths"
 msgstr "Délky seedu"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/models/settings_definition.py
-msgid "Xpub QR format"
-msgstr "Formát QR pro xpub"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/models/settings_definition.py
@@ -356,11 +326,6 @@ msgstr "Kompatibilní s LND, 24 slov"
 #: src/seedsigner/models/settings_definition.py
 msgid "Extendable SLIP39 shares"
 msgstr "Rozšiřitelné podíly SLIP39"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/models/settings_definition.py
-msgid "MicroSD notification duration"
-msgstr "Doba oznámení MicroSD"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/models/settings_definition.py
@@ -1770,11 +1735,6 @@ msgid "Regenerate Shares"
 msgstr "Znovu vytvořit podíly"
 
 #. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
-msgid "Xpub QR Format"
-msgstr "Formát QR pro xpub"
-
-#. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
 msgid "Open {} and display a receive address from the wallet you just exported."
 msgstr "Otevřete {} a zobrazte přijímací adresu právě exportované peněženky."
@@ -1949,12 +1909,6 @@ msgid "Load SeedKeeper"
 msgstr "Nahrát SeedKeeper"
 
 #. FORK: translated by Claude 2026-07-10
-#. Multisig policy. For a "2 of 3" policy, "threshold" = 2; "n" = 3
-#: src/seedsigner/views/seed_views.py
-msgid "{threshold} of {n}"
-msgstr "{threshold} z {n}"
-
-#. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
 msgid "Exporting xpub..."
 msgstr "Exportuji xpub..."
@@ -2005,25 +1959,11 @@ msgid "Load Backup Files"
 msgstr "Nahrát soubory záloh"
 
 #. FORK: translated by Claude 2026-07-10
-#. Title of a warning dialog when configuring a setting that requires at least
-#. one option to be selected.
-#: src/seedsigner/views/settings_views.py
-msgid "Selection Required"
-msgstr "Je vyžadován výběr"
-
-#. FORK: translated by Claude 2026-07-10
 #. The name of the setting being configured (e.g. "Script types") will be
 #. inserted.
 #: src/seedsigner/views/settings_views.py
 msgid "At least one option must be selected for \"{}\"."
 msgstr "Pro \"{}\" musí být vybrána alespoň jedna možnost."
-
-#. FORK: translated by Claude 2026-07-10
-#. Text for the button that returns the user to the setting configuration
-#. screen.
-#: src/seedsigner/views/settings_views.py
-msgid "Return to setting"
-msgstr "Zpět na nastavení"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/settings_views.py
@@ -2503,12 +2443,6 @@ msgstr "Nahrát ze Satochipu"
 #: src/seedsigner/views/tools_views.py
 msgid "Electrum Seed"
 msgstr "Electrum seed"
-
-#. FORK: translated by Claude 2026-07-10
-#. Multisig policy. For a "2 / 3 multisig" policy, "threshold" = 2; "n" = 3
-#: src/seedsigner/views/tools_views.py
-msgid "{threshold} / {n} multisig"
-msgstr "{threshold} / {n} multisig"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/tools_views.py

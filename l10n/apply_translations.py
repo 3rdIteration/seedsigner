@@ -6,9 +6,11 @@ and l10n/README.md):
 1. Create l10n/_tr_<locale>.py containing a ``TRANSLATIONS = {msgid: msgstr}``
    dict (the leading underscore keeps it untracked; it's a session working file).
 2. Run:  python -X utf8 l10n/apply_translations.py <locale>
-3. The overlay at l10n/fork/<locale>/messages.po is rebuilt with every pot-gap
+3. The overlay at l10n/fork/<locale>/messages.po is updated with every pot-gap
    msgid found in the dict (ids upstream already translated are skipped, and a
    ``FORK: translated by Claude <date>`` provenance comment is added to each).
+   Entries already in the overlay are kept unless the dict gives a new
+   translation, so the dict only needs to hold what is new or changed.
 4. The script fails on dict keys that don't exist in messages.pot (typo guard)
    and lists any gaps left untranslated so deliberate skips are visible.
 """
@@ -41,10 +43,12 @@ def main(locale: str) -> int:
             print("   ", repr(key))
         return 1
 
+    existing = load_overlay(locale)
+    existing_done = translated_ids(existing)
     catalog = Catalog(locale=locale, domain="messages", fuzzy=False)
-    catalog.header_comment = load_overlay(locale).header_comment
+    catalog.header_comment = existing.header_comment
 
-    filled = 0
+    filled = kept = 0
     untranslated = []
     for message in pot:
         if not message.id or message.id in upstream_done:
@@ -58,11 +62,21 @@ def main(locale: str) -> int:
                 auto_comments=[f"FORK: translated by Claude {date}"] + list(message.auto_comments),
             )
             filled += 1
+        elif message.id in existing_done:
+            old = existing.get(message.id)
+            catalog.add(
+                message.id,
+                string=old.string,
+                locations=message.locations,
+                auto_comments=old.auto_comments,
+                user_comments=old.user_comments,
+            )
+            kept += 1
         else:
             untranslated.append(message.id)
 
     save_overlay(locale, catalog)
-    print(f"{locale}: filled {filled}; left untranslated: {len(untranslated)}")
+    print(f"{locale}: filled {filled}; kept {kept}; left untranslated: {len(untranslated)}")
     for mid in untranslated:
         print("   (gap)", repr(mid))
     return 0

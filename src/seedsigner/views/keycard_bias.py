@@ -1,4 +1,5 @@
 """Signing bias test for Keycard backends."""
+from gettext import gettext as _
 import csv
 import math
 import os
@@ -63,9 +64,9 @@ class ToolsKeycardBiasCheckView(View):
 
         info_ret = self.run_screen(
             WarningScreen,
-            title="Bias Test",
+            title=_("Bias Test"),
             status_headline=None,
-            text="Test uses a limited number of signatures; an occasional failure is normal.",
+            text=_("Test uses a limited number of signatures; an occasional failure is normal."),
             button_data=[ButtonOption("Run Test")],
             show_back_button=True,
         )
@@ -82,7 +83,7 @@ class ToolsKeycardBiasCheckView(View):
         hard_threshold = timeout
         transport = getattr(connector, "transport", "unknown")
 
-        loading = LoadingScreenThread(text="Testing\n\n\n\n\n\n")
+        loading = LoadingScreenThread(text=_("Testing") + "\n\n\n\n\n\n")
         loading.start()
 
         messages = set()
@@ -318,13 +319,20 @@ class ToolsKeycardBiasCheckView(View):
                 pass
         except Exception as e:
             logger.warning("Failed to write text log: %s", e)
-        screen_status = status_line
+        # On-screen result is translated; the CSV/TXT logs above stay in English.
+        status_display = {
+            "pass": _("PASS"),
+            "warn": _("WARN"),
+            "fail": _("FAIL"),
+            "abort": _("ABORT"),
+        }[final_status]
+        screen_status = _("Status: {}").format(status_display) + (f" ({reason_codes})" if reason_codes else "")
         screen_text = (
             f"{screen_status}\n"
             f"MSB1: {msb_pct*100:.1f}%\n"
             f"LSB1: {lsb_pct*100:.1f}%\n"
             f"LSB4 chi2: {chi2:.2f}\n"
-            "Details saved to microSD"
+            + _("Details saved to microSD")
         )
 
         logger.info("Keycard bias test results:\n%s", console_text)
@@ -332,7 +340,7 @@ class ToolsKeycardBiasCheckView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Bias Test",
+            title=_("Bias Test"),
             status_headline=None,
             text=screen_text,
             show_back_button=False,

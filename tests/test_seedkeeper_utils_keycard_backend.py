@@ -267,7 +267,7 @@ def test_show_incorrect_pin_warning_uses_attempts_from_status_word():
 
     assert len(parent.calls) == 1
     assert parent.calls[0]["title"] == "Incorrect PIN"
-    assert "3 attempts remaining" in parent.calls[0]["text"]
+    assert "Attempts remaining: 3" in parent.calls[0]["text"]
 
 
 def test_get_pin_attempts_left_reads_connector_status_when_sw_missing():

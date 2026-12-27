@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 22:26-0500\n"
+"POT-Creation-Date: 2026-12-27 13:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: el\n"
@@ -21,31 +21,6 @@ msgstr ""
 #: src/seedsigner/controller.py src/seedsigner/views/view.py
 msgid "Data wiped after inactivity"
 msgstr "Τα δεδομένα διαγράφηκαν λόγω αδράνειας"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/gui/screens/psbt_screens.py
-msgid "Review Transaction"
-msgstr "Έλεγχος συναλλαγής"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/gui/screens/psbt_screens.py
-msgid "Review details"
-msgstr "Έλεγχος λεπτομερειών"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/gui/screens/psbt_screens.py
-msgid "Transaction Math"
-msgstr "Υπολογισμοί συναλλαγής"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/gui/screens/psbt_screens.py
-msgid "Review recipients"
-msgstr "Έλεγχος παραληπτών"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/gui/screens/psbt_screens.py
-msgid "Sign Transaction"
-msgstr "Υπογραφή συναλλαγής"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/gui/screens/scan_screens.py
@@ -74,11 +49,6 @@ msgid "Review Encryption Key"
 msgstr "Έλεγχος κλειδιού κρυπτογράφησης"
 
 #. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/gui/screens/screen.py
-msgid "I understand"
-msgstr "Κατανοώ"
-
-#. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/gui/screens/seed_screens.py
 msgid "Account Number"
 msgstr "Αριθμός λογαριασμού"
@@ -99,12 +69,6 @@ msgstr "Κρυπτογραφημένα bits εντροπίας"
 #: src/seedsigner/gui/screens/seed_screens.py
 msgid "Non-standard path!"
 msgstr "Μη τυπική διαδρομή!"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/gui/screens/seed_screens.py
-#: src/seedsigner/views/seed_views.py
-msgid "Sign message"
-msgstr "Υπογραφή μηνύματος"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/gui/screens/seed_screens.py
@@ -243,24 +207,6 @@ msgid "Set Duress PIN"
 msgstr "Ορισμός PIN εξαναγκασμού"
 
 #. FORK: translated by Claude 2026-07-10
-#. QR code format option; "default" = this is the format most wallets use
-#: src/seedsigner/models/settings_definition.py
-msgid "Animated (default)"
-msgstr "Κινούμενο (προεπιλογή)"
-
-#. FORK: translated by Claude 2026-07-10
-#. QR code format option (static = single frame, not animated)
-#: src/seedsigner/models/settings_definition.py
-msgid "Static"
-msgstr "Στατικό"
-
-#. FORK: translated by Claude 2026-07-10
-#. QR code format option: old format that Specter Desktop used to use
-#: src/seedsigner/models/settings_definition.py
-msgid "Specter legacy"
-msgstr "Specter legacy"
-
-#. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/models/settings_definition.py
 msgid "Camera 0"
 msgstr "Κάμερα 0"
@@ -301,19 +247,6 @@ msgid "30 minutes"
 msgstr "30 λεπτά"
 
 #. FORK: translated by Claude 2026-07-10
-#. MicroSD notification duration setting - Display notification for 5 seconds
-#: src/seedsigner/models/settings_definition.py
-msgid "5 seconds"
-msgstr "5 δευτερόλεπτα"
-
-#. FORK: translated by Claude 2026-07-10
-#. MicroSD notification duration setting - Display notification until the SD
-#. card is removed
-#: src/seedsigner/models/settings_definition.py
-msgid "Until SD removed"
-msgstr "Μέχρι την αφαίρεση της SD"
-
-#. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/models/settings_definition.py
 msgid "Aezeed Passphrase"
 msgstr "Συνθηματική φράση Aezeed"
@@ -347,11 +280,6 @@ msgstr "Χρονοδιακόπτης διαγραφής"
 #: src/seedsigner/models/settings_definition.py
 msgid "Seed word lengths"
 msgstr "Μήκη seed"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/models/settings_definition.py
-msgid "Xpub QR format"
-msgstr "Μορφή QR για xpub"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/models/settings_definition.py
@@ -395,11 +323,6 @@ msgstr "Επεκτάσιμα μερίδια SLIP39"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/models/settings_definition.py
-msgid "MicroSD notification duration"
-msgstr "Διάρκεια ειδοποίησης MicroSD"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/models/settings_definition.py
 msgid "BitBox02 backups"
 msgstr "Αντίγραφα BitBox02"
 
@@ -432,19 +355,6 @@ msgstr "Υποστήριξη Keycard"
 #: src/seedsigner/models/settings_definition.py
 msgid "Specter-DIY support"
 msgstr "Υποστήριξη Specter-DIY"
-
-#. FORK: translated by Claude 2026-07-10
-#. Hardware settings option to specify the screen driver (e.g. st7789 vs
-#. ili9341)
-#: src/seedsigner/models/settings_definition.py
-msgid "Display type"
-msgstr "Τύπος οθόνης"
-
-#. FORK: translated by Claude 2026-07-10
-#. Hardware settings option to invert how the screen driver displays colors.
-#: src/seedsigner/models/settings_definition.py
-msgid "Invert colors"
-msgstr "Αντιστροφή χρωμάτων"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/models/settings_definition.py
@@ -1367,50 +1277,10 @@ msgid "Transaction has unsupported input script type, please verify your change 
 msgstr "Η συναλλαγή έχει μη υποστηριζόμενο τύπο script εισόδου· επαλήθευσε τις διευθύνσεις ρέστων."
 
 #. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "This transaction spends its entire input value. No change is coming back to your wallet."
-msgstr "Η συναλλαγή ξοδεύει όλο το ποσό εισόδου. Δεν επιστρέφουν ρέστα στο πορτοφόλι σου."
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Next recipient"
-msgstr "Επόμενος παραλήπτης"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Skip verification"
-msgstr "Παράλειψη επαλήθευσης"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Verify multisig change"
-msgstr "Επαλήθευση ρέστων πολυυπογραφής"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Verify multisig addr"
-msgstr "Επαλήθευση διεύθ. πολυυπογραφής"
-
-#. FORK: translated by Claude 2026-07-10
 #. Variable is either "change" or "self-transfer".
 #: src/seedsigner/views/psbt_views.py
 msgid "Transaction's {} address could not be generated from your seed."
 msgstr "Η διεύθυνση {} της συναλλαγής δεν μπόρεσε να παραχθεί από το seed σου."
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Suspicious Transaction"
-msgstr "Ύποπτη συναλλαγή"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Discard transaction"
-msgstr "Απόρριψη συναλλαγής"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Approve transaction"
-msgstr "Έγκριση συναλλαγής"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/psbt_views.py
@@ -1441,16 +1311,6 @@ msgstr "Αποτυχία αποθήκευσης PSBT: {}"
 #: src/seedsigner/views/psbt_views.py
 msgid "Encoding PSBT..."
 msgstr "Κωδικοποίηση PSBT..."
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Select different seed"
-msgstr "Επιλογή άλλου seed"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/psbt_views.py
-msgid "Transaction Error"
-msgstr "Σφάλμα συναλλαγής"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/scan_views.py
@@ -1486,16 +1346,6 @@ msgstr "Μη έγκυρη ώρα"
 #: src/seedsigner/views/scan_views.py
 msgid "Could not parse time from QR"
 msgstr "Αδύνατη η ανάγνωση ώρας από το QR"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/scan_views.py
-msgid "Scan Transaction"
-msgstr "Σάρωση συναλλαγής"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/scan_views.py
-msgid "Expected a transaction"
-msgstr "Αναμενόταν συναλλαγή"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/scan_views.py
@@ -1562,11 +1412,6 @@ msgid "Scan & Append Another"
 msgstr "Σάρωση & προσθήκη άλλου"
 
 #. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/scan_views.py src/seedsigner/views/view.py
-msgid "Back to Main Menu"
-msgstr "Πίσω στο κύριο μενού"
-
-#. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/scan_views.py
 msgid "Decrypted Text"
 msgstr "Αποκρυπτογραφημένο κείμενο"
@@ -1621,11 +1466,6 @@ msgstr "Από Specter-DIY"
 #: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
 msgid " Create a seed"
 msgstr " Δημιουργία seed"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Load a Seed"
-msgstr "Φόρτωση seed"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
@@ -1734,11 +1574,6 @@ msgstr "Διαδρομή: {}"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
-msgid "Review & edit"
-msgstr "Έλεγχος & επεξεργασία"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
 msgid "Load Passphrase"
 msgstr "Φόρτωση συνθηματικής φράσης"
 
@@ -1796,26 +1631,6 @@ msgstr ""
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
-msgid "Skip passphrase"
-msgstr "Παράλειψη συνθηματικής φράσης"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Your current passphrase entry will be erased."
-msgstr "Η τρέχουσα συνθηματική φράση θα διαγραφεί."
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Skip passphrase?"
-msgstr "Παράλειψη συνθηματικής φράσης;"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "You have not entered a passphrase yet."
-msgstr "Δεν έχεις εισαγάγει ακόμη συνθηματική φράση."
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
 msgid "Invalid Text QR Code"
 msgstr "Μη έγκυρο QR κειμένου"
 
@@ -1823,11 +1638,6 @@ msgstr "Μη έγκυρο QR κειμένου"
 #: src/seedsigner/views/seed_views.py
 msgid "Non UTF-8 data detected."
 msgstr "Εντοπίστηκαν δεδομένα εκτός UTF-8."
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Keep seed"
-msgstr "Διατήρηση seed"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
@@ -1842,11 +1652,6 @@ msgid ""
 msgstr ""
 "Η εισαγωγή Aezeed είναι πειραματική.\n"
 "Μόνο με επαληθευμένα αντίγραφα."
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Electrum Warning"
-msgstr "Προειδοποίηση Electrum"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
@@ -1916,41 +1721,6 @@ msgstr "Αυτό το seed SLIP-39 δεν μπορεί να δημιουργήσ
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
-msgid "Scan transaction"
-msgstr "Σάρωση συναλλαγής"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Export xpub"
-msgstr "Εξαγωγή xpub"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py src/seedsigner/views/tools_views.py
-msgid "Address explorer"
-msgstr "Εξερεύνηση διευθύνσεων"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Backup seed"
-msgstr "Αντίγραφο seed"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "BIP-85 child seed"
-msgstr "Παράγωγο seed BIP-85"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Discard seed"
-msgstr "Απόρριψη seed"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "View seed words"
-msgstr "Προβολή λέξεων seed"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
 msgid "Export as Plaintext QR"
 msgstr "Εξαγωγή ως μη κρυπτογραφημένο QR"
 
@@ -1968,11 +1738,6 @@ msgstr "Σε Specter-DIY"
 #: src/seedsigner/views/seed_views.py
 msgid "Regenerate Shares"
 msgstr "Αναδημιουργία μεριδίων"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
-msgid "Xpub QR Format"
-msgstr "Μορφή QR για xpub"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
@@ -2000,11 +1765,6 @@ msgstr "18 λέξεις"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
-msgid "Try again"
-msgstr "Δοκίμασε ξανά"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
 msgid "Review"
 msgstr "Έλεγχος"
 
@@ -2012,11 +1772,6 @@ msgstr "Έλεγχος"
 #: src/seedsigner/views/seed_views.py
 msgid "Finalize child"
 msgstr "Ολοκλήρωση παράγωγου seed"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Review seed words"
-msgstr "Έλεγχος λέξεων seed"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py
@@ -2159,22 +1914,6 @@ msgid "Load SeedKeeper"
 msgstr "Φόρτωση SeedKeeper"
 
 #. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Return to transaction"
-msgstr "Επιστροφή στη συναλλαγή"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/seed_views.py
-msgid "Verify addr"
-msgstr "Επαλήθευση διεύθ."
-
-#. FORK: translated by Claude 2026-07-10
-#. Multisig policy. For a "2 of 3" policy, "threshold" = 2; "n" = 3
-#: src/seedsigner/views/seed_views.py
-msgid "{threshold} of {n}"
-msgstr "{threshold} από {n}"
-
-#. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/seed_views.py src/seedsigner/views/smartcard_views.py
 msgid "Exporting xpub..."
 msgstr "Εξαγωγή xpub..."
@@ -2188,11 +1927,6 @@ msgstr "Υπογραφή μηνύματος..."
 #: src/seedsigner/views/seed_views.py
 msgid "Verification Failed"
 msgstr "Η επαλήθευση απέτυχε"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/settings_views.py
-msgid "Hardware"
-msgstr "Υλικό"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/settings_views.py
@@ -2228,27 +1962,6 @@ msgstr "Πληροφορίες συστήματος"
 #: src/seedsigner/views/settings_views.py
 msgid "Load Backup Files"
 msgstr "Φόρτωση αρχείων αντιγράφων"
-
-#. FORK: translated by Claude 2026-07-10
-#. Title of a warning dialog when configuring a setting that requires at least
-#. one option to be selected.
-#: src/seedsigner/views/settings_views.py
-msgid "Selection Required"
-msgstr "Απαιτείται επιλογή"
-
-#. FORK: translated by Claude 2026-07-10
-#. The name of the setting being configured (e.g. "Script types") will be
-#. inserted.
-#: src/seedsigner/views/settings_views.py
-msgid "At least one option must be selected for \"{}\"."
-msgstr "Πρέπει να επιλεγεί τουλάχιστον μία επιλογή για \"{}\"."
-
-#. FORK: translated by Claude 2026-07-10
-#. Text for the button that returns the user to the setting configuration
-#. screen.
-#: src/seedsigner/views/settings_views.py
-msgid "Return to setting"
-msgstr "Επιστροφή στη ρύθμιση"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/settings_views.py
@@ -2641,11 +2354,6 @@ msgstr "Seed SLIP39"
 
 #. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/tools_views.py
-msgid "Verify address"
-msgstr "Επαλήθευση διεύθυνσης"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/tools_views.py
 msgid "Text QR Code"
 msgstr "QR κειμένου"
 
@@ -2735,24 +2443,6 @@ msgid "Electrum Seed"
 msgstr "Seed Electrum"
 
 #. FORK: translated by Claude 2026-07-10
-#. label for addresses where others send us incoming payments
-#: src/seedsigner/views/tools_views.py
-msgid "Receive addresses"
-msgstr "Διευθύνσεις λήψης"
-
-#. FORK: translated by Claude 2026-07-10
-#. label for addresses that collect the change from our own outgoing payments
-#: src/seedsigner/views/tools_views.py
-msgid "Change addresses"
-msgstr "Διευθύνσεις ρέστων"
-
-#. FORK: translated by Claude 2026-07-10
-#. Multisig policy. For a "2 / 3 multisig" policy, "threshold" = 2; "n" = 3
-#: src/seedsigner/views/tools_views.py
-msgid "{threshold} / {n} multisig"
-msgstr "{threshold} / {n} πολυυπογραφή"
-
-#. FORK: translated by Claude 2026-07-10
 #: src/seedsigner/views/tools_views.py
 msgid "Encode text"
 msgstr "Κωδικοποίηση κειμένου"
@@ -2761,56 +2451,6 @@ msgstr "Κωδικοποίηση κειμένου"
 #: src/seedsigner/views/tools_views.py
 msgid "Decode QR code"
 msgstr "Αποκωδικοποίηση QR"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/view.py
-msgid "Power off"
-msgstr "Απενεργοποίηση"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/view.py
-msgid "Back to main menu"
-msgstr "Πίσω στο κύριο μενού"
-
-#. FORK: translated by Claude 2026-07-10
-#. "network" will be mainnet/testnet/regtest.
-#: src/seedsigner/views/view.py
-msgid "Current network setting ({network}) doesn't match {derivation_path}."
-msgstr "Η τρέχουσα ρύθμιση δικτύου ({network}) δεν ταιριάζει με {derivation_path}."
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/view.py
-msgid "Hardware Error"
-msgstr "Σφάλμα υλικού"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/view.py
-msgid "Cannot access camera"
-msgstr "Αδύνατη η πρόσβαση στην κάμερα"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/view.py
-msgid "Disconnect power and check for a loose camera connection."
-msgstr "Αποσύνδεσε το ρεύμα και έλεγξε για χαλαρή σύνδεση κάμερας."
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/view.py
-msgid "Update setting"
-msgstr "Ενημέρωση ρύθμισης"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/view.py
-msgid "Action Required"
-msgstr "Απαιτείται ενέργεια"
-
-#. FORK: translated by Claude 2026-07-10
-#: src/seedsigner/views/view.py
-msgid ""
-"You must remove the\n"
-"MicroSD card to continue."
-msgstr ""
-"Πρέπει να αφαιρέσεις την\n"
-"κάρτα MicroSD για να συνεχίσεις."
 
 #. FORK: translated by Claude 2026-10-17
 #. Settings submenu holding the checks applied to transactions before signing

@@ -1,3 +1,4 @@
+from gettext import gettext as _
 import logging
 import unicodedata
 import hashlib
@@ -358,7 +359,7 @@ class Slip39Seed(Seed):
     def _generate_seed(self):
         """This takes 4-5 seconds on a Pi0, so need to show a loading screen rather than hang the UI"""
         from seedsigner.gui.screens.screen import LoadingScreenThread
-        self.loading_screen = LoadingScreenThread(text="Generating Seed\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Generating Seed") + "\n\n\n\n\n\n")
         self.loading_screen.start()
         try:
             try:

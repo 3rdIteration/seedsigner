@@ -402,7 +402,7 @@ class SeedKeeperSelectView(View):
         from embit import bip39
 
         if wordlist not in (None, "english"):
-            raise ValueError(f"Unsupported BIP-39 wordlist: {wordlist}. Only English is supported.")
+            raise ValueError(_("Unsupported BIP-39 wordlist: {}. Only English is supported.").format(wordlist))
 
         return bip39.mnemonic_from_bytes(bytes(entropy_bytes))  # str
 
@@ -454,7 +454,7 @@ class SeedKeeperSelectView(View):
             if not Satochip_Connector:
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Listing Seeds\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Listing Seeds") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             headers = Satochip_Connector.seedkeeper_list_secret_headers()
@@ -478,7 +478,7 @@ class SeedKeeperSelectView(View):
                         (stype == 'Password' and label.startswith('aezeed:') and export_rights == 'Plaintext export allowed')):
 
                     if not label:
-                        label = "Unnamed Secret"
+                        label = _("Unnamed Secret")
 
                     headers_parsed.append({
                         "sid": sid,
@@ -486,14 +486,14 @@ class SeedKeeperSelectView(View):
                         "stype": stype,
                         "subtype": subtype
                     })
-                    button_data.append(ButtonOption(label))
+                    button_data.append(ButtonOptionWithoutTranslation(label))
 
             if len(headers_parsed) < 1:
                 self.run_screen(
                     WarningScreen,
-                    title="No Secrets to Load",
+                    title=_("No Secrets to Load"),
                     status_headline=None,
-                    text="No BIP39 Secrets to Load from Seedkeeper",
+                    text=_("No BIP39 Secrets to Load from Seedkeeper"),
                     show_back_button=False,
                 )
                 if isinstance(getattr(self, "seed", None), AezeedSeed):
@@ -502,7 +502,7 @@ class SeedKeeperSelectView(View):
 
             selected_menu_num = self.run_screen(
                 ButtonListScreen,
-                title="Select Secret",
+                title=_("Select Secret"),
                 is_button_text_centered=False,
                 button_data=button_data,
                 show_back_button=True,
@@ -519,7 +519,7 @@ class SeedKeeperSelectView(View):
             subtype = selected_header["subtype"]
             label = selected_header["label"]
 
-            self.loading_screen = LoadingScreenThread(text="Loading Seed\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Loading Seed") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             secret_dict = Satochip_Connector.seedkeeper_export_secret(sid, None)
@@ -578,12 +578,12 @@ class SeedKeeperSelectView(View):
             elif stype == 'Data':
                 xprv = self._decode_seedkeeper_text(secret_dict['secret']).strip()
                 if not xprv.startswith(("xprv", "tprv")):
-                    raise ValueError("Selected Seedkeeper data entry is not an xprv")
+                    raise ValueError(_("Selected Seedkeeper data entry is not an xprv"))
                 self.controller.storage.set_pending_seed(XprvSeed(xprv))
                 return Destination(SeedFinalizeView)
 
             else:
-                raise ValueError(f"Unsupported secret type: {stype}, subtype: {subtype}")
+                raise ValueError(_("Unsupported secret type: {}, subtype: {}").format(stype, subtype))
 
         except Exception as e:
             print("General Exception Loading Seed:", str(e))
@@ -592,7 +592,7 @@ class SeedKeeperSelectView(View):
             time.sleep(0.1)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=True,
@@ -675,9 +675,9 @@ class SeedBitbox02BackupSelectView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -690,7 +690,7 @@ class SeedBitbox02BackupSelectView(View):
             logger.exception("Failed to scan microSD for BitBox02 backups", exc_info=e)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -710,7 +710,7 @@ class SeedBitbox02BackupSelectView(View):
             return Destination(BackStackView)
 
         button_data = [
-            ButtonOption(path.relative_to(self.microsd_dir).as_posix(), SeedSignerIconConstants.MICROSD)
+            ButtonOptionWithoutTranslation(path.relative_to(self.microsd_dir).as_posix(), SeedSignerIconConstants.MICROSD)
             for path in backup_files
         ]
 
@@ -732,7 +732,7 @@ class SeedBitbox02BackupSelectView(View):
             logger.exception("Failed to load BitBox02 backup", exc_info=e)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -814,9 +814,9 @@ class SeedPassportBackupSelectView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -829,7 +829,7 @@ class SeedPassportBackupSelectView(View):
             logger.exception("Failed to scan microSD for Passport backups", exc_info=e)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -849,7 +849,7 @@ class SeedPassportBackupSelectView(View):
             return Destination(BackStackView)
 
         button_data = [
-            ButtonOption(path.relative_to(self.microsd_dir).as_posix(), SeedSignerIconConstants.MICROSD)
+            ButtonOptionWithoutTranslation(path.relative_to(self.microsd_dir).as_posix(), SeedSignerIconConstants.MICROSD)
             for path in backup_files
         ]
 
@@ -893,7 +893,7 @@ class SeedPassportBackupCodeEntryView(View):
         if not backup_code:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=_("Backup code cannot be empty."),
                 show_back_button=False,
@@ -907,7 +907,7 @@ class SeedPassportBackupCodeEntryView(View):
             logger.exception("Failed to load Passport backup", exc_info=e)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -935,11 +935,11 @@ class SeedPassportBackupSummaryView(View):
     def run(self):
         text_lines = []
         if self.details.chain:
-            text_lines.append(_("Chain: {}".format(self.details.chain)))
+            text_lines.append(_("Chain: {}").format(self.details.chain))
         if self.details.xfp:
-            text_lines.append(_("XFP: {}".format(self.details.xfp)))
+            text_lines.append(_("XFP: {}").format(self.details.xfp))
         if self.details.firmware:
-            text_lines.append(_("Firmware: {}".format(self.details.firmware)))
+            text_lines.append(_("Firmware: {}").format(self.details.firmware))
         text_lines.append(_("Seed length: {} words").format(len(self.details.mnemonic)))
 
         self.run_screen(
@@ -979,7 +979,7 @@ class SeedTapsignerBackupSelectView(View):
         except Exception as e:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -1002,7 +1002,7 @@ class SeedTapsignerBackupSelectView(View):
             ButtonListScreen,
             title=_("Select TAPSIGNER backup"),
             is_button_text_centered=False,
-            button_data=[ButtonOption(path.relative_to(self.microsd_dir).as_posix(), SeedSignerIconConstants.MICROSD) for path in backup_files],
+            button_data=[ButtonOptionWithoutTranslation(path.relative_to(self.microsd_dir).as_posix(), SeedSignerIconConstants.MICROSD) for path in backup_files],
         )
         if selected == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
@@ -1033,7 +1033,7 @@ class SeedTapsignerBackupKeyEntryView(View):
         except (OSError, TapsignerBackupError, InvalidSeedException) as e:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -1052,7 +1052,7 @@ class SeedTapsignerBackupSummaryView(View):
     def run(self):
         text = _("xprv loaded from TAPSIGNER backup.")
         if self.derivation_path:
-            text = text + "\n" + _("Path: {}".format(self.derivation_path))
+            text = text + "\n" + _("Path: {}").format(self.derivation_path)
 
         self.run_screen(
             LargeIconStatusScreen,
@@ -1488,7 +1488,7 @@ class SeedLoadSeedKeeperPassphraseView(View):
                     return Destination(SeedAezeedPassphraseModeView)
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Listing Secrets\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Listing Secrets") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             headers = Satochip_Connector.seedkeeper_list_secret_headers()
@@ -1512,15 +1512,15 @@ class SeedLoadSeedKeeperPassphraseView(View):
 
                 if stype == "Password" and export_rights == 'Plaintext export allowed':
                     headers_parsed.append((sid, label))
-                    button_data.append(ButtonOption(label))
+                    button_data.append(ButtonOptionWithoutTranslation(label))
 
             print(headers_parsed)
             if len(headers_parsed) < 1:
                 self.run_screen(
                 WarningScreen,
-                title="No Secrets to Load",
+                title=_("No Secrets to Load"),
                 status_headline=None,
-                text=f"No Password Secrets to Load from Seedkeeper",
+                text=_("No Password Secrets to Load from Seedkeeper"),
                 show_back_button=False,
                 )
                 if isinstance(self.seed, AezeedSeed):
@@ -1529,7 +1529,7 @@ class SeedLoadSeedKeeperPassphraseView(View):
 
             selected_menu_num = self.run_screen(
                 ButtonListScreen,
-                title="Select Secret",
+                title=_("Select Secret"),
                 is_button_text_centered=False,
                 button_data=button_data,
                 show_back_button=True,
@@ -1540,7 +1540,7 @@ class SeedLoadSeedKeeperPassphraseView(View):
                     return Destination(SeedAezeedPassphraseModeView)
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Loading Secret\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Loading Secret") + "\n\n\n\n\n\n")
             self.loading_screen.start()
 
             secret_dict = Satochip_Connector.seedkeeper_export_secret(headers_parsed[selected_menu_num][0], None)
@@ -1561,7 +1561,7 @@ class SeedLoadSeedKeeperPassphraseView(View):
             time.sleep(0.1) # Sleep for 100ms
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=True,
@@ -1887,7 +1887,7 @@ class SeedSlip39MoreSharesView(View):
             return Destination(SeedSlip39LoadFromSeedkeeperView)
 
         from seedsigner.gui.screens.screen import LoadingScreenThread
-        self.loading_screen = LoadingScreenThread(text="Combining Shares\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Combining Shares") + "\n\n\n\n\n\n")
         self.loading_screen.start()
         try:
             self.controller.storage.convert_pending_slip39_shares_to_pending_seed()
@@ -1934,10 +1934,10 @@ class SeedSlip39SelectShareView(View):
 
     def run(self):
         seed = self.seed
-        button_data = [ButtonOption(f"Share {i+1}") for i in range(len(seed.mnemonic_list))]
+        button_data = [ButtonOption(_("Share {}").format(i+1)) for i in range(len(seed.mnemonic_list))]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Share",
+            title=_("Select Share"),
             is_button_text_centered=False,
             button_data=button_data,
             show_back_button=True,
@@ -1960,7 +1960,7 @@ class SeedSlip39LoadFromSeedkeeperView(View):
             if not Satochip_Connector:
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Listing Secrets\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Listing Secrets") + "\n\n\n\n\n\n")
             self.loading_screen.start()
             headers = Satochip_Connector.seedkeeper_list_secret_headers()
             self.loading_screen.stop()
@@ -1973,21 +1973,21 @@ class SeedSlip39LoadFromSeedkeeperView(View):
                 label = header['label']
                 if stype == "Password" and rights == 'Plaintext export allowed' and label.startswith("SLIP39:"):
                     headers_parsed.append(header['id'])
-                    button_data.append(ButtonOption(label[len("SLIP39:"):]))
+                    button_data.append(ButtonOptionWithoutTranslation(label[len("SLIP39:"):]))
 
             if not headers_parsed:
                 self.run_screen(
                     WarningScreen,
-                    title="No Secrets to Load",
+                    title=_("No Secrets to Load"),
                     status_headline=None,
-                    text="No SLIP39 Shares on SeedKeeper",
+                    text=_("No SLIP39 Shares on SeedKeeper"),
                     show_back_button=False,
                 )
                 return Destination(BackStackView)
 
             selected = self.run_screen(
                 ButtonListScreen,
-                title="Select Share",
+                title=_("Select Share"),
                 is_button_text_centered=False,
                 button_data=button_data,
                 show_back_button=True,
@@ -1995,7 +1995,7 @@ class SeedSlip39LoadFromSeedkeeperView(View):
             if selected == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Loading Secret\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Loading Secret") + "\n\n\n\n\n\n")
             self.loading_screen.start()
             secret_dict = Satochip_Connector.seedkeeper_export_secret(headers_parsed[selected], None)
             self.loading_screen.stop()
@@ -2018,7 +2018,7 @@ class SeedSlip39LoadFromSeedkeeperView(View):
                 self.loading_screen.stop()
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=True,
@@ -2036,24 +2036,24 @@ class SeedSlip39CreateFromBytesView(View):
 
     def run(self):
 
-        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title="Num Shares").display()
+        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title=_("Num Shares")).display()
         if ret == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
         num_shares = int(ret)
 
-        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title="Threshold").display()
+        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title=_("Threshold")).display()
         if ret == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
         threshold = int(ret)
 
         if threshold > num_shares:
             raise InvalidSeedException(
-                "The requested threshold must not exceed the number of shares."
+                _("The requested threshold must not exceed the number of shares.")
             )
 
         if threshold == 1 and num_shares > 1:
             raise InvalidSeedException(
-                "Multi-Share with threshold of 1 not allowed."
+                _("Multi-Share with threshold of 1 not allowed.")
             )
 
         extendable = (
@@ -2089,12 +2089,12 @@ class SeedSlip39RegenerateSharesView(View):
             )
             return Destination(BackStackView)
 
-        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title="Num Shares").display()
+        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title=_("Num Shares")).display()
         if ret == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
         num_shares = int(ret)
 
-        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title="Threshold").display()
+        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title=_("Threshold")).display()
         if ret == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
         threshold = int(ret)
@@ -3236,7 +3236,7 @@ class SeedTranscribeSeedQRFormatView(View):
         standard_modules = qr_helper.qrsize(standard_encoder.next_part())
         button_data.append(
             ButtonOption(
-                f"Standard: {standard_modules}x{standard_modules}",
+                _("Standard: {}x{}").format(standard_modules, standard_modules),
                 return_data=(QRType.SEED__SEEDQR, standard_modules),
             )
         )
@@ -3246,7 +3246,7 @@ class SeedTranscribeSeedQRFormatView(View):
             compact_modules = qr_helper.qrsize(compact_encoder.next_part())
             button_data.append(
                 ButtonOption(
-                    f"Compact: {compact_modules}x{compact_modules}",
+                    _("Compact: {}x{}").format(compact_modules, compact_modules),
                     return_data=(QRType.SEED__COMPACTSEEDQR, compact_modules),
                 )
             )
@@ -3585,7 +3585,7 @@ class SeedEncryptedQRnonECBModeView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title=f"Additional Entropy for {self.mode_name} mode",
+            title=_("Additional Entropy for {} mode").format(self.mode_name),
             button_data=button_data
         )
 
@@ -4664,7 +4664,7 @@ class SeedAddressVerificationSuccessView(View):
             if key.origin is None:
                 return None
             origins.append((key.fingerprint.hex(), tuple(key.origin.derivation)))
-        if len({derivation for _, derivation in origins}) < 2:
+        if len({derivation for _unused, derivation in origins}) < 2:
             return None
 
         # Distinct paths in descriptor order, with the cosigners at each.
@@ -5077,7 +5077,7 @@ class SeedSignMessageStartView(View):
         # calculate the actual receive address
         addr_format = embit_utils.parse_derivation_path(derivation_path)
         if not addr_format["clean_match"]:
-            self.set_redirect(Destination(NotYetImplementedView, view_args=dict(text=f"Signing messages for custom derivation paths not supported")))
+            self.set_redirect(Destination(NotYetImplementedView, view_args=dict(text=_("Signing messages for custom derivation paths not supported"))))
             self.controller.resume_main_flow = None
             return
 
@@ -5367,7 +5367,7 @@ class SaveToSeedkeeperView(View):
         from embit import bip39
 
         if wordlist not in (None, "english"):
-            raise ValueError(f"Unsupported BIP-39 wordlist: {wordlist}. Only English is supported.")
+            raise ValueError(_("Unsupported BIP-39 wordlist: {}. Only English is supported.").format(wordlist))
 
         return bip39.mnemonic_to_bytes(bip39_mnemonic)  # bytes
     def __init__(self, seed: Seed, bip85_data: dict = None, share_index: int | None = None):
@@ -5391,10 +5391,10 @@ class SaveToSeedkeeperView(View):
 
             if isinstance(seed, Slip39Seed):
                 if self.share_index is None:
-                    button_data = [ButtonOption(f"Share {i+1}") for i in range(len(seed.mnemonic_list))]
+                    button_data = [ButtonOption(_("Share {}").format(i+1)) for i in range(len(seed.mnemonic_list))]
                     share_sel = self.run_screen(
                         ButtonListScreen,
-                        title="Select Share",
+                        title=_("Select Share"),
                         is_button_text_centered=False,
                         button_data=button_data,
                         show_back_button=True,
@@ -5407,7 +5407,7 @@ class SaveToSeedkeeperView(View):
                 share = seed.mnemonic_list[share_sel]
                 fingerprint = seed.get_fingerprint(network=self.settings.get_value(SettingsConstants.SETTING__NETWORK))
                 ret = seed_screens.SeedAddPassphraseScreen(
-                    title="Secret Label",
+                    title=_("Secret Label"),
                     passphrase=fingerprint,
                 ).display()
                 if "is_back_button" in ret:
@@ -5423,7 +5423,7 @@ class SaveToSeedkeeperView(View):
             else:
                 fingerprint = seed.get_fingerprint(network=self.settings.get_value(SettingsConstants.SETTING__NETWORK))
                 ret = seed_screens.SeedAddPassphraseScreen(
-                    title="Seed Label",
+                    title=_("Seed Label"),
                     passphrase=fingerprint,
                 ).display()
                 if "is_back_button" in ret:
@@ -5457,9 +5457,9 @@ class SaveToSeedkeeperView(View):
                     if isinstance(seed, XprvSeed) and status['protocol_minor_version'] == 1:
                         self.run_screen(
                             WarningScreen,
-                            title="Error",
+                            title=_("Error"),
                             status_headline=None,
-                            text="SeedKeeper v1 cannot store xprv seeds.",
+                            text=_("SeedKeeper v1 cannot store xprv seeds."),
                             show_back_button=True,
                         )
                         return Destination(BackStackView)
@@ -5514,7 +5514,7 @@ class SaveToSeedkeeperView(View):
             except Exception as e:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=str(e),
                     show_back_button=True,
@@ -5524,14 +5524,14 @@ class SaveToSeedkeeperView(View):
             if not fits:
                 self.run_screen(
                     WarningScreen,
-                    title="Not Enough Space",
+                    title=_("Not Enough Space"),
                     status_headline=None,
                     text=seedkeeper_utils.format_seedkeeper_space_error(required_bytes, free_bytes),
                     show_back_button=True,
                 )
                 return Destination(BackStackView)
 
-            self.loading_screen = LoadingScreenThread(text="Saving Seed\n\n\n\n\n\n")
+            self.loading_screen = LoadingScreenThread(text=_("Saving Seed") + "\n\n\n\n\n\n")
             self.loading_screen.start()
             (sid, fingerprint) = Satochip_Connector.seedkeeper_import_secret(secret_dic)
             print("Imported - SID:", sid, " Fingerprint:", fingerprint)
@@ -5540,9 +5540,9 @@ class SaveToSeedkeeperView(View):
             time.sleep(0.1) # Sleep for 100ms
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Secret Saved",
+                title=_("Secret Saved"),
                 status_headline=None,
-                text=f"Secret Successfully Saved to Seedkeeper",
+                text=_("Secret Successfully Saved to Seedkeeper"),
                 show_back_button=True,
             )
             return Destination(SeedOptionsView, view_args={"seed": self.seed}, clear_history=True)
@@ -5553,7 +5553,7 @@ class SaveToSeedkeeperView(View):
             time.sleep(0.1) # Sleep for 100ms
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=seedkeeper_utils.describe_seedkeeper_error(e, Satochip_Connector),
                 show_back_button=True,

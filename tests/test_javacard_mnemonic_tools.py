@@ -361,7 +361,7 @@ def test_unlock_specter_card_wrong_pin_shows_attempts_remaining():
     assert unlocked is False
     assert len(parent.calls) == 1
     assert parent.calls[0]["title"] == "Incorrect PIN"
-    assert "4 attempts remaining" in parent.calls[0]["text"]
+    assert "Attempts remaining: 4" in parent.calls[0]["text"]
 
 
 def test_javacard_save_mnemonic_prompts_before_overwrite_and_can_abort(monkeypatch):

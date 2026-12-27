@@ -61,14 +61,14 @@ def get_pin_attempts_left(connector=None, sw1: int | None = None, sw2: int | Non
 def show_incorrect_pin_warning(parent_view, connector=None, sw1: int | None = None, sw2: int | None = None) -> None:
     attempts_left = get_pin_attempts_left(connector=connector, sw1=sw1, sw2=sw2)
     if attempts_left is not None:
-        attempt_word = "attempt" if attempts_left == 1 else "attempts"
-        text = f"PIN is incorrect.\n{attempts_left} {attempt_word} remaining."
+        # TRANSLATOR_NOTE: Inserts the number of PIN tries left before the card locks
+        text = _("PIN is incorrect.\nAttempts remaining: {}").format(attempts_left)
     else:
-        text = "PIN is incorrect."
+        text = _("PIN is incorrect.")
 
     parent_view.run_screen(
         WarningScreen,
-        title="Incorrect PIN",
+        title=_("Incorrect PIN"),
         status_headline=None,
         text=text,
         show_back_button=True,
@@ -255,9 +255,7 @@ def format_seedkeeper_space_error(required_bytes: int, free_bytes: int) -> str:
     """Return a human-readable message describing a space shortfall."""
 
     return (
-        "Not enough space on Seedkeeper\n"
-        f"Requires {required_bytes} bytes\n"
-        f"{free_bytes} bytes free"
+        _("Not enough space on Seedkeeper\nRequires {} bytes\n{} bytes free").format(required_bytes, free_bytes)
     )
 
 
@@ -364,9 +362,9 @@ def prompt_for_pin(
         if numeric_only and not all(ch in "0123456789" for ch in pin_str):
             parent_view.run_screen(
                 WarningScreen,
-                title="Invalid PIN",
+                title=_("Invalid PIN"),
                 status_headline=None,
-                text="PIN must contain digits only.",
+                text=_("PIN must contain digits only."),
                 show_back_button=True,
             )
             continue
@@ -376,9 +374,9 @@ def prompt_for_pin(
                 return pin_str
             parent_view.run_screen(
                 WarningScreen,
-                title="Invalid PIN",
+                title=_("Invalid PIN"),
                 status_headline=None,
-                text=f"PIN must be exactly {exact_length} digits.",
+                text=_("PIN must be exactly {} digits.").format(exact_length),
                 show_back_button=True,
             )
             continue
@@ -388,9 +386,9 @@ def prompt_for_pin(
 
         parent_view.run_screen(
             WarningScreen,
-            title="Invalid PIN",
+            title=_("Invalid PIN"),
             status_headline=None,
-            text=f"PIN must be between {JCconstants.PIN_MIN_SIZE} and {JCconstants.PIN_MAX_SIZE} characters.",
+            text=_("PIN must be between {} and {} characters.").format(JCconstants.PIN_MIN_SIZE, JCconstants.PIN_MAX_SIZE),
             show_back_button=True,
         )
 
@@ -417,7 +415,7 @@ def prompt_for_new_pin(
 
         confirm_str = prompt_for_pin(
             parent_view,
-            confirm_title or f"Confirm {title}",
+            confirm_title or _("Confirm {}").format(title),
             numeric_only=numeric_only,
             exact_length=exact_length,
         )
@@ -429,9 +427,9 @@ def prompt_for_new_pin(
 
         parent_view.run_screen(
             WarningScreen,
-            title="PIN Mismatch",
+            title=_("PIN Mismatch"),
             status_headline=None,
-            text="PINs did not match.\nPlease try again.",
+            text=_("PINs did not match.\nPlease try again."),
             show_back_button=True,
         )
 
@@ -650,7 +648,7 @@ def _connect_card(parentObject, connector):
     Returns the card status dict on success, or None when no usable connection was
     established within the window (the connector is left disconnected).
     """
-    parentObject.loading_screen = LoadingScreenThread(text="Connecting to Card")
+    parentObject.loading_screen = LoadingScreenThread(text=_("Connecting to Card"))
     parentObject.loading_screen.start()
 
     # Spam connecting for 5 seconds to give the user time to insert the card
@@ -750,9 +748,9 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
     except Exception as e:
         parentObject.run_screen(
             WarningScreen,
-            title="Failure",
+            title=_("Failure"),
             status_headline=None,
-            text="No smartcard detected\n\nInsert a card and try again.",
+            text=_("No smartcard detected\n\nInsert a card and try again."),
             show_back_button=True,
         )
         return None
@@ -769,7 +767,7 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
             print("No Cached pin, prompting for pin")
             pin_str = prompt_for_pin(
                 parentObject,
-                "Card PIN",
+                _("Card PIN"),
                 numeric_only=is_keycard_backend,
                 exact_length=6 if is_keycard_backend else None,
             )
@@ -811,9 +809,9 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
             print("CardConnector Reconnect Failed:" + str(e))
             parentObject.run_screen(
                 WarningScreen,
-                title="Failure",
+                title=_("Failure"),
                 status_headline=None,
-                text="No smartcard detected\n\nInsert a card and try again.",
+                text=_("No smartcard detected\n\nInsert a card and try again."),
                 show_back_button=True,
             )
             return None
@@ -835,9 +833,9 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
 
         parentObject.run_screen(
             WarningScreen,
-            title="Unable to Connect",
+            title=_("Unable to Connect"),
             status_headline=None,
-            text=f"Unable to find {filter_str} \n(or Applet)\n\nTry Re-Inserting Card",
+            text=_("Unable to find {}\n(or Applet)\n\nTry Re-Inserting Card").format(filter_str),
             show_back_button=True,
         )
         return None
@@ -875,7 +873,7 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
                 print("Card has changed or cannot be confirmed, prompting for new PIN")
                 pin_str = prompt_for_pin(
                     parentObject,
-                    "Card PIN",
+                    _("Card PIN"),
                     numeric_only=is_keycard_backend,
                     exact_length=6 if is_keycard_backend else None,
                 )
@@ -888,7 +886,7 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
             Satochip_Connector.set_pin(0, card_pin)
 
             try:
-                parentObject.loading_screen = LoadingScreenThread(text="Verifying PIN")
+                parentObject.loading_screen = LoadingScreenThread(text=_("Verifying PIN"))
                 parentObject.loading_screen.start()
 
                 print("Verifying PIN")
@@ -910,7 +908,7 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
                 else:
                     parentObject.run_screen(
                         WarningScreen,
-                        title="Failure",
+                        title=_("Failure"),
                         status_headline=None,
                         text=format_sw_error(sw1, sw2),
                         show_back_button=True,
@@ -932,7 +930,7 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
 
                 parentObject.run_screen(
                     WarningScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
                     text=str(e)[:100],
                     show_back_button=True,
@@ -947,9 +945,9 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
             if not allow_unseeded:
                 parentObject.run_screen(
                     WarningScreen,
-                    title="Card Uninitialised",
+                    title=_("Card Uninitialised"),
                     status_headline=None,
-                    text="Initialize Keycard first\nusing keycard-cli.",
+                    text=_("Initialize Keycard first\nusing keycard-cli."),
                     show_back_button=True,
                 )
                 return None
@@ -957,18 +955,18 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
         print("Card Needs Initial Setup")
         parentObject.run_screen(
             WarningScreen,
-            title="Card Uninitialised",
+            title=_("Card Uninitialised"),
             status_headline=None,
-            text=f"Set a device PIN to complete Card Setup",
+            text=_("Set a device PIN to complete Card Setup"),
             show_back_button=True,
         )
 
         pin_str = prompt_for_new_pin(
             parentObject,
-            "New Card PIN",
+            _("New Card PIN"),
             numeric_only=is_keycard_backend,
             exact_length=6 if is_keycard_backend else None,
-            confirm_title="Confirm Card PIN",
+            confirm_title=_("Confirm Card PIN"),
         )
 
         if pin_str is None:
@@ -981,9 +979,9 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
             # adding or changing it after initialization.
             selected = parentObject.run_screen(
                 WarningScreen,
-                title="Duress PIN?",
+                title=_("Duress PIN?"),
                 status_headline=None,
-                text="Optional decoy-wallet PIN.\nCannot be added later.",
+                text=_("Optional decoy-wallet PIN.\nCannot be added later."),
                 show_back_button=False,
                 button_data=[ButtonOption("Set Duress PIN"), ButtonOption("Skip")],
             )
@@ -991,10 +989,10 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
                 while True:
                     duress_pin_str = prompt_for_new_pin(
                         parentObject,
-                        "Duress PIN",
+                        _("Duress PIN"),
                         numeric_only=True,
                         exact_length=6,
-                        confirm_title="Confirm Duress PIN",
+                        confirm_title=_("Confirm Duress PIN"),
                     )
                     if duress_pin_str is None:
                         return None
@@ -1002,9 +1000,9 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
                         break
                     parentObject.run_screen(
                         WarningScreen,
-                        title="Invalid PIN",
+                        title=_("Invalid PIN"),
                         status_headline=None,
-                        text="Duress PIN must differ\nfrom the main PIN.",
+                        text=_("Duress PIN must differ\nfrom the main PIN."),
                         show_back_button=True,
                     )
 
@@ -1056,7 +1054,7 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
             print("ERROR: Setup Failed")
             parentObject.run_screen(
                 WarningScreen,
-                title="Invalid PIN",
+                title=_("Invalid PIN"),
                 status_headline=None,
                 text=format_sw_error(sw1, sw2),
                 show_back_button=True,
@@ -1067,9 +1065,9 @@ def init_satochip(parentObject, init_card_filter=None, require_pin=True, backend
             print("Setup Succeeded")
             parentObject.run_screen(
                 LargeIconStatusScreen,
-                title="Card Setup",
+                title=_("Card Setup"),
                 status_headline=None,
-                text="PIN set. Import seed next.",
+                text=_("PIN set. Import seed next."),
                 show_back_button=False,
             )
             # Save the PIN for the newly set up card...
@@ -1112,21 +1110,21 @@ def restart_pn532(scinterface):
 def pygp_format_error(e):
     err_str = str(e)
     if "is not present on card" in err_str:
-        return "Applet is not on the card, nothing to uninstall."
+        return _("Applet is not on the card, nothing to uninstall.")
     elif "Multiple readers, must choose one" in err_str:
-        return "Multiple readers connected, please run with a single reader connected/activated."
+        return _("Multiple readers connected, please run with a single reader connected/activated.")
     elif "Card cryptogram invalid" in err_str or "verification of the card cryptogram failed" in err_str.lower() or "Referenced data not found" in err_str:
-        return "Wrong key. Repeated wrong tries can brick the card."
+        return _("Wrong key. Repeated wrong tries can brick the card.")
     elif "SCARD_E_NO_SMARTCARD" in err_str:
-        return "Unable to detect Card and/or Reader."
+        return _("Unable to detect Card and/or Reader.")
     elif "Applet loading not allowed" in err_str:
-        return "Applet is already installed."
+        return _("Applet is already installed.")
     elif "0x6444" in err_str or "0x6F00" in err_str:
-        return "Incompatible Javacard."
+        return _("Incompatible Javacard.")
     elif "Not enough memory space" in err_str:
-        return "Not enough space on Javacard for Applet..."
+        return _("Not enough space on Javacard for Applet...")
     elif "SCARD_E_NOT_TRANSACTED" in err_str:
-        return "Applet installation failed, perhaps try with a different Smartcard Interface..."
+        return _("Applet installation failed, perhaps try with a different Smartcard Interface...")
     elif "Failed to open secure channel" in err_str or "SCARD_W_RESET_CARD" in err_str:
-        return "Unable to complete secure connection... (App or reader may need restart)"
+        return _("Unable to complete secure connection... (App or reader may need restart)")
     return err_str

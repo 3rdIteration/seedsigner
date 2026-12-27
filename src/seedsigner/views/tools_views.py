@@ -477,9 +477,9 @@ class ToolsMenuView(View):
             self.controller.multisig_wallet_descriptor = None
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"Multisig Descriptor Cleared",
+                text=_("Multisig Descriptor Cleared"),
                 show_back_button=False,
             )
             return Destination(BackStackView)

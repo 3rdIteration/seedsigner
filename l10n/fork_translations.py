@@ -92,9 +92,15 @@ def save_overlay(locale: str, catalog: Catalog):
         write_po(f, catalog, width=0, sort_by_file=False, omit_header=False)
 
 
+def _forms(value) -> tuple:
+    """A msgid/msgstr as a tuple of forms (plural entries hold several)."""
+    return tuple(value) if isinstance(value, (tuple, list)) else (value,)
+
+
 def translated_ids(catalog: Catalog) -> set:
-    """msgids with a non-empty msgstr (excludes the header entry)."""
-    return {m.id for m in catalog if m.id and m.string}
+    """msgids with a non-empty msgstr (excludes the header entry). A plural
+    entry only counts once every one of its forms is filled in."""
+    return {m.id for m in catalog if m.id and all(_forms(m.string))}
 
 
 def all_ids(catalog: Catalog) -> set:
@@ -223,7 +229,8 @@ def cmd_check(args) -> int:
         for message in overlay:
             if not message.id:
                 continue
-            prefix = f"{locale}: {message.id[:60]!r}"
+            source = _forms(message.id)[-1]
+            prefix = f"{locale}: {source[:60]!r}"
             if message.id not in pot_ids:
                 print(f"WARN  {prefix} not in messages.pot (run prune)")
             if message.id in upstream_done:
@@ -232,13 +239,14 @@ def cmd_check(args) -> int:
                 print(f"ERROR {prefix} msgid equals a BIP39/SLIP39 mnemonic word — never translate these (see GLOSSARY.md)")
                 errors += 1
             if message.string:
-                src_ph = sorted(FORMAT_PLACEHOLDER_REGEX.findall(message.id))
-                dst_ph = sorted(FORMAT_PLACEHOLDER_REGEX.findall(message.string))
-                if src_ph != dst_ph:
-                    print(f"ERROR {prefix} placeholder mismatch: {src_ph} vs {dst_ph}")
-                    errors += 1
-                if message.id.count("\n") != message.string.count("\n"):
-                    print(f"WARN  {prefix} line-break count differs from source")
+                src_ph = sorted(FORMAT_PLACEHOLDER_REGEX.findall(source))
+                for form in _forms(message.string):
+                    dst_ph = sorted(FORMAT_PLACEHOLDER_REGEX.findall(form))
+                    if src_ph != dst_ph:
+                        print(f"ERROR {prefix} placeholder mismatch: {src_ph} vs {dst_ph}")
+                        errors += 1
+                    if source.count("\n") != form.count("\n"):
+                        print(f"WARN  {prefix} line-break count differs from source")
     print(f"\nChecked {checked} overlay catalog(s); {errors} error(s).")
     return 1 if errors else 0
 

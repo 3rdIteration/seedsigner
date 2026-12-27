@@ -3,6 +3,7 @@ NDEF (NFC Data Exchange Format) helper module for encoding and decoding NDEF rec
 Provides utilities for working with Text, URI, and Android App Launch NDEF record types.
 """
 
+from gettext import gettext as _
 import ndef
 from typing import List, Dict, Any
 
@@ -166,37 +167,37 @@ def decode_ndef_for_display(ndef_bytes: bytes) -> str:
         Human-readable string representation of the NDEF records
     """
     if not ndef_bytes or len(ndef_bytes) == 0:
-        return "(empty)"
+        return _("(empty)")
     
     try:
         # Try to decode as standard NDEF
         records = decode_ndef_bytes(ndef_bytes)
         if not records:
-            return "(empty)"
+            return _("(empty)")
         
         display_lines = []
         for i, record in enumerate(records):
-            display_lines.append(f"Record {i+1}:")
+            display_lines.append(_("Record {}:").format(i+1))
             
             if "record_type" in record:
                 if record["record_type"] == NdefRecordType.TEXT:
-                    display_lines.append(f"  Type: Text")
-                    display_lines.append(f"  Text: {record.get('text', '')}")
-                    display_lines.append(f"  Language: {record.get('language', 'N/A')}")
+                    display_lines.append(_("  Type: Text"))
+                    display_lines.append(_("  Text: {}").format(record.get('text', '')))
+                    display_lines.append(_("  Language: {}").format(record.get('language', 'N/A')))
                 
                 elif record["record_type"] == NdefRecordType.URI:
                     display_lines.append(f"  Type: URI")
                     display_lines.append(f"  URI: {record.get('uri', '')}")
                 
                 elif record["record_type"] == NdefRecordType.ANDROID_APP:
-                    display_lines.append(f"  Type: Android App Launch")
-                    display_lines.append(f"  Package: {record.get('package_name', '')}")
+                    display_lines.append(_("  Type: Android App Launch"))
+                    display_lines.append(_("  Package: {}").format(record.get('package_name', '')))
             
             if "error" in record:
-                display_lines.append(f"  Error: {record['error']}")
+                display_lines.append(_("  Error: {}").format(record['error']))
             elif "data_hex" in record and "record_type" not in record:
-                display_lines.append(f"  Type: {record.get('type', 'Unknown')}")
-                display_lines.append(f"  Data: {record['data_hex'][:64]}...")
+                display_lines.append(_("  Type: {}").format(record.get('type', 'Unknown')))
+                display_lines.append(_("  Data: {}...").format(record['data_hex'][:64]))
         
         return "\n".join(display_lines)
     

@@ -27,7 +27,7 @@ from seedsigner.gui.screens import (
     WarningScreen,
     ErrorScreen,
 )
-from seedsigner.gui.screens.screen import ButtonOption
+from seedsigner.gui.screens.screen import ButtonOption, ButtonOptionWithoutTranslation
 from seedsigner.models.settings_definition import SettingsConstants
 from seedsigner.views.seed_views import (
     SeedExportXpubScriptTypeView,
@@ -447,13 +447,13 @@ def _select_import_algo(primary_algo: str, primary_curve: str, subkeys, selected
             return primary_algo, primary_curve
         algos = {sk["algo"] for sk in selected}
         if len(algos) != 1:
-            raise ValueError("Selected subkeys use different key types")
+            raise ValueError(_("Selected subkeys use different key types"))
         algo = algos.pop()
         curve = ""
         if algo not in ("1", "2", "3"):
             curves = {sk["curve"] for sk in selected}
             if len(curves) != 1:
-                raise ValueError("Selected subkeys use different key curves")
+                raise ValueError(_("Selected subkeys use different key curves"))
             curve = curves.pop()
         return algo, curve
     return primary_algo, primary_curve
@@ -519,7 +519,7 @@ class ToolsGPGMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="GPG Tools",
+            title=_("GPG Tools"),
             is_button_text_centered=False,
             button_data=button_data
         )
@@ -605,7 +605,7 @@ class ToolsGPGAdvancedMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Advanced",
+            title=_("Advanced"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -721,9 +721,9 @@ class ToolsGPGViewKeysView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="View Keys",
+                title=_("View Keys"),
                 status_headline=None,
-                text="No secret keys found\nin the GPG keyring.",
+                text=_("No secret keys found\nin the GPG keyring."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -732,11 +732,11 @@ class ToolsGPGViewKeysView(View):
         buttons = []
         for k in keys:
             label = k["uid"] if k["uid"] else k["fpr"][-16:]
-            buttons.append(ButtonOption(label))
+            buttons.append(ButtonOptionWithoutTranslation(label))
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="View Keys",
+            title=_("View Keys"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -790,8 +790,8 @@ class ToolsGPGKeyDetailsView(View):
         fpr_display = _format_fpr_blocks(self.fpr)
         lines = [
             uid,
-            f"Fpr: {fpr_display}",
-            f"Type: {primary_algo}",
+            _("Fpr: {}").format(fpr_display),
+            _("Type: {}").format(primary_algo),
         ]
 
         button_data = []
@@ -800,7 +800,7 @@ class ToolsGPGKeyDetailsView(View):
 
         selected = self.run_screen(
             LargeIconStatusScreen,
-            title="Key Details",
+            title=_("Key Details"),
             status_icon_size=0,
             status_headline=None,
             text="\n".join(lines),
@@ -841,9 +841,9 @@ class ToolsGPGKeySubkeysView(View):
         if not subkeys:
             self.run_screen(
                 WarningScreen,
-                title="Subkeys",
+                title=_("Subkeys"),
                 status_headline=None,
-                text="No subkeys found.",
+                text=_("No subkeys found."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -865,11 +865,11 @@ class ToolsGPGKeySubkeysView(View):
             cap_str = ",".join(cap_labels) if cap_labels else caps
             sk_fpr_short = sk["fpr"][-8:] if sk.get("fpr") else "?"
             label = f"{sk_fpr_short} [{cap_str}] {sk_algo}"
-            buttons.append(ButtonOption(label))
+            buttons.append(ButtonOptionWithoutTranslation(label))
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Subkeys",
+            title=_("Subkeys"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -918,24 +918,24 @@ class ToolsGPGSubkeyDetailsView(View):
         caps = sk.get("caps", "")
         cap_labels = []
         if "s" in caps:
-            cap_labels.append("Sign")
+            cap_labels.append(_("Sign"))
         if "e" in caps:
-            cap_labels.append("Encrypt")
+            cap_labels.append(_("Encrypt"))
         if "a" in caps:
-            cap_labels.append("Auth")
+            cap_labels.append(_("Auth"))
         cap_str = ", ".join(cap_labels) if cap_labels else caps
 
         fpr_display = _format_fpr_blocks(self.subkey_fpr)
         lines = [
-            f"Fpr: {fpr_display}",
-            f"Type: {sk_algo}",
+            _("Fpr: {}").format(fpr_display),
+            _("Type: {}").format(sk_algo),
         ]
         if cap_str:
-            lines.append(f"Caps: {cap_str}")
+            lines.append(_("Caps: {}").format(cap_str))
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Subkey Details",
+            title=_("Subkey Details"),
             status_icon_size=0,
             status_headline=None,
             text="\n".join(lines),
@@ -961,18 +961,18 @@ class ToolsGPGCrossCertifyView(View):
         if len(keys) < 2:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="At least two keys required",
+                text=_("At least two keys required"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        key_buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        key_buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         signer_sel = self.run_screen(
             ButtonListScreen,
-            title="Signing Key",
+            title=_("Signing Key"),
             is_button_text_centered=False,
             button_data=key_buttons,
         )
@@ -982,11 +982,11 @@ class ToolsGPGCrossCertifyView(View):
 
         target_keys = [k for idx, k in enumerate(keys) if idx != signer_sel]
         target_buttons = [
-            ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in target_keys
+            ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in target_keys
         ]
         target_sel = self.run_screen(
             ButtonListScreen,
-            title="Target Key",
+            title=_("Target Key"),
             is_button_text_centered=False,
             button_data=target_buttons,
         )
@@ -1008,9 +1008,9 @@ class ToolsGPGCrossCertifyView(View):
         if result.returncode == 0:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="Key cross certified",
+                text=_("Key cross certified"),
                 show_back_button=False,
                 button_data=[ButtonOption("Done")],
             )
@@ -1019,9 +1019,9 @@ class ToolsGPGCrossCertifyView(View):
         logger.error("Cross certification failed: %s", result.stderr.strip())
         self.run_screen(
             WarningScreen,
-            title="Error",
+            title=_("Error"),
             status_headline=None,
-            text="Failed to cross certify",
+            text=_("Failed to cross certify"),
             show_back_button=False,
             button_data=[ButtonOption("I Understand")],
         )
@@ -1049,9 +1049,9 @@ class ToolsGPGExportBundleView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -1067,12 +1067,12 @@ class ToolsGPGExportBundleView(View):
                 label = key["uid"] if key["uid"] else key["fpr"][-8:]
                 if key["fpr"] in selected:
                     label = "* " + label
-                button_data.append(ButtonOption(label))
+                button_data.append(ButtonOptionWithoutTranslation(label))
             button_data.extend([export_option, cancel_option])
 
             sel = self.run_screen(
                 ButtonListScreen,
-                title="Select Keys",
+                title=_("Select Keys"),
                 is_button_text_centered=False,
                 button_data=button_data,
             )
@@ -1095,9 +1095,9 @@ class ToolsGPGExportBundleView(View):
                 if len(selected) < 2:
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Select at least two keys",
+                        text=_("Select at least two keys"),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -1111,9 +1111,9 @@ class ToolsGPGExportBundleView(View):
             logger.error("Bundle export failed: %s", exported.stderr.strip())
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to export keys",
+                text=_("Failed to export keys"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -1122,7 +1122,7 @@ class ToolsGPGExportBundleView(View):
         dest_buttons = [ButtonOption("microSD"), ButtonOption("Animated QR")]
         dest_sel = self.run_screen(
             ButtonListScreen,
-            title="Export to",
+            title=_("Export to"),
             is_button_text_centered=False,
             button_data=dest_buttons,
         )
@@ -1133,9 +1133,9 @@ class ToolsGPGExportBundleView(View):
             if len(self.controller.storage.seeds) > 0:
                 ret = self.run_screen(
                     WarningScreen,
-                    title="WARNING",
+                    title=_("WARNING"),
                     status_headline=None,
-                    text="These tools write data to the microSD card and may expose loaded secrets.",
+                    text=_("These tools write data to the microSD card and may expose loaded secrets."),
                     show_back_button=True,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -1152,15 +1152,15 @@ class ToolsGPGExportBundleView(View):
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"Saved as {filename}",
+                text=_("Saved as {}").format(filename),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")],
             )
             return Destination(BackStackView)
 
-        loading = LoadingScreenThread(text="Encoding...")
+        loading = LoadingScreenThread(text=_("Encoding..."))
         loading.start()
         try:
             qr_encoder = UrBytesQrEncoder(
@@ -1173,9 +1173,9 @@ class ToolsGPGExportBundleView(View):
         num_codes = qr_encoder.seq_len()
         ret = self.run_screen(
             WarningScreen,
-            title="Animated QR",
+            title=_("Animated QR"),
             status_headline=None,
-            text=f"This export requires {num_codes} QR code{'s' if num_codes > 1 else ''}.",
+            text=_("QR codes required for this export: {}").format(num_codes),
             show_back_button=True,
             button_data=[ButtonOption("Start")],
         )
@@ -1195,7 +1195,7 @@ class ToolsGPGBip85MetadataMenuView(View):
         button_data = [self.SAVE, self.LOAD, self.REBUILD]
         selected = self.run_screen(
             ButtonListScreen,
-            title="BIP85 Metadata",
+            title=_("BIP85 Metadata"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -1230,7 +1230,7 @@ class ToolsGPGSaveBip85DataView(View):
         button_data = [self.TO_MICROSD, self.TO_QR, self.TO_SEEDKEEPER]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Save BIP85 Data",
+            title=_("Save BIP85 Data"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -1246,9 +1246,9 @@ class ToolsGPGSaveBip85DataView(View):
             if len(self.controller.storage.seeds) > 0:
                 ret = self.run_screen(
                     WarningScreen,
-                    title="WARNING",
+                    title=_("WARNING"),
                     status_headline=None,
-                    text="These tools write data to the microSD card and may expose loaded secrets.",
+                    text=_("These tools write data to the microSD card and may expose loaded secrets."),
                     show_back_button=True,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -1260,13 +1260,13 @@ class ToolsGPGSaveBip85DataView(View):
                 bip85_save_data(file_list_path)
                 logger.info("BIP85 data saved to %s", os.path.abspath(file_list_path))
                 screen = LargeIconStatusScreen
-                msg = "BIP85 data saved"
+                msg = _("BIP85 data saved")
             except Exception:
                 screen = WarningScreen
-                msg = "Failed to save BIP85 data"
+                msg = _("Failed to save BIP85 data")
             self.run_screen(
                 screen,
-                title="Result",
+                title=_("Result"),
                 status_headline=None,
                 text=msg,
                 show_back_button=False,
@@ -1276,7 +1276,7 @@ class ToolsGPGSaveBip85DataView(View):
 
         if choice == self.TO_QR:
             data = bip85_export_json().encode("utf-8")
-            loading = LoadingScreenThread(text="Encoding...")
+            loading = LoadingScreenThread(text=_("Encoding..."))
             loading.start()
             try:
                 qr_encoder = UrBytesQrEncoder(
@@ -1289,9 +1289,9 @@ class ToolsGPGSaveBip85DataView(View):
             num_codes = qr_encoder.seq_len()
             ret = self.run_screen(
                 WarningScreen,
-                title="Animated QR",
+                title=_("Animated QR"),
                 status_headline=None,
-                text=f"This export requires {num_codes} QR code{'s' if num_codes > 1 else ''}.",
+                text=_("QR codes required for this export: {}").format(num_codes),
                 show_back_button=True,
                 button_data=[ButtonOption("Start")],
             )
@@ -1312,9 +1312,9 @@ class ToolsGPGSaveBip85DataView(View):
             if len(data_bytes) > 255:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="BIP85 data too large for Seedkeeper v1",
+                    text=_("BIP85 data too large for Seedkeeper v1"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -1336,7 +1336,7 @@ class ToolsGPGSaveBip85DataView(View):
         except Exception as e:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -1347,7 +1347,7 @@ class ToolsGPGSaveBip85DataView(View):
         if not fits:
             self.run_screen(
                 WarningScreen,
-                title="Not Enough Space",
+                title=_("Not Enough Space"),
                 status_headline=None,
                 text=seedkeeper_utils.format_seedkeeper_space_error(required_bytes, free_bytes),
                 show_back_button=False,
@@ -1356,12 +1356,12 @@ class ToolsGPGSaveBip85DataView(View):
             return Destination(BackStackView)
 
         try:
-            loading = LoadingScreenThread(text="Saving Secret\n\n\n\n\n\n")
+            loading = LoadingScreenThread(text=_("Saving Secret") + "\n\n\n\n\n\n")
             loading.start()
             Satochip_Connector.seedkeeper_import_secret(secret_dic)
             loading.stop()
             screen = LargeIconStatusScreen
-            msg = "BIP85 data saved"
+            msg = _("BIP85 data saved")
         except UnexpectedSW12Error as e:
             loading.stop()
             screen = WarningScreen
@@ -1369,11 +1369,11 @@ class ToolsGPGSaveBip85DataView(View):
         except Exception:
             loading.stop()
             screen = WarningScreen
-            msg = "Failed to save BIP85 data"
+            msg = _("Failed to save BIP85 data")
 
         self.run_screen(
             screen,
-            title="Result",
+            title=_("Result"),
             status_headline=None,
             text=msg,
             show_back_button=False,
@@ -1404,7 +1404,7 @@ class ToolsGPGLoadBip85DataView(View):
         button_data = [self.FROM_MICROSD, self.FROM_QR, self.FROM_SEEDKEEPER]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Load BIP85 Data",
+            title=_("Load BIP85 Data"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -1424,13 +1424,13 @@ class ToolsGPGLoadBip85DataView(View):
                 bip85_load_data(file_list_path)
                 logger.info("BIP85 data loaded from %s", os.path.abspath(file_list_path))
                 screen = LargeIconStatusScreen
-                msg = "BIP85 data loaded"
+                msg = _("BIP85 data loaded")
             except Exception:
                 screen = WarningScreen
-                msg = "Failed to load BIP85 data"
+                msg = _("Failed to load BIP85 data")
             self.run_screen(
                 screen,
-                title="Result",
+                title=_("Result"),
                 status_headline=None,
                 text=msg,
                 show_back_button=False,
@@ -1455,9 +1455,9 @@ class ToolsGPGLoadBip85DataView(View):
             else:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Unsupported QR format",
+                    text=_("Unsupported QR format"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -1465,9 +1465,9 @@ class ToolsGPGLoadBip85DataView(View):
             bip85_import_json(data_str)
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Result",
+                title=_("Result"),
                 status_headline=None,
-                text="BIP85 data loaded",
+                text=_("BIP85 data loaded"),
                 show_back_button=False,
                 button_data=[ButtonOption("Done")],
             )
@@ -1478,7 +1478,7 @@ class ToolsGPGLoadBip85DataView(View):
         if not Satochip_Connector:
             return Destination(BackStackView)
 
-        loading = LoadingScreenThread(text="Listing Secrets\n\n\n\n\n\n")
+        loading = LoadingScreenThread(text=_("Listing Secrets") + "\n\n\n\n\n\n")
         loading.start()
         headers = Satochip_Connector.seedkeeper_list_secret_headers()
         loading.stop()
@@ -1495,14 +1495,14 @@ class ToolsGPGLoadBip85DataView(View):
                 and label.startswith("BIP85-GPG-")
             ):
                 entries.append(header)
-                buttons.append(ButtonOption(label))
+                buttons.append(ButtonOptionWithoutTranslation(label))
 
         if not entries:
             self.run_screen(
                 WarningScreen,
-                title="No BIP85 Data",
+                title=_("No BIP85 Data"),
                 status_headline=None,
-                text="No BIP85 data on Seedkeeper",
+                text=_("No BIP85 data on Seedkeeper"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -1510,7 +1510,7 @@ class ToolsGPGLoadBip85DataView(View):
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select BIP85 Data",
+            title=_("Select BIP85 Data"),
             is_button_text_centered=False,
             button_data=buttons,
             show_back_button=True,
@@ -1518,7 +1518,7 @@ class ToolsGPGLoadBip85DataView(View):
         if selected == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
 
-        loading = LoadingScreenThread(text="Loading BIP85 Data\n\n\n\n\n\n")
+        loading = LoadingScreenThread(text=_("Loading BIP85 Data") + "\n\n\n\n\n\n")
         loading.start()
         secret_dict = Satochip_Connector.seedkeeper_export_secret(entries[selected]["id"], None)
         loading.stop()
@@ -1527,9 +1527,9 @@ class ToolsGPGLoadBip85DataView(View):
         bip85_import_json(data_bytes.decode())
         self.run_screen(
             LargeIconStatusScreen,
-            title="Result",
+            title=_("Result"),
             status_headline=None,
-            text="BIP85 data loaded",
+            text=_("BIP85 data loaded"),
             show_back_button=False,
             button_data=[ButtonOption("Done")],
         )
@@ -1559,9 +1559,9 @@ class ToolsGPGRebuildBip85KeyView(View):
         if not BIP85_DATA:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No BIP85 data loaded",
+                text=_("No BIP85 data loaded"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -1577,15 +1577,15 @@ class ToolsGPGRebuildBip85KeyView(View):
                 if fpr == entry["seed_fpr"]:
                     entries.append((entry, seed))
                     label = entry["uids"][0] if entry.get("uids") else entry["primary_fpr"]
-                    buttons.append(ButtonOption(label))
+                    buttons.append(ButtonOptionWithoutTranslation(label))
                     break
 
         if not entries:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No matching seeds",
+                text=_("No matching seeds"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -1593,7 +1593,7 @@ class ToolsGPGRebuildBip85KeyView(View):
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Rebuild BIP85 Key",
+            title=_("Rebuild BIP85 Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -1610,9 +1610,9 @@ class ToolsGPGRebuildBip85KeyView(View):
         if not uid_list:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="BIP85 data missing UIDs",
+                text=_("BIP85 data missing UIDs"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -1698,9 +1698,9 @@ class ToolsGPGRebuildBip85KeyView(View):
             )
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Selected seed/index failed validation",
+                text=_("Selected seed/index failed validation"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -1728,7 +1728,7 @@ class ToolsGPGRebuildBip85KeyView(View):
             priv._compute_chksum()
             return priv
 
-        loading = LoadingScreenThread(text="Rebuilding BIP85 GPG key\n\n\n\n\n\n")
+        loading = LoadingScreenThread(text=_("Rebuilding BIP85 GPG key") + "\n\n\n\n\n\n")
         loading.start()
         try:
             pk = PrivKeyV4()
@@ -1798,7 +1798,7 @@ class ToolsGPGRebuildBip85KeyView(View):
                             "ed25519": "ed25519",
                         }.get(key_type, "rsa")
                     )
-                    _, pkalg, usage, *alg = specs[idx]
+                    _unused, pkalg, usage, *alg = specs[idx]
                     func_map = {
                         "secp256k1": bip85_secp256k1_from_root,
                         "p256": bip85_p256_from_root,
@@ -1925,18 +1925,18 @@ class ToolsGPGRebuildBip85KeyView(View):
         if result.returncode == 0:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Result",
+                title=_("Result"),
                 status_headline=None,
-                text="BIP85 key rebuilt",
+                text=_("BIP85 key rebuilt"),
                 show_back_button=False,
                 button_data=[ButtonOption("Done")],
             )
         else:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to import key",
+                text=_("Failed to import key"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -1961,7 +1961,7 @@ class ToolsGPGSubkeyMenuView(View):
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Subkey Operations",
+            title=_("Subkey Operations"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -1992,18 +1992,18 @@ class ToolsGPGRevokeSubkeysView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -2021,20 +2021,20 @@ class ToolsGPGRevokeSubkeysView(View):
         if not subkeys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No subkeys found",
+                text=_("No subkeys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
         while subkeys:
-            sk_buttons = [ButtonOption(f"{sk['fpr'][-8:]} [{sk['caps']}]") for sk in subkeys]
+            sk_buttons = [ButtonOptionWithoutTranslation(f"{sk['fpr'][-8:]} [{sk['caps']}]") for sk in subkeys]
             sk_buttons.append(ButtonOption("Done"))
             sel = self.run_screen(
                 ButtonListScreen,
-                title="Revoke Subkeys",
+                title=_("Revoke Subkeys"),
                 is_button_text_centered=False,
                 button_data=sk_buttons,
             )
@@ -2045,10 +2045,10 @@ class ToolsGPGRevokeSubkeysView(View):
             if r.returncode == 0 and fingerprint in BIP85_DATA:
                 BIP85_DATA[fingerprint]["revocations"].append(sub["fpr"])
             screen = LargeIconStatusScreen if r.returncode == 0 else WarningScreen
-            msg = "Subkey revoked" if r.returncode == 0 else "Failed to revoke"
+            msg = _("Subkey revoked") if r.returncode == 0 else _("Failed to revoke")
             self.run_screen(
                 screen,
-                title="Result",
+                title=_("Result"),
                 status_headline=None,
                 text=msg,
                 show_back_button=False,
@@ -2071,9 +2071,9 @@ class ToolsGPGDeleteSubkeysView(View):
 
         ret = self.run_screen(
             WarningScreen,
-            title="WARNING",
+            title=_("WARNING"),
             status_headline=None,
-            text="Revoking subkeys is usually preferred\nover deleting them.",
+            text=_("Revoking subkeys is usually preferred\nover deleting them."),
             show_back_button=True,
             button_data=[ButtonOption("I Understand")],
         )
@@ -2085,18 +2085,18 @@ class ToolsGPGDeleteSubkeysView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -2115,20 +2115,20 @@ class ToolsGPGDeleteSubkeysView(View):
         if not subkeys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No subkeys found",
+                text=_("No subkeys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
         while subkeys:
-            sk_buttons = [ButtonOption(f"{sk['fpr'][-8:]} [{sk['caps']}]") for sk in subkeys]
+            sk_buttons = [ButtonOptionWithoutTranslation(f"{sk['fpr'][-8:]} [{sk['caps']}]") for sk in subkeys]
             sk_buttons.append(ButtonOption("Done"))
             sel = self.run_screen(
                 ButtonListScreen,
-                title="Delete Subkeys",
+                title=_("Delete Subkeys"),
                 is_button_text_centered=False,
                 button_data=sk_buttons,
             )
@@ -2137,10 +2137,10 @@ class ToolsGPGDeleteSubkeysView(View):
             sub = subkeys[sel]
             r = gpg_edit_subkey(fingerprint, sub["idx"], "delkey")
             screen = LargeIconStatusScreen if r.returncode == 0 else WarningScreen
-            msg = "Subkey deleted" if r.returncode == 0 else "Failed to delete"
+            msg = _("Subkey deleted") if r.returncode == 0 else _("Failed to delete")
             self.run_screen(
                 screen,
-                title="Result",
+                title=_("Result"),
                 status_headline=None,
                 text=msg,
                 show_back_button=False,
@@ -2172,18 +2172,18 @@ class ToolsGPGChangeExpiryView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -2201,18 +2201,18 @@ class ToolsGPGChangeExpiryView(View):
         if not subkeys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No subkeys found",
+                text=_("No subkeys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        sk_buttons = [ButtonOption(f"{sk['fpr'][-8:]} [{sk['caps']}]") for sk in subkeys]
+        sk_buttons = [ButtonOptionWithoutTranslation(f"{sk['fpr'][-8:]} [{sk['caps']}]") for sk in subkeys]
         sel = self.run_screen(
             ButtonListScreen,
-            title="Select Subkey",
+            title=_("Select Subkey"),
             is_button_text_centered=False,
             button_data=sk_buttons,
         )
@@ -2229,7 +2229,7 @@ class ToolsGPGChangeExpiryView(View):
         exp_vals = ["1y", "2y", "5y", "0"]
         exp_sel = self.run_screen(
             ButtonListScreen,
-            title="Set Expiry",
+            title=_("Set Expiry"),
             is_button_text_centered=False,
             button_data=exp_buttons,
         )
@@ -2246,10 +2246,10 @@ class ToolsGPGChangeExpiryView(View):
             sub_fpr,
         ])
         screen = LargeIconStatusScreen if r.returncode == 0 else WarningScreen
-        msg = "Expiry changed" if r.returncode == 0 else "Failed to change expiry"
+        msg = _("Expiry changed") if r.returncode == 0 else _("Failed to change expiry")
         self.run_screen(
             screen,
-            title="Result",
+            title=_("Result"),
             status_headline=None,
             text=msg,
             show_back_button=False,
@@ -2278,18 +2278,18 @@ class ToolsGPGExportSubkeySecretsView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -2307,26 +2307,26 @@ class ToolsGPGExportSubkeySecretsView(View):
         if not subkeys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No subkeys found",
+                text=_("No subkeys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
         selected_fprs: dict[str, str] = {}
-        for label, flag in [("Signing", "s"), ("Encryption", "e"), ("Auth", "a")]:
+        for label, flag in [(_("Signing"), "s"), (_("Encryption"), "e"), (_("Auth"), "a")]:
             candidates = [
                 sk for sk in subkeys if flag in sk["caps"] and sk["fpr"] not in selected_fprs.values()
             ]
             if not candidates:
                 continue
-            sk_buttons = [ButtonOption(sk["fpr"][-8:]) for sk in candidates]
+            sk_buttons = [ButtonOptionWithoutTranslation(sk["fpr"][-8:]) for sk in candidates]
             sk_buttons.append(ButtonOption("Skip"))
             sel = self.run_screen(
                 ButtonListScreen,
-                title=f"{label} Subkey",
+                title=_("{} Subkey").format(label),
                 is_button_text_centered=False,
                 button_data=sk_buttons,
             )
@@ -2338,9 +2338,9 @@ class ToolsGPGExportSubkeySecretsView(View):
         if not selected_fprs:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No subkeys selected",
+                text=_("No subkeys selected"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -2353,7 +2353,7 @@ class ToolsGPGExportSubkeySecretsView(View):
         ]
         dest_sel = self.run_screen(
             ButtonListScreen,
-            title="Export As",
+            title=_("Export As"),
             is_button_text_centered=False,
             button_data=dest_buttons,
         )
@@ -2372,9 +2372,9 @@ class ToolsGPGExportSubkeySecretsView(View):
             )
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to export",
+                text=_("Failed to export"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -2383,7 +2383,7 @@ class ToolsGPGExportSubkeySecretsView(View):
         from seedsigner.gui.screens import tools_screens
 
         ret_dict = tools_screens.ToolsTextQRTextEntryScreen(
-            textToEncode="", title="Passphrase"
+            textToEncode="", title=_("Passphrase")
         ).display()
         if "is_back_button" in ret_dict:
             return Destination(BackStackView)
@@ -2418,9 +2418,9 @@ class ToolsGPGExportSubkeySecretsView(View):
         if protected.returncode != 0:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to protect export",
+                text=_("Failed to protect export"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -2435,15 +2435,15 @@ class ToolsGPGExportSubkeySecretsView(View):
                 f.write(armored)
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"Saved as {filename}",
+                text=_("Saved as {}").format(filename),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")],
             )
             return Destination(ToolsGPGMenuView)
         if dest_buttons[dest_sel].button_label == "QR":
-            loading = LoadingScreenThread(text="Encoding...")
+            loading = LoadingScreenThread(text=_("Encoding..."))
             loading.start()
             try:
                 qr_encoder = UrBytesQrEncoder(
@@ -2455,9 +2455,9 @@ class ToolsGPGExportSubkeySecretsView(View):
             num_codes = qr_encoder.seq_len()
             ret = self.run_screen(
                 WarningScreen,
-                title="Animated QR",
+                title=_("Animated QR"),
                 status_headline=None,
-                text=f"This export requires {num_codes} QR code{'s' if num_codes > 1 else ''}.",
+                text=_("QR codes required for this export: {}").format(num_codes),
                 show_back_button=True,
                 button_data=[ButtonOption("Start")],
             )
@@ -2485,7 +2485,7 @@ class ToolsGPGUidMenuView(View):
         ]
         selected = self.run_screen(
             ButtonListScreen,
-            title="User ID Operations",
+            title=_("User ID Operations"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -2519,18 +2519,18 @@ class ToolsGPGAddUidView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -2564,10 +2564,10 @@ class ToolsGPGAddUidView(View):
             except UnicodeError:
                 return ret_dict["textToEncode"]
 
-        name = prompt_text("Name")
+        name = prompt_text(_("Name"))
         if name is None:
             return Destination(BackStackView)
-        email = prompt_text("Email")
+        email = prompt_text(_("Email"))
         if email is None:
             return Destination(BackStackView)
         uid_str = f"{name} <{email}>" if email else name
@@ -2586,10 +2586,10 @@ class ToolsGPGAddUidView(View):
             entry.setdefault("primary_uid", primary_uid)
             entry["uids"].append(uid_str)
         screen = LargeIconStatusScreen if r.returncode == 0 else WarningScreen
-        msg = "User ID added" if r.returncode == 0 else "Failed to add User ID"
+        msg = _("User ID added") if r.returncode == 0 else _("Failed to add User ID")
         self.run_screen(
             screen,
-            title="Result",
+            title=_("Result"),
             status_headline=None,
             text=msg,
             show_back_button=False,
@@ -2613,18 +2613,18 @@ class ToolsGPGEditUidView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -2637,18 +2637,18 @@ class ToolsGPGEditUidView(View):
         if not uids:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No user IDs found",
+                text=_("No user IDs found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        uid_buttons = [ButtonOption(u["uid"]) for u in uids]
+        uid_buttons = [ButtonOptionWithoutTranslation(u["uid"]) for u in uids]
         sel = self.run_screen(
             ButtonListScreen,
-            title="Select User ID",
+            title=_("Select User ID"),
             is_button_text_centered=False,
             button_data=uid_buttons,
         )
@@ -2670,10 +2670,10 @@ class ToolsGPGEditUidView(View):
             except UnicodeError:
                 return ret_dict["textToEncode"]
 
-        name = prompt_text("Name")
+        name = prompt_text(_("Name"))
         if name is None:
             return Destination(BackStackView)
-        email = prompt_text("Email")
+        email = prompt_text(_("Email"))
         if email is None:
             return Destination(BackStackView)
         new_uid = f"{name} <{email}>" if email else name
@@ -2684,10 +2684,10 @@ class ToolsGPGEditUidView(View):
             run(["gpg", "--batch", "--quick-set-primary-uid", fingerprint, new_uid])
             run(["gpg", "--batch", "--quick-revoke-uid", fingerprint, old_uid])
         screen = LargeIconStatusScreen if success else WarningScreen
-        msg = "User ID updated" if success else "Failed to update User ID"
+        msg = _("User ID updated") if success else _("Failed to update User ID")
         self.run_screen(
             screen,
-            title="Result",
+            title=_("Result"),
             status_headline=None,
             text=msg,
             show_back_button=False,
@@ -2711,18 +2711,18 @@ class ToolsGPGSetPrimaryUidView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -2735,18 +2735,18 @@ class ToolsGPGSetPrimaryUidView(View):
         if not uids:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No user IDs found",
+                text=_("No user IDs found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        uid_buttons = [ButtonOption(u["uid"]) for u in uids]
+        uid_buttons = [ButtonOptionWithoutTranslation(u["uid"]) for u in uids]
         sel = self.run_screen(
             ButtonListScreen,
-            title="Set Primary User ID",
+            title=_("Set Primary User ID"),
             is_button_text_centered=False,
             button_data=uid_buttons,
         )
@@ -2763,10 +2763,10 @@ class ToolsGPGSetPrimaryUidView(View):
                 ulist.remove(uid)
                 ulist.insert(0, uid)
         screen = LargeIconStatusScreen if r.returncode == 0 else WarningScreen
-        msg = "Primary UID set" if r.returncode == 0 else "Failed to set primary UID"
+        msg = _("Primary UID set") if r.returncode == 0 else _("Failed to set primary UID")
         self.run_screen(
             screen,
-            title="Result",
+            title=_("Result"),
             status_headline=None,
             text=msg,
             show_back_button=False,
@@ -2789,18 +2789,18 @@ class ToolsGPGRevokeUidView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -2813,18 +2813,18 @@ class ToolsGPGRevokeUidView(View):
         if not uids:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No user IDs found",
+                text=_("No user IDs found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        uid_buttons = [ButtonOption(u["uid"]) for u in uids]
+        uid_buttons = [ButtonOptionWithoutTranslation(u["uid"]) for u in uids]
         sel = self.run_screen(
             ButtonListScreen,
-            title="Revoke User ID",
+            title=_("Revoke User ID"),
             is_button_text_centered=False,
             button_data=uid_buttons,
         )
@@ -2834,10 +2834,10 @@ class ToolsGPGRevokeUidView(View):
 
         r = run(["gpg", "--batch", "--quick-revoke-uid", fingerprint, uid])
         screen = LargeIconStatusScreen if r.returncode == 0 else WarningScreen
-        msg = "User ID revoked" if r.returncode == 0 else "Failed to revoke User ID"
+        msg = _("User ID revoked") if r.returncode == 0 else _("Failed to revoke User ID")
         self.run_screen(
             screen,
-            title="Result",
+            title=_("Result"),
             status_headline=None,
             text=msg,
             show_back_button=False,
@@ -2857,9 +2857,9 @@ class ToolsGPGDeleteUidView(View):
 
         ret = self.run_screen(
             WarningScreen,
-            title="WARNING",
+            title=_("WARNING"),
             status_headline=None,
-            text="Revocation is almost always\npreferable to deleting.",
+            text=_("Revocation is almost always\npreferable to deleting."),
             show_back_button=True,
             button_data=[ButtonOption("I Understand")],
         )
@@ -2871,18 +2871,18 @@ class ToolsGPGDeleteUidView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -2895,18 +2895,18 @@ class ToolsGPGDeleteUidView(View):
         if not uids:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No user IDs found",
+                text=_("No user IDs found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
-        uid_buttons = [ButtonOption(u["uid"]) for u in uids]
+        uid_buttons = [ButtonOptionWithoutTranslation(u["uid"]) for u in uids]
         sel = self.run_screen(
             ButtonListScreen,
-            title="Delete User ID",
+            title=_("Delete User ID"),
             is_button_text_centered=False,
             button_data=uid_buttons,
         )
@@ -2922,10 +2922,10 @@ class ToolsGPGDeleteUidView(View):
             if entry.get("primary_uid") == uid_str:
                 entry["primary_uid"] = entry["uids"][0] if entry["uids"] else None
         screen = LargeIconStatusScreen if r.returncode == 0 else WarningScreen
-        msg = "User ID deleted" if r.returncode == 0 else "Failed to delete User ID"
+        msg = _("User ID deleted") if r.returncode == 0 else _("Failed to delete User ID")
         self.run_screen(
             screen,
-            title="Result",
+            title=_("Result"),
             status_headline=None,
             text=msg,
             show_back_button=False,
@@ -2945,7 +2945,7 @@ class ToolsGPGFileOpsMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="File Operations",
+            title=_("File Operations"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -2972,7 +2972,7 @@ class ToolsGPGMessageMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Secure Messaging",
+            title=_("Secure Messaging"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -2994,7 +2994,7 @@ class ToolsGPGSignMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Sign",
+            title=_("Sign"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -3046,11 +3046,11 @@ class ToolsGPGEncryptMessageView(View):
         buttons = [SKIP]
         for key in keys:
             label = key["uid"] if key["uid"] else key["fpr"][-8:]
-            buttons.append(ButtonOption(label))
+            buttons.append(ButtonOptionWithoutTranslation(label))
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -3070,7 +3070,7 @@ class ToolsGPGEncryptMessageView(View):
 
         src_selected = self.run_screen(
             ButtonListScreen,
-            title="Message Source",
+            title=_("Message Source"),
             is_button_text_centered=False,
             button_data=src_buttons,
         )
@@ -3079,7 +3079,7 @@ class ToolsGPGEncryptMessageView(View):
             return Destination(BackStackView)
 
         if src_buttons[src_selected] == SRC_TYPE:
-            ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title="Message").display()
+            ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title=_("Message")).display()
             if "is_back_button" in ret_dict:
                 return Destination(BackStackView)
             message = ret_dict["textToEncode"]
@@ -3096,7 +3096,7 @@ class ToolsGPGEncryptMessageView(View):
             if not Satochip_Connector:
                 return Destination(BackStackView)
 
-            loading = LoadingScreenThread(text="Listing Secrets\n\n\n\n\n\n")
+            loading = LoadingScreenThread(text=_("Listing Secrets") + "\n\n\n\n\n\n")
             loading.start()
             headers = Satochip_Connector.seedkeeper_list_secret_headers()
             loading.stop()
@@ -3107,16 +3107,16 @@ class ToolsGPGEncryptMessageView(View):
                 stype = SEEDKEEPER_DIC_TYPE.get(header["type"], hex(header["type"]))
                 export_rights = SEEDKEEPER_DIC_EXPORT_RIGHTS.get(header["export_rights"], hex(header["export_rights"]))
                 if stype == "Data" and export_rights == "Plaintext export allowed":
-                    label = header["label"] or "Unnamed"
+                    label = header["label"] or _("Unnamed")
                     headers_parsed.append((header["id"], label))
-                    buttons.append(ButtonOption(label))
+                    buttons.append(ButtonOptionWithoutTranslation(label))
 
             if not headers_parsed:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="No messages found",
+                    text=_("No messages found"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -3124,14 +3124,14 @@ class ToolsGPGEncryptMessageView(View):
 
             selected_msg = self.run_screen(
                 ButtonListScreen,
-                title="Select Message",
+                title=_("Select Message"),
                 is_button_text_centered=False,
                 button_data=buttons,
             )
             if selected_msg == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
 
-            loading = LoadingScreenThread(text="Loading Secret\n\n\n\n\n\n")
+            loading = LoadingScreenThread(text=_("Loading Secret") + "\n\n\n\n\n\n")
             loading.start()
             secret_dict = Satochip_Connector.seedkeeper_export_secret(headers_parsed[selected_msg][0], None)
             loading.stop()
@@ -3150,9 +3150,9 @@ class ToolsGPGEncryptMessageView(View):
                 # Data secrets written by other tools aren't guaranteed to be text
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
-                    status_headline="Unreadable Message",
-                    text="This Data secret is not stored as text and can't be used as a message.",
+                    title=_("Error"),
+                    status_headline=_("Unreadable Message"),
+                    text=_("This Data secret is not stored as text and can't be used as a message."),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -3180,11 +3180,11 @@ class ToolsGPGEncryptMessageView(View):
             sign_buttons = [ButtonOption("Skip")]
             for sk in sign_keys:
                 label = sk["uid"] if sk["uid"] else sk["fpr"][-8:]
-                sign_buttons.append(ButtonOption(label))
+                sign_buttons.append(ButtonOptionWithoutTranslation(label))
 
             selected_sign = self.run_screen(
                 ButtonListScreen,
-                title="Signing Key",
+                title=_("Signing Key"),
                 is_button_text_centered=False,
                 button_data=sign_buttons,
             )
@@ -3203,9 +3203,9 @@ class ToolsGPGEncryptMessageView(View):
                 if exported_sign.returncode != 0:
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Failed to export signing key",
+                        text=_("Failed to export signing key"),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -3222,9 +3222,9 @@ class ToolsGPGEncryptMessageView(View):
             if exported.returncode != 0:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to export key",
+                    text=_("Failed to export key"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -3236,7 +3236,7 @@ class ToolsGPGEncryptMessageView(View):
         try:
             ciphertext = encrypt_message(pub_blob, message, signkey_blob=signkey_blob)
         except ValueError:
-            ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title="Passphrase").display()
+            ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title=_("Passphrase")).display()
             if "is_back_button" in ret_dict:
                 return Destination(BackStackView)
             passphrase = ret_dict["textToEncode"]
@@ -3250,9 +3250,9 @@ class ToolsGPGEncryptMessageView(View):
             except Exception:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Incorrect passphrase or\nunsupported key type",
+                    text=_("Incorrect passphrase or\nunsupported key type"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -3260,9 +3260,9 @@ class ToolsGPGEncryptMessageView(View):
         except Exception:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to encrypt message",
+                text=_("Failed to encrypt message"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -3273,7 +3273,7 @@ class ToolsGPGEncryptMessageView(View):
 
         dest_selected = self.run_screen(
             ButtonListScreen,
-            title="Export to",
+            title=_("Export to"),
             is_button_text_centered=False,
             button_data=dest_buttons,
         )
@@ -3288,9 +3288,9 @@ class ToolsGPGEncryptMessageView(View):
             if len(self.controller.storage.seeds) > 0:
                 ret = self.run_screen(
                     WarningScreen,
-                    title="WARNING",
+                    title=_("WARNING"),
                     status_headline=None,
-                    text="These tools write data to the microSD card and may expose loaded secrets.",
+                    text=_("These tools write data to the microSD card and may expose loaded secrets."),
                     show_back_button=True,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -3306,24 +3306,24 @@ class ToolsGPGEncryptMessageView(View):
             except Exception:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to save file",
+                    text=_("Failed to save file"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
                 return Destination(BackStackView)
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"Saved as {filename}",
+                text=_("Saved as {}").format(filename),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")],
             )
             return Destination(BackStackView)
 
-        loading = LoadingScreenThread(text="Encoding...")
+        loading = LoadingScreenThread(text=_("Encoding..."))
         loading.start()
         try:
             qr_encoder = UrBytesQrEncoder(
@@ -3336,9 +3336,9 @@ class ToolsGPGEncryptMessageView(View):
         num_codes = qr_encoder.seq_len()
         ret = self.run_screen(
             WarningScreen,
-            title="Animated QR",
+            title=_("Animated QR"),
             status_headline=None,
-            text=f"This export requires {num_codes} QR code{'s' if num_codes > 1 else ''}.",
+            text=_("QR codes required for this export: {}").format(num_codes),
             show_back_button=True,
             button_data=[ButtonOption("Start")],
         )
@@ -3397,7 +3397,7 @@ class ToolsGPGDecryptMessageView(View):
             src_buttons = [SRC_SCAN, SRC_FILE]
             src_selected = self.run_screen(
                 ButtonListScreen,
-                title="Message Source",
+                title=_("Message Source"),
                 is_button_text_centered=False,
                 button_data=src_buttons,
             )
@@ -3409,9 +3409,9 @@ class ToolsGPGDecryptMessageView(View):
                 if len(self.controller.storage.seeds) > 0:
                     ret = self.run_screen(
                         WarningScreen,
-                        title="WARNING",
+                        title=_("WARNING"),
                         status_headline=None,
-                        text="These tools load data from the microSD card and may expose loaded secrets.",
+                        text=_("These tools load data from the microSD card and may expose loaded secrets."),
                         show_back_button=True,
                         button_data=[ButtonOption("Continue")],
                     )
@@ -3420,20 +3420,20 @@ class ToolsGPGDecryptMessageView(View):
 
                 file_list_path = resolve_microsd_images_dir()
                 file_list = _list_sd_files(file_list_path)
-                buttons = [ButtonOption(file) for file in file_list]
+                buttons = [ButtonOptionWithoutTranslation(file) for file in file_list]
                 if not buttons:
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="No files found in microsd-images.",
+                        text=_("No files found in microsd-images."),
                         show_back_button=False,
                         button_data=[ButtonOption("OK")],
                     )
                     return Destination(BackStackView)
                 selected_file_num = self.run_screen(
                     ButtonListScreen,
-                    title="Select File",
+                    title=_("Select File"),
                     is_button_text_centered=False,
                     button_data=buttons,
                 )
@@ -3447,9 +3447,9 @@ class ToolsGPGDecryptMessageView(View):
                 except Exception:
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Failed to load file",
+                        text=_("Failed to load file"),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -3477,9 +3477,9 @@ class ToolsGPGDecryptMessageView(View):
                 else:
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Unsupported QR format",
+                        text=_("Unsupported QR format"),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -3545,7 +3545,7 @@ class ToolsGPGDecryptMessageView(View):
                 except ValueError as e:
                     if "Passphrase required" in str(e):
                         ret_dict = ToolsTextQRTextEntryScreen(
-                            textToEncode="", title="Passphrase"
+                            textToEncode="", title=_("Passphrase")
                         ).display()
                         if "is_back_button" in ret_dict:
                             return Destination(BackStackView)
@@ -3569,13 +3569,13 @@ class ToolsGPGDecryptMessageView(View):
 
             if not decrypted:
                 err_text = (
-                    "No private keys found" if not keys else "Failed to decrypt message"
+                    _("No private keys found") if not keys else _("Failed to decrypt message")
                 )
                 load = ButtonOption("Load Key")
                 cont = ButtonOption("Continue")
                 selected = self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=err_text,
                     show_back_button=False,
@@ -3606,9 +3606,9 @@ class ToolsGPGDecryptMessageView(View):
                 cont = ButtonOption("Continue")
                 selected = self.run_screen(
                     WarningScreen,
-                    title="Warning",
+                    title=_("Warning"),
                     status_headline=None,
-                    text="Missing public key to verify signature",
+                    text=_("Missing public key to verify signature"),
                     show_back_button=False,
                     button_data=[load, cont],
                 )
@@ -3619,20 +3619,20 @@ class ToolsGPGDecryptMessageView(View):
             if verified:
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Success",
+                    title=_("Success"),
                     status_headline=None,
-                    text=f"Valid Signature from\n{label}",
+                    text=_("Valid Signature from\n{}").format(label),
                     show_back_button=False,
                     button_data=[ButtonOption("Next")],
                 )
             else:
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Warning",
+                    title=_("Warning"),
                     status_icon_name=SeedSignerIconConstants.WARNING,
                     status_color=GUIConstants.WARNING_COLOR,
                     status_headline=None,
-                    text=f"Unverified Signature from\n{label}",
+                    text=_("Unverified Signature from\n{}").format(label),
                     show_back_button=False,
                     button_data=[ButtonOption("Next")],
                 )
@@ -3641,7 +3641,7 @@ class ToolsGPGDecryptMessageView(View):
         self.run_screen(
             ToolsTextQRReviewTextScreen,
             textToEncode=plaintext,
-            title="Decrypted Message",
+            title=_("Decrypted Message"),
             button_data=[next_button],
             show_back_button=False,
         )
@@ -3652,7 +3652,7 @@ class ToolsGPGDecryptMessageView(View):
         button_data = [SAVE, SHOW, DONE]
         selected_option = self.run_screen(
             ButtonListScreen,
-            title="Decrypted Message",
+            title=_("Decrypted Message"),
             is_button_text_centered=False,
             button_data=button_data,
             show_back_button=False,
@@ -3674,9 +3674,9 @@ class ToolsGPGDecryptMessageView(View):
                 if len(msg_bytes) > 255:
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Message too large for Seedkeeper v1",
+                        text=_("Message too large for Seedkeeper v1"),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -3698,7 +3698,7 @@ class ToolsGPGDecryptMessageView(View):
             except Exception as e:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=str(e),
                     show_back_button=False,
@@ -3709,7 +3709,7 @@ class ToolsGPGDecryptMessageView(View):
             if not fits:
                 self.run_screen(
                     WarningScreen,
-                    title="Not Enough Space",
+                    title=_("Not Enough Space"),
                     status_headline=None,
                     text=seedkeeper_utils.format_seedkeeper_space_error(required_bytes, free_bytes),
                     show_back_button=False,
@@ -3718,15 +3718,15 @@ class ToolsGPGDecryptMessageView(View):
                 return Destination(BackStackView)
 
             try:
-                loading = LoadingScreenThread(text="Saving Secret\n\n\n\n\n\n")
+                loading = LoadingScreenThread(text=_("Saving Secret") + "\n\n\n\n\n\n")
                 loading.start()
                 Satochip_Connector.seedkeeper_import_secret(secret_dic)
                 loading.stop()
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Success",
+                    title=_("Success"),
                     status_headline=None,
-                    text="Message saved to Seedkeeper",
+                    text=_("Message saved to Seedkeeper"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -3735,7 +3735,7 @@ class ToolsGPGDecryptMessageView(View):
                 err_text = seedkeeper_utils.describe_seedkeeper_error(e, Satochip_Connector)
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=err_text,
                     show_back_button=False,
@@ -3745,9 +3745,9 @@ class ToolsGPGDecryptMessageView(View):
                 loading.stop()
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to save message",
+                    text=_("Failed to save message"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -3770,7 +3770,7 @@ class ToolsGPGImportMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Import",
+            title=_("Import"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -3792,7 +3792,7 @@ class ToolsGPGExportMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Export",
+            title=_("Export"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -3821,7 +3821,7 @@ class ToolsGPGSmartMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="SmartGPG",
+            title=_("SmartGPG"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -3845,10 +3845,10 @@ class ToolsGPGCardInfoView(View):
         from subprocess import run
 
         data = run(["gpg", "--card-status"], capture_output=True, text=True)
-        text = data.stdout or data.stderr or "No card info"
+        text = data.stdout or data.stderr or _("No card info")
         self.run_screen(
             LargeIconStatusScreen,
-            title="Card Info",
+            title=_("Card Info"),
             status_headline=None,
             text=text[:400],
             show_back_button=False,
@@ -3862,7 +3862,7 @@ class ToolsGPGGenerateKeyOnCardView(View):
         from subprocess import run
         from seedsigner.gui.screens.screen import LoadingScreenThread
 
-        self.loading_screen = LoadingScreenThread(text="Generating key\n\n\n(May take a while)")
+        self.loading_screen = LoadingScreenThread(text=_("Generating key") + "\n\n\n" + _("(May take a while)"))
         self.loading_screen.start()
         run(
             ["gpg", "--batch", "--pinentry-mode", "loopback", "--status-fd", "1", "--command-fd", "0", "--edit-card"],
@@ -3872,9 +3872,9 @@ class ToolsGPGGenerateKeyOnCardView(View):
         self.loading_screen.stop()
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="Key generated on card",
+            text=_("Key generated on card"),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -3891,18 +3891,18 @@ class ToolsGPGChangeAdminPinView(View):
 
         ret = self.run_screen(
             WarningScreen,
-            title="Admin PIN Required",
+            title=_("Admin PIN Required"),
             status_headline=None,
-            text="Admin PIN is needed for changing keys and editing card settings.",
+            text=_("Admin PIN is needed for changing keys and editing card settings."),
             show_back_button=True,
             button_data=[ButtonOption("Continue")],
         )
         if ret == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
-        old_pin = seedkeeper_utils.prompt_for_pin(self, "Current Admin PIN")
+        old_pin = seedkeeper_utils.prompt_for_pin(self, _("Current Admin PIN"))
         if old_pin is None:
             return Destination(BackStackView)
-        new_pin = seedkeeper_utils.prompt_for_pin(self, "New Admin PIN")
+        new_pin = seedkeeper_utils.prompt_for_pin(self, _("New Admin PIN"))
         if new_pin is None:
             return Destination(BackStackView)
         cmds = f"3\n{old_pin}\n{new_pin}\n{new_pin}\nQ\n"
@@ -3927,18 +3927,18 @@ class ToolsGPGChangeAdminPinView(View):
         if failed:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text="Admin PIN change failed",
+                text=_("Admin PIN change failed"),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")],
             )
             return Destination(BackStackView)
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="PIN updated. Please remove and re-insert the card.",
+            text=_("PIN updated. Please remove and re-insert the card."),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -3954,9 +3954,9 @@ class ToolsGPGChangeUserPinView(View):
 
         ret = self.run_screen(
             WarningScreen,
-            title="Insert Card",
+            title=_("Insert Card"),
             status_headline=None,
-            text="Remove and re-insert the smartcard, then press Continue.",
+            text=_("Remove and re-insert the smartcard, then press Continue."),
             show_back_button=True,
             button_data=[ButtonOption("Continue")],
         )
@@ -3966,18 +3966,18 @@ class ToolsGPGChangeUserPinView(View):
 
         ret = self.run_screen(
             WarningScreen,
-            title="User PIN Required",
+            title=_("User PIN Required"),
             status_headline=None,
-            text="User PIN is needed for signing and using on-card keys.",
+            text=_("User PIN is needed for signing and using on-card keys."),
             show_back_button=True,
             button_data=[ButtonOption("Continue")],
         )
         if ret == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
-        old_pin = seedkeeper_utils.prompt_for_pin(self, "Current User PIN")
+        old_pin = seedkeeper_utils.prompt_for_pin(self, _("Current User PIN"))
         if old_pin is None:
             return Destination(BackStackView)
-        new_pin = seedkeeper_utils.prompt_for_pin(self, "New User PIN")
+        new_pin = seedkeeper_utils.prompt_for_pin(self, _("New User PIN"))
         if new_pin is None:
             return Destination(BackStackView)
         cmds = f"1\n{old_pin}\n{new_pin}\n{new_pin}\nQ\n"
@@ -4002,18 +4002,18 @@ class ToolsGPGChangeUserPinView(View):
         if failed:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Failed",
+                title=_("Failed"),
                 status_headline=None,
-                text="User PIN change failed",
+                text=_("User PIN change failed"),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")],
             )
             return Destination(BackStackView)
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="PIN updated. Please remove and re-insert the card.",
+            text=_("PIN updated. Please remove and re-insert the card."),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -4035,9 +4035,9 @@ class ToolsGPGEncryptFileView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -4046,13 +4046,13 @@ class ToolsGPGEncryptFileView(View):
 
         file_list_path = resolve_microsd_images_dir()
         file_list = _list_sd_files(file_list_path)
-        buttons = [ButtonOption(file) for file in file_list]
+        buttons = [ButtonOptionWithoutTranslation(file) for file in file_list]
         if not buttons:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No files found in microsd-images.",
+                text=_("No files found in microsd-images."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -4060,7 +4060,7 @@ class ToolsGPGEncryptFileView(View):
 
         selected_file = self.run_screen(
             ButtonListScreen,
-            title="Select File",
+            title=_("Select File"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -4076,9 +4076,9 @@ class ToolsGPGEncryptFileView(View):
             logger.exception("Failed to load file %s", filepath)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text=f"Failed to load file:\n{e}",
+                text=_("Failed to load file:\n{}").format(e),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -4103,17 +4103,17 @@ class ToolsGPGEncryptFileView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No public keys found",
+                text=_("No public keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
             return Destination(BackStackView)
-        key_buttons = [ButtonOption(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
+        key_buttons = [ButtonOptionWithoutTranslation(k["uid"] if k["uid"] else k["fpr"][-8:]) for k in keys]
         selected_key = self.run_screen(
             ButtonListScreen,
-            title="Select Recipient",
+            title=_("Select Recipient"),
             is_button_text_centered=False,
             button_data=key_buttons,
         )
@@ -4141,10 +4141,10 @@ class ToolsGPGEncryptFileView(View):
         sign_buttons = [SKIP]
         for k in skeys:
             label = k["uid"] if k["uid"] else k["fpr"][-8:]
-            sign_buttons.append(ButtonOption(label))
+            sign_buttons.append(ButtonOptionWithoutTranslation(label))
         selected_sign = self.run_screen(
             ButtonListScreen,
-            title="Sign with",
+            title=_("Sign with"),
             is_button_text_centered=False,
             button_data=sign_buttons,
         )
@@ -4185,7 +4185,7 @@ class ToolsGPGEncryptFileView(View):
         result = gpg_encrypt()
         if result.returncode != 0 and sign_key is not None:
             # Likely needs a passphrase for the signing key
-            ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title="Passphrase").display()
+            ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title=_("Passphrase")).display()
             if "is_back_button" in ret_dict:
                 return Destination(BackStackView)
             passphrase = ret_dict["textToEncode"]
@@ -4195,9 +4195,9 @@ class ToolsGPGEncryptFileView(View):
             logger.warning("gpg encrypt failed: %s", result.stderr)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to encrypt file",
+                text=_("Failed to encrypt file"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -4205,9 +4205,9 @@ class ToolsGPGEncryptFileView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text=f"Saved as {outname}",
+            text=_("Saved as {}").format(outname),
             show_back_button=False,
             button_data=[ButtonOption("Done")],
         )
@@ -4229,9 +4229,9 @@ class ToolsGPGDecryptFileView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -4240,20 +4240,20 @@ class ToolsGPGDecryptFileView(View):
 
         file_list_path = resolve_microsd_images_dir()
         file_list = _list_sd_files(file_list_path)
-        buttons = [ButtonOption(file) for file in file_list]
+        buttons = [ButtonOptionWithoutTranslation(file) for file in file_list]
         if not buttons:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No files found in microsd-images.",
+                text=_("No files found in microsd-images."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
             return Destination(BackStackView)
         selected_file = self.run_screen(
             ButtonListScreen,
-            title="Select File",
+            title=_("Select File"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -4268,9 +4268,9 @@ class ToolsGPGDecryptFileView(View):
             logger.exception("Failed to load file %s", filepath)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text=f"Failed to load file:\n{e}",
+                text=_("Failed to load file:\n{}").format(e),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -4333,7 +4333,7 @@ class ToolsGPGDecryptFileView(View):
         need_pw, missing_priv, signer_fpr, verified, missing_pub = parse_status(result.stdout)
 
         if result.returncode != 0 and need_pw:
-            ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title="Passphrase").display()
+            ret_dict = ToolsTextQRTextEntryScreen(textToEncode="", title=_("Passphrase")).display()
             if "is_back_button" in ret_dict:
                 return Destination(BackStackView)
             passphrase = ret_dict["textToEncode"]
@@ -4346,9 +4346,9 @@ class ToolsGPGDecryptFileView(View):
                 cont = ButtonOption("Continue")
                 selected = self.run_screen(
                     WarningScreen,
-                    title="Warning",
+                    title=_("Warning"),
                     status_headline=None,
-                    text="Missing private key to decrypt",
+                    text=_("Missing private key to decrypt"),
                     show_back_button=False,
                     button_data=[load, cont],
                 )
@@ -4357,9 +4357,9 @@ class ToolsGPGDecryptFileView(View):
             logger.warning("gpg decrypt failed: %s", result.stderr)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to decrypt file",
+                text=_("Failed to decrypt file"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -4394,9 +4394,9 @@ class ToolsGPGDecryptFileView(View):
                 cont = ButtonOption("Continue")
                 selected = self.run_screen(
                     WarningScreen,
-                    title="Warning",
+                    title=_("Warning"),
                     status_headline=None,
-                    text="Missing public key to verify signature",
+                    text=_("Missing public key to verify signature"),
                     show_back_button=False,
                     button_data=[load, cont],
                 )
@@ -4405,29 +4405,29 @@ class ToolsGPGDecryptFileView(View):
             if verified:
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Success",
+                    title=_("Success"),
                     status_headline=None,
-                    text=f"Valid Signature from\n{label}",
+                    text=_("Valid Signature from\n{}").format(label),
                     show_back_button=False,
                     button_data=[ButtonOption("Next")],
                 )
             else:
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Warning",
+                    title=_("Warning"),
                     status_icon_name=SeedSignerIconConstants.WARNING,
                     status_color=GUIConstants.WARNING_COLOR,
                     status_headline=None,
-                    text=f"Unverified Signature from\n{label}",
+                    text=_("Unverified Signature from\n{}").format(label),
                     show_back_button=False,
                     button_data=[ButtonOption("Next")],
                 )
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text=f"Saved as {outname}",
+            text=_("Saved as {}").format(outname),
             show_back_button=False,
             button_data=[ButtonOption("Done")],
         )
@@ -4449,9 +4449,9 @@ class ToolsGPGVerifyFileView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")]
             )
@@ -4460,7 +4460,7 @@ class ToolsGPGVerifyFileView(View):
 
         if not self.controller.gpg_keys_imported:
             gpg_dir = Path(__file__).resolve().parent.parent.parent.parent / "gpg_keys"
-            self.loading_screen = LoadingScreenThread(text="Importing GPG Keys\n\n\n\n\n\n(May take a while)")
+            self.loading_screen = LoadingScreenThread(text=_("Importing GPG Keys") + "\n\n\n\n\n\n" + _("(May take a while)"))
             self.loading_screen.start()
             key_files = [str(p) for p in gpg_dir.glob("*.asc")]
             if key_files:
@@ -4475,14 +4475,14 @@ class ToolsGPGVerifyFileView(View):
         visible_file_list = _list_sd_files(file_list_path)
 
         # Build button options
-        verify_file_buttons = [ButtonOption(f) for f in visible_file_list]
+        verify_file_buttons = [ButtonOptionWithoutTranslation(f) for f in visible_file_list]
 
         if not verify_file_buttons:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No files found in microsd-images.",
+                text=_("No files found in microsd-images."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -4491,7 +4491,7 @@ class ToolsGPGVerifyFileView(View):
         # Show selection screen
         selected_file_num = self.run_screen(
             ButtonListScreen,
-            title="Select File",
+            title=_("Select File"),
             is_button_text_centered=False,
             button_data=verify_file_buttons
         )
@@ -4513,9 +4513,9 @@ class ToolsGPGVerifyFileView(View):
             if not (file_list_path / filechecked).exists():
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Can't find\ncorresponding file for\nthis signature...",
+                    text=_("Can't find\ncorresponding file for\nthis signature..."),
                     show_back_button=True,
                 )
                 return Destination(BackStackView)
@@ -4539,7 +4539,7 @@ class ToolsGPGVerifyFileView(View):
                 cmd.extend(["--", verify_file_name])
 
         self.loading_screen = LoadingScreenThread(
-            text="Checking Signature\n\n\n\n\n\n(May take a while)"
+            text=_("Checking Signature") + "\n\n\n\n\n\n" + _("(May take a while)")
         )
         self.loading_screen.start()
 
@@ -4555,9 +4555,9 @@ class ToolsGPGVerifyFileView(View):
             logger.warning("gpg verify failed: %s", exc)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="GPG not found",
+                text=_("GPG not found"),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -4577,15 +4577,15 @@ class ToolsGPGVerifyFileView(View):
         )
         if unsigned_content:
             valid_sig = False
-            failed_reason = "File has text outside\nthe signed block"
+            failed_reason = _("File has text outside\nthe signed block")
         elif status["bad_sig"]:
-            failed_reason = "Invalid Signature\nfor file..."
+            failed_reason = _("Invalid Signature\nfor file...")
         elif status["no_pubkey"]:
-            failed_reason = "Signing key not found.\nImport the public key first."
+            failed_reason = _("Signing key not found.\nImport the public key first.")
         elif status["no_signature"]:
-            failed_reason = "No GPG signature found in file"
+            failed_reason = _("No GPG signature found in file")
         else:
-            failed_reason = "Check Failed"
+            failed_reason = _("Check Failed")
 
         # With at least one valid signature, decide whether the signer(s) are
         # trusted for the project this file appears to belong to. A filename
@@ -4611,7 +4611,7 @@ class ToolsGPGVerifyFileView(View):
         max_shown_fprs = 3
         signer_lines = [_format_fpr_blocks(fpr) for fpr in signer_fprs[:max_shown_fprs]]
         if len(signer_fprs) > max_shown_fprs:
-            signer_lines.append(f"+{len(signer_fprs) - max_shown_fprs} more")
+            signer_lines.append(_("+{} more").format(len(signer_fprs) - max_shown_fprs))
         signers_text = "\n".join(signer_lines)
 
         if valid_sig:
@@ -4625,21 +4625,16 @@ class ToolsGPGVerifyFileView(View):
                     for p in projects_for_fingerprint(fpr)
                 })
                 if signer_project_names:
-                    warning_text = (
-                        "Valid signature from a key not associated with "
-                        + project.name
-                        + ".\nKey belongs to: "
-                        + ", ".join(signer_project_names[:2])
-                    )
+                    warning_text = _(
+                        "Valid signature from a key not associated with {}.\nKey belongs to: {}"
+                    ).format(project.name, ", ".join(signer_project_names[:2]))
                 else:
-                    warning_text = (
-                        "Signature valid, but from an unknown key not trusted for "
-                        + project.name
-                        + "."
-                    )
+                    warning_text = _(
+                        "Signature valid, but from an unknown key not trusted for {}."
+                    ).format(project.name)
                 self.run_screen(
                     WarningScreen,
-                    title="WARNING",
+                    title=_("WARNING"),
                     status_headline=None,
                     text=warning_text,
                     show_back_button=False,
@@ -4658,9 +4653,9 @@ class ToolsGPGVerifyFileView(View):
 
             ret = self.run_screen(
                     LargeIconStatusScreen,
-                    title="Success",
+                    title=_("Success"),
                     status_headline=project.name if trusted else None,
-                    text="Valid Signature(s) from\n" + signers_text,
+                    text=_("Valid Signature(s) from\n{}").format(signers_text),
                     show_back_button=False,
                     button_data=button_data
                 )
@@ -4680,7 +4675,7 @@ class ToolsGPGVerifyFileView(View):
                     # the text gpg says the signature covers, never the raw
                     # file. sha256sum would read the whole file, so it is not
                     # used here.
-                    self.loading_screen = LoadingScreenThread(text="Checking SHA256\n\n\n\n\n\n(This takes a while)")
+                    self.loading_screen = LoadingScreenThread(text=_("Checking SHA256") + "\n\n\n\n\n\n" + _("(This takes a while)"))
                     self.loading_screen.start()
                     signed = run(
                         ["gpg", "--batch", "--status-fd=2", "--output", "-",
@@ -4706,7 +4701,7 @@ class ToolsGPGVerifyFileView(View):
                         sha256_cmd = ["sha256sum", "--check", "--ignore-missing", "--", filechecked]
 
                     self.loading_screen = LoadingScreenThread(
-                        text="Checking SHA256\n\n\n\n\n\n(This takes a while)"
+                        text=_("Checking SHA256") + "\n\n\n\n\n\n" + _("(This takes a while)")
                     )
                     self.loading_screen.start()
 
@@ -4731,7 +4726,7 @@ class ToolsGPGVerifyFileView(View):
                         if "No such file or directory" in line:
                             missing_files.append(line[23:-28])
                 else:
-                    self.loading_screen = LoadingScreenThread(text="Checking SHA256\n\n\n\n\n\n(This takes a while)")
+                    self.loading_screen = LoadingScreenThread(text=_("Checking SHA256") + "\n\n\n\n\n\n" + _("(This takes a while)"))
                     self.loading_screen.start()
                     with open(manifest_path, "r") as mf:
                         verified_files, failed_files, missing_files = _check_manifest_lines(
@@ -4749,9 +4744,9 @@ class ToolsGPGVerifyFileView(View):
                     failed_files_string = "\n".join(str(x) for x in failed_files)
                     self.run_screen(
                         WarningScreen,
-                        title="WARNING",
+                        title=_("WARNING"),
                         status_headline=None,
-                        text="Incorrect SHA256 for " + failed_files_string,
+                        text=_("Incorrect SHA256 for {}").format(failed_files_string),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")]
                     )
@@ -4759,18 +4754,18 @@ class ToolsGPGVerifyFileView(View):
                     verified_files_string = "\n".join(str(x) for x in verified_files)
                     self.run_screen(
                         LargeIconStatusScreen,
-                        title="Success",
+                        title=_("Success"),
                         status_headline=None,
-                        text="Matched SHA256 for " + verified_files_string,
+                        text=_("Matched SHA256 for {}").format(verified_files_string),
                         show_back_button=False,
                         button_data=[ButtonOption("Done")]
                     )
                 else:
                     self.run_screen(
                         WarningScreen,
-                        title="WARNING",
+                        title=_("WARNING"),
                         status_headline=None,
-                        text="No files from this checksum list found...",
+                        text=_("No files from this checksum list found..."),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")]
                     )
@@ -4778,7 +4773,7 @@ class ToolsGPGVerifyFileView(View):
 
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=failed_reason,
                 show_back_button=True,
@@ -4796,9 +4791,9 @@ class ToolsGPGSignFileView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -4809,14 +4804,14 @@ class ToolsGPGSignFileView(View):
 
         file_list = _list_sd_files(file_list_path)
 
-        buttons = [ButtonOption(file) for file in file_list]
+        buttons = [ButtonOptionWithoutTranslation(file) for file in file_list]
 
         if not buttons:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No files found in microsd-images.",
+                text=_("No files found in microsd-images."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -4824,7 +4819,7 @@ class ToolsGPGSignFileView(View):
 
         selected_file_num = self.run_screen(
             ButtonListScreen,
-            title="Select File",
+            title=_("Select File"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -4845,9 +4840,9 @@ class ToolsGPGSignFileView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -4856,11 +4851,11 @@ class ToolsGPGSignFileView(View):
         key_buttons = []
         for key in keys:
             label = key["uid"] if key["uid"] else key["fpr"][-8:]
-            key_buttons.append(ButtonOption(label))
+            key_buttons.append(ButtonOptionWithoutTranslation(label))
 
         selected_key = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=key_buttons,
         )
@@ -4870,7 +4865,7 @@ class ToolsGPGSignFileView(View):
 
         key = keys[selected_key]
 
-        self.loading_screen = LoadingScreenThread(text="Signing File\n\n\n\n\n\n(May take a while)")
+        self.loading_screen = LoadingScreenThread(text=_("Signing File") + "\n\n\n\n\n\n" + _("(May take a while)"))
         self.loading_screen.start()
         result = run(
             [
@@ -4898,18 +4893,18 @@ class ToolsGPGSignFileView(View):
             logger.warning("gpg sign failed: %s", result.stderr)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to sign file",
+                text=_("Failed to sign file"),
                 show_back_button=False,
             )
             return Destination(BackStackView)
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text=f"Signature saved as {filename}.sig",
+            text=_("Signature saved as {}.sig").format(filename),
             show_back_button=False,
             button_data=[ButtonOption("Done")],
         )
@@ -4926,9 +4921,9 @@ class ToolsGPGSignManifestView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -4950,15 +4945,15 @@ class ToolsGPGSignManifestView(View):
         if not file_list:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No files found in microsd-images.",
+                text=_("No files found in microsd-images."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
             return Destination(BackStackView)
 
-        self.loading_screen = LoadingScreenThread(text="Generating Manifest\n\n\n\n\n\n(May take a while)")
+        self.loading_screen = LoadingScreenThread(text=_("Generating Manifest") + "\n\n\n\n\n\n" + _("(May take a while)"))
         self.loading_screen.start()
 
         if shutil.which("sha256sum"):
@@ -5004,9 +4999,9 @@ class ToolsGPGSignManifestView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -5015,11 +5010,11 @@ class ToolsGPGSignManifestView(View):
         key_buttons = []
         for key in keys:
             label = key["uid"] if key["uid"] else key["fpr"][-8:]
-            key_buttons.append(ButtonOption(label))
+            key_buttons.append(ButtonOptionWithoutTranslation(label))
 
         selected_key = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=key_buttons,
         )
@@ -5029,7 +5024,7 @@ class ToolsGPGSignManifestView(View):
 
         key = keys[selected_key]
 
-        self.loading_screen = LoadingScreenThread(text="Signing File\n\n\n\n\n\n(May take a while)")
+        self.loading_screen = LoadingScreenThread(text=_("Signing File") + "\n\n\n\n\n\n" + _("(May take a while)"))
         self.loading_screen.start()
         result = run(
             [
@@ -5054,18 +5049,18 @@ class ToolsGPGSignManifestView(View):
             logger.warning("gpg sign failed: %s", result.stderr)
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to sign manifest",
+                text=_("Failed to sign manifest"),
                 show_back_button=False,
             )
             return Destination(BackStackView)
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text=f"Manifest saved as {manifest_name} and {manifest_name}.sig",
+            text=_("Manifest saved as {} and {}.sig").format(manifest_name, manifest_name),
             show_back_button=False,
             button_data=[ButtonOption("Done")],
         )
@@ -5079,7 +5074,7 @@ def _check_future_key_creation(view, key_blob: str) -> None:
     from pgpy import PGPKey
 
     try:
-        key, _ = PGPKey.from_blob(key_blob)
+        key, _unused = PGPKey.from_blob(key_blob)
     except Exception:
         return
 
@@ -5089,9 +5084,9 @@ def _check_future_key_creation(view, key_blob: str) -> None:
         formatted = key.created.strftime("%Y-%m-%d %H:%M:%S")
         ret = view.run_screen(
             WarningScreen,
-            title="Future Date",
+            title=_("Future Date"),
             status_headline=None,
-            text=f"Key date {formatted} is in the future.\nUpdate system time?",
+            text=_("Key date {} is in the future.\nUpdate system time?").format(formatted),
             show_back_button=False,
             button_data=[ButtonOption("Update"), ButtonOption("Skip")],
         )
@@ -5110,7 +5105,7 @@ class ToolsGPGImportPubkeyMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Import GPG Pubkey",
+            title=_("Import GPG Pubkey"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -5155,9 +5150,9 @@ class ToolsGPGLoadPubkeyQRView(View):
         else:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Unsupported QR format",
+                text=_("Unsupported QR format"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5169,9 +5164,9 @@ class ToolsGPGLoadPubkeyQRView(View):
         if imported.returncode != 0:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to import key",
+                text=_("Failed to import key"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5179,9 +5174,9 @@ class ToolsGPGLoadPubkeyQRView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="Pubkey imported",
+            text=_("Pubkey imported"),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -5197,9 +5192,9 @@ class ToolsGPGImportPubkeyFileView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")]
             )
@@ -5210,14 +5205,14 @@ class ToolsGPGImportPubkeyFileView(View):
 
         verify_file_list = _list_sd_files(file_list_path)
 
-        verify_file_buttons = [ButtonOption(file) for file in verify_file_list]
+        verify_file_buttons = [ButtonOptionWithoutTranslation(file) for file in verify_file_list]
 
         if not verify_file_buttons:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No files found in microsd-images.",
+                text=_("No files found in microsd-images."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -5225,7 +5220,7 @@ class ToolsGPGImportPubkeyFileView(View):
 
         selected_file_num = self.run_screen(
             ButtonListScreen,
-            title="Select File",
+            title=_("Select File"),
             is_button_text_centered=False,
             button_data=verify_file_buttons
         )
@@ -5257,9 +5252,9 @@ class ToolsGPGImportPubkeyFileView(View):
 
         self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="Imported:" + str(certs_imported) + "\nNot Changed:" + str(certs_not_changed),
+                text=_("Imported: {}\nNot Changed: {}").format(certs_imported, certs_not_changed),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")]
             )
@@ -5278,7 +5273,7 @@ class ToolsGPGImportPubkeySeedkeeperView(View):
         if not Satochip_Connector:
             return Destination(BackStackView)
 
-        self.loading_screen = LoadingScreenThread(text="Listing Keys\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Listing Keys") + "\n\n\n\n\n\n")
         self.loading_screen.start()
         headers = Satochip_Connector.seedkeeper_list_secret_headers()
         self.loading_screen.stop()
@@ -5293,14 +5288,14 @@ class ToolsGPGImportPubkeySeedkeeperView(View):
             if stype == "Data" and label.startswith("GPGPub:"):
                 display_label = label[len("GPGPub:") :]
                 secret_ids.append(header['id'])
-                buttons.append(ButtonOption(display_label))
+                buttons.append(ButtonOptionWithoutTranslation(display_label))
 
         if not buttons:
             self.run_screen(
                 WarningScreen,
-                title="No Keys",
+                title=_("No Keys"),
                 status_headline=None,
-                text="No GPG public keys on Seedkeeper",
+                text=_("No GPG public keys on Seedkeeper"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5308,7 +5303,7 @@ class ToolsGPGImportPubkeySeedkeeperView(View):
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -5317,7 +5312,7 @@ class ToolsGPGImportPubkeySeedkeeperView(View):
 
         sid = secret_ids[selected]
 
-        self.loading_screen = LoadingScreenThread(text="Loading Key\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Loading Key") + "\n\n\n\n\n\n")
         self.loading_screen.start()
         secret_dict = Satochip_Connector.seedkeeper_export_secret(sid, None)
         self.loading_screen.stop()
@@ -5342,9 +5337,9 @@ class ToolsGPGImportPubkeySeedkeeperView(View):
         if imported.returncode != 0:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to import key",
+                text=_("Failed to import key"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5352,9 +5347,9 @@ class ToolsGPGImportPubkeySeedkeeperView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="Pubkey imported",
+            text=_("Pubkey imported"),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -5380,7 +5375,7 @@ class ToolsGPGImportPrivkeyMenuView(View):
 
         selected_menu_num = self.run_screen(
             ButtonListScreen,
-            title="Import GPG Privkey",
+            title=_("Import GPG Privkey"),
             is_button_text_centered=False,
             button_data=button_data,
         )
@@ -5429,9 +5424,9 @@ class ToolsGPGLoadPrivkeyQRView(View):
         else:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Unsupported QR format",
+                text=_("Unsupported QR format"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5443,9 +5438,9 @@ class ToolsGPGLoadPrivkeyQRView(View):
         if imported.returncode != 0:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to import key",
+                text=_("Failed to import key"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5453,9 +5448,9 @@ class ToolsGPGLoadPrivkeyQRView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="Privkey imported",
+            text=_("Privkey imported"),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -5471,9 +5466,9 @@ class ToolsGPGLoadPrivkeyFileView(View):
         if len(self.controller.storage.seeds) > 0:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="These tools load data from the microSD card and may expose loaded secrets.",
+                text=_("These tools load data from the microSD card and may expose loaded secrets."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -5484,14 +5479,14 @@ class ToolsGPGLoadPrivkeyFileView(View):
 
         file_list = _list_sd_files(file_list_path)
 
-        buttons = [ButtonOption(file) for file in file_list]
+        buttons = [ButtonOptionWithoutTranslation(file) for file in file_list]
 
         if not buttons:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No files found in microsd-images.",
+                text=_("No files found in microsd-images."),
                 show_back_button=False,
                 button_data=[ButtonOption("OK")],
             )
@@ -5499,7 +5494,7 @@ class ToolsGPGLoadPrivkeyFileView(View):
 
         selected_file_num = self.run_screen(
             ButtonListScreen,
-            title="Select File",
+            title=_("Select File"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -5511,7 +5506,7 @@ class ToolsGPGLoadPrivkeyFileView(View):
         filepath = os.path.join(file_list_path, filename)
 
         ret_dict = tools_screens.ToolsTextQRTextEntryScreen(
-            textToEncode="", title="Passphrase"
+            textToEncode="", title=_("Passphrase")
         ).display()
         if "is_back_button" in ret_dict:
             return Destination(BackStackView)
@@ -5544,9 +5539,9 @@ class ToolsGPGLoadPrivkeyFileView(View):
         if decrypted.returncode != 0:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to decrypt key",
+                text=_("Failed to decrypt key"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5563,9 +5558,9 @@ class ToolsGPGLoadPrivkeyFileView(View):
         if imported.returncode != 0:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to import key",
+                text=_("Failed to import key"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5573,9 +5568,9 @@ class ToolsGPGLoadPrivkeyFileView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="Privkey imported",
+            text=_("Privkey imported"),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -5594,7 +5589,7 @@ class ToolsGPGLoadPrivkeySeedkeeperView(View):
         if not Satochip_Connector:
             return Destination(BackStackView)
 
-        self.loading_screen = LoadingScreenThread(text="Listing Keys\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Listing Keys") + "\n\n\n\n\n\n")
         self.loading_screen.start()
         headers = Satochip_Connector.seedkeeper_list_secret_headers()
         self.loading_screen.stop()
@@ -5609,14 +5604,14 @@ class ToolsGPGLoadPrivkeySeedkeeperView(View):
             if stype == "Data" and label.startswith("GPGPriv:"):
                 display_label = label[len("GPGPriv:") :]
                 secret_ids.append(header['id'])
-                buttons.append(ButtonOption(display_label))
+                buttons.append(ButtonOptionWithoutTranslation(display_label))
 
         if not buttons:
             self.run_screen(
                 WarningScreen,
-                title="No Keys",
+                title=_("No Keys"),
                 status_headline=None,
-                text="No GPG private keys on Seedkeeper",
+                text=_("No GPG private keys on Seedkeeper"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5624,7 +5619,7 @@ class ToolsGPGLoadPrivkeySeedkeeperView(View):
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -5633,7 +5628,7 @@ class ToolsGPGLoadPrivkeySeedkeeperView(View):
 
         sid = secret_ids[selected]
 
-        self.loading_screen = LoadingScreenThread(text="Loading Key\n\n\n\n\n\n")
+        self.loading_screen = LoadingScreenThread(text=_("Loading Key") + "\n\n\n\n\n\n")
         self.loading_screen.start()
         secret_dict = Satochip_Connector.seedkeeper_export_secret(sid, None)
         self.loading_screen.stop()
@@ -5658,9 +5653,9 @@ class ToolsGPGLoadPrivkeySeedkeeperView(View):
         if imported.returncode != 0:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to import key",
+                text=_("Failed to import key"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -5668,9 +5663,9 @@ class ToolsGPGLoadPrivkeySeedkeeperView(View):
 
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="Privkey imported",
+            text=_("Privkey imported"),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -6600,9 +6595,9 @@ class ToolsGPGLoadBIP85KeyView(View):
         if len(self.controller.storage.seeds) == 0:
             self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="Load a seed before using\nBIP85 GPG tools.",
+                text=_("Load a seed before using\nBIP85 GPG tools."),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -6610,11 +6605,11 @@ class ToolsGPGLoadBIP85KeyView(View):
 
         self.run_screen(
             WarningScreen,
-            title="WARNING",
+            title=_("WARNING"),
             status_headline=None,
             text=(
-                "BIP85 GPG key derivation\nis experimental.\n"
-                "Record your SeedSigner Version."
+                _("BIP85 GPG key derivation\nis experimental.\n"
+                "Record your SeedSigner Version.")
             ),
             show_back_button=False,
             button_data=[ButtonOption("I Understand")],
@@ -6635,8 +6630,8 @@ class ToolsGPGLoadBIP85KeyView(View):
                 )
             selected_seed = self.run_screen(
                 seed_screens.SeedSelectSeedScreen,
-                title="Select Seed",
-                text="Choose seed for BIP85 key",
+                title=_("Select Seed"),
+                text=_("Choose seed for BIP85 key"),
                 is_button_text_centered=False,
                 button_data=seed_buttons,
             )
@@ -6646,16 +6641,16 @@ class ToolsGPGLoadBIP85KeyView(View):
         else:
             seed = self.controller.storage.seeds[0]
 
-        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title="Key Index").display()
+        ret = seed_screens.SeedBIP85SelectChildIndexScreen(title=_("Key Index")).display()
         if ret == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
         key_index = int(ret)
 
         keytype_choices = _bip85_key_type_choices()
-        keytype_buttons = [ButtonOption(label) for label, _ in keytype_choices]
+        keytype_buttons = [ButtonOptionWithoutTranslation(label) for label, _unused in keytype_choices]
         selected_type = self.run_screen(
             ButtonListScreen,
-            title="Key Type",
+            title=_("Key Type"),
             is_button_text_centered=False,
             button_data=keytype_buttons,
         )
@@ -6667,9 +6662,9 @@ class ToolsGPGLoadBIP85KeyView(View):
         if key_type in ["secp256k1", "ed25519"]:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="This key type can't be exported to SmartPGP cards.",
+                text=_("This key type can't be exported to SmartPGP cards."),
                 show_back_button=True,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -6678,13 +6673,13 @@ class ToolsGPGLoadBIP85KeyView(View):
 
         if key_type.startswith("rsa"):
             warn_text = {
-                "rsa2048": "Generating an RSA 2048 key can take around 3 minutes on a Pi Zero.\nNIST or Brainpool keys are faster and smaller.",
-                "rsa3072": "Generating an RSA 3072 key can take around 15 minutes on a Pi Zero.\nNIST or Brainpool keys are faster and smaller.",
-                "rsa4096": "Generating an RSA 4096 key can take around an hour on a Pi Zero.\nNIST or Brainpool keys are faster and smaller.",
+                "rsa2048": _("Generating an RSA 2048 key can take around 3 minutes on a Pi Zero.\nNIST or Brainpool keys are faster and smaller."),
+                "rsa3072": _("Generating an RSA 3072 key can take around 15 minutes on a Pi Zero.\nNIST or Brainpool keys are faster and smaller."),
+                "rsa4096": _("Generating an RSA 4096 key can take around an hour on a Pi Zero.\nNIST or Brainpool keys are faster and smaller."),
             }[key_type]
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
                 text=warn_text,
                 show_back_button=True,
@@ -6708,11 +6703,11 @@ class ToolsGPGLoadBIP85KeyView(View):
             except UnicodeError:
                 return ret_dict["textToEncode"]
 
-        name = prompt_text("Name")
+        name = prompt_text(_("Name"))
         if name is None:
             return Destination(BackStackView)
 
-        email = prompt_text("Email")
+        email = prompt_text(_("Email"))
         if email is None:
             return Destination(BackStackView)
 
@@ -6722,7 +6717,7 @@ class ToolsGPGLoadBIP85KeyView(View):
         else:
             default_expiration = date(2035, 12, 31)
         expiration_str = prompt_text(
-            "Expiration YYYY-MM-DD", default_expiration.isoformat()
+            _("Expiration YYYY-MM-DD"), default_expiration.isoformat()
         )
         if expiration_str is None:
             return Destination(BackStackView)
@@ -6741,9 +6736,9 @@ class ToolsGPGLoadBIP85KeyView(View):
         except ValueError:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Invalid expiration date",
+                text=_("Invalid expiration date"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -6771,7 +6766,7 @@ class ToolsGPGLoadBIP85KeyView(View):
             priv._compute_chksum()
             return priv
 
-        self.loading_screen = LoadingScreenThread(text="Generating BIP85 GPG key\n\n\n\n\n\n(This takes a while)")
+        self.loading_screen = LoadingScreenThread(text=_("Generating BIP85 GPG key") + "\n\n\n\n\n\n" + _("(This takes a while)"))
         self.loading_screen.start()
         try:
             pk = PrivKeyV4()
@@ -6913,18 +6908,18 @@ class ToolsGPGLoadBIP85KeyView(View):
             }
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="BIP85 GPG key imported",
+                text=_("BIP85 GPG key imported"),
                 show_back_button=False,
                 button_data=[ButtonOption("Done")],
             )
         else:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to import key",
+                text=_("Failed to import key"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -6954,9 +6949,9 @@ class ToolsGPGAddSubkeysView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -6965,11 +6960,11 @@ class ToolsGPGAddSubkeysView(View):
         buttons = []
         for key in keys:
             label = key["uid"] if key["uid"] else key["fpr"][-8:]
-            buttons.append(ButtonOption(label))
+            buttons.append(ButtonOptionWithoutTranslation(label))
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -7021,9 +7016,9 @@ class ToolsGPGAddSubkeysView(View):
             if seed is None:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Required seed not loaded",
+                    text=_("Required seed not loaded"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7063,9 +7058,9 @@ class ToolsGPGAddSubkeysView(View):
                 if corrected is None:
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Selected seed/index mismatch",
+                        text=_("Selected seed/index mismatch"),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -7087,24 +7082,24 @@ class ToolsGPGAddSubkeysView(View):
                 key_index,
             )
         keytype_choices = _bip85_key_type_choices()
-        keytype_buttons = [ButtonOption(label) for label, _ in keytype_choices]
+        keytype_buttons = [ButtonOptionWithoutTranslation(label) for label, _unused in keytype_choices]
         selected_type = self.run_screen(
             ButtonListScreen,
-            title="Key Type",
+            title=_("Key Type"),
             is_button_text_centered=False,
             button_data=keytype_buttons,
         )
         if selected_type == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
 
-        _, alg = keytype_choices[selected_type]
+        _unused, alg = keytype_choices[selected_type]
 
         if alg in ["secp256k1", "ed25519"]:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="This key type can't be exported to SmartPGP cards.",
+                text=_("This key type can't be exported to SmartPGP cards."),
                 show_back_button=True,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7112,7 +7107,7 @@ class ToolsGPGAddSubkeysView(View):
                 return Destination(BackStackView)
 
         self.loading_screen = LoadingScreenThread(
-            text="Generating subkeys\n\n\n\n\n(This takes a while)"
+            text=_("Generating subkeys") + "\n\n\n\n\n" + _("(This takes a while)")
         )
         self.loading_screen.start()
         success = True
@@ -7150,18 +7145,18 @@ class ToolsGPGAddSubkeysView(View):
                 BIP85_DATA[fingerprint]["subkeys"].extend(added_info)
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="Subkeys added",
+                text=_("Subkeys added"),
                 show_back_button=False,
                 button_data=[ButtonOption("Done")],
             )
         else:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to add subkeys",
+                text=_("Failed to add subkeys"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7242,31 +7237,31 @@ class ToolsGPGGenerateKeyView(View):
         if not keytype_data:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No GPG key types enabled.\nEnable types in Settings.",
+                text=_("No GPG key types enabled.\nEnable types in Settings."),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
-        keytype_buttons = [ButtonOption(label) for label, _, _ in keytype_data]
+        keytype_buttons = [ButtonOptionWithoutTranslation(label) for label, _unused, _unused in keytype_data]
         selected_type = self.run_screen(
             ButtonListScreen,
-            title="Key Type",
+            title=_("Key Type"),
             is_button_text_centered=False,
             button_data=keytype_buttons,
         )
         if selected_type == RET_CODE__BACK_BUTTON:
             return Destination(BackStackView)
 
-        _, (alg, param), warn_export_blocked = keytype_data[selected_type]
+        _unused, (alg, param), warn_export_blocked = keytype_data[selected_type]
 
         if warn_export_blocked:
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
-                text="This key type can't be exported to SmartPGP cards.",
+                text=_("This key type can't be exported to SmartPGP cards."),
                 show_back_button=True,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7275,13 +7270,13 @@ class ToolsGPGGenerateKeyView(View):
 
         if alg == PubKeyAlgorithm.RSAEncryptOrSign:
             warn_text = {
-                2048: "Generating an RSA 2048 key can take around 3 minutes on a Pi Zero.\nNIST or Brainpool keys are faster and smaller.",
-                3072: "Generating an RSA 3072 key can take around 15 minutes on a Pi Zero.\nNIST or Brainpool keys are faster and smaller.",
-                4096: "Generating an RSA 4096 key can take around an hour on a Pi Zero.\nNIST or Brainpool keys are faster and smaller.",
+                2048: _("Generating an RSA 2048 key can take around 3 minutes on a Pi Zero.\nNIST or Brainpool keys are faster and smaller."),
+                3072: _("Generating an RSA 3072 key can take around 15 minutes on a Pi Zero.\nNIST or Brainpool keys are faster and smaller."),
+                4096: _("Generating an RSA 4096 key can take around an hour on a Pi Zero.\nNIST or Brainpool keys are faster and smaller."),
             }[param]
             ret = self.run_screen(
                 WarningScreen,
-                title="WARNING",
+                title=_("WARNING"),
                 status_headline=None,
                 text=warn_text,
                 show_back_button=True,
@@ -7306,11 +7301,11 @@ class ToolsGPGGenerateKeyView(View):
             except UnicodeError:
                 return ret_dict["textToEncode"]
 
-        name = prompt_text("Name")
+        name = prompt_text(_("Name"))
         if name is None:
             return Destination(BackStackView)
 
-        email = prompt_text("Email")
+        email = prompt_text(_("Email"))
         if email is None:
             return Destination(BackStackView)
 
@@ -7320,7 +7315,7 @@ class ToolsGPGGenerateKeyView(View):
         else:
             default_expiration = date(2035, 12, 31)
         expiration_str = prompt_text(
-            "Expiration YYYY-MM-DD", default_expiration.isoformat()
+            _("Expiration YYYY-MM-DD"), default_expiration.isoformat()
         )
         if expiration_str is None:
             return Destination(BackStackView)
@@ -7339,16 +7334,16 @@ class ToolsGPGGenerateKeyView(View):
         except ValueError:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Invalid expiration date",
+                text=_("Invalid expiration date"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
             return Destination(BackStackView)
 
         self.loading_screen = LoadingScreenThread(
-            text="Generating GPG key\n\n\n\n\n\n(This takes a while)"
+            text=_("Generating GPG key") + "\n\n\n\n\n\n" + _("(This takes a while)")
         )
         self.loading_screen.start()
         try:
@@ -7416,18 +7411,18 @@ class ToolsGPGGenerateKeyView(View):
         if result.returncode == 0:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text="GPG key generated",
+                text=_("GPG key generated"),
                 show_back_button=False,
                 button_data=[ButtonOption("Done")],
             )
         else:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to import key",
+                text=_("Failed to import key"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7469,9 +7464,9 @@ class ToolsGPGExportPubkeyView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7480,11 +7475,11 @@ class ToolsGPGExportPubkeyView(View):
         buttons = []
         for key in keys:
             label = key["uid"] if key["uid"] else key["fpr"][-8:]
-            buttons.append(ButtonOption(label))
+            buttons.append(ButtonOptionWithoutTranslation(label))
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -7503,7 +7498,7 @@ class ToolsGPGExportPubkeyView(View):
         ]
         dest_selected = self.run_screen(
             ButtonListScreen,
-            title="Export to",
+            title=_("Export to"),
             is_button_text_centered=False,
             button_data=dest_buttons,
         )
@@ -7515,9 +7510,9 @@ class ToolsGPGExportPubkeyView(View):
             if len(self.controller.storage.seeds) > 0:
                 ret = self.run_screen(
                     WarningScreen,
-                    title="WARNING",
+                    title=_("WARNING"),
                     status_headline=None,
-                    text="These tools write data to the microSD card and may expose loaded secrets.",
+                    text=_("These tools write data to the microSD card and may expose loaded secrets."),
                     show_back_button=True,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -7536,9 +7531,9 @@ class ToolsGPGExportPubkeyView(View):
             if exported.returncode != 0:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to export key",
+                    text=_("Failed to export key"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7546,9 +7541,9 @@ class ToolsGPGExportPubkeyView(View):
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"Saved as {filename}",
+                text=_("Saved as {}").format(filename),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")],
             )
@@ -7561,15 +7556,15 @@ class ToolsGPGExportPubkeyView(View):
             if exported.returncode != 0:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to export key",
+                    text=_("Failed to export key"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
                 return Destination(BackStackView)
 
-            loading = LoadingScreenThread(text="Encoding...")
+            loading = LoadingScreenThread(text=_("Encoding..."))
             loading.start()
             try:
                 qr_encoder = UrBytesQrEncoder(
@@ -7582,9 +7577,9 @@ class ToolsGPGExportPubkeyView(View):
             num_codes = qr_encoder.seq_len()
             ret = self.run_screen(
                 WarningScreen,
-                title="Animated QR",
+                title=_("Animated QR"),
                 status_headline=None,
-                text=f"This export requires {num_codes} QR code{'s' if num_codes > 1 else ''}.",
+                text=_("QR codes required for this export: {}").format(num_codes),
                 show_back_button=True,
                 button_data=[ButtonOption("Start")],
             )
@@ -7602,9 +7597,9 @@ class ToolsGPGExportPubkeyView(View):
             if exported.returncode != 0:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to export key",
+                    text=_("Failed to export key"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7623,9 +7618,9 @@ class ToolsGPGExportPubkeyView(View):
                 if len(pubkey_bytes) > 255:
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Pubkey too large for Seedkeeper v1",
+                        text=_("Pubkey too large for Seedkeeper v1"),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -7646,7 +7641,7 @@ class ToolsGPGExportPubkeyView(View):
             except Exception as e:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=str(e),
                     show_back_button=False,
@@ -7657,7 +7652,7 @@ class ToolsGPGExportPubkeyView(View):
             if not fits:
                 self.run_screen(
                     WarningScreen,
-                    title="Not Enough Space",
+                    title=_("Not Enough Space"),
                     status_headline=None,
                     text=seedkeeper_utils.format_seedkeeper_space_error(required_bytes, free_bytes),
                     show_back_button=False,
@@ -7667,16 +7662,16 @@ class ToolsGPGExportPubkeyView(View):
 
             try:
                 self.loading_screen = LoadingScreenThread(
-                    text="Saving Secret\n\n\n\n\n\n",
+                    text=_("Saving Secret") + "\n\n\n\n\n\n",
                 )
                 self.loading_screen.start()
                 Satochip_Connector.seedkeeper_import_secret(secret_dic)
                 self.loading_screen.stop()
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Success",
+                    title=_("Success"),
                     status_headline=None,
-                    text="Pubkey saved to Seedkeeper",
+                    text=_("Pubkey saved to Seedkeeper"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -7686,7 +7681,7 @@ class ToolsGPGExportPubkeyView(View):
                 error_text = seedkeeper_utils.describe_seedkeeper_error(e, Satochip_Connector)
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=error_text,
                     show_back_button=False,
@@ -7697,9 +7692,9 @@ class ToolsGPGExportPubkeyView(View):
                 self.loading_screen.stop()
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to export key",
+                    text=_("Failed to export key"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7739,9 +7734,9 @@ class ToolsGPGExportPrivkeyView(View):
         if not keys:
             self.run_screen(
                 WarningScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="No private keys found",
+                text=_("No private keys found"),
                 show_back_button=False,
                 button_data=[ButtonOption("I Understand")],
             )
@@ -7750,11 +7745,11 @@ class ToolsGPGExportPrivkeyView(View):
         buttons = []
         for key in keys:
             label = key["uid"] if key["uid"] else key["fpr"][-8:]
-            buttons.append(ButtonOption(label))
+            buttons.append(ButtonOptionWithoutTranslation(label))
 
         selected = self.run_screen(
             ButtonListScreen,
-            title="Select Key",
+            title=_("Select Key"),
             is_button_text_centered=False,
             button_data=buttons,
         )
@@ -7772,7 +7767,7 @@ class ToolsGPGExportPrivkeyView(View):
         ]
         dest_selected = self.run_screen(
             ButtonListScreen,
-            title="Export to",
+            title=_("Export to"),
             is_button_text_centered=False,
             button_data=dest_buttons,
         )
@@ -7784,9 +7779,9 @@ class ToolsGPGExportPrivkeyView(View):
             if len(self.controller.storage.seeds) > 0:
                 ret = self.run_screen(
                     WarningScreen,
-                    title="WARNING",
+                    title=_("WARNING"),
                     status_headline=None,
-                    text="These tools write data to the microSD card and may expose loaded secrets.",
+                    text=_("These tools write data to the microSD card and may expose loaded secrets."),
                     show_back_button=True,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -7796,7 +7791,7 @@ class ToolsGPGExportPrivkeyView(View):
             file_list_path = resolve_microsd_images_dir()
 
             ret_dict = tools_screens.ToolsTextQRTextEntryScreen(
-                textToEncode="", title="Passphrase"
+                textToEncode="", title=_("Passphrase")
             ).display()
             if "is_back_button" in ret_dict:
                 return Destination(BackStackView)
@@ -7820,9 +7815,9 @@ class ToolsGPGExportPrivkeyView(View):
             if exported.returncode != 0:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to export key",
+                    text=_("Failed to export key"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7851,9 +7846,9 @@ class ToolsGPGExportPrivkeyView(View):
             if protected.returncode != 0:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to protect key",
+                    text=_("Failed to protect key"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7861,9 +7856,9 @@ class ToolsGPGExportPrivkeyView(View):
 
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Success",
+                title=_("Success"),
                 status_headline=None,
-                text=f"Saved as {filename}",
+                text=_("Saved as {}").format(filename),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")],
             )
@@ -7877,9 +7872,9 @@ class ToolsGPGExportPrivkeyView(View):
             if exported.returncode != 0:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to export key",
+                    text=_("Failed to export key"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -7898,9 +7893,9 @@ class ToolsGPGExportPrivkeyView(View):
                 if len(privkey_bytes) > 255:
                     self.run_screen(
                         WarningScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Privkey too large for Seedkeeper v1",
+                        text=_("Privkey too large for Seedkeeper v1"),
                         show_back_button=False,
                         button_data=[ButtonOption("I Understand")],
                     )
@@ -7921,7 +7916,7 @@ class ToolsGPGExportPrivkeyView(View):
             except Exception as e:
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=str(e),
                     show_back_button=False,
@@ -7932,7 +7927,7 @@ class ToolsGPGExportPrivkeyView(View):
             if not fits:
                 self.run_screen(
                     WarningScreen,
-                    title="Not Enough Space",
+                    title=_("Not Enough Space"),
                     status_headline=None,
                     text=seedkeeper_utils.format_seedkeeper_space_error(required_bytes, free_bytes),
                     show_back_button=False,
@@ -7942,16 +7937,16 @@ class ToolsGPGExportPrivkeyView(View):
 
             try:
                 self.loading_screen = LoadingScreenThread(
-                    text="Saving Secret\n\n\n\n\n\n",
+                    text=_("Saving Secret") + "\n\n\n\n\n\n",
                 )
                 self.loading_screen.start()
                 Satochip_Connector.seedkeeper_import_secret(secret_dic)
                 self.loading_screen.stop()
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Success",
+                    title=_("Success"),
                     status_headline=None,
-                    text="Privkey saved to Seedkeeper",
+                    text=_("Privkey saved to Seedkeeper"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -7961,7 +7956,7 @@ class ToolsGPGExportPrivkeyView(View):
                 error_text = seedkeeper_utils.describe_seedkeeper_error(e, Satochip_Connector)
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
                     text=error_text,
                     show_back_button=False,
@@ -7972,9 +7967,9 @@ class ToolsGPGExportPrivkeyView(View):
                 self.loading_screen.stop()
                 self.run_screen(
                     WarningScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to export key",
+                    text=_("Failed to export key"),
                     show_back_button=False,
                     button_data=[ButtonOption("I Understand")],
                 )
@@ -8028,9 +8023,9 @@ class ToolsGPGImportKeyToCardView(View):
         if "[none]" in status_out:
             ret = self.run_screen(
                 WarningScreen,
-                title="Default PINs",
+                title=_("Default PINs"),
                 status_headline=None,
-                text="Card uses default PINs. You'll set new Admin and User PINs before import.",
+                text=_("Card uses default PINs. You'll set new Admin and User PINs before import."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
@@ -8038,15 +8033,15 @@ class ToolsGPGImportKeyToCardView(View):
                 return Destination(BackStackView)
             ret = self.run_screen(
                 WarningScreen,
-                title="Admin PIN Required",
+                title=_("Admin PIN Required"),
                 status_headline=None,
-                text="Admin PIN is needed for changing keys and editing card settings.",
+                text=_("Admin PIN is needed for changing keys and editing card settings."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
             if ret == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
-            new_admin = seedkeeper_utils.prompt_for_pin(self, "New Admin PIN")
+            new_admin = seedkeeper_utils.prompt_for_pin(self, _("New Admin PIN"))
             if new_admin is None:
                 return Destination(BackStackView)
             admin_cmds = f"3\n12345678\n{new_admin}\n{new_admin}\nQ\n"
@@ -8070,9 +8065,9 @@ class ToolsGPGImportKeyToCardView(View):
             if "SC_OP_FAILURE" in admin_res.stdout or not success:
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
-                    text="Admin PIN change failed",
+                    text=_("Admin PIN change failed"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -8082,15 +8077,15 @@ class ToolsGPGImportKeyToCardView(View):
 
             ret = self.run_screen(
                 WarningScreen,
-                title="User PIN Required",
+                title=_("User PIN Required"),
                 status_headline=None,
-                text="User PIN is needed for signing and using on-card keys.",
+                text=_("User PIN is needed for signing and using on-card keys."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
             if ret == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
-            new_user = seedkeeper_utils.prompt_for_pin(self, "New User PIN")
+            new_user = seedkeeper_utils.prompt_for_pin(self, _("New User PIN"))
             if new_user is None:
                 return Destination(BackStackView)
             user_cmds = f"1\n123456\n{new_user}\n{new_user}\nQ\n"
@@ -8114,9 +8109,9 @@ class ToolsGPGImportKeyToCardView(View):
             if "SC_OP_FAILURE" in user_res.stdout or not success:
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Failed",
+                    title=_("Failed"),
                     status_headline=None,
-                    text="User PIN change failed",
+                    text=_("User PIN change failed"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -8127,15 +8122,15 @@ class ToolsGPGImportKeyToCardView(View):
         if admin_pin is None:
             ret = self.run_screen(
                 WarningScreen,
-                title="Admin PIN Required",
+                title=_("Admin PIN Required"),
                 status_headline=None,
-                text="Admin PIN is needed for changing keys and editing card settings.",
+                text=_("Admin PIN is needed for changing keys and editing card settings."),
                 show_back_button=True,
                 button_data=[ButtonOption("Continue")],
             )
             if ret == RET_CODE__BACK_BUTTON:
                 return Destination(BackStackView)
-            admin_pin = seedkeeper_utils.prompt_for_pin(self, "Admin PIN")
+            admin_pin = seedkeeper_utils.prompt_for_pin(self, _("Admin PIN"))
             if admin_pin is None:
                 return Destination(BackStackView)
             self.controller.GPG_Admin_PIN = admin_pin
@@ -8179,7 +8174,7 @@ class ToolsGPGImportKeyToCardView(View):
         except ValueError as e:
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
                 text=str(e),
                 show_back_button=False,
@@ -8212,9 +8207,9 @@ class ToolsGPGImportKeyToCardView(View):
                 )
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Unsupported key type",
+                    text=_("Unsupported key type"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -8241,9 +8236,9 @@ class ToolsGPGImportKeyToCardView(View):
                     self._clear_cached_admin_pin()
                     self.run_screen(
                         LargeIconStatusScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Incorrect admin PIN",
+                        text=_("Incorrect admin PIN"),
                         show_back_button=False,
                         button_data=[ButtonOption("Continue")],
                     )
@@ -8253,9 +8248,9 @@ class ToolsGPGImportKeyToCardView(View):
                     self._stop_loading_screen()
                     self.run_screen(
                         LargeIconStatusScreen,
-                        title="Error",
+                        title=_("Error"),
                         status_headline=None,
-                        text="Failed to set card key type",
+                        text=_("Failed to set card key type"),
                         show_back_button=False,
                         button_data=[ButtonOption("Continue")],
                     )
@@ -8271,9 +8266,9 @@ class ToolsGPGImportKeyToCardView(View):
                 self._clear_cached_admin_pin()
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Incorrect admin PIN",
+                    text=_("Incorrect admin PIN"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -8283,9 +8278,9 @@ class ToolsGPGImportKeyToCardView(View):
                 self._stop_loading_screen()
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Failed to set card key type",
+                    text=_("Failed to set card key type"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -8345,7 +8340,7 @@ class ToolsGPGImportKeyToCardView(View):
         logger.info("GPG edit commands:\n%s", edit_commands)
 
         self.loading_screen = LoadingScreenThread(
-            text="Importing key to card\n\n\n(May take a while)",
+            text=_("Importing key to card") + "\n\n\n" + _("(May take a while)"),
         )
         self.loading_screen.start()
 
@@ -8388,9 +8383,9 @@ class ToolsGPGImportKeyToCardView(View):
                     self._stop_loading_screen()
                     self.run_screen(
                         LargeIconStatusScreen,
-                        title="Success",
+                        title=_("Success"),
                         status_headline=None,
-                        text="Key imported to card",
+                        text=_("Key imported to card"),
                         show_back_button=False,
                         button_data=[ButtonOption("Continue")],
                     )
@@ -8400,9 +8395,9 @@ class ToolsGPGImportKeyToCardView(View):
                 self._clear_cached_admin_pin()
                 self.run_screen(
                     LargeIconStatusScreen,
-                    title="Error",
+                    title=_("Error"),
                     status_headline=None,
-                    text="Incorrect admin PIN",
+                    text=_("Incorrect admin PIN"),
                     show_back_button=False,
                     button_data=[ButtonOption("Continue")],
                 )
@@ -8412,9 +8407,9 @@ class ToolsGPGImportKeyToCardView(View):
             self._stop_loading_screen()
             self.run_screen(
                 LargeIconStatusScreen,
-                title="Error",
+                title=_("Error"),
                 status_headline=None,
-                text="Failed to import key",
+                text=_("Failed to import key"),
                 show_back_button=False,
                 button_data=[ButtonOption("Continue")],
             )
@@ -8423,9 +8418,9 @@ class ToolsGPGImportKeyToCardView(View):
         self._stop_loading_screen()
         self.run_screen(
             LargeIconStatusScreen,
-            title="Success",
+            title=_("Success"),
             status_headline=None,
-            text="Key imported to card",
+            text=_("Key imported to card"),
             show_back_button=False,
             button_data=[ButtonOption("Continue")],
         )
@@ -8494,7 +8489,7 @@ class ToolsTextQRTextEntryExitDialogView(View):
             WarningScreen,
             title=_("Discard text?"),
             status_headline=None,
-            text=f"Your current text entry will be erased",
+            text=_("Your current text entry will be erased"),
             show_back_button=False,
             button_data=button_data
         )
@@ -8767,8 +8762,8 @@ class ToolsTextQRScanQRCodeView(View):
             DireWarningScreen(
                 title=_("Error!"),
                 show_back_button=False,
-                status_headline="Invalid Text QR Code",
-                text=f"Non UTF-8 data detected."
+                status_headline=_("Invalid Text QR Code"),
+                text=_("Non UTF-8 data detected.")
             ).display()
             return Destination(BackStackView)
 
