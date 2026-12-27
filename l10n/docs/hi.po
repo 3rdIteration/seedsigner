@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: बिल्ड और विकास](./os/luckfox/READ
 msgid "Battery calibration (UPS HAT)"
 msgstr "बैटरी कैलिब्रेशन (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm) के साथ बिना किसी बदलाव के काम करता है। साथ आने वाली 1000mAh बैटरी लगभग 4 घंटे चलती है।"
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "बैटरी मीटर ऐसे किसी भी हार्डवेयर के साथ भी काम करेगा जिसमें I2C पर `0x43` पते से जुड़ा INA219 बैटरी मीटर हो।"
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "बैटरी कर्व और कैलिब्रेशन"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "कैलिब्रेशन **Tools → Battery Calibration** से डिस्चार्ज परीक्षण चलाता है और डिवाइस के डिस्चार्ज होने के दौरान हर मिनट वोल्टेज का एक नमूना दर्ज करता है। इस लॉग को 5% के चरणों वाले वोल्टेज-से-प्रतिशत कर्व में बदला जाता है और microSD कार्ड पर `custom_battery_discharge_curve.json` के रूप में (MicroSD डायरेक्टरी में) लिखा जाता है।"
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "डिफ़ॉल्ट रूप से बैटरी मीटर मानक 3.7V LiPo सेल मानकर चलता है।"
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "बूट होने पर, अगर कस्टम कर्व मौजूद हो तो SeedSigner उसे लोड करता है; नहीं तो अंतर्निहित डिफ़ॉल्ट कर्व इस्तेमाल करता है।"
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "BIP85 चाइल्ड सीड"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) एक पैरेंट सीड से नियतात्मक (deterministic) तरीके से **चाइल्ड सीड** व्युत्पन्न करता है। एक ही पैरेंट सीड और इंडेक्स से हमेशा वही चाइल्ड बनता है, इसलिए आप एक सीड वाक्यांश का बैकअप लेकर उससे जितने चाहें उतने चाइल्ड वॉलेट व्युत्पन्न कर सकते हैं।"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "SeedSigner में BIP85 की मदद से आप चाइल्ड सीड बना सकते हैं, उसे लोड कर सकते हैं और मेमोरी में मौजूद किसी भी दूसरे सीड की तरह इस्तेमाल कर सकते हैं। (BIP85 का उपयोग [GPG कुंजियों](./gpg_tools.md) के लिए भी होता है, जिनका अपना अलग दस्तावेज़ है।)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "चाइल्ड सीड बनाना"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "**मूल** सीड लोड करें।"
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "सीड की **Seed Options** स्क्रीन पर **BIP-85 child seed** चुनें।"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "चाइल्ड सीड के शब्दों की संख्या चुनें: **12**, **18** या **24 शब्द**।"
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "**इंडेक्स** (0, 1, 2, …) चुनें। अलग-अलग इंडेक्स से अलग-अलग चाइल्ड बनते हैं।"
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner चाइल्ड व्युत्पन्न करके दिखाता है। आप किसी भी सीड की तरह इसे सत्यापित कर सकते हैं या लिखकर उतार सकते हैं, या हस्ताक्षर के लिए इस्तेमाल करने हेतु इसे मेमोरी में अंतिम कर सकते हैं।"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds**, **Settings → Advanced** में चालू होना चाहिए (शुरू से चालू रहता है)।"
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "चाइल्ड सीड का उपयोग"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "अंतिम किया गया चाइल्ड सीड सामान्य सीड की तरह काम करता है:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (शब्द, SeedQR, या SeedKeeper में)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "हस्ताक्षर के लिए PSBT स्कैन करना।"
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "व्युत्पत्ति नियतात्मक है, इसलिए हर चाइल्ड सीड का बैकअप लेने की ज़रूरत **नहीं** है — पैरेंट सीड का बैकअप लेना और इंडेक्स लिख लेना काफ़ी है। यही BIP85 का उद्देश्य है, और यही उसका जोखिम भी: जिसके पास पैरेंट सीड है, वह हर चाइल्ड व्युत्पन्न कर सकता है।"
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "पासवर्ड जनरेटर में BIP85"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "[पासवर्ड जनरेटर](./password_generator.md) एंट्रॉपी स्रोत के रूप में **BIP85** का उपयोग करके लोड किए गए सीड से नियतात्मक तरीके से पासवर्ड व्युत्पन्न कर सकता है, उन पासवर्ड प्रकारों के लिए जो इसका समर्थन करते हैं।"
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "संस्करण इतिहास"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "SeedSigner की BIP85 से व्युत्पन्न **GPG** कुंजियों की व्युत्पत्ति योजना अलग-अलग रिलीज़ में बदली है; [BIP85 GPG का संस्करण इतिहास](./bip85_gpg_version_history.md) देखें। सामान्य BIP85 चाइल्ड सीड मानक BIP85 पाथ का उपयोग करते हैं।"
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,39 +511,1004 @@ msgstr "संबंधित पृष्ठ"
 msgid "BIP85 GPG Version History"
 msgstr "BIP85 GPG संस्करण इतिहास"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner नियतात्मक GPG कुंजी व्युत्पत्ति के लिए [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) लागू करता है। जैसे-जैसे विनिर्देश और उपलब्ध हार्डवेयर परिपक्व हुए, व्युत्पत्ति योजना कई संस्करणों से होकर विकसित हुई है।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "सारांश"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "संस्करण"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "अवधि"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "टैग"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "मुख्य बदलाव"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31 अगस्त – 14 सितंबर 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(केवल विकास, कोई रिलीज़ नहीं)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "शुरुआती कार्यान्वयन; सभी कुंजियाँ ऐप 828365 का उपयोग करती हैं"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15 सितंबर 2025 – 8 मार्च 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "हर कर्व के लिए अलग BIP85 ऐप"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9 मार्च 2026 – जून 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "`key_type` कोड के साथ एकीकृत ऐप 828365"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "जून 2026 से"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "RSA (828365) और ECC (828366) के लिए अलग-अलग ऐप"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "विनिर्देश वाला RSA पाथ (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "हर संस्करण का विस्तृत विवरण"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (विकास — रिलीज़ नहीं हुआ)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "पहला काम करने वाला कार्यान्वयन। हर कर्व एक ही BIP85 ऐप नंबर और एक सरल `[param, index]` पाथ का उपयोग करता था।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**ऐप**: सभी कुंजी प्रकारों के लिए `828365'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**पाथ प्रारूप**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**पैरामीटर**: RSA के लिए `{key_bits}` (जैसे 2048), Curve25519 के लिए `259`, ECDSA कर्व के लिए `256`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**कर्व**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**टैग**: कोई नहीं — केवल विकास के लिए। इस संस्करण के लिए संगत अपस्ट्रीम [bipsea](https://github.com/3rdIteration/bipsea) टेस्ट वेक्टर कभी नहीं बनाए गए।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (टैग की गई रिलीज़ B4 से B8 तक)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "हर कर्व को अपना BIP85 ऐप नंबर मिला। ECC को 256-बिट तक सीमित रखा गया।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**ऐप**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "कर्व"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "ऐप"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**पाथ प्रारूप**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**कुंजी प्रकार कोड**: उपयोग नहीं हुए — कर्व ऐप नंबर में ही एन्कोड था"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**कर्व**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**टैग**: `SS0.8.6+Satochip+Earthdiver-B4` से `SeSi-0.8.6+ShSi-B8` तक"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (टैग की गई रिलीज़ B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "सभी कर्व को एक ही ऐप नंबर के अंतर्गत लाया गया, जिनमें अंतर `key_type` से किया जाता है। P-384, P-521, Brainpool P-384, Brainpool P-512 जोड़े गए।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**पाथ प्रारूप**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**कुंजी प्रकार कोड**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "कोड"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**कर्व**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**टैग**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**केवल ECC कुंजियों के लिए असंगत बदलाव।** RSA कुंजी की व्युत्पत्ति v2 जैसी ही है।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "RSA और ECC को अलग-अलग ऐप में बाँटता है और ECC के `key_type` कोड दोबारा तय करता है, ताकि सबसे कम इस्तेमाल होने वाला कर्व (Brainpool) कोड 0 पर रहे और माइग्रेशन की दिक्कत घटे।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "परिवार"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (v2 से अपरिवर्तित)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (नया)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**पाथ प्रारूप**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**ECC कुंजी प्रकार कोड** (दोबारा तय किए गए):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**RSA कुंजी प्रकार कोड**: 0 (v2 से अपरिवर्तित)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**कर्व**: v2 जैसे ही"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**BIP85 विनिर्देश वाला RSA व्युत्पत्ति पाथ बहाल करता है** (`m/83696968'/828365'/{bits}'/{index}'`, फिर से B8 योजना के अनुरूप)। v2/v3 में लाया गया और बचा रह गया `0'` RSA `key_type` विभेदक हटा दिया गया है। **ECC व्युत्पत्ति v3 से अपरिवर्तित है।**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**ऐप**: v3 से अपरिवर्तित (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**ECC कुंजी प्रकार कोड**: v3 से अपरिवर्तित (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**RSA कुंजी प्रकार कोड**: पाथ से हटाया गया"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**RSA चेतावनी:** B9–B12 फ़र्मवेयर ने RSA GPG कुंजियाँ अतिरिक्त `0'` विभेदक के साथ व्युत्पन्न की थीं। वे कुंजियाँ v4 के डिफ़ॉल्ट पाथ से अब दोबारा व्युत्पन्न नहीं की जा सकतीं। B9–B12 फ़र्मवेयर द्वारा सहेजे गए BIP85 मेटाडेटा से पुनर्स्थापित करते समय, डिवाइस सहेजे गए `ss_version` के आधार पर मेल खाती v2/v3 योजना अपने-आप चुनता है (नीचे मेटाडेटा से अपने-आप चयन वाली टिप्पणियाँ देखें)।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "मेटाडेटा से अपने-आप चयन"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "जब BIP85 मेटाडेटा आयात या लोड किया जाता है, तो SeedSigner हर कुंजी की व्युत्पत्ति योजना `ss_version` फ़ील्ड (कुंजी बनाने वाला फ़र्मवेयर) से तय करता है और उसे मेमोरी में मौजूद प्रविष्टि पर `bip85_version` के रूप में रखता है। इसके बाद दोबारा बनाने / सत्यापित करने / उप-कुंजियाँ जोड़ने में वैश्विक `SETTING__BIP85_GPG_VERSION` सेटिंग की जगह उस कुंजी की अपनी योजना इस्तेमाल होती है, इसलिए पुरानी कुंजियाँ नए फ़र्मवेयर पर भी सही ढंग से पुनर्स्थापित होती हैं। मैपिंग यह है:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (नवीनतम)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "बिल्कुल नई कुंजियाँ बनाने पर अब भी मैन्युअल `SETTING__BIP85_GPG_VERSION` सेटिंग लागू होती है, और जब मेटाडेटा में `ss_version` न हो तो यही डिफ़ॉल्ट होती है।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "सारांश तालिका"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "टिप्पणी"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 कभी रिलीज़ नहीं हुआ** — किसी भी टैग की गई रिलीज़ या सार्वजनिक बिल्ड में यह नहीं है। संगत bipsea टेस्ट वेक्टर v1 से बनाए जाने शुरू हुए।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**अपस्ट्रीम SeedSigner (v0.8.7)** में GPG का कोई समर्थन **नहीं** है। ऊपर बताए गए सभी संस्करण [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork पर हैं।"
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "यह भी देखें"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — उपयोगकर्ताओं के लिए GPG सुविधाओं का दस्तावेज़"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — स्वतंत्र CLI टूल"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[bipsea टेस्ट वेक्टर](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "SeedSigner OS इमेज बनाना"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner एक न्यूनतम, खास तौर पर बनाई गई Linux इमेज पर चलता है, जिसे **SeedSigner OS** कहते हैं। यह [Buildroot](https://buildroot.org) से बनती है और सामान्य Raspberry Pi OS इमेज से लगभग दस गुना छोटी है — बूट के समय पूरा सिस्टम RAM में लोड हो जाता है, इसलिए स्प्लैश स्क्रीन दिखने के बाद microSD कार्ड निकाला जा सकता है।"
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "OS एक अलग रिपॉज़िटरी में है, जो यहाँ [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule के रूप में शामिल है और हर रिलीज़ के लिए पिन की जाती है ([रिपॉज़िटरी और रिलीज़](./repositories.md) देखें)।"
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "दो बिल्ड पाइपलाइन"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "हार्डवेयर परिवार"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "टूलचेन"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "संदर्भ"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "मुख्यधारा Buildroot (`opt/buildroot` submodule)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[OS रिपॉज़िटरी `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "Rockchip Luckfox Pico विक्रेता SDK, जिसमें SeedSigner डाला गया है"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[OS रिपॉज़िटरी `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "OS रिपॉज़िटरी के रूट में मौजूद डिस्पैचर सही पाइपलाइन पर भेजता है:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "त्वरित शुरुआत (Docker, पुनरुत्पादनीय बिल्ड)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "पूर्वापेक्षाएँ: Docker (Desktop या Engine) और `git`। Windows पर WSL2 की सलाह दी जाती है।"
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "एक बिल्ड में लगभग 25 मिनट से 2.5 घंटे लगते हैं और 20–30 GB खाली डिस्क स्थान चाहिए। तैयार इमेज अपने SHA256 हैश के साथ `images/` में लिखी जाती है — यह हैश उसी टैग और बोर्ड की प्रकाशित रिलीज़ इमेज से मेल खाना चाहिए; पुनरुत्पादनीय बिल्ड इसी तरह सत्यापित किए जाते हैं।"
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "बोर्ड कॉन्फ़िगरेशन"
+
+#: docs/building.md
+msgid "Board"
+msgstr "बोर्ड"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "इमेज का नाम"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "बिल्ड विकल्प"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "बिल्ड के प्रकार"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — NFC रीडर स्टैक, JavaCard क्रिप्टो टूल और स्मार्टकार्ड सुविधाओं के लिए ज़रूरी DIY टूल जोड़ता है। अगर तय न कर पा रहे हों कि कौन-सा चुनें, तो इसी की सलाह दी जाती है।"
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — नेटवर्किंग (SSH, git, curl, WiFi), लिखने योग्य rootfs और MicroSD से सोर्स ओवरराइड जोड़ता है, ताकि ऐप सोर्स से चलाया जा सके। बहुत कम सुरक्षित — असली धन के साथ कभी इस्तेमाल न करें।"
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — सुरक्षा के लिए मज़बूत की गई, एयर-गैप प्रोडक्शन इमेज (नेटवर्किंग, HDMI या सीरियल कंसोल नहीं; Luckfox पर केवल पढ़ने योग्य rootfs)।"
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "पूरी तालिका — dev बनाम non-dev, स्मार्टकार्ड बनाम गैर-स्मार्टकार्ड, और हर प्लेटफ़ॉर्म का कर्नेल कॉन्फ़िगरेशन — OS रिपॉज़िटरी के [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) में दी गई है।"
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Docker के बिना बिल्ड करना / अनुकूलन"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Docker के बिना बिल्ड करना](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[Buildroot को अनुकूलित करना](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[SeedSigner OS की संरचना](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "विकास"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[SeedSigner OS का विकास वर्कफ़्लो](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — इंटरैक्टिव Docker कंटेनर (`--no-op`), और dev इमेज तक SSH/WiFi पहुँच"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Raspberry Pi OS के लिए बिल्ड निर्देश](./raspberry_pi_os_build_instructions.md) — मानक Raspberry Pi OS इंस्टॉलेशन पर ऐप चलाना"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[डेस्कटॉप सिमुलेशन](./desktop_simulation.md) — SeedSigner को सामान्य PC पर चलाएँ"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[डेवलपर सुझाव](./developer_tips.md) और [कोड संरचना](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "CI बिल्ड"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "इस रिपॉज़िटरी की `build-buildroot.yml` और `build-luckfox.yml` फ़ाइलें इमेज बनाने के लिए OS रिपॉज़िटरी के पुन: उपयोग योग्य वर्कफ़्लो चलाती हैं। हर pull request के लिए एक विकास इमेज अपने-आप बनती है, जिसे PR checks से डाउनलोड किया जा सकता है।"
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "कोड संरचना"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner मोटे तौर पर Model-View-Controller पद्धति का पालन करता है। किसी सामान्य वेब ऐप (जैसे Flask) की तरह, `View` को अलग-अलग वेब URL की तरह ज़रूरत के अनुसार बुलाया जा सकता है। डिस्प्ले और उपयोगकर्ता से इंटरैक्शन पूरा होने के बाद `View` तय करता है कि उपयोगकर्ता को आगे कहाँ भेजना है, ठीक वैसे ही जैसे वेब ऐप `response.redirect(URL)` लौटाता है।"
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "इस वजह से `Controller` काफ़ी हल्का रह जाता है। उदाहरण के लिए, वेब ऐप वाले `urls.py` की ज़रूरत नहीं है, क्योंकि यहाँ URL/HTTP रूटिंग पद्धति इस्तेमाल ही नहीं होती और इसलिए URL से `View` की कोई मैपिंग बनाए रखनी नहीं पड़ती।"
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "`View` को उपयोगकर्ता से इंटरैक्शन सँभालना होता है, इसलिए उनमें `while True` लूप होते हैं, जो बारी-बारी से उपयोगकर्ता के इनपुट की प्रतीक्षा करते हैं, डेटा जुटाते हैं और फिर UI घटकों को उसी के अनुसार अपडेट करते हैं। वेब ऐप में ऐसा चक्र नहीं मिलेगा, क्योंकि वहाँ इस तरह का इंटरैक्टिव इनपुट ब्राउज़र में HTML/CSS/JS स्तर पर सँभाला जाता है।"
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`: स्थायी सेटिंग, मेमोरी में मौजूद सीड, वर्तमान वॉलेट की जानकारी आदि रखते हैं।"
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: पूरे सिस्टम की स्थिति सँभालता है और वैश्विक संसाधनों तक पहुँच नियंत्रित करता है।"
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`: हर स्क्रीन का कार्यान्वयन। डिस्प्ले के लिए ज़रूरी डेटा तैयार करता है। उन डिस्प्ले ऑब्जेक्ट को भी इसी को बनाना होता है जो वास्तव में UI रेंडर करेंगे।"
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: दोबारा इस्तेमाल किए जा सकने वाले, फ़ॉर्मैट किए हुए UI रेंडरर।"
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: बुनियादी अलग-अलग UI तत्व, जिनका उपयोग `templates` करते हैं, जैसे शीर्ष नेविगेशन, बटन, बटन सूचियाँ, टेक्स्ट डिस्प्ले।"
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "सामान्य वेब सर्वर में `View` किसी HTML टेम्पलेट (जैसे Jinja) को डेटा भेजता है, जो फिर पेज को `<input>`, `<button>`, `<img>` आदि HTML तत्वों से गतिशील रूप से भरता है। हमारे यहाँ इसी तरह `gui.screens` ज़रूरत के अनुसार अलग-अलग `gui.components` जोड़कर UI रेंडरर बनाता है।"
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller` एक वैश्विक singleton है, जिस तक कोई भी `View` ज़रूरत के अनुसार पहुँच सकता है और उसे अपडेट कर सकता है।"
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "क्रैश की जाँच (उन्नत उपयोगकर्ता)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "ये निर्देश उपयोगकर्ताओं की मदद करते हैं कि वे क्रैश के exception और traceback लॉग डेवलपरों को दे सकें, जिससे समस्या सुलझाने में सहायता मिले।"
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet बनाम Mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "जब भी संभव हो, क्रैश को testnet पर दोहराएँ। इससे आप अपनी या अपने Bitcoin लेन-देन की निजी जानकारी गलती से उजागर करने, या धन गँवाने से बचते हैं।"
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "नेटवर्क से जुड़ा SeedSigner"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "विकास और परीक्षण के लिए, क्रैश लॉग देखने हेतु हम SSH से नेटवर्क पहुँच की सलाह देते हैं। इंटरनेट पहुँच के लिए USB रिले सेट करने हेतु [इन](usb_relay.md) निर्देशों का पालन करें। Raspberry Pi Zero W पर आप WiFi से भी जुड़ सकते हैं।"
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "एयर-गैप डिबगिंग सेटअप"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Mainnet के उपयोग में अपने डिवाइस को नेटवर्क से न जोड़ें। इसकी जगह एक HDMI डिस्प्ले (बिना इंटरनेट) और एक USB कीबोर्ड जोड़ें। इसके लिए एक HDMI अडैप्टर और एक micro USB-से-USB-A अडैप्टर चाहिए। SeedSigner को चालू करने से पहले दोनों लगा दें। SeedSigner के `pi` उपयोगकर्ता का पासवर्ड `raspberry` है।"
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "डिबगिंग के चरण"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "`pi` के रूप में साइन इन करने के बाद (HDMI या SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "**debug** सेटिंग चालू करें। यह fork सेटिंग `settings.json` में रखता है, पुरानी `settings.ini` में नहीं।"
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "SeedSigner OS पर यह फ़ाइल लिखने योग्य डेटा डायरेक्टरी में रहती है, जैसे `/mnt/microsd/settings.json` (Pi जैसे बिल्ड) या `/mnt/sdcard/settings.json` (Luckfox)। विकास के लिए लिए गए checkout में यह सोर्स डायरेक्टरी में `settings.json` है।"
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "`\"debug\": \"E\"` सेट करें:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "इसे SettingsQR से भी बदला जा सकता है। एक प्रति सहेजें और फिर ऐप को दोबारा शुरू करें।"
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "SeedSigner की systemd प्रक्रिया रोकें:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "सोर्स डायरेक्टरी से Python ऐप को मैन्युअल रूप से शुरू करें:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "अब SeedSigner डिबग लॉगिंग के साथ चल रहा होना चाहिए। इसे डिस्प्ले और कीबोर्ड से जुड़ा रखें, क्रैश दोहराएँ, और traceback HDMI डिस्प्ले पर दिखेगा (और लॉग में भी लिखा जाएगा)।"
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "अतिरिक्त निदान के लिए fork में Settings → Hardware के अंतर्गत **Test hardening** और **Memory info** स्क्रीन भी हैं।"
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "डेस्कटॉप सिमुलेशन मोड"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner को विकास और परीक्षण के लिए सामान्य PC पर चलाया जा सकता है। इस मोड में आपके कंप्यूटर का डिस्प्ले और कैमरा इस्तेमाल होता है और यह असली सीड या निजी कुंजियों के साथ काम करने के लिए **नहीं** है।"
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "इंस्टॉलेशन"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Python की आवश्यकताएँ इंस्टॉल करें:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "एप्लिकेशन चलाएँ:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "शुरू होने पर चेतावनी वाली स्प्लैश स्क्रीन याद दिलाती है कि डेस्कटॉप मोड केवल परीक्षण के लिए है।"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "Windows पर QR स्कैनिंग (pyzbar)"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "QR स्कैनिंग के लिए [pyzbar](https://pypi.org/project/pyzbar/) चाहिए, जो नेटिव ZBar लाइब्रेरी का रैपर है। `requirements.txt` में हमारा [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`) पिन है, जिसका `decode()`, SeedQR जैसे बाइनरी QR प्रारूपों के लिए इस्तेमाल होने वाले `binary=` कीवर्ड आर्ग्युमेंट का समर्थन करता है।"
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "Linux पर आप नेटिव लाइब्रेरी भी इंस्टॉल करते हैं (`sudo apt install libzbar0`)। Windows पर पैकेज मैनेजर का ऐसा कोई समकक्ष चरण नहीं है: fork में केवल सोर्स आता है, इसलिए आवश्यकताएँ इंस्टॉल करने के बाद ZBar की DLL आपको खुद देनी होंगी। PyPI का आधिकारिक `pyzbar` wheel इन्हें साथ लाता है; दोनों DLL उसमें से निकालकर इंस्टॉल किए गए fork की पैकेज डायरेक्टरी में कॉपी करें:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "fork की `zbar_library.py` फ़ाइल 64-बिट Windows पर `libzbar-64.dll` (और उसकी निर्भरता `libiconv.dll`) को पैकेज डायरेक्टरी से लोड करती है। इनके बिना pyzbar का import `FileNotFoundError: Could not find module 'libiconv.dll'` के साथ विफल होता है, और चलने के दौरान QR स्कैनिंग बंद रहती है (`DecodeQR.is_qr_scanner_available()` False लौटाता है)।"
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "यही दो DLL Python के किसी भी संस्करण के साथ काम करती हैं; अगर कभी pyzbar को नए environment में दोबारा इंस्टॉल करें तो इन्हें फिर से कॉपी करें।"
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "नियंत्रण"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "Waveshare HAT के भौतिक बटन आपके कीबोर्ड से इस तरह मैप किए गए हैं:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "हार्डवेयर बटन"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "कीबोर्ड कुंजी"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "ऊपर"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "ऊपर तीर"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "नीचे"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "नीचे तीर"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "बाएँ"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "बायाँ तीर"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "दाएँ"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "दायाँ तीर"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "बीच"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "Key 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "Key 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "Key 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "सिमुलेटेड स्क्रीन के नीचे क्लिक किए जा सकने वाले ऑन-स्क्रीन बटनों की एक पंक्ति भी दिखती है। इन बटनों पर क्लिक करना संबंधित कुंजियाँ दबाने के बराबर है।"
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "कैमरा चयन"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "डेस्कटॉप मोड आपके ऑपरेटिंग सिस्टम द्वारा पहचाने गए किसी भी कैमरे का उपयोग कर सकता है। सक्रिय डिवाइस **Settings → Hardware** मेनू से चुना जा सकता है, जहाँ मिले हुए कैमरों के नामों की ड्रॉप-डाउन सूची दिखती है।"
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "डिस्प्ले 240×240 या 320×240 स्क्रीन का सिमुलेशन कर सकता है। मनचाहा आकार **Settings → Hardware → Display type** से चुनें।"
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "विकास डिवाइस तैयार करना"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "v0.6.0 से आधिकारिक रिलीज़ हमारे कस्टम [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/) का उपयोग करती हैं। फिर भी, तेज़ विकास चक्र चाहने वाले प्रोजेक्ट योगदानकर्ता किसी भी हालिया मानक Raspberry Pi OS इमेज का उपयोग कर सकते हैं। यह मार्गदर्शिका `raspios_arm64 2025-12-04` के साथ जाँची गई है।"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "इस सेटअप में अब Python को खुद कंपाइल करने या किसी खास पुरानी OS इमेज की ज़रूरत नहीं है।"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "इंस्टॉलेशन के लिए Pi पर इंटरनेट कनेक्शन चाहिए, ताकि ज़रूरी लाइब्रेरी और कोड डाउनलोड हो सकें।<br>अगर आपके Pi में अंतर्निहित Wi-Fi नहीं है, तो दो विकल्प हैं:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "ये चरण अंतर्निहित Wi-Fi वाले किसी दूसरे Raspberry Pi पर पूरे करें, और पूरा होने पर SD कार्ड को लक्ष्य Pi में लगा दें।"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "या USB के ज़रिए अपने कंप्यूटर के इंटरनेट कनेक्शन को रिले करके Pi को सीधे कॉन्फ़िगर करें। निर्देश [यहाँ](usb_relay.md) देखें।"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "Pi के अंतर्निहित Wi-Fi का उपयोग केवल तब करें जब आप स्थानीय विकास परिवेश तैयार कर रहे हों; असली धन के लिए या बाइनरी इमेज बनाने के लिए कभी नहीं।"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "आगे के चरणों के लिए आपको Raspberry Pi से कीबोर्ड और मॉनिटर जोड़ना होगा, या उसमें SSH से जाना होगा।"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "OS इमेज को फ़्लैश करें"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "[Raspberry Pi Imager](https://www.raspberrypi.com/software/) से कोई हालिया Raspberry Pi OS (या Raspberry Pi OS Lite) इमेज microSD कार्ड (4 GB या उससे बड़ा) पर लिखें। 32-बिट या 64-बिट, दोनों में से कोई भी इमेज चलेगी, लेकिन Pi Zero, Pi1 या Pi2 जैसे पुराने डिवाइस के लिए 32-बिट Raspberry Pi OS इमेज चाहिए।"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "Pi को कॉन्फ़िगर करें"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Raspberry Pi का सिस्टम कॉन्फ़िगरेशन टूल खोलें:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "ये सेट करें:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: चालू करें"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: चालू करें (वैकल्पिक, केवल I2C वाले डिस्प्ले के लिए ज़रूरी)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "सीरियल पोर्ट पर लॉगिन शेल बंद करें"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "सीरियल पोर्ट हार्डवेयर चालू रखें"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "सिस्टम कॉन्फ़िगरेशन टूल से बाहर निकलते समय, पूछे जाने पर रीबूट करें और फिर आगे बढ़ें।"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "सिस्टम निर्भरताएँ इंस्टॉल करें"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "SeedSigner को clone करें"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Python निर्भरताएँ इंस्टॉल करें"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "अगर अनुमति की त्रुटियाँ आएँ, तो `pip3 install --break-system-packages` का उपयोग करें या virtual environment के भीतर इंस्टॉल करें:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "SeedSigner चलाएँ"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Raspberry Pi OS 12 पर Libre Computer La Frite (AML-S805X-AC)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "La Frite पर Raspberry Pi OS 12 (Bookworm) चलाते समय, हो सकता है कि SPI0 CS0 डिफ़ॉल्ट रूप से `spi-nor` के कब्ज़े में हो और `/dev/spidev0.0` के रूप में उपलब्ध न हो।"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "पूर्वापेक्षाएँ"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "पिन 24 (CS0) के लिए La Frite के SPI overlay चालू करें"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "merge के बाद रीबूट करें।"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "`spi0.0` को स्थायी रूप से `spidev` से बाँधें"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "`/etc/systemd/system/spi0-spidev.service` बनाएँ:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "इसे चालू करें:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "सत्यापित करें:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "फिर चलाएँ:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "USB वेबकैम का समर्थन"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "वेबकैम की निर्भरताएँ इंस्टॉल करें:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "जाँचें कि कैमरा पहचाना गया है:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "La Frite पर `/dev/video0` अक्सर Amlogic डिकोडर होता है और USB वेबकैम आम तौर पर `/dev/video1` होता है। `v4l2-ctl --list-devices` से पुष्टि करें और `io_config.json` में USB कैमरे का node इस्तेमाल करें।"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "SeedSigner का I/O टेस्ट चलाएँ और UI से कैमरा कैप्चर सत्यापित करें:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "डेवलपर सुझाव"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "परीक्षण के लिए जल्दी से नया सीड बनाना"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "[https://iancoleman.io/bip39/](https://iancoleman.io/bip39/) से 12 या 24 शब्दों का नया सीड बनाएँ।"
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "ऐसे `python3` परिवेश में जाएँ जिसमें `embit` लाइब्रेरी इंस्टॉल हो (जैसे आपकी अपनी मशीन, SSH से SeedSigner आदि)।"
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "यह टाइप करके `python3` REPL सत्र शुरू करें:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "नीचे दिया कोड पेस्ट करें (सीड वाक्यांश की जगह अपना अभी बनाया हुआ मेमोनिक रखें):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "ऊपर दिए उदाहरण सीड वाक्यांश के लिए आपको यह दिखना चाहिए:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "आउटपुट को किसी [QR कोड जनरेटर](https://www.the-qrcode-generator.com/) में पेस्ट करें।"
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "QR कोड से सीड आयात करने के लिए SeedSigner का UI शुरू करें। नया QR कोड स्कैन करें, और बस हो गया!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "उन्नत डेवलपर टिप्पणियाँ"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "SD कार्ड का बैकअप लेना"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "किसी भी आकार के SD कार्ड का बैकअप लेकर उसे पुनर्स्थापित किया जा सकता है, लेकिन यह प्रक्रिया थोड़ी अकुशल है। स्रोत SD कार्ड जितना बड़ा होगा, बैकअप उतना ही बड़ा होगा और उसे बनाने में उतना ही ज़्यादा समय लगेगा (और नए SD कार्ड पर वापस लिखने में उससे भी ज़्यादा), भले ही कार्ड का अधिकांश हिस्सा खाली हो।"
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "बैकअप इमेज को उसी आकार के या उससे बड़े SD कार्ड पर पुनर्स्थापित किया जा सकता है। बार-बार किए जाने वाले विकास कार्य के लिए छोटे कार्ड की पुरज़ोर सलाह दी जाती है, जिसका बैकअप लेना और पुनर्स्थापित करना आसान हो। इमेज स्थिर हो जाने पर, ज़रूरत हो तो उसे बड़े कार्ड पर लिखें (वैसे SeedSigner के लिए बड़ा SD कार्ड इस्तेमाल करने की सच में कोई वजह नहीं है। 8GB का SD कार्ड ज़रूरत से ज़्यादा बड़ा है)।"
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "बैकअप बनाने के चरण:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "SD कार्ड को Mac/Linux मशीन में लगाएँ"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "अपने SD कार्ड का नाम जाँचें:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "अधिकांश सिस्टम पर डिवाइस संभवतः `/dev/disk1` होगा।"
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "`dd` और `gzip` से संपीड़ित बैकअप बनाएँ। ध्यान दें कि क्लोनिंग तेज़ करने के लिए हम डिस्क के नाम के आगे `r` जोड़कर SD कार्ड का संदर्भ देते हैं:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "इस प्रक्रिया में लगभग 15 मिनट लगने चाहिए और आम तौर पर करीब 1.1GB की इमेज बनेगी।"
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "बैकअप से पुनर्स्थापित करना"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "अपनी बैकअप इमेज से पुनर्स्थापित करने के लिए Raspberry Pi Imager का उपयोग करें। याद रखें कि उसे केवल मूल SD कार्ड के बराबर या उससे बड़े SD कार्ड पर ही लिखा जा सकता है।"
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "पासों से सीड बनाने की जाँच"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
@@ -1158,10 +2204,6 @@ msgstr "त्वरित मार्गदर्शिका 07 — SLIP-39 �
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 सीड को कई शेयरों में बाँटता है; उसे फिर बनाने के लिए न्यूनतम संख्या (सीमा) में शेयर चाहिए। इसमें 3 में से 2 वाला बैकअप बनाकर शेयर SeedKeeper कार्डों पर सहेजे जाते हैं।"
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 **शुरू में बंद रहता है**। पहले **Settings → Advanced** में **SLIP39 seeds** चालू करें। अगर बाद में बैकअप बढ़ाना हो, तो **Extendable SLIP39 shares** भी चालू करें।"
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

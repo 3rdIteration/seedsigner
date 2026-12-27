@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ca\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: compilació i desenvolupament](./os/luckfox/README.md) �
 msgid "Battery calibration (UPS HAT)"
 msgstr "Calibratge de la bateria (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner funciona directament amb el [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). La bateria de sèrie de 1000 mAh dona unes 4 hores d'autonomia."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "L'indicador de bateria també funciona amb qualsevol maquinari que faci servir un mesurador de bateria INA219 connectat per I2C a l'adreça `0x43`."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "Corbes de bateria i calibratge"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "El calibratge executa la prova de descàrrega des de **Tools → Battery Calibration** i registra una mostra de voltatge cada minut mentre el dispositiu es descarrega. Aquest registre es converteix en una corba de voltatge a percentatge, en passos del 5%, i s'escriu a la targeta microSD com a `custom_battery_discharge_curve.json` (al directori MicroSD)."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "Per defecte, l'indicador de bateria suposa una cel·la LiPo estàndard de 3,7 V."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "En arrencar, SeedSigner carrega la corba personalitzada si existeix; si no, fa servir la corba predeterminada integrada."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "Llavors filles BIP85"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deriva de manera determinista **llavors filles** a partir d'una llavor mare. La mateixa llavor mare i el mateix índex produeixen sempre la mateixa filla, de manera que pots fer còpia de seguretat d'una sola frase llavor i derivar-ne tantes bitlletres filles com vulguis."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "El suport de BIP85 de SeedSigner et permet generar una llavor filla, carregar-la i fer-la servir com qualsevol altra llavor en memòria. (BIP85 també es fa servir per a les [claus GPG](./gpg_tools.md), que tenen la seva pròpia documentació.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "Generar una llavor filla"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "Carrega la llavor **principal**."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "A la pantalla **Seed Options** de la llavor, tria **BIP-85 child seed**."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "Tria el nombre de paraules de la filla: **12**, **18** o **24 paraules**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "Tria l'**índex** (0, 1, 2…). Índexs diferents donen filles diferents."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner deriva la filla i la mostra. La pots verificar o transcriure com qualsevol llavor, o finalitzar-la a la memòria per fer-la servir per signar."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds** ha d'estar activat a **Settings → Advanced** (ho està per defecte)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "Fer servir una llavor filla"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "Una llavor filla finalitzada es comporta com una llavor normal:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (paraules, SeedQR o en una SeedKeeper)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "Escanejar una PSBT per signar-la."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "Com que la derivació és determinista, **no** cal que facis còpia de seguretat de cada llavor filla: n'hi ha prou amb fer còpia de seguretat de la llavor mare i anotar l'índex. Aquesta és la gràcia de BIP85, i també el seu risc: qualsevol persona que tingui la llavor mare pot derivar totes les filles."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 al generador de contrasenyes"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "El [generador de contrasenyes](./password_generator.md) pot fer servir **BIP85** com a font d'entropia per derivar una contrasenya de manera determinista a partir d'una llavor carregada, per als tipus de contrasenya que ho admeten."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "Historial de versions"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "Les claus **GPG** que SeedSigner deriva amb BIP85 han canviat d'esquema de derivació entre versions; consulta l'[historial de versions de GPG amb BIP85](./bip85_gpg_version_history.md). Les llavors filles BIP85 normals fan servir la ruta BIP85 estàndard."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,59 +511,2508 @@ msgstr "Relacionat"
 msgid "BIP85 GPG Version History"
 msgstr "Historial de versions de BIP85 GPG"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner implementa [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) per a la derivació determinista de claus GPG. L'esquema de derivació ha evolucionat al llarg de diverses versions, a mesura que maduraven l'especificació i el maquinari disponible."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "Visió general"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "Versió"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "Període"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "Etiquetes"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "Canvi principal"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31 ag. – 14 set. 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(només desenvolupament, sense publicar)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "Implementació inicial; totes les claus fan servir l'aplicació 828365"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15 set. 2025 – 8 març 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "Una aplicació BIP85 separada per a cada corba"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9 març 2026 – juny 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "Aplicació unificada 828365 amb codis `key_type`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "Juny 2026+"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "Aplicacions separades per a RSA (828365) i ECC (828366)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "Ruta RSA de l'especificació (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "Descripció detallada de cada versió"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (desenvolupament, no publicada)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "Primera implementació funcional. Totes les corbes feien servir el mateix número d'aplicació BIP85 i una ruta simple `[param, index]`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**Aplicació**: `828365'` per a tots els tipus de clau"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**Format de la ruta**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Param**: `{key_bits}` per a RSA (p. ex., 2048), `259` per a Curve25519, `256` per a les corbes ECDSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**Corbes**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**Etiquetes**: cap, només desenvolupament. Els vectors de prova compatibles de [bipsea](https://github.com/3rdIteration/bipsea) (upstream) no es van arribar a generar mai per a aquesta versió."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (versions etiquetades de la B4 a la B8)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "Cada corba va rebre el seu propi número d'aplicació BIP85. ECC es va restringir a 256 bits."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**Aplicacions**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "Corba"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "Aplicació"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**Format de la ruta**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**Codis de tipus de clau**: no es feien servir; la corba es codificava en el número d'aplicació"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**Corbes**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**Etiquetes**: de `SS0.8.6+Satochip+Earthdiver-B4` a `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (versions etiquetades B9 i B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "Es van unificar totes les corbes sota un únic número d'aplicació amb un discriminador `key_type`. S'hi van afegir P-384, P-521, Brainpool P-384 i Brainpool P-512."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**Format de la ruta**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**Codis de tipus de clau**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "Codi"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**Corbes**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**Etiquetes**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**Canvi incompatible només per a les claus ECC.** La derivació de claus RSA és idèntica a la de la v2."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "Separa RSA i ECC en aplicacions diferents i reassigna els codis `key_type` d'ECC de manera que la corba menys utilitzada (Brainpool) ocupi el codi 0, cosa que facilita la migració."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "Família"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (sense canvis respecte de la v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (nova)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**Format de la ruta**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**Codis de tipus de clau ECC** (reassignats):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**Codi de tipus de clau RSA**: 0 (sense canvis respecte de la v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**Corbes**: les mateixes que a la v2"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**Restaura la ruta de derivació RSA de l'especificació BIP85** (`m/83696968'/828365'/{bits}'/{index}'`, de nou en línia amb l'esquema de la B8). S'elimina el discriminador residual `0'` de `key_type` d'RSA introduït a les v2/v3. **La derivació ECC no canvia respecte de la v3.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**Aplicacions**: sense canvis respecte de la v3 (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**Codis de tipus de clau ECC**: sense canvis respecte de la v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**Codi de tipus de clau RSA**: eliminat de la ruta"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**Advertència sobre RSA:** el firmware B9–B12 derivava les claus GPG RSA amb el discriminador addicional `0'`. Aquestes claus ja no es poden tornar a derivar amb la ruta predeterminada de la v4. Quan es restaura a partir de metadades BIP85 desades amb el firmware B9–B12, el dispositiu selecciona automàticament l'esquema v2/v3 corresponent a partir del valor `ss_version` desat (consulta més avall les notes sobre la selecció automàtica per metadades)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "Selecció automàtica per metadades"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "Quan s'importen o es carreguen metadades BIP85, SeedSigner determina l'esquema de derivació de cada clau a partir del camp `ss_version` (el firmware que va crear la clau) i el desa com a `bip85_version` a l'entrada en memòria. Les operacions de reconstruir, verificar i afegir subclaus fan servir llavors aquest esquema propi de cada clau en lloc de l'opció global `SETTING__BIP85_GPG_VERSION`, de manera que les claus antigues es restauren correctament fins i tot amb un firmware més nou. La correspondència és:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (la més recent)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "L'opció manual `SETTING__BIP85_GPG_VERSION` continua regint la generació de claus completament noves i és el valor predeterminat quan les metadades no proporcionen cap `ss_version`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "Taula resum"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "Notes"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**La v0 no es va publicar mai**: cap versió etiquetada ni cap compilació pública la conté. Els vectors de prova compatibles de bipsea es van generar a partir de la v1."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**El SeedSigner upstream (v0.8.7)** **no** conté cap suport per a GPG. Totes les versions descrites més amunt són al fork [3rdIteration](https://github.com/3rdIteration/SeedSigner)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "Vegeu també"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — documentació d'usuari de les funcions GPG"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — eina CLI independent"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[vectors de prova de bipsea](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "Compilar imatges de SeedSigner OS"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner s'executa sobre una imatge Linux mínima i feta a mida anomenada **SeedSigner OS**. Es compila amb [Buildroot](https://buildroot.org) i és un ordre de magnitud més petita que una imatge estàndard de Raspberry Pi OS: tot el sistema es carrega a la RAM en arrencar, de manera que la targeta microSD es pot treure un cop apareix la pantalla de benvinguda."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "L'OS viu en un repositori separat, inclòs aquí com a submòdul git [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) i fixat a cada versió (consulta [Repositoris i versions](./repositories.md))."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "Dos processos de compilació"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "Família de maquinari"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "Cadena d'eines"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "Referència"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Buildroot principal (el submòdul `opt/buildroot`)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[Repositori de l'OS: `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "SDK del fabricant Rockchip per a Luckfox Pico, amb SeedSigner injectat"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[Repositori de l'OS: `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "Un script distribuïdor a l'arrel del repositori de l'OS dirigeix al procés correcte:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "Inici ràpid (Docker, compilació reproduïble)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "Requisits previs: Docker (Desktop o Engine) i `git`. A Windows es recomana WSL2."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "Una compilació triga aproximadament entre 25 minuts i 2,5 hores i necessita de 20 a 30 GB d'espai lliure al disc. La imatge acabada s'escriu a `images/` juntament amb el seu hash SHA256; aquest hash ha de coincidir amb el de la imatge publicada per a la mateixa etiqueta i placa, que és com es verifiquen les compilacions reproduïbles."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Configuracions de placa"
+
+#: docs/building.md
+msgid "Board"
+msgstr "Placa"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "Nom de la imatge"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "Opció de compilació"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "Variants de compilació"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — afegeix la pila del lector NFC, les eines criptogràfiques JavaCard i les eines DIY necessàries per a les funcions de targeta intel·ligent. És la recomanada si no saps quina triar."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — afegeix xarxa (SSH, git, curl, WiFi), un rootfs d'escriptura i la possibilitat de substituir el codi font des de la MicroSD, per poder executar l'aplicació des del codi font. Molt menys segura: no la facis servir mai amb fons reals."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — imatge de producció reforçada i aïllada (sense xarxa, HDMI ni consola sèrie; rootfs de només lectura a Luckfox)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "La matriu completa (dev o non-dev, amb targeta intel·ligent o sense, i la configuració del nucli per plataforma) es documenta a [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md), al repositori de l'OS."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Compilar sense Docker i personalitzar"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Compilar sense Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[Personalitzar Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[Estructura de SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "Desenvolupament"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[Flux de treball de desenvolupament de SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — contenidor Docker interactiu (`--no-op`) i accés per SSH/WiFi a les imatges dev"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Instruccions de compilació amb Raspberry Pi OS](./raspberry_pi_os_build_instructions.md) — executar l'aplicació en una instal·lació estàndard de Raspberry Pi OS"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[Simulació a l'escriptori](./desktop_simulation.md) — executar SeedSigner en un PC normal"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[Consells per a desenvolupadors](./developer_tips.md) i [estructura del codi](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "Compilacions de CI"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "`build-buildroot.yml` i `build-luckfox.yml`, en aquest repositori, llancen els workflows reutilitzables del repositori de l'OS per compilar imatges. Per a cada pull request es compila automàticament una imatge de desenvolupament, que es pot baixar des de les comprovacions de la PR."
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "Estructura del codi"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner segueix, a grans trets, un enfocament Model-View-Controller. Com en una aplicació web típica (p. ex., Flask), les `View` es poden cridar quan calgui com si fossin URL web individuals. Un cop acabada la visualització i la interacció amb l'usuari, la `View` decideix cap on encaminar-lo a continuació, de manera anàloga a una aplicació web que retorna un `response.redirect(URL)`."
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "Així, el `Controller` acaba sent força lleuger. Per exemple, no cal l'`urls.py` d'una aplicació web, perquè no hi ha cap correspondència entre URL i `View` per mantenir, ja que en realitat no fem servir cap encaminament per URL/HTTP."
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "Les `View` han de gestionar la interacció de l'usuari, de manera que hi ha bucles `while True` que alternen entre esperar l'entrada de l'usuari, recollir dades i actualitzar els components de la interfície en conseqüència. En una aplicació web no trobaries aquest tipus de cicle, perquè aquesta entrada interactiva de l'usuari es gestiona al navegador, a nivell d'HTML/CSS/JS."
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`: emmagatzemen les opcions persistents, les llavors en memòria, la informació de la bitlletera actual, etc."
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: gestiona l'estat global i controla l'accés als recursos globals."
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`: implementació de cada pantalla. Prepara les dades rellevants per mostrar-les. També ha d'instanciar els objectes de visualització que renderitzaran realment la interfície."
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: renderitzadors d'interfície formatats i reutilitzables."
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: elements bàsics individuals de la interfície que fan servir les `templates`, com ara la barra de navegació superior, els botons, les llistes de botons i els textos."
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "En el context d'un servidor web típic, la `View` enviaria dades a una plantilla HTML (p. ex., Jinja), que ompliria la pàgina dinàmicament amb elements HTML com `<input>`, `<button>`, `<img>`, etc. Això és anàleg al nostre `gui.screens`, que construeix un renderitzador d'interfície combinant diversos `gui.components` segons calgui."
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller` és un singleton global al qual qualsevol `View` pot accedir i que pot actualitzar quan calgui."
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "Depurar una fallada (usuaris avançats)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "Aquestes instruccions ajuden els usuaris a proporcionar als desenvolupadors els registres d'excepcions i traces (traceback) dels errors, per facilitar la resolució de problemes."
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet o Mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "Sempre que sigui possible, reprodueix l'error a la testnet. Així evites revelar accidentalment informació privada sobre tu o les teves transaccions de Bitcoin, o perdre fons."
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "SeedSigner connectat a la xarxa"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "Per a desenvolupament i proves, recomanem l'accés per xarxa amb SSH per veure els registres d'errors. Segueix [aquestes](usb_relay.md) instruccions per configurar un pont USB per a l'accés a Internet. En una Raspberry Pi Zero W també et pots connectar per WiFi."
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "Configuració de depuració aïllada"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Per a l'ús a la mainnet, no connectis el dispositiu a cap xarxa. En lloc d'això, connecta-hi una pantalla HDMI (sense Internet) i un teclat USB. Calen un adaptador HDMI i un adaptador de micro USB a USB-A. Connecta'ls tots dos abans d'encendre SeedSigner. La contrasenya de l'usuari `pi` de SeedSigner és `raspberry`."
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "Passos de depuració"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "Un cop iniciada la sessió com a `pi` (HDMI o SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "Activa l'opció **debug**. Aquest fork desa les opcions a `settings.json`, no a l'antic `settings.ini`."
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "A SeedSigner OS, el fitxer es troba al directori de dades d'escriptura, p. ex. `/mnt/microsd/settings.json` (compilacions de tipus Pi) o `/mnt/sdcard/settings.json` (Luckfox). En una còpia de desenvolupament és `settings.json`, al directori del codi font."
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "Estableix `\"debug\": \"E\"`:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "També ho pots canviar amb un SettingsQR. Desa'n una còpia i després reinicia l'aplicació."
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "Atura el procés systemd de SeedSigner:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "Inicia l'aplicació Python manualment des del directori del codi font:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "Ara SeedSigner hauria d'estar funcionant amb el registre de depuració. Mantén-lo connectat a la pantalla i al teclat, reprodueix l'error, i la traça es mostrarà a la pantalla HDMI (i s'escriurà als registres)."
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "El fork també té una pantalla **Test hardening** i una pantalla **Memory info** a Settings → Hardware per a diagnòstics addicionals."
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "Mode de simulació a l'escriptori"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner es pot executar en un PC estàndard per a desenvolupament i proves. Aquest mode fa servir la pantalla i la càmera de l'ordinador i **no** està pensat per gestionar llavors ni claus privades reals."
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "Instal·lació"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Instal·la els requisits de Python:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "Executa l'aplicació:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "En iniciar-se, una pantalla d'advertència et recorda que el mode d'escriptori és només per a proves."
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "Escaneig de QR (pyzbar) a Windows"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "L'escaneig de QR necessita [pyzbar](https://pypi.org/project/pyzbar/), que encapsula la biblioteca nativa ZBar. `requirements.txt` fixa el nostre [fork de pyzbar](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), la funció `decode()` del qual admet l'argument amb nom `binary=`, que es fa servir per a formats QR binaris com SeedQR."
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "A Linux també s'instal·la la biblioteca nativa (`sudo apt install libzbar0`). A Windows no hi ha cap pas equivalent amb un gestor de paquets: el fork només distribueix codi font, de manera que, després d'instal·lar els requisits, has d'aportar tu les DLL de ZBar. El wheel oficial `pyzbar` de PyPI les inclou; copia'n les dues DLL al directori del paquet del fork instal·lat:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "El `zbar_library.py` del fork carrega `libzbar-64.dll` (i la seva dependència `libiconv.dll`) des del directori del paquet a Windows de 64 bits. Sense aquestes DLL, importar pyzbar falla amb `FileNotFoundError: Could not find module 'libiconv.dll'`, i l'escaneig de QR queda desactivat en temps d'execució (`DecodeQR.is_qr_scanner_available()` retorna False)."
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "Les mateixes dues DLL funcionen amb qualsevol versió de Python; torna-les a copiar si mai reinstal·les pyzbar en un entorn nou."
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "Controls"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "Els botons físics del HAT de Waveshare s'assignen al teclat:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "Botó del maquinari"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "Tecla"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "Amunt"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "Fletxa amunt"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "Avall"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "Fletxa avall"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "Esquerra"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "Fletxa esquerra"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "Dreta"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "Fletxa dreta"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "Centre"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Intro/Retorn"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "Tecla 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "Tecla 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "Tecla 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "Sota la pantalla simulada també es mostra una fila de botons en pantalla on es pot fer clic. Fer-hi clic equival a prémer les tecles associades."
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "Selecció de la càmera"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "El mode d'escriptori pot fer servir qualsevol càmera que reconegui el sistema operatiu. El dispositiu actiu se selecciona al menú **Settings → Hardware**, que presenta una llista desplegable amb els noms de les càmeres detectades."
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "La visualització pot simular una pantalla de 240×240 o de 320×240. Tria la mida desitjada a **Settings → Hardware → Display type**."
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "Preparar un dispositiu de desenvolupament"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "Des de la v0.6.0, les versions oficials fan servir el nostre [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/) personalitzat. Tanmateix, els col·laboradors del projecte que vulguin fer cicles de desenvolupament ràpids poden fer servir qualsevol imatge estàndard recent de Raspberry Pi OS. Aquesta guia s'ha provat amb `raspios_arm64 2025-12-04`."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "La configuració ja no requereix compilar Python manualment ni una imatge antiga concreta de l'OS."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "El procés d'instal·lació requereix una connexió a Internet a la Pi per baixar les biblioteques i el codi necessaris.<br>Si la teva Pi no té Wi-Fi integrat, tens dues opcions:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "Executa aquests passos en una altra Raspberry Pi amb Wi-Fi integrat i, en acabar, passa la targeta SD a la Pi de destinació."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "O BÉ configura la Pi directament fent passar per USB la connexió a Internet de l'ordinador. Consulta les instruccions [aquí](usb_relay.md)."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "Fes servir el Wi-Fi integrat de la Pi només si estàs configurant un entorn de desenvolupament local, mai per a fons reals ni per a la creació d'imatges binàries."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "Per als passos següents hauràs de connectar un teclat i un monitor a la Raspberry Pi o bé accedir-hi per SSH."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "Gravar la imatge de l'OS"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "Fes servir [Raspberry Pi Imager](https://www.raspberrypi.com/software/) per escriure una imatge recent de Raspberry Pi OS (o Raspberry Pi OS Lite) en una targeta microSD (de 4 GB o més). Serveix tant la imatge de 32 bits com la de 64 bits, però els dispositius més antics, com la Pi Zero, la Pi1 o la Pi2, requereixen una imatge de Raspberry Pi OS de 32 bits."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "Configurar la Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Obre l'eina de configuració del sistema de la Raspberry Pi:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "Estableix el següent:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: activat"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: activat (opcional, només cal per a pantalles basades en I2C)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "Desactiva l'intèrpret d'ordres d'inici de sessió pel port sèrie"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "Mantén activat el maquinari del port sèrie"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "En sortir de l'eina de configuració del sistema, reinicia quan t'ho demani i després continua."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "Instal·lar les dependències del sistema"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "Clonar SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Instal·lar les dependències de Python"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "Si et trobes errors de permisos, fes servir `pip3 install --break-system-packages` o instal·la-ho dins d'un entorn virtual:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "Executar SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Libre Computer La Frite (AML-S805X-AC) amb Raspberry Pi OS 12"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "Quan s'executa Raspberry Pi OS 12 (Bookworm) a La Frite, és possible que `spi-nor` s'apropiï de SPI0 CS0 i que, per defecte, no s'exposi com a `/dev/spidev0.0`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "Requisits previs"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "Activar els overlays SPI de La Frite per al pin 24 (CS0)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "Reinicia després de la fusió (merge)."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "Vincular `spi0.0` a `spidev` de manera persistent"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "Crea `/etc/systemd/system/spi0-spidev.service`:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "Activa'l:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "Verifica-ho:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "Després executa:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "Compatibilitat amb càmeres web USB"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "Instal·la les dependències de la càmera web:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "Verifica que es detecta la càmera:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "A La Frite, `/dev/video0` sol ser el descodificador d'Amlogic i la càmera web USB sol ser `/dev/video1`. Confirma-ho amb `v4l2-ctl --list-devices` i fes servir el node de la càmera USB a `io_config.json`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "Executa la prova d'E/S de SeedSigner i verifica la captura de la càmera des de la interfície:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "Consells per a desenvolupadors"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "Generar ràpidament una llavor nova per fer proves"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "Genera una llavor nova de 12 o 24 paraules amb [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "Accedeix a un entorn `python3` que tingui instal·lada la biblioteca `embit` (p. ex., la teva màquina local, per SSH al SeedSigner, etc.)."
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "Inicia una sessió REPL de `python3` escrivint:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "Enganxa-hi el codi següent (substitueix la frase llavor pel mnemònic que acabes de generar):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "Per a la frase llavor d'exemple anterior, hauries de veure:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "Copia la sortida i enganxa-la en un [generador de codis QR](https://www.the-qrcode-generator.com/)."
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "Obre la interfície de SeedSigner per importar una llavor des d'un codi QR. Escaneja el codi QR nou i ja ho tens!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "Notes avançades per a desenvolupadors"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "Fer còpia de seguretat d'una targeta SD"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "Pots fer còpia de seguretat i restaurar targetes SD de qualsevol mida, però el procés és una mica ineficient. Com més gran sigui la targeta SD d'origen, més gran serà la còpia i més trigarà a crear-se (i encara més a gravar-se en una targeta SD nova), encara que la major part de la targeta estigui buida."
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "Pots restaurar una imatge de còpia de seguretat en una targeta SD de la mateixa mida o més gran. Es recomana molt fer el treball de desenvolupament repetitiu en una targeta més petita, que sigui més fàcil de copiar i restaurar. Un cop estabilitzada la imatge, escriu-la en una targeta més gran si cal (dit això, realment no hi ha cap motiu per fer servir una targeta SD gran amb SeedSigner. Una targeta SD de 8 GB és més que suficient)."
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "Passos per crear una còpia de seguretat:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "Insereix la targeta SD en una màquina Mac/Linux"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "Verifica el nom de la targeta SD:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "En la majoria de sistemes, el dispositiu serà molt probablement `/dev/disk1`."
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "Crea una còpia de seguretat comprimida amb `dd` i `gzip`. Fixa't que fem referència a la targeta SD afegint una `r` davant del nom del disc per accelerar el procés de clonació:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "El procés hauria de trigar uns 15 minuts i normalment genera una imatge d'aproximadament 1,1 GB."
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "Restaurar des d'una còpia de seguretat"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "Per restaurar des de la teva imatge de còpia de seguretat, fes servir Raspberry Pi Imager. Recorda que només la pots escriure en una targeta SD de mida igual o superior a la de l'original."
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "Verificar la generació de llavors amb daus"
+
+#: docs/dice_verification.md
+msgid "The intention of this documentation is to describe how to verify the seed generation code used in SeedSigner against other independent tools, to prove that they all generate the same results, despite them using different programming languages and code libraries.<br><br> As it is an important step to verify all software releases being used to ensure that the installation files downloaded have not been compromised, the same is true especially for the seed generation procedure which unknowingly might not work as expected due to bugs or even on purpose.<br><br> This guide describes how this can be achieved.<br><br> As usual: Don't Trust, Verify!<br> <br><br> **Note:**<br> **Do NOT use this with any seed you want to use later with real funds. This exercise is only for checking that the independent codebases get to the same end result!**<br> **However, if you do want to check your real seed phrases you should download the Ian Coleman and/or Bitcoiner.Guide tools onto an airgapped, ephemeral computer (e.g. using Tails-OS) and perform these tests on there. Destroy/abandon the Tails-OS afterwards.**<br> **Never input seed phrases that you intend to use to store real funds onto an internet-connected computer!!!** <br><br><br>"
+msgstr "La intenció d'aquesta documentació és descriure com verificar el codi de generació de llavors que fa servir SeedSigner comparant-lo amb altres eines independents, per demostrar que totes generen els mateixos resultats encara que facin servir llenguatges de programació i biblioteques de codi diferents.<br><br> Igual que és un pas important verificar totes les versions de programari que es fan servir, per assegurar-se que els fitxers d'instal·lació baixats no han estat compromesos, el mateix val especialment per al procediment de generació de llavors, que podria no funcionar com s'espera sense que ho sabéssim, per errors o fins i tot de manera intencionada.<br><br> Aquesta guia descriu com es pot aconseguir.<br><br> Com sempre: no confiïs, verifica!<br> <br><br> **Nota:**<br> **NO facis això amb cap llavor que vulguis fer servir després amb fons reals. Aquest exercici només serveix per comprovar que les bases de codi independents arriben al mateix resultat final!**<br> **Tanmateix, si vols comprovar les teves frases llavor reals, has de baixar les eines d'Ian Coleman i/o de Bitcoiner.Guide en un ordinador aïllat i efímer (p. ex., amb Tails-OS) i fer-hi aquestes proves. Després, destrueix/abandona el Tails-OS.**<br> **No introdueixis mai en un ordinador connectat a Internet frases llavor que tinguis intenció de fer servir per guardar fons reals!!!** <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "99 Dice Rolls / 24 Seed Words Example"
+msgstr "Exemple de 99 tirades de daus / 24 paraules llavor"
+
+#: docs/dice_verification.md
+msgid "The following 99 dice roll results are used in the verification steps as an example for a 24-word seed:<br>"
+msgstr "Els 99 resultats de tirades de daus següents es fan servir en els passos de verificació com a exemple per a una llavor de 24 paraules:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 24 seed words are:<br>"
+msgstr "Les 24 paraules llavor corresponents són:<br>"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "(Scroll down near the end to see result values for a 50 dice rolls / 12 seed words example)"
+msgstr "(Desplaça't cap avall, prop del final, per veure els valors resultants d'un exemple de 50 tirades de daus / 12 paraules llavor)"
+
+#: docs/dice_verification.md
+msgid "Creating seed via Dice rolls in SeedSigner (here v0.6.0)"
+msgstr "Crear una llavor amb tirades de daus a SeedSigner (aquí, la v0.6.0)"
+
+#: docs/dice_verification.md
+msgid "First we create a new seed based on dice rolls in SeedSigner:<br><br> Power on your SeedSigner, go to the 'Tools' menu and select 'New Seed' (with the dice symbols):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+msgstr "Primer creem una llavor nova a partir de tirades de daus a SeedSigner:<br><br> Encén el SeedSigner, ves al menú «Tools» i selecciona «New Seed» (amb els símbols de daus):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Select '24 words (99 rolls)' and on the next screen enter the dice numbers one after another:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+msgstr "Selecciona «24 words (99 rolls)» i, a la pantalla següent, introdueix els números dels daus un rere l'altre:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Go on until the end (99 dice roll numbers):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+msgstr "Continua fins al final (99 números de tirades de daus):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "After that the 24 seed words are shown (in 6 screens of 4 words each):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+msgstr "Després es mostren les 24 paraules llavor (en 6 pantalles de 4 paraules cadascuna):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "The fingerprint for this seed is:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Having now created a dice-based seed in the SeedSigner, we will go on to compare those details to what appears in the:"
+msgstr "L'empremta d'aquesta llavor és:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Ara que hem creat una llavor basada en daus a SeedSigner, compararem aquestes dades amb el que apareix a:"
+
+#: docs/dice_verification.md
+msgid "Sparrow desktop wallet software"
+msgstr "El programari de bitlletera d'escriptori Sparrow"
+
+#: docs/dice_verification.md
+msgid "Ian Coleman's Mnemonic Code Converter website"
+msgstr "El web Mnemonic Code Converter d'Ian Coleman"
+
+#: docs/dice_verification.md
+msgid "Seed Tool website"
+msgstr "El web Seed Tool"
+
+#: docs/dice_verification.md
+msgid "We will create a wallet to have the complete zpub and receive/change addresses to check against the two web pages.<br> SeedSigner currently supports BlueWallet, Nunchuk, Sparrow and Specter Desktop. Here we will use Sparrow wallet as an example.<br>"
+msgstr "Crearem una bitlletera per tenir la zpub completa i les adreces de recepció i de canvi, i comparar-les amb les dues pàgines web.<br> Actualment SeedSigner és compatible amb BlueWallet, Nunchuk, Sparrow i Specter Desktop. Aquí farem servir la bitlletera Sparrow com a exemple.<br>"
+
+#: docs/dice_verification.md
+msgid "Keep the SeedSigner open and the newly created seed still loaded as we will need it in the next step. <br><br><br>"
+msgstr "Mantén el SeedSigner obert i amb la llavor acabada de crear encara carregada, perquè la necessitarem al pas següent. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Create new wallet from seed in Sparrow Wallet to see xpub/zpub and addresses"
+msgstr "Crear una bitlletera nova a Sparrow Wallet a partir de la llavor per veure la xpub/zpub i les adreces"
+
+#: docs/dice_verification.md
+msgid "Go to https://www.sparrowwallet.com/download/ and download the release version supported by your operating system.<br><br> Open Sparrow Wallet, go to the 'File' menu and select 'New Wallet'. Enter a name (e.g. test), and click 'Create Wallet'.<br><br> Click 'Airgapped Hardware Wallet' (1) and click on the 'Scan' button in the SeedSigner entry (2) which will open the camera scan screen:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+msgstr "Ves a https://www.sparrowwallet.com/download/ i baixa la versió compatible amb el teu sistema operatiu.<br><br> Obre Sparrow Wallet, ves al menú «File» i selecciona «New Wallet». Introdueix un nom (p. ex., test) i fes clic a «Create Wallet».<br><br> Fes clic a «Airgapped Hardware Wallet» (1) i després al botó «Scan» de l'entrada de SeedSigner (2), que obrirà la pantalla d'escaneig amb la càmera:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "On SeedSigner go to the seed just created and click 'Export Xpub':<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+msgstr "A SeedSigner, ves a la llavor acabada de crear i fes clic a «Export Xpub»:<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Follow these menu entries in SeedSigner:<br>"
+msgstr "Segueix aquestes entrades de menú a SeedSigner:<br>"
+
+#: docs/dice_verification.md
+msgid "Export Xpub --> Single Sig --> Native Segwit --> Sparrow<br>"
+msgstr "«Export Xpub» --> «Single Sig» --> «Native Segwit» --> «Sparrow»<br>"
+
+#: docs/dice_verification.md
+msgid "Click 'Export Xpub' and SeedSigner will show an animated QR code to be scanned in Sparrow Wallet (where we are still in the wallet creation).<br> Scan the QR code SeedSigner is showing in Sparrow Wallet.<br><br> The wallet has now been created in Sparrow. Click 'Apply' button to finalize. The wallet's settings screen now looks like this:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+msgstr "Fes clic a «Export Xpub» i SeedSigner mostrarà un codi QR animat per escanejar-lo a Sparrow Wallet (on encara som a la creació de la bitlletera).<br> Escaneja amb Sparrow Wallet el codi QR que mostra SeedSigner.<br><br> La bitlletera ja s'ha creat a Sparrow. Fes clic al botó «Apply» per finalitzar. Ara la pantalla de configuració de la bitlletera té aquest aspecte:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "We will later use this to verify: (1) fingerprint, (2) zpub (click this button to switch between xpub and zpub!) and (3) addresses on the 'Addresses' tab. <br><br><br>"
+msgstr "Més endavant ho farem servir per verificar: (1) l'empremta, (2) la zpub (fes clic en aquest botó per canviar entre xpub i zpub!) i (3) les adreces de la pestanya «Addresses». <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Ian Coleman BIP39 website"
+msgstr "Verificar amb el web BIP39 d'Ian Coleman"
+
+#: docs/dice_verification.md
+msgid "Go to https://iancoleman.io/bip39 and check 'Show entropy details' (1):<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+msgstr "Ves a https://iancoleman.io/bip39 i marca «Show entropy details» (1):<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Verification of (1) fingerprint, (2) zpub and (3) generated addresses"
+msgstr "Verificació de (1) l'empremta, (2) la zpub i (3) les adreces generades"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint is not shown in the Ian Coleman tool (so cannot be verified here) <br><br> **Zpub:**<br> Scroll down to the 'Derivation Path' section, click on the 'BIP84' tab (1) and find the zpub in (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Empremta:**<br> L'eina d'Ian Coleman no mostra l'empremta (per tant, aquí no es pot verificar) <br><br> **Zpub:**<br> Desplaça't cap avall fins a la secció «Derivation Path», fes clic a la pestanya «BIP84» (1) i troba la zpub a (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> Compara-la amb la zpub de Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner and Sparrow wallet. <br><br> **Addresses:**<br> Scroll down to the 'Derived Addresses' section and compare the receive addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+msgstr "La zpub és la mateixa que es mostra a SeedSigner i a la bitlletera Sparrow. <br><br> **Adreces:**<br> Desplaça't cap avall fins a la secció «Derived Addresses» i compara les adreces de recepció amb les generades a Sparrow (pestanya «Addresses» de la bitlletera): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change 'External / Internal' to 1 (1): <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+msgstr "Comprova que totes les adreces de recepció coincideixen.<br><br> Per verificar les adreces de canvi, canvia «External / Internal» a 1 (1): <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> Compara les adreces de canvi amb les generades a Sparrow (pestanya «Addresses» de la bitlletera): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the change addresses all match. <br><br><br>"
+msgstr "Comprova que totes les adreces de canvi coincideixen. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Seed Tool website"
+msgstr "Verificar amb el web Seed Tool"
+
+#: docs/dice_verification.md
+msgid "Go to https://bitcoiner.guide/seed/ and click on 'Seed Generation Input' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+msgstr "Ves a https://bitcoiner.guide/seed/ i fes clic a «Seed Generation Input» (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Then click on the 'Show the Entropy Section' tab (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+msgstr "Després fes clic a la pestanya «Show the Entropy Section» (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Enter the 99 dice numbers in (1), in (2) change back to 'Hex', check that (3) is still '24 Words' and the calculated seed words are shown in (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+msgstr "Introdueix els 99 números dels daus a (1), a (2) torna a canviar a «Hex», comprova que (3) continua sent «24 Words» i les paraules llavor calculades es mostren a (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Seed words shown are the same as in SeedSigner and the Ian Coleman web tool seen before. <br><br>"
+msgstr "Les paraules llavor que es mostren són les mateixes que hem vist abans a SeedSigner i a l'eina web d'Ian Coleman. <br><br>"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint can be seen here (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Scroll down to the 'Derived Addresses' section (1), click on it, make sure that '84' is selected for 'Purpose' (2) and check the zpub at (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Empremta:**<br> L'empremta es pot veure aquí (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Desplaça't cap avall fins a la secció «Derived Addresses» (1), fes-hi clic, assegura't que «84» està seleccionat a «Purpose» (2) i comprova la zpub a (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> Compara-la amb la zpub de Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner, Sparrow and Ian Coleman tool. <br><br> **Addresses:**<br> Scroll down a little bit where the receive addresses are shown and compare to the ones generated in Sparrow ('Addresses' tab of the wallet):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+msgstr "La zpub és la mateixa que es mostra a SeedSigner, a Sparrow i a l'eina d'Ian Coleman. <br><br> **Adreces:**<br> Desplaça't una mica cap avall, on es mostren les adreces de recepció, i compara-les amb les generades a Sparrow (pestanya «Addresses» de la bitlletera):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change the 'Receive/Change' dropdown box to '1 (Change)' (1): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+msgstr "Comprova que totes les adreces de recepció coincideixen.<br><br> Per verificar les adreces de canvi, canvia el desplegable «Receive/Change» a «1 (Change)» (1): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> Compara les adreces de canvi amb les generades a Sparrow (pestanya «Addresses» de la bitlletera): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "50 Dice Rolls / 12 Seed Words Example"
+msgstr "Exemple de 50 tirades de daus / 12 paraules llavor"
+
+#: docs/dice_verification.md
+msgid "SeedSigner supports the creation of mnemonic seeds both with 12 or 24 seed words corresponding to 50 or 99 dice rolls. Below are some example result values for using 50 dice rolls only.<br><br> All the steps shown can be executed the same way, just select the '12 words (50 rolls)' option in SeedSigner and change the 'Mnemonic Length' dropdown boxes in both web tools to '12 Words'.<br><br>"
+msgstr "SeedSigner permet crear llavors mnemòniques tant de 12 com de 24 paraules, que corresponen a 50 o 99 tirades de daus. A continuació hi ha alguns valors de resultat d'exemple fent servir només 50 tirades de daus.<br><br> Tots els passos mostrats es poden fer de la mateixa manera; només cal que seleccionis l'opció «12 words (50 rolls)» a SeedSigner i canviïs els desplegables «Mnemonic Length» de les dues eines web a «12 Words».<br><br>"
+
+#: docs/dice_verification.md
+msgid "50 dice roll results as an example for a 12-word seed:<br>"
+msgstr "Resultats de 50 tirades de daus com a exemple per a una llavor de 12 paraules:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 12 seed words are:<br>"
+msgstr "Les 12 paraules llavor corresponents són:<br>"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
+
+#: docs/dice_verification.md
+msgid "Fingerprint:<br>"
+msgstr "Empremta:<br>"
+
+#: docs/dice_verification.md
+msgid "8d9cced8"
+msgstr "8d9cced8"
+
+#: docs/dice_verification.md
+msgid "Zpub:<br>"
+msgstr "Zpub:<br>"
+
+#: docs/dice_verification.md
+msgid "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+msgstr "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+
+#: docs/dice_verification.md
+msgid "Addresses:<br> Receive:<br>"
+msgstr "Adreces:<br> Recepció:<br>"
+
+#: docs/dice_verification.md
+msgid "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+msgstr "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+
+#: docs/dice_verification.md
+msgid "Change:<br>"
+msgstr "Canvi:<br>"
+
+#: docs/dice_verification.md
+msgid "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+msgstr "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+
+#: docs/dice_verification.md
+msgid "What did we achieve now?<br>"
+msgstr "Què hem aconseguit, doncs?<br>"
+
+#: docs/dice_verification.md
+msgid "We created a dice-based seed in SeedSigner and set up a wallet using this seed in Sparrow wallet (as this is what a seed is used for).<br><br> We double-checked in two different web tools implementing different methods for seed creation that what SeedSigner generates perfectly matches up with what the other tools calculate based on the same dice entropy used.<br>"
+msgstr "Hem creat una llavor basada en daus a SeedSigner i hem configurat una bitlletera amb aquesta llavor a Sparrow Wallet (ja que per a això serveix una llavor).<br><br> Hem comprovat, amb dues eines web diferents que implementen mètodes diferents de creació de llavors, que el que genera SeedSigner coincideix perfectament amb el que calculen les altres eines a partir de la mateixa entropia de daus.<br>"
+
+#: docs/dice_verification.md
+msgid "So congratulations if the fingerprints, zpubs and addresses all match up in your example so you can be much more confident that nothing is wrong with your generated seed."
+msgstr "Així doncs, enhorabona si les empremtes, les zpub i les adreces coincideixen totes en el teu exemple: pots confiar molt més que no hi ha cap problema amb la llavor que has generat."
+
+#: docs/dice_verification.md
+msgid "Command Line Tool"
+msgstr "Eina de línia d'ordres"
+
+#: docs/dice_verification.md
+msgid "_(for more advanced/python-savvy users)_"
+msgstr "_(per a usuaris més avançats o amb coneixements de Python)_"
+
+#: docs/dice_verification.md
+msgid "Run the exact same SeedSigner mnemonic generation code from the command line to quickly test and externally verify the results."
+msgstr "Executa des de la línia d'ordres exactament el mateix codi de generació de mnemònics de SeedSigner per provar i verificar externament els resultats de manera ràpida."
+
+#: docs/dice_verification.md
+msgid "Create a python virtualenv (out of the scope of this doc) and install dependencies:"
+msgstr "Crea un virtualenv de Python (fora de l'abast d'aquest document) i instal·la les dependències:"
+
+#: docs/dice_verification.md
+msgid "Then run the utility script with `-h` to view the usage instructions:"
+msgstr "Després executa l'script d'utilitat amb `-h` per veure les instruccions d'ús:"
+
+#: docs/dice_verification.md
+msgid "How to get the same results in iancoleman.io"
+msgstr "Com obtenir els mateixos resultats a iancoleman.io"
+
+#: docs/dice_verification.md
+msgid "Always specify your expected length in the \"Mnemonic Length\" droplist (defaults to \"Use Raw Entropy (3 words per 32 bits)\")."
+msgstr "Especifica sempre la longitud esperada a la llista desplegable «Mnemonic Length» (per defecte és «Use Raw Entropy (3 words per 32 bits)»)."
+
+#: docs/dice_verification.md
+msgid "Dice Rolls: Do NOT use the \"Dice [1-6]\" option; select \"Base 10 [0-9]\" or \"Hex [0-9A-F]\""
+msgstr "Tirades de daus: NO facis servir l'opció «Dice [1-6]»; selecciona «Base 10 [0-9]» o «Hex [0-9A-F]»"
+
+#: docs/dice_verification.md
+msgid "Zero-indexed dice rolls: Select \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Tirades de daus indexades des de zero: selecciona «Base 6 [0-5]», «Base 10 [0-9]» o «Hex [0-9A-F]»"
+
+#: docs/dice_verification.md
+msgid "Coin Flips: Select \"Binary [0-1]\", \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Llançaments de moneda: selecciona «Binary [0-1]», «Base 6 [0-5]», «Base 10 [0-9]» o «Hex [0-9A-F]»"
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
 msgstr "Compatibilitat amb frases llavor d'Electrum"
 
+#: docs/electrum.md
+msgid "SeedSigner supports loading of [Electrum's SegWit seed phrases](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system). This is considered an Advanced feature that is disabled by default."
+msgstr "SeedSigner permet carregar [frases llavor SegWit d'Electrum](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system). Es considera una funció avançada i està desactivada per defecte."
+
+#: docs/electrum.md
+msgid "Some SeedSigner functionality is deliberately disabled when using an Electrum mnemonic:"
+msgstr "Algunes funcions de SeedSigner estan desactivades deliberadament quan es fa servir un mnemònic d'Electrum:"
+
+#: docs/electrum.md
+msgid "Not applicable for Electrum seed types"
+msgstr "No aplicable als tipus de llavor d'Electrum"
+
+#: docs/electrum.md
+msgid "SeedQR backups"
+msgstr "Còpies de seguretat SeedQR"
+
+#: docs/electrum.md
+msgid "Since Electrum seeds are not supported by other SeedQR implementations, it would be dangerous to use SeedQR as a backup tool for Electrum seeds and is thus disabled"
+msgstr "Com que altres implementacions de SeedQR no admeten llavors Electrum, seria perillós fer servir SeedQR com a eina de còpia de seguretat per a llavors Electrum i, per tant, està desactivat"
+
+#: docs/electrum.md
+msgid "Custom derivations"
+msgstr "Derivacions personalitzades"
+
+#: docs/electrum.md
+msgid "Hard-coded derivation path and script types in SeedSigner to match Electrum wallet software. These are m/0h for single sig and m/1h for multisig"
+msgstr "La ruta de derivació i els tipus d'script estan fixats al codi de SeedSigner perquè coincideixin amb el programari de bitlletera Electrum. Són m/0h per a signatura individual i m/1h per a multifirma"
+
+#: docs/electrum.md
+msgid "User-chosen custom derivations are thus not supported for Electrum seeds"
+msgstr "Per tant, les derivacions personalitzades triades per l'usuari no s'admeten per a llavors Electrum"
+
 #: docs/feature_roadmap.md
 msgid "Feature Roadmap"
 msgstr "Full de ruta"
+
+#: docs/feature_roadmap.md
+msgid "**Historical document.** This roadmap predates the smartcard fork and describes the original SeedSigner v0.5.0 preview milestones. It is kept for reference only and is no longer maintained."
+msgstr "**Document històric.** Aquest full de ruta és anterior al fork de targetes intel·ligents i descriu les fites de les versions preliminars de l'original SeedSigner v0.5.0. Es conserva només com a referència i ja no es manté."
+
+#: docs/feature_roadmap.md
+msgid "For what the software actually does today, see the [documentation index](./README.md) and the [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md). For current development focus, see the repository's issues and releases."
+msgstr "Per saber què fa realment el programari avui, consulta l'[índex de la documentació](./README.md) i el [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md). Per conèixer el focus actual del desenvolupament, consulta els issues i les versions del repositori."
+
+#: docs/feature_roadmap.md
+msgid "Original v0.5.0 plan (archived)"
+msgstr "Pla original de la v0.5.0 (arxivat)"
+
+#: docs/feature_roadmap.md
+msgid "Current focus: v0.5.0 preview releases."
+msgstr "Focus actual: versions preliminars de la v0.5.0."
+
+#: docs/feature_roadmap.md
+msgid "*Note: It may or may not make sense to do minor bugfix preview releases along the way (e.g. 1.0 -> 1.1).*"
+msgstr "*Nota: pot ser que tingui sentit, o no, publicar pel camí versions preliminars amb petites correccions d'errors (p. ex., 1.0 -> 1.1).*"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 1.x"
+msgstr "v0.5.0, versió preliminar 1.x"
+
+#: docs/feature_roadmap.md
+msgid "Scan SeedQR/CompactSeedQR"
+msgstr "Escanejar SeedQR/CompactSeedQR"
+
+#: docs/feature_roadmap.md
+msgid "Add/Edit passphrase"
+msgstr "Afegir/editar la passphrase"
+
+#: docs/feature_roadmap.md
+msgid "View seed words with configurable warnings"
+msgstr "Veure les paraules llavor amb advertències configurables"
+
+#: docs/feature_roadmap.md
+msgid "Export xpub with configurable warnings and flow determined by Settings"
+msgstr "Exportar la xpub amb advertències configurables i un flux determinat per les opcions"
+
+#: docs/feature_roadmap.md
+msgid "Scan PSBT"
+msgstr "Escanejar PSBT"
+
+#: docs/feature_roadmap.md
+msgid "Full PSBT review screens"
+msgstr "Pantalles completes de revisió de la PSBT"
+
+#: docs/feature_roadmap.md
+msgid "\"Full Spend\" (no change) warning"
+msgstr "Advertència de «Full Spend» (sense canvi)"
+
+#: docs/feature_roadmap.md
+msgid "Fully verify PSBT change addresses"
+msgstr "Verificar completament les adreces de canvi de la PSBT"
+
+#: docs/feature_roadmap.md
+msgid "Send signed PSBT via QR"
+msgstr "Enviar la PSBT signada per QR"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness UP/DOWN"
+msgstr "Atenuació/brillantor de la visualització de QR amb AMUNT/AVALL"
+
+#: docs/feature_roadmap.md
+msgid "Subset of configurable Settings; persistent Settings storage"
+msgstr "Subconjunt d'opcions configurables; emmagatzematge persistent de les opcions"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR integration proof-of-concept"
+msgstr "Prova de concepte de la integració de SettingsQR"
+
+#: docs/feature_roadmap.md
+msgid "Screens will be functional but not necessarily in their final presentation state (icons, text, positioning, etc.)."
+msgstr "Les pantalles seran funcionals, però no necessàriament tindran la presentació definitiva (icones, text, posició, etc.)."
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 2.x"
+msgstr "v0.5.0, versió preliminar 2.x"
+
+#: docs/feature_roadmap.md
+msgid "Existing screen refinement (visual presentation, text, etc.)"
+msgstr "Refinament de les pantalles existents (presentació visual, text, etc.)"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via image entropy"
+msgstr "Crear una llavor nova amb entropia d'imatge"
+
+#: docs/feature_roadmap.md
+msgid "Manual mnemonic seed word entry"
+msgstr "Entrada manual de les paraules d'una llavor mnemònica"
+
+#: docs/feature_roadmap.md
+msgid "12th/24th word calculation"
+msgstr "Càlcul de la 12a/24a paraula"
+
+#: docs/feature_roadmap.md
+msgid "SeedQR/CompactSeedQR manual transcription UI with configurable UI style (dots vs grid)"
+msgstr "Interfície de transcripció manual de SeedQR/CompactSeedQR amb estil configurable (punts o graella)"
+
+#: docs/feature_roadmap.md
+msgid "Single sig address scan and verification"
+msgstr "Escaneig i verificació d'adreces de signatura individual"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR standalone UI refinement"
+msgstr "Refinament de la interfície independent de SettingsQR"
+
+#: docs/feature_roadmap.md
+msgid "Fix broken tests"
+msgstr "Arreglar les proves que fallen"
+
+#: docs/feature_roadmap.md
+msgid "All GUI Components support scrollable Screens"
+msgstr "Tots els components de la GUI admeten pantalles desplaçables"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 3.x"
+msgstr "v0.5.0, versió preliminar 3.x"
+
+#: docs/feature_roadmap.md
+msgid "Settings: I/O Test"
+msgstr "Opcions: prova d'E/S"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via dice rolls"
+msgstr "Crear una llavor nova amb tirades de daus"
+
+#: docs/feature_roadmap.md
+msgid "Custom derivation paths in xpub export flow"
+msgstr "Rutes de derivació personalitzades en el flux d'exportació de la xpub"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness, framerate, density(?) controls in transparent overlay"
+msgstr "Controls d'atenuació/brillantor, fotogrames per segon i densitat(?) de la visualització de QR en una superposició transparent"
+
+#: docs/feature_roadmap.md
+msgid "HRF partner logo on startup"
+msgstr "Logotip del soci HRF en arrencar"
+
+#: docs/feature_roadmap.md
+msgid "Improve test suite coverage"
+msgstr "Millorar la cobertura del conjunt de proves"
+
+#: docs/feature_roadmap.md
+msgid "Further existing screen refinement"
+msgstr "Més refinament de les pantalles existents"
+
+#: docs/feature_roadmap.md
+msgid "\"Final\" bugfixes"
+msgstr "Correccions d'errors «finals»"
+
+#: docs/feature_roadmap.md
+msgid "Initial v0.5.0 Release"
+msgstr "Versió inicial v0.5.0"
+
+#: docs/feature_roadmap.md
+msgid "All of the above!"
+msgstr "Tot l'anterior!"
+
+#: docs/feature_roadmap.md
+msgid "Beyond v0.5.0"
+msgstr "Més enllà de la v0.5.0"
+
+#: docs/feature_roadmap.md
+msgid "These features will not be included in the initial v0.5.0 release and will have varying degrees of priority for subsequent releases (or possibly not at all)."
+msgstr "Aquestes funcions no s'inclouran a la versió inicial v0.5.0 i tindran diversos graus de prioritat per a versions posteriors (o potser no s'hi inclouran mai)."
+
+#: docs/feature_roadmap.md
+msgid "Multisig wallet descriptor QR scan(?) and address verification(?)"
+msgstr "Escaneig(?) del QR del descriptor de bitlletera multifirma i verificació d'adreces(?)"
+
+#: docs/feature_roadmap.md
+msgid "Sign taproot transactions"
+msgstr "Signar transaccions taproot"
+
+#: docs/feature_roadmap.md
+msgid "Multi-language support (Transifex free for open source projects)"
+msgstr "Suport multilingüe (Transifex és gratuït per a projectes de codi obert)"
+
+#: docs/feature_roadmap.md
+msgid "Multisig: sign PSBT with multiple keys at once"
+msgstr "Multifirma: signar una PSBT amb diverses claus alhora"
+
+#: docs/feature_roadmap.md
+msgid "Custom OS, possibly with swappable SD card PSBT and multisig wallet descriptor storage"
+msgstr "OS personalitzat, possiblement amb targeta SD intercanviable per emmagatzemar PSBT i descriptors de bitlletera multifirma"
+
+#: docs/feature_roadmap.md
+msgid "Decoy game mode at launch (Snake, Tetris, Sudoku...?)"
+msgstr "Mode de joc com a esquer en arrencar (Snake, Tetris, Sudoku…?)"
+
+#: docs/feature_roadmap.md
+msgid "BIP-39 wordlists in additional languages"
+msgstr "Llistes de paraules BIP-39 en altres idiomes"
+
+#: docs/feature_roadmap.md
+msgid "Address message signing"
+msgstr "Signatura de missatges amb una adreça"
+
+#: docs/feature_roadmap.md
+msgid "UI color scheme customization"
+msgstr "Personalització de l'esquema de colors de la interfície"
+
+#: docs/feature_roadmap.md
+msgid "Specify missing entropy for 12th/24th word calculation"
+msgstr "Especificar l'entropia que falta per al càlcul de la 12a/24a paraula"
+
+#: docs/feature_roadmap.md
+msgid "v0.6 and Beyond...?"
+msgstr "v0.6 i més enllà…?"
+
+#: docs/feature_roadmap.md
+msgid "Alternate hardware profile / touchscreen"
+msgstr "Perfil de maquinari alternatiu / pantalla tàctil"
+
+#: docs/feature_roadmap.md
+msgid "PGP signer"
+msgstr "Signador PGP"
+
+#: docs/feature_roadmap.md
+msgid "Liquid?"
+msgstr "Liquid?"
+
+#: docs/gpg_tools.md
+msgid "For environments without `gpg2`, a standalone console script is available at `tools/bip85_pgp.py`. It prompts for a mnemonic, derives a BIP85-based key, optionally adds a trio of subkeys of a chosen type, can add extra subkey sets, and prints the public or private key in ASCII-armored form."
+msgstr "Per a entorns sense `gpg2`, hi ha un script de consola independent a `tools/bip85_pgp.py`. Demana un mnemònic, deriva una clau basada en BIP85, opcionalment afegeix un trio de subclaus d'un tipus triat, pot afegir conjunts addicionals de subclaus i mostra la clau pública o privada en format ASCII armor."
+
+#: docs/gpg_tools.md
+msgid "Within the **File Operations** submenu the **Sign** option offers two workflows. Selecting **File** prompts for a file on the microSD card and a private key from the local GPG keyring; a detached signature (`.sig`) is saved alongside the original file."
+msgstr "Dins del submenú **File Operations**, l'opció **Sign** ofereix dos fluxos de treball. Si selecciones **File**, et demana un fitxer de la targeta microSD i una clau privada de l'anell de claus GPG local; al costat del fitxer original es desa una signatura separada (`.sig`)."
+
+#: docs/gpg_tools.md
+msgid "The **Encrypt** and **Decrypt** options invoke the native ``gpg`` binary rather than the pure-Python ``pgpy`` library so large files are processed quickly.  Encryption can optionally sign the file before writing the ASCII-armored result, and decryption automatically verifies any embedded signature."
+msgstr "Les opcions **Encrypt** i **Decrypt** criden el binari natiu ``gpg`` en lloc de la biblioteca ``pgpy``, escrita només en Python, de manera que els fitxers grans es processen ràpidament.  El xifratge pot, opcionalment, signar el fitxer abans d'escriure el resultat en ASCII armor, i el desxifratge verifica automàticament qualsevol signatura incrustada."
+
+#: docs/gpg_tools.md
+msgid "Choosing **Manifest** creates a `sha256.txt` file listing each file's SHA256 hash and signs it in one step, saving both `sha256.txt` and `sha256.txt.sig` to the same microSD folder. The manifest uses the same format as the `sha256sum` utility so it can be verified with the existing **Verify Signature** workflow. When the `sha256sum` utility isn't available (such as on Windows), SeedSigner calculates the hashes internally for both manifest creation and verification so the workflow still works."
+msgstr "Si tries **Manifest**, es crea un fitxer `sha256.txt` amb el hash SHA256 de cada fitxer i se signa en un sol pas; `sha256.txt` i `sha256.txt.sig` es desen a la mateixa carpeta de la microSD. El manifest fa servir el mateix format que la utilitat `sha256sum`, de manera que es pot verificar amb el flux **Verify Signature** existent. Quan la utilitat `sha256sum` no està disponible (com ara a Windows), SeedSigner calcula els hash internament tant per crear el manifest com per verificar-lo, de manera que el flux continua funcionant."
+
+#: docs/gpg_tools.md
+msgid "The **Verify Signature** option lists files in the working folder, pairs each selected file with its detached signature (`.sig` or `.asc`) when present, and runs `gpg --verify`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly. Beyond cryptographic validity, SeedSigner checks *who* signed: filenames are matched against a per-project whitelist of trusted signers (`src/seedsigner/models/gpg_trusted_projects.py`), and the result screen shows the project name plus the full fingerprint(s) of every valid signer. A signature from a key not associated with the file's project (or an untracked key for a known project) raises a blocking warning that must be acknowledged before the success screen; files from untracked projects are shown neutrally. See [GPG Trusted Signers by Project](./gpg_trusted_signers.md) for the full list of tracked projects, their signers, and evidence links."
+msgstr "L'opció **Verify Signature** llista els fitxers de la carpeta de treball, aparella cada fitxer seleccionat amb la seva signatura separada (`.sig` o `.asc`) quan n'hi ha, i executa `gpg --verify`. Els fitxers signats en clar (clearsigned; p. ex., el `signatures.txt` de COLDCARD) es verifiquen directament. Més enllà de la validesa criptogràfica, SeedSigner comprova *qui* ha signat: els noms de fitxer es comparen amb una llista blanca de signants de confiança per projecte (`src/seedsigner/models/gpg_trusted_projects.py`), i la pantalla de resultat mostra el nom del projecte i l'empremta completa de cada signant vàlid. Una signatura feta amb una clau no associada al projecte del fitxer (o amb una clau sense seguiment per a un projecte conegut) genera una advertència bloquejant que cal confirmar abans d'arribar a la pantalla d'èxit; els fitxers de projectes sense seguiment es mostren de manera neutra. Consulta [Signants de confiança de GPG per projecte](./gpg_trusted_signers.md) per veure la llista completa de projectes amb seguiment, els seus signants i els enllaços a les evidències."
+
+#: docs/gpg_tools.md
+msgid "Additional menu options can export existing GPG keys. Public keys are written to the microSD card in ASCII armor, while private keys are first exported and then symmetrically encrypted with a user-provided passphrase before being saved."
+msgstr "Altres opcions del menú permeten exportar claus GPG existents. Les claus públiques s'escriuen a la targeta microSD en ASCII armor, mentre que les privades primer s'exporten i després es xifren simètricament amb una passphrase proporcionada per l'usuari abans de desar-les."
+
+#: docs/gpg_tools.md
+msgid "The **Advanced** submenu offers more key management through **Subkey Operations** and **User ID Operations**. A dedicated **BIP85 Metadata** menu lets you save or load BIP85 derivation data as JSON (via file, animated QR, or Seedkeeper) and rebuild a key when the original seed is available. The metadata includes the SeedSigner version that created the key, and saving to microSD writes one file per derived key, named `BIP85_<first 4>_<last 4>.json` after the primary key's shortened fingerprint (so multiple keys from the same seed are all preserved). When BIP85 data is loaded, SeedSigner automatically selects the derivation scheme matching the firmware version that created the key (`bip85_version`), so keys from earlier releases (such as B9–B12) are rebuilt/verified correctly; this is stored per-key and overrides the global manual version for that key. **Add Subkeys** attaches three new subkeys—encryption, authentication, and signing—to an existing primary key, with the user selecting the key type (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1, or Ed25519). If the primary key was derived via BIP85, these additional subkeys are deterministically derived via BIP85 and continue from the last subkey index. SeedSigner automatically selects the matching seed from BIP85 metadata and verifies that the seed and index match the existing key before derivation, warning if the required seed is not loaded. Other options can revoke or delete existing subkeys, change their expiration, or export up to three selected subkey secrets (one signing, one encryption, one authentication) as a passphrase-protected armored file, animated QR, or directly onto a smartcard. Deleting is rarely necessary—revoking a subkey is almost always preferred. For BIP85-derived keys, only the most recently indexed subkey can be deleted to preserve deterministic derivation."
+msgstr "El submenú **Advanced** ofereix més gestió de claus amb **Subkey Operations** i **User ID Operations**. Un menú dedicat, **BIP85 Metadata**, permet desar o carregar les dades de derivació BIP85 com a JSON (en fitxer, QR animat o Seedkeeper) i reconstruir una clau quan la llavor original està disponible. Les metadades inclouen la versió de SeedSigner que va crear la clau, i en desar-les a la microSD s'escriu un fitxer per cada clau derivada, anomenat `BIP85_<first 4>_<last 4>.json` segons l'empremta abreujada de la clau primària (de manera que es conserven totes les claus d'una mateixa llavor). Quan es carreguen dades BIP85, SeedSigner selecciona automàticament l'esquema de derivació que correspon a la versió de firmware que va crear la clau (`bip85_version`), de manera que les claus de versions anteriors (com ara B9–B12) es reconstrueixen i es verifiquen correctament; això es desa per a cada clau i té prioritat, per a aquella clau, sobre la versió manual global. **Add Subkeys** afegeix tres subclaus noves (xifratge, autenticació i signatura) a una clau primària existent; l'usuari tria el tipus de clau (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1 o Ed25519). Si la clau primària es va derivar amb BIP85, aquestes subclaus addicionals es deriven de manera determinista amb BIP85 i continuen a partir de l'últim índex de subclau. SeedSigner selecciona automàticament la llavor corresponent a partir de les metadades BIP85 i, abans de derivar, verifica que la llavor i l'índex corresponen a la clau existent, i avisa si la llavor necessària no està carregada. Altres opcions permeten revocar o eliminar subclaus existents, canviar-ne la caducitat o exportar fins a tres secrets de subclau seleccionats (un de signatura, un de xifratge i un d'autenticació) com a fitxer ASCII armor protegit amb passphrase, com a QR animat o directament a una targeta intel·ligent. Rarament cal eliminar: gairebé sempre és preferible revocar la subclau. En les claus derivades amb BIP85, només es pot eliminar la subclau amb l'índex més recent, per preservar la derivació determinista."
+
+#: docs/gpg_tools.md
+msgid "For SeedSignerOS, everything is stateless. If running on desktop or some other normal system, you will be interacting with your system GPG2 install..."
+msgstr "A SeedSignerOS no es conserva cap estat. Si l'executes en un ordinador d'escriptori o en algun altre sistema normal, estaràs interactuant amb la instal·lació de GPG2 del teu sistema..."
+
+#: docs/gpg_tools.md
+msgid "During import, SeedSigner prompts for the key type, user name, email address, and expiration date. The expiration defaults to **the end of 2029 for RSA 2048 keys and the end of 2035 for all other key types**. (Noting that NIST guidelines have RSA2048 deprecated in 2030 and non-quantum safe keys, including ECC keys, being discontinued for government applications after 2035)"
+msgstr "Durant la importació, SeedSigner demana el tipus de clau, el nom d'usuari, l'adreça de correu electrònic i la data de caducitat. La caducitat per defecte és **el final de 2029 per a les claus RSA 2048 i el final de 2035 per a tots els altres tipus de clau**. (Tingues en compte que, segons les directrius del NIST, RSA2048 queda obsolet el 2030 i les claus no segures davant la computació quàntica, incloses les claus ECC, es deixen de fer servir per a aplicacions governamentals després de 2035)"
+
+#: docs/gpg_tools.md
+msgid "Note: The key derivation with BIP85 is deterministic, meaning the key and fingerprint will always be the same, but metadata like the username, email address and expiration date can be changed. (And are not saved on-device, but can be exported to a Smartcard, etc)"
+msgstr "Nota: la derivació de claus amb BIP85 és determinista, és a dir, la clau i l'empremta seran sempre les mateixes, però les metadades com el nom d'usuari, l'adreça de correu electrònic i la data de caducitat es poden canviar. (I no es desen al dispositiu, però es poden exportar a una targeta intel·ligent, etc.)"
+
+#: docs/gpg_tools.md
+msgid "Existing GPG keys can also be exported. After selecting a key, SeedSigner offers to save the ASCII-armored public key either to the microSD card or directly to a connected Seedkeeper smartcard. On Seedkeeper, the key is saved as ASCII-armored text so it can be copied and pasted easily."
+msgstr "També es poden exportar claus GPG existents. Després de seleccionar una clau, SeedSigner ofereix desar la clau pública en ASCII armor a la targeta microSD o directament en una targeta intel·ligent Seedkeeper connectada. A la Seedkeeper, la clau es desa com a text en ASCII armor perquè es pugui copiar i enganxar fàcilment."
+
+#: docs/gpg_tools.md
+msgid "SmartPGP Applet Installation"
+msgstr "Instal·lació de l'applet SmartPGP"
 
 #: docs/gpg_trusted_signers.md
 msgid "GPG Trusted Signers by Project"
 msgstr "Signants de confiança de GPG per projecte"
 
+#: docs/gpg_trusted_signers.md
+msgid "The **GPG Tools → File Operations → Verify Signature** workflow cryptographically verifies a file's signature, then checks *who* signed it. A valid signature from the wrong project (e.g. an Electrum builder key \"signing\" a Bitcoin Core release) is still dangerous, so SeedSigner maps filenames to projects and fingerprints to expected signers via `src/seedsigner/models/gpg_trusted_projects.py`."
+msgstr "El flux **GPG Tools → File Operations → Verify Signature** verifica criptogràficament la signatura d'un fitxer i després comprova *qui* l'ha signat. Una signatura vàlida del projecte equivocat (p. ex., una clau d'un compilador d'Electrum que «signa» una versió de Bitcoin Core) continua sent perillosa, de manera que SeedSigner associa noms de fitxer amb projectes i empremtes amb signants esperats mitjançant `src/seedsigner/models/gpg_trusted_projects.py`."
+
+#: docs/gpg_trusted_signers.md
+msgid "**How the result is shown:**"
+msgstr "**Com es mostra el resultat:**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Situation"
+msgstr "Situació"
+
+#: docs/gpg_trusted_signers.md
+msgid "Result"
+msgstr "Resultat"
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project **and** at least one signer is trusted for that project"
+msgstr "El fitxer correspon a un projecte conegut **i** almenys un signant és de confiança per a aquest projecte"
+
+#: docs/gpg_trusted_signers.md
+msgid "Success screen showing the project name and full 40-character fingerprint(s) of the valid signer(s). Multi-signature files pass if *any* signer is in the project's set."
+msgstr "Pantalla d'èxit que mostra el nom del projecte i l'empremta completa de 40 caràcters de cada signant vàlid. Els fitxers amb diverses signatures passen si *algun* signant és al conjunt del projecte."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project but the signer belongs to a different tracked project"
+msgstr "El fitxer correspon a un projecte conegut, però el signant pertany a un altre projecte amb seguiment"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning naming both projects; you must acknowledge (\"I Understand\") before the success screen."
+msgstr "Advertència bloquejant que anomena tots dos projectes; cal confirmar-la («I Understand») abans d'arribar a la pantalla d'èxit."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project and the signer is not tracked at all"
+msgstr "El fitxer correspon a un projecte conegut i no es fa cap seguiment del signant"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning for an unknown key; same acknowledgment flow."
+msgstr "Advertència bloquejant per clau desconeguda; mateix flux de confirmació."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filename matches no tracked project (or is ambiguous, e.g. a bare `SHA256SUMS` that can't be attributed to one project)"
+msgstr "El nom del fitxer no correspon a cap projecte amb seguiment (o és ambigu, p. ex. un `SHA256SUMS` sense més que no es pot atribuir a un sol projecte)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Neutral success screen with fingerprints only — no trust judgment is made."
+msgstr "Pantalla d'èxit neutra només amb les empremtes; no es fa cap judici de confiança."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filenames are matched case-insensitively; one trailing detached-signature extension (`.sig` or `.asc`) is stripped before matching, so `foo.tar.gz.sig` matches the patterns for `foo.tar.gz`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly without a data-file pairing step."
+msgstr "Els noms de fitxer es comparen sense distingir majúscules i minúscules; abans de comparar-los s'elimina una extensió final de signatura separada (`.sig` o `.asc`), de manera que `foo.tar.gz.sig` coincideix amb els patrons de `foo.tar.gz`. Els fitxers signats en clar (p. ex., el `signatures.txt` de COLDCARD) es verifiquen directament, sense el pas d'aparellar-los amb un fitxer de dades."
+
+#: docs/gpg_trusted_signers.md
+msgid "**Keep this page and `src/seedsigner/models/gpg_trusted_projects.py` consistent whenever entries change.**"
+msgstr "**Mantén aquesta pàgina i `src/seedsigner/models/gpg_trusted_projects.py` coherents sempre que canviïn les entrades.**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://seedsigner.org"
+msgstr "Web: https://seedsigner.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/SeedSigner/seedsigner/releases"
+msgstr "Versions: https://github.com/SeedSigner/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner-*` images (`.img`, `.zip`) with detached signatures; `SHA256SUMS` manifest."
+msgstr "Artefactes: imatges `seedsigner-*` (`.img`, `.zip`) amb signatures separades; manifest `SHA256SUMS`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Signer"
+msgstr "Signant"
+
+#: docs/gpg_trusted_signers.md
+msgid "Bundled key"
+msgstr "Clau inclosa"
+
+#: docs/gpg_trusted_signers.md
+msgid "Keith Mukai"
+msgstr "Keith Mukai"
+
+#: docs/gpg_trusted_signers.md
+msgid "ShieldSigner"
+msgstr "ShieldSigner"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://cryptoguide.tips"
+msgstr "Web: https://cryptoguide.tips"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/3rdIteration/seedsigner/releases"
+msgstr "Versions: https://github.com/3rdIteration/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner_os.*-smartcard.img[.zip]` OS images, `seedsigner-luckfox-pico-*` files for Luckfox Pico devices, and a versioned `SHA256SUMS` manifest (e.g. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) with detached signatures."
+msgstr "Artefactes: imatges de l'OS `seedsigner_os.*-smartcard.img[.zip]`, fitxers `seedsigner-luckfox-pico-*` per a dispositius Luckfox Pico i un manifest `SHA256SUMS` amb versió (p. ex., `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) amb signatures separades."
+
+#: docs/gpg_trusted_signers.md
+msgid "Steve Rothery (CryptoGuide)"
+msgstr "Steve Rothery (CryptoGuide)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: ShieldSigner is a fork of SeedSigner (see [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) and [docs/repositories.md](./repositories.md)). Its release artifacts reuse the upstream `seedsigner_os.` filename prefix, so the whitelist patterns are scoped to fork-specific names (`-smartcard.`, `-luckfox`, versioned `SHA256SUMS`). Where a name still matches both projects (the versioned manifest), attribution falls back to the signer's fingerprint."
+msgstr "Nota: ShieldSigner és un fork de SeedSigner (consulta [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) i [docs/repositories.md](./repositories.md)). Els seus artefactes de publicació reutilitzen el prefix de nom de fitxer `seedsigner_os.` de l'upstream, de manera que els patrons de la llista blanca es limiten a noms específics del fork (`-smartcard.`, `-luckfox`, `SHA256SUMS` amb versió). Quan un nom continua coincidint amb tots dos projectes (el manifest amb versió), l'atribució es decideix per l'empremta del signant."
+
+#: docs/gpg_trusted_signers.md
+msgid "Sparrow Wallet"
+msgstr "Sparrow Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://sparrowwallet.com"
+msgstr "Web: https://sparrowwallet.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/sparrowwallet/sparrow/releases"
+msgstr "Versions: https://github.com/sparrowwallet/sparrow/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `sparrow-*` installers with detached signatures; manifest file named `manifest`."
+msgstr "Artefactes: instal·ladors `sparrow-*` amb signatures separades; fitxer de manifest anomenat `manifest`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Craig Raw"
+msgstr "Craig Raw"
+
+#: docs/gpg_trusted_signers.md
+msgid "Liana Wallet"
+msgstr "Liana Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://liana.wiki"
+msgstr "Web: https://liana.wiki"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/wizardsardine/liana/releases"
+msgstr "Versions: https://github.com/wizardsardine/liana/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `liana-*` installers with detached signatures; checksums use the `shasums` naming convention."
+msgstr "Artefactes: instal·ladors `liana-*` amb signatures separades; les sumes de verificació fan servir la convenció de noms `shasums`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Edouard Paris"
+msgstr "Edouard Paris"
+
+#: docs/gpg_trusted_signers.md
+msgid "Krux Firmware"
+msgstr "Firmware de Krux"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://kruxfirmware.com"
+msgstr "Web: https://kruxfirmware.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/selfcustody/krux/releases"
+msgstr "Versions: https://github.com/selfcustody/krux/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `krux-*` firmware files with a `.sig` sidecar."
+msgstr "Artefactes: fitxers de firmware `krux-*` amb un fitxer `.sig` adjunt."
+
+#: docs/gpg_trusted_signers.md
+msgid "qlrd"
+msgstr "qlrd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the published `.sig` files are **not OpenPGP signatures** (they are a small non-PGP binary blob, consistent across releases), so GPG verification of Krux firmware reports \"no valid OpenPGP data\" regardless of imported keys. The qlrd key is retained for reference; it also expired on 2026-05-14."
+msgstr "Limitació coneguda: els fitxers `.sig` publicats **no són signatures OpenPGP** (són un petit bloc binari que no és PGP, igual en totes les versions), de manera que la verificació GPG del firmware de Krux informa de «no valid OpenPGP data» independentment de les claus importades. La clau de qlrd es conserva com a referència; a més, va caducar el 2026-05-14."
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Desktop"
+msgstr "Specter Desktop"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://specterdesktop.com"
+msgstr "Web: https://specterdesktop.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/cryptoadvance/specter-desktop/releases (moved from the old `keepkey` org)"
+msgstr "Versions: https://github.com/cryptoadvance/specter-desktop/releases (traslladat des de l'antiga organització `keepkey`)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `specter-*` / `specterd-*` installers, `cryptoadvance_specter*` firmware, and a bare `SHA256SUMS` manifest (ambiguous with Bitcoin Core's — disambiguated by the signer's fingerprint)."
+msgstr "Artefactes: instal·ladors `specter-*` / `specterd-*`, firmware `cryptoadvance_specter*` i un manifest `SHA256SUMS` sense més (ambigu amb el de Bitcoin Core; es distingeix per l'empremta del signant)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Stepan Snigirev (previous signer)"
+msgstr "Stepan Snigirev (signant anterior)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Signer 2026"
+msgstr "Specter Signer 2026"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: Stepan Snigirev's last signed release (v2.1.0-pre1, June 2024) predates the current two-year recency guideline; the key is retained deliberately so older releases remain verifiable. The Specter Signer 2026 key was fetched from a public keyserver and its fingerprint verified against the project's release announcements."
+msgstr "Nota: l'última versió signada per Stepan Snigirev (v2.1.0-pre1, juny de 2024) és anterior a la directriu actual de dos anys d'antiguitat màxima; la clau es conserva deliberadament perquè les versions antigues es puguin continuar verificant. La clau Specter Signer 2026 es va obtenir d'un servidor de claus públic i la seva empremta es va verificar amb els anuncis de versions del projecte."
+
+#: docs/gpg_trusted_signers.md
+msgid "Electrum"
+msgstr "Electrum"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://electrum.org"
+msgstr "Web: https://electrum.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://download.electrum.org/ (per-version directories, each containing `.asc` signatures; no GitHub release objects)"
+msgstr "Versions: https://download.electrum.org/ (directoris per versió, cadascun amb signatures `.asc`; sense objectes de versió de GitHub)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signatures. Releases are multi-signed by several builders; **any** of the keys below is trusted."
+msgstr "Artefactes: instal·ladors `Electrum-*` / `electrum-*` amb signatures separades. Les versions les signen diversos compiladors; **qualsevol** de les claus següents és de confiança."
+
+#: docs/gpg_trusted_signers.md
+msgid "Axel Gembe (SomberNight)"
+msgstr "Axel Gembe (SomberNight)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Thomas Voegtlin (ThomasV)"
+msgstr "Thomas Voegtlin (ThomasV)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy"
+msgstr "Emzy"
+
+#: docs/gpg_trusted_signers.md
+msgid "Felix B. (felixb_f321x)"
+msgstr "Felix B. (felixb_f321x)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian van Staa (svanstaa)"
+msgstr "Sebastian van Staa (svanstaa)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f321x and svanstaa keys were added from the key IDs observed in Electrum's published release signatures."
+msgstr "Emzy també signa versions de Bitcoin Core (consta en tots dos projectes). Les claus de felixb_f321x i svanstaa es van afegir a partir dels ID de clau observats a les signatures publicades de les versions d'Electrum."
+
+#: docs/gpg_trusted_signers.md
+msgid "Bitcoin Core"
+msgstr "Bitcoin Core"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://bitcoincore.org"
+msgstr "Web: https://bitcoincore.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://bitcoincore.org/en/releases/ (mirrored at https://github.com/bitcoin/bitcoin/releases)"
+msgstr "Versions: https://bitcoincore.org/en/releases/ (amb rèplica a https://github.com/bitcoin/bitcoin/releases)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bitcoin-*` archives with detached signatures; bare `SHA256SUMS` manifest (ambiguous with Specter's — disambiguated by the signer's fingerprint)."
+msgstr "Artefactes: arxius `bitcoin-*` amb signatures separades; manifest `SHA256SUMS` sense més (ambigu amb el de Specter; es distingeix per l'empremta del signant)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andrew \"Ava\" Chow (achow101)"
+msgstr "Andrew \"Ava\" Chow (achow101)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (CoinForensics)"
+msgstr "Michael Ford (CoinForensics)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
+msgstr "Michael Ford (fanquake) — segona clau, diferent de la de CoinForensics anterior"
+
+#: docs/gpg_trusted_signers.md
+msgid "Dmitry Kalinkin (Dimitri)"
+msgstr "Dmitry Kalinkin (Dimitri)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Gloria Zhao"
+msgstr "Gloria Zhao"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matthew Zipkin"
+msgstr "Matthew Zipkin"
+
+#: docs/gpg_trusted_signers.md
+msgid "Oliver Gugger"
+msgstr "Oliver Gugger"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian Kung"
+msgstr "Sebastian Kung"
+
+#: docs/gpg_trusted_signers.md
+msgid "Will Clark"
+msgstr "Will Clark"
+
+#: docs/gpg_trusted_signers.md
+msgid "Wladimir J. van der Laan"
+msgstr "Wladimir J. van der Laan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matt Edwards (m3dwards)"
+msgstr "Matt Edwards (m3dwards)"
+
+#: docs/gpg_trusted_signers.md
+msgid "0xB10C"
+msgstr "0xB10C"
+
+#: docs/gpg_trusted_signers.md
+msgid "Hennadii Stepanov (hebasto)"
+msgstr "Hennadii Stepanov (hebasto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Ben Carman (benthecarman)"
+msgstr "Ben Carman (benthecarman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Marcel Fornasier (marleo)"
+msgstr "Marcel Fornasier (marleo)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sjors Provoost"
+msgstr "Sjors Provoost"
+
+#: docs/gpg_trusted_signers.md
+msgid "The fanquake, hebasto, benthecarman, marleo, and Sjors Provoost keys were added after auditing the v31.1 (July 2026) `SHA256SUMS` signatures: each key ID observed in that manifest was mapped to its primary fingerprint via a public keyserver. Note that several Bitcoin Core signers — including Sjors Provoost's key above (expired 2026-07-01, yet used for v31.1) and the Ava Chow key — have lapsed expirations; GPG still verifies signatures made with them cryptographically, so they remain trusted here."
+msgstr "Les claus de fanquake, hebasto, benthecarman, marleo i Sjors Provoost es van afegir després d'auditar les signatures del `SHA256SUMS` de la v31.1 (juliol de 2026): cada ID de clau observat en aquell manifest es va associar a la seva empremta primària mitjançant un servidor de claus públic. Tingues en compte que diversos signants de Bitcoin Core, inclosa la clau anterior de Sjors Provoost (caducada el 2026-07-01, però utilitzada per a la v31.1) i la clau d'Ava Chow, tenen la data de caducitat vençuda; GPG continua verificant criptogràficament les signatures fetes amb aquestes claus, de manera que aquí es mantenen com a claus de confiança."
+
+#: docs/gpg_trusted_signers.md
+msgid "GnuPG"
+msgstr "GnuPG"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://gnupg.org"
+msgstr "Web: https://gnupg.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://www.gnupg.org/download/ (source at https://github.com/gpg/gnupg)"
+msgstr "Versions: https://www.gnupg.org/download/ (codi font a https://github.com/gpg/gnupg)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `gnupg-*` source archives with detached signatures, plus Gpg4Win's `gpg4win-*` Windows installers and source archives — since 2021 those are signed by the official GnuPG release keys (see https://www.gpg4win.org/package-integrity.html)."
+msgstr "Artefactes: arxius de codi font `gnupg-*` amb signatures separades, més els instal·ladors per a Windows i els arxius de codi font `gpg4win-*` de Gpg4Win; des de 2021 aquests es signen amb les claus de publicació oficials de GnuPG (consulta https://www.gpg4win.org/package-integrity.html)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andre Heinecke (release signing key)"
+msgstr "Andre Heinecke (clau de signatura de versions)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Werner Koch (dist signing 2020)"
+msgstr "Werner Koch (dist signing 2020)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Niibe Yutaka (GnuPG release key)"
+msgstr "Niibe Yutaka (GnuPG release key)"
+
+#: docs/gpg_trusted_signers.md
+msgid "All three keys (plus a fourth, \"GnuPG.com Release Signing Key 2021\", which is not listed because it has not signed any release in the tracked window) are bundled together in the single `GNUPG_ReleaseKeys.asc` file. Current releases (gnupg-2.4.x and later) are signed by Werner Koch and/or Niibe Yutaka; older 2.0–2.3 era releases used yet other keys that predate this list."
+msgstr "Totes tres claus (més una quarta, «GnuPG.com Release Signing Key 2021», que no consta a la llista perquè no ha signat cap versió dins la finestra de seguiment) s'inclouen juntes en un únic fitxer `GNUPG_ReleaseKeys.asc`. Les versions actuals (gnupg-2.4.x i posteriors) les signen Werner Koch i/o Niibe Yutaka; les versions més antigues, de l'època 2.0–2.3, feien servir altres claus anteriors a aquesta llista."
+
+#: docs/gpg_trusted_signers.md
+msgid "COLDCARD (Coinkite)"
+msgstr "COLDCARD (Coinkite)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://coldcard.com"
+msgstr "Web: https://coldcard.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware downloads: https://coldcard.com/downloads (source repo without GitHub releases: https://github.com/Coldcard/firmware); upgrade instructions at https://coldcard.com/docs/upgrade/"
+msgstr "Baixades de firmware: https://coldcard.com/downloads (repositori de codi font sense versions de GitHub: https://github.com/Coldcard/firmware); instruccions d'actualització a https://coldcard.com/docs/upgrade/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `*-coldcard.dfu` firmware files. The release manifest `signatures.txt` (published in the source repo's `releases/` directory) is **clearsigned** (signature embedded in the file) and verified directly; its SHA-256 hashes cover the `.dfu` files."
+msgstr "Artefactes: fitxers de firmware `*-coldcard.dfu`. El manifest de la versió, `signatures.txt` (publicat al directori `releases/` del repositori de codi font), està **signat en clar** (clearsigned: la signatura és dins del mateix fitxer) i es verifica directament; els seus hash SHA-256 cobreixen els fitxers `.dfu`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Peter D. Gray"
+msgstr "Peter D. Gray"
+
+#: docs/gpg_trusted_signers.md
+msgid "Trezor Suite (SatoshiLabs)"
+msgstr "Trezor Suite (SatoshiLabs)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://trezor.io"
+msgstr "Web: https://trezor.io"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/trezor/trezor-suite/releases"
+msgstr "Versions: https://github.com/trezor/trezor-suite/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `trezor-suite-*` installers with detached signatures. Only the desktop app is tracked — SatoshiLabs does not publish GPG signatures for device firmware, which is verified through other means (see https://wiki.trezor.io)."
+msgstr "Artefactes: instal·ladors `trezor-suite-*` amb signatures separades. Només es fa seguiment de l'aplicació d'escriptori: SatoshiLabs no publica signatures GPG per al firmware dels dispositius, que es verifica per altres mitjans (consulta https://wiki.trezor.io)."
+
+#: docs/gpg_trusted_signers.md
+msgid "SatoshiLabs 2021 Signing Key"
+msgstr "SatoshiLabs 2021 Signing Key"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/Foundation-Devices/passport-firmware/releases (redirect target of the old `Foundation-Devices/Passport` repo)"
+msgstr "Versions: https://github.com/Foundation-Devices/passport-firmware/releases (destinació de la redirecció de l'antic repositori `Foundation-Devices/Passport`)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `passport-fw-*` firmware files with detached signatures."
+msgstr "Artefactes: fitxers de firmware `passport-fw-*` amb signatures separades."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ken Carpenter"
+msgstr "Ken Carpenter"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: the latest published release (v1.1.0, August 2022) predates the two-year recency window and was signed with Ken Carpenter's older \"GitHub\" key (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), which is not bundled. No newer releases have been published in the tracked window, so no action was taken."
+msgstr "Nota: l'última versió publicada (v1.1.0, agost de 2022) és anterior a la finestra de dos anys d'antiguitat i es va signar amb la clau «GitHub» més antiga de Ken Carpenter (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), que no està inclosa. No s'ha publicat cap versió més nova dins la finestra de seguiment, de manera que no s'ha fet cap canvi."
+
+#: docs/gpg_trusted_signers.md
+msgid "BIP39 Tool (Ian Coleman)"
+msgstr "BIP39 Tool (Ian Coleman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://iancoleman.io/bip39/"
+msgstr "Web: https://iancoleman.io/bip39/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/iancoleman/bip39-standalone/releases"
+msgstr "Versions: https://github.com/iancoleman/bip39-standalone/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bip39-standalone*` archives with detached signatures."
+msgstr "Artefactes: arxius `bip39-standalone*` amb signatures separades."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ian Coleman"
+msgstr "Ian Coleman"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the currently published signatures are made with an older key (key ID `8DA6044ECA5B2250`) that does not match the bundled public key, so verification of recent releases reports \"Signing key not found\" until the matching key is imported manually."
+msgstr "Limitació coneguda: les signatures publicades actualment estan fetes amb una clau més antiga (ID de clau `8DA6044ECA5B2250`) que no coincideix amb la clau pública inclosa, de manera que la verificació de versions recents informa de «Signing key not found» fins que la clau corresponent s'importa manualment."
+
+#: docs/gpg_trusted_signers.md
+msgid "BitBox02 (Shift Crypto)"
+msgstr "BitBox02 (Shift Crypto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://shiftcrypto.ch"
+msgstr "Web: https://shiftcrypto.ch"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; app releases at https://github.com/shiftcrypto/bitbox02-app"
+msgstr "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; versions de l'aplicació a https://github.com/shiftcrypto/bitbox02-app"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `firmware-bitbox*`, `bitbox02-*` files, and `assertion*` reproducibility-build assertion files. Shift Crypto does not publish conventional GitHub release signatures for the firmware; integrity is established through reproducible builds — the `assertion` files record that independent rebuilds produced byte-identical output. Verify the assertions' signature with the key below and confirm the recorded hashes match the downloaded artifacts."
+msgstr "Artefactes: fitxers `firmware-bitbox*` i `bitbox02-*`, i fitxers d'asserció de compilació reproduïble `assertion*`. Shift Crypto no publica signatures convencionals de versions de GitHub per al firmware; la integritat s'estableix mitjançant compilacions reproduïbles: els fitxers `assertion` registren que recompilacions independents han produït un resultat idèntic byte a byte. Verifica la signatura de les assercions amb la clau següent i confirma que els hash registrats coincideixen amb els artefactes baixats."
+
+#: docs/gpg_trusted_signers.md
+msgid "ShiftCrypto Security"
+msgstr "ShiftCrypto Security"
+
+#: docs/gpg_trusted_signers.md
+msgid "Not tracked"
+msgstr "Sense seguiment"
+
+#: docs/gpg_trusted_signers.md
+msgid "Files whose names match no project above (including Tails, which was previously bundled but removed because its public key is stale — it lacks the EdDSA subkey used by current signatures) are verified cryptographically and shown neutrally: SeedSigner reports the valid signer's fingerprint(s) without making a trust judgment."
+msgstr "Els fitxers amb noms que no coincideixen amb cap dels projectes anteriors (inclòs Tails, que abans s'hi incloïa però es va retirar perquè la seva clau pública està desfasada: li falta la subclau EdDSA que fan servir les signatures actuals) es verifiquen criptogràficament i es mostren de manera neutra: SeedSigner informa de l'empremta de cada signant vàlid sense fer cap judici de confiança."
+
 #: docs/hardware.md
 msgid "Hardware Shopping and Assembly"
 msgstr "Compra i muntatge del maquinari"
 
+#: docs/hardware.md
+msgid "This page covers choosing, buying and assembling the hardware for a SeedSigner. For the software side, start with the [Quick starts](./README.md#quick-starts)."
+msgstr "Aquesta pàgina tracta com triar, comprar i muntar el maquinari per a un SeedSigner. Per a la part de programari, comença per les [guies ràpides](./README.md#quick-starts)."
+
+#: docs/hardware.md
+msgid "Choose a platform"
+msgstr "Triar una plataforma"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi** (any model with a 40-pin GPIO header) — the classic build. Use a Waveshare 1.3\" 240x240 LCD HAT or the SeedSigner Plus Hat."
+msgstr "**Raspberry Pi** (qualsevol model amb connector GPIO de 40 pins): el muntatge clàssic. Fes servir un Waveshare LCD HAT d'1,3\" i 240x240 o el SeedSigner Plus Hat."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico** — three routes:"
+msgstr "**Luckfox Pico**, amb tres vies:"
+
+#: docs/hardware.md
+msgid "**Pico Mini / Pro-Max + adaptor board** — the adaptor presents a standard Raspberry Pi-style 40-pin header, so it works with existing Waveshare display hats. Design files: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+msgstr "**Pico Mini / Pro-Max + placa adaptadora**: l'adaptador ofereix un connector estàndard de 40 pins com el de la Raspberry Pi, de manera que funciona amb els HAT de pantalla de Waveshare existents. Fitxers de disseny: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico (all-in-one)** — a single board for the Luckfox Pico Mini with the 2.8\" display, buttons and SEC1210 smartcard interface. [Board design files](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+msgstr "**SeedSigner-Plus Smartcard Pico (tot en un)**: una sola placa per a la Luckfox Pico Mini amb la pantalla de 2,8\", els botons i la interfície de targeta intel·ligent SEC1210. [Fitxers de disseny de la placa](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Pi**."
+msgstr "**Luckfox Pico Pi**."
+
+#: docs/hardware.md
+msgid "**Libre Computer La Frite** AML-S805X-AC (USB camera)."
+msgstr "**Libre Computer La Frite** AML-S805X-AC (càmera USB)."
+
+#: docs/hardware.md
+msgid "Shopping list"
+msgstr "Llista de la compra"
+
+#: docs/hardware.md
+msgid "See the [Shopping List](./shopping_list.md) for the full component list, including the parts available from the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Consulta la [llista de la compra](./shopping_list.md) per veure la llista completa de components, inclosos els disponibles a la [botiga de Crypto Guide](https://cryptoguide.tips/shop/)."
+
+#: docs/hardware.md
+msgid "At a minimum you need:"
+msgstr "Com a mínim necessites:"
+
+#: docs/hardware.md
+msgid "A main board (Raspberry Pi / Luckfox Pico / La Frite)"
+msgstr "Una placa principal (Raspberry Pi / Luckfox Pico / La Frite)"
+
+#: docs/hardware.md
+msgid "A compatible camera"
+msgstr "Una càmera compatible"
+
+#: docs/hardware.md
+msgid "A supported display (or the all-in-one SeedSigner-Plus Smartcard Pico)"
+msgstr "Una pantalla compatible (o la SeedSigner-Plus Smartcard Pico tot en un)"
+
+#: docs/hardware.md
+msgid "A microSD card"
+msgstr "Una targeta microSD"
+
+#: docs/hardware.md
+msgid "For smartcard features: a smartcard reader (e.g. the SEC1210 hat) and JavaCards"
+msgstr "Per a les funcions de targeta intel·ligent: un lector de targetes intel·ligents (p. ex., el HAT SEC1210) i JavaCards"
+
+#: docs/hardware.md
+msgid "Boards, cameras and displays"
+msgstr "Plaques, càmeres i pantalles"
+
+#: docs/hardware.md
+msgid "Main boards and cameras: [Shopping List → Main Board and Camera](./shopping_list.md#main-board-and-camera)"
+msgstr "Plaques principals i càmeres: [Llista de la compra → Placa principal i càmera](./shopping_list.md#main-board-and-camera)"
+
+#: docs/hardware.md
+msgid "Displays: [Shopping List → Display](./shopping_list.md#display) and the display table in [Hardware platform support](./hardware_platform_support.md)"
+msgstr "Pantalles: [Llista de la compra → Pantalla](./shopping_list.md#display) i la taula de pantalles de [Plataformes de maquinari compatibles](./hardware_platform_support.md)"
+
+#: docs/hardware.md
+msgid "Pin mappings and profiles: [IO config](./io_config.md)"
+msgstr "Assignacions de pins i perfils: [Configuració d'E/S](./io_config.md)"
+
+#: docs/hardware.md
+msgid "Smartcard hardware"
+msgstr "Maquinari de targeta intel·ligent"
+
+#: docs/hardware.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers and wiring"
+msgstr "[Integració i instal·lació de targetes intel·ligents](./smartcard_support_installation.md) — lectors i cablejat"
+
+#: docs/hardware.md
+msgid "[Electronics designs](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — smartcard hats and the all-in-one Luckfox board"
+msgstr "[Dissenys electrònics](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — HAT de targeta intel·ligent i la placa Luckfox tot en un"
+
+#: docs/hardware.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what to flash onto a card"
+msgstr "[Applets JavaCard inclosos](./javacard_applets.md) — què instal·lar en una targeta"
+
+#: docs/hardware.md
+msgid "Cases and assembly"
+msgstr "Carcasses i muntatge"
+
+#: docs/hardware.md
+msgid "Free 3D-printable cases live in the [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) folder:"
+msgstr "A la carpeta [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) hi ha carcasses gratuïtes per imprimir en 3D:"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill and more"
+msgstr "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill i més"
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Mini/Max adaptor boards** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+msgstr "**Plaques adaptadores per a Luckfox Pico Mini/Max** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (the camera is held with 2x M2 6–8 mm screws; the body and faceplate depend on the mounting method and board revision)"
+msgstr "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (la càmera se subjecta amb 2 cargols M2 de 6–8 mm; el cos i la tapa frontal depenen del mètode de muntatge i de la revisió de la placa)"
+
+#: docs/hardware.md
+msgid "Ready-made cases and kits are also sold at the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "A la [botiga de Crypto Guide](https://cryptoguide.tips/shop/) també es venen carcasses i kits ja fets."
+
+#: docs/hardware.md
+msgid "Related hardware docs"
+msgstr "Documentació de maquinari relacionada"
+
+#: docs/hardware.md
+msgid "[Battery](./battery.md) — battery monitoring hardware"
+msgstr "[Bateria](./battery.md) — maquinari de monitoratge de la bateria"
+
+#: docs/hardware.md
+msgid "[Legacy hardware](./legacy_hardware.md) — older Raspberry Pi revisions"
+msgstr "[Maquinari antic](./legacy_hardware.md) — revisions més antigues de la Raspberry Pi"
+
 #: docs/hardware_platform_support.md
 msgid "Hardware Platform Support"
 msgstr "Plataformes de maquinari compatibles"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports multiple hardware platforms via runtime profile detection and per-platform IO mappings."
+msgstr "SeedSigner és compatible amb diverses plataformes de maquinari mitjançant la detecció del perfil en temps d'execució i assignacions d'E/S per plataforma."
+
+#: docs/hardware_platform_support.md
+msgid "For a consolidated per-profile mapping table and GPIO40 header reference, see `docs/io_config.md`."
+msgstr "Per veure una taula consolidada d'assignacions per perfil i una referència del connector GPIO40, consulta `docs/io_config.md`."
+
+#: docs/hardware_platform_support.md
+msgid "Where platform support is defined"
+msgstr "On es defineix la compatibilitat amb plataformes"
+
+#: docs/hardware_platform_support.md
+msgid "Source of truth for supported models, detection regex patterns, and IO pin maps."
+msgstr "Font de veritat dels models compatibles, els patrons regex de detecció i els mapes de pins d'E/S."
+
+#: docs/hardware_platform_support.md
+msgid "Loads platform definitions and resolves runtime profile to hardware profile."
+msgstr "Carrega les definicions de plataforma i resol el perfil d'execució en un perfil de maquinari."
+
+#: docs/hardware_platform_support.md
+msgid "Detects runtime profile from `/proc/device-tree/model`."
+msgstr "Detecta el perfil d'execució a partir de `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Applies platform defaults for hardware profile, display config, and camera rotation."
+msgstr "Aplica els valors predeterminats de la plataforma per al perfil de maquinari, la configuració de la pantalla i la rotació de la càmera."
+
+#: docs/hardware_platform_support.md
+msgid "How detection works"
+msgstr "Com funciona la detecció"
+
+#: docs/hardware_platform_support.md
+msgid "Device model string is read from `/proc/device-tree/model`."
+msgstr "La cadena amb el model del dispositiu es llegeix de `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Regex patterns in `io_config.json` are matched to select a `runtime_profile`."
+msgstr "Es comparen els patrons regex de `io_config.json` per seleccionar un `runtime_profile`."
+
+#: docs/hardware_platform_support.md
+msgid "Runtime profile is mapped to a hardware profile (`shortname`, e.g. `RPI_40`)."
+msgstr "El perfil d'execució s'associa a un perfil de maquinari (`shortname`, p. ex., `RPI_40`)."
+
+#: docs/hardware_platform_support.md
+msgid "Hardware profile pin mappings are used by hardware modules (display, buttons, camera)."
+msgstr "Els mòduls de maquinari (pantalla, botons, càmera) fan servir les assignacions de pins del perfil de maquinari."
+
+#: docs/hardware_platform_support.md
+msgid "Supported platform profiles"
+msgstr "Perfils de plataforma compatibles"
+
+#: docs/hardware_platform_support.md
+msgid "Current profiles in `io_config.json`:"
+msgstr "Perfils actuals a `io_config.json`:"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_40` (Raspberry Pi 40-pin variants, includes Zero/Zero W/Zero 2 W and newer Pis)"
+msgstr "`RPI_40` (variants de Raspberry Pi de 40 pins; inclou Zero/Zero W/Zero 2 W i les Pi més noves)"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_26` (legacy Raspberry Pi 26-pin variants)"
+msgstr "`RPI_26` (variants antigues de Raspberry Pi de 26 pins)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_22` (Luckfox Pico 22-pin)"
+msgstr "`FOX_22` (Luckfox Pico de 22 pins)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_40` (Luckfox Pico 40-pin)"
+msgstr "`FOX_40` (Luckfox Pico de 40 pins)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_PI` (Luckfox Pico Pi)"
+msgstr "`FOX_PI` (Luckfox Pico Pi)"
+
+#: docs/hardware_platform_support.md
+msgid "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB camera)"
+msgstr "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, càmera USB)"
+
+#: docs/hardware_platform_support.md
+msgid "Supported displays"
+msgstr "Pantalles compatibles"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports several SPI display modules. The active display driver is selected via **Settings → Hardware → Display type** (or via a SettingsQR)."
+msgstr "SeedSigner és compatible amb diversos mòduls de pantalla SPI. El controlador de pantalla actiu se selecciona a **Settings → Hardware → Display type** (o amb un SettingsQR)."
+
+#: docs/hardware_platform_support.md docs/shopping_list.md
+msgid "Display"
+msgstr "Pantalla"
+
+#: docs/hardware_platform_support.md
+msgid "Config value"
+msgstr "Valor de configuració"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution"
+msgstr "Resolució"
+
+#: docs/hardware_platform_support.md docs/io_config.md
+msgid "Driver"
+msgstr "Controlador"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.3\" LCD HAT (ST7789)"
+msgstr "Waveshare LCD HAT d'1,3\" (ST7789)"
+
+#: docs/hardware_platform_support.md
+msgid "Default; original SeedSigner display"
+msgstr "Predeterminada; pantalla original de SeedSigner"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240 (e.g. 2.0\" IPS)"
+msgstr "ST7789 320×240 (p. ex., IPS de 2,0\")"
+
+#: docs/hardware_platform_support.md
+msgid "Natively portrait; 90° rotation applied"
+msgstr "Vertical de manera nativa; s'aplica una rotació de 90°"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.44\" LCD HAT (ST7735S)"
+msgstr "Waveshare LCD HAT d'1,44\" (ST7735S)"
+
+#: docs/hardware_platform_support.md
+msgid "UI renders at 240×240 and downscales"
+msgstr "La interfície es renderitza a 240×240 i es redueix"
+
+#: docs/hardware_platform_support.md
+msgid "ILI9341 320×240"
+msgstr "ILI9341 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "Beta support"
+msgstr "Compatibilitat en fase beta"
+
+#: docs/hardware_platform_support.md
+msgid "The Waveshare 1.3\" and 1.44\" LCD HATs share the same GPIO40 header pinout and use the same `RPI_40` hardware profile — only the display driver setting differs. See `docs/io_config.md` for wiring details."
+msgstr "Els Waveshare LCD HAT d'1,3\" i d'1,44\" comparteixen la mateixa distribució de pins del connector GPIO40 i fan servir el mateix perfil de maquinari `RPI_40`; només canvia l'opció del controlador de pantalla. Consulta `docs/io_config.md` per als detalls del cablejat."
+
+#: docs/hardware_platform_support.md
+msgid "Display switching shortcut (very-long-press)"
+msgstr "Drecera per canviar de pantalla (pulsació molt llarga)"
+
+#: docs/hardware_platform_support.md
+msgid "While on the **home screen**, holding the joystick in one direction for **5 seconds or more** will switch the display driver without navigating to Settings. This is useful when the current display setting doesn't match the physical hardware (e.g. after swapping HATs) and the screen is unreadable."
+msgstr "A la **pantalla d'inici**, mantenir el joystick en una direcció durant **5 segons o més** canvia el controlador de pantalla sense haver d'anar a Settings. És útil quan l'opció de pantalla actual no correspon al maquinari físic (p. ex., després de canviar de HAT) i la pantalla és il·legible."
+
+#: docs/hardware_platform_support.md
+msgid "Joystick direction"
+msgstr "Direcció del joystick"
+
+#: docs/hardware_platform_support.md
+msgid "Switches to"
+msgstr "Canvia a"
+
+#: docs/hardware_platform_support.md
+msgid "**Up** (hold 5 s)"
+msgstr "**Amunt** (mantenir 5 s)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 240×240"
+msgstr "ST7789 240×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Right** (hold 5 s)"
+msgstr "**Dreta** (mantenir 5 s)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240"
+msgstr "ST7789 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Down** (hold 5 s)"
+msgstr "**Avall** (mantenir 5 s)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7735 128×128"
+msgstr "ST7735 128×128"
+
+#: docs/hardware_platform_support.md
+msgid "The setting is persisted if **Persistent Settings** is enabled. After switching, the home screen re-renders automatically with the new display dimensions."
+msgstr "L'opció es conserva si **Persistent Settings** està activat. Després del canvi, la pantalla d'inici es torna a renderitzar automàticament amb les noves dimensions."
+
+#: docs/hardware_platform_support.md
+msgid "Button GPIO mapping format"
+msgstr "Format d'assignació GPIO dels botons"
+
+#: docs/hardware_platform_support.md
+msgid "Button mappings live under each model's `buttons` object."
+msgstr "Les assignacions dels botons es troben a l'objecte `buttons` de cada model."
+
+#: docs/hardware_platform_support.md
+msgid "Accepted entry formats:"
+msgstr "Formats d'entrada acceptats:"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip1\", 25]`"
+msgstr "Exemple: `[\"/dev/gpiochip1\", 25]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+msgstr "Exemple: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`[line]` (platforms using global line numbering with periphery)"
+msgstr "`[line]` (plataformes que fan servir numeració global de línies amb periphery)"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[58]`"
+msgstr "Exemple: `[58]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[6, \"pull_up\"]`"
+msgstr "Exemple: `[6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`bias` is optional. When present as the last string element (e.g. `[chip, line, \"pull_up\"]` or `[line, \"pull_up\"]`), it is passed to `periphery.GPIO(..., bias=<value>)`. When absent, input GPIO is opened without an explicit bias."
+msgstr "`bias` és opcional. Quan hi és com a últim element de tipus cadena (p. ex., `[chip, line, \"pull_up\"]` o `[line, \"pull_up\"]`), es passa a `periphery.GPIO(..., bias=<value>)`. Quan no hi és, el GPIO d'entrada s'obre sense una polarització (bias) explícita."
+
+#: docs/hardware_platform_support.md
+msgid "For Raspberry Pi profiles (`RPI_40`, `RPI_26`), button entries are configured with inline `\"pull_up\"` bias to match active-low button reads."
+msgstr "En els perfils de Raspberry Pi (`RPI_40`, `RPI_26`), les entrades dels botons es configuren amb la polarització `\"pull_up\"` en línia, d'acord amb la lectura activa a nivell baix dels botons."
+
+#: docs/hardware_platform_support.md
+msgid "IO mapping summary by profile"
+msgstr "Resum d'assignacions d'E/S per perfil"
+
+#: docs/hardware_platform_support.md
+msgid "This is a quick reference summary of the mappings currently defined in `src/seedsigner/hardware/io_config.json`."
+msgstr "Aquest és un resum de referència ràpida de les assignacions definides actualment a `src/seedsigner/hardware/io_config.json`."
+
+#: docs/hardware_platform_support.md
+msgid "Display:"
+msgstr "Pantalla:"
+
+#: docs/hardware_platform_support.md
+msgid "SPI: `bus 0`, `device 0`"
+msgstr "SPI: `bus 0`, `device 0`"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`):"
+msgstr "Botons (tots amb `\"pull_up\"`):"
+
+#: docs/hardware_platform_support.md
+msgid "Camera:"
+msgstr "Càmera:"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `480x480`"
+msgstr "Resolució: `480x480`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `4`"
+msgstr "Fotogrames per segon: `4`"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video12`"
+msgstr "Dispositiu: `/dev/video12`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `GREY`"
+msgstr "Format de píxel: `GREY`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `6`"
+msgstr "Fotogrames per segon: `6`"
+
+#: docs/hardware_platform_support.md
+msgid "Display (explicit gpiochip + line selectors; 7J1 header, Waveshare-compatible physical pin positions):"
+msgstr "Pantalla (selectors gpiochip + línia explícits; connector 7J1, posicions físiques dels pins compatibles amb Waveshare):"
+
+#: docs/hardware_platform_support.md
+msgid "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+msgstr "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+
+#: docs/hardware_platform_support.md
+msgid "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+msgstr "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+msgstr "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`; explicit gpiochip + line mappings):"
+msgstr "Botons (tots amb `\"pull_up\"`; assignacions gpiochip + línia explícites):"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+msgstr "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+msgstr "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+msgstr "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+msgstr "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+msgstr "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+msgstr "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+msgstr "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+msgstr "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+
+#: docs/hardware_platform_support.md
+msgid "Camera (USB):"
+msgstr "Càmera (USB):"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video1`"
+msgstr "Dispositiu: `/dev/video1`"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `1280x720`"
+msgstr "Resolució: `1280x720`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `YUYV`"
+msgstr "Format de píxel: `YUYV`"
 
 #: docs/io_config.md
 msgid "IO Config Reference"
@@ -1158,10 +3688,6 @@ msgstr "Guia ràpida 07 — Còpia de seguretat SLIP-39"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 divideix una llavor en parts; cal un llindar de parts per reconstruir-la. Aquesta guia crea una còpia de seguretat de 2 de 3 i desa les parts en targetes SeedKeeper."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 està **desactivat per defecte**. Activa abans **SLIP39 seeds** a **Settings → Advanced**. Activa **Extendable SLIP39 shares** si penses ampliar la còpia de seguretat més endavant."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

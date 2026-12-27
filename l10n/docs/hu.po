@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hu\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: fordítás és fejlesztés](./os/luckfox/README.md) — b
 msgid "Battery calibration (UPS HAT)"
 msgstr "Akkumulátor kalibrálása (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "A SeedSigner külön beállítás nélkül működik a [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm) modullal. A gyári 1000 mAh-s akkumulátor körülbelül 4 óra üzemidőt biztosít."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "Az akkumulátor-töltöttségmérő bármely olyan hardverrel is működik, amely I2C-n, a `0x43` címen csatlakoztatott INA219 akkumulátormérőt használ."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "Akkumulátorgörbék és kalibrálás"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "A kalibrálás innen futtatja a merítési tesztet: **Tools → Battery Calibration**. Miközben az eszköz merül, percenként naplóz egy feszültségmintát. Ebből a naplóból 5%-os lépésközű feszültség–százalék görbe készül, amely `custom_battery_discharge_curve.json` néven kerül a microSD-kártyára (a MicroSD könyvtárba)."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "Az akkumulátor-töltöttségmérő alapból szabványos 3,7 V-os LiPo cellát feltételez."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "Induláskor a SeedSigner betölti az egyéni görbét, ha létezik; ellenkező esetben a beépített alapértelmezett görbét használja."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "BIP85 gyermek seedek"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "A [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) determinisztikusan származtat **gyermekseedeket** egy szülőseedből. Ugyanaz a szülőseed és index mindig ugyanazt a gyermeket adja, így elég egyetlen seedkifejezést mentenie, és annyi gyermektárcát származtathat belőle, amennyit csak szeretne."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "A SeedSigner BIP85-támogatásával gyermekseedet hozhat létre, betöltheti, és ugyanúgy használhatja, mint bármely más, memóriában lévő seedet. (A BIP85 a [GPG-kulcsokhoz](./gpg_tools.md) is használatos, ezeknek saját dokumentációjuk van.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "Gyermekseed létrehozása"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "Töltse be a **fő** seedet."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "A seed **Seed Options** képernyőjén válassza ezt: **BIP-85 child seed**."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "Válassza ki a gyermek seed szavainak számát: **12**, **18** vagy **24 szó**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "Válassza ki az **indexet** (0, 1, 2, …). A különböző indexek különböző gyermekeket adnak."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "A SeedSigner származtatja és megjeleníti a gyermeket. Bármely más seedhez hasonlóan ellenőrizheti vagy lejegyezheti, illetve véglegesítheti a memóriába, hogy aláírásra használja."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds**: legyen bekapcsolva itt: **Settings → Advanced** (alapból be van kapcsolva)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "Gyermekseed használata"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "A véglegesített gyermekseed ugyanúgy viselkedik, mint egy normál seed:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (szavak, SeedQR vagy SeedKeeperre)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "PSBT beolvasása az aláíráshoz."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "Mivel a származtatás determinisztikus, **nem** kell minden egyes gyermekseedet külön mentenie: elég a szülőseedet menteni és az indexet feljegyezni. Ez a BIP85 lényege, és egyben a kockázata is: akinek megvan a szülőseed, az minden gyermeket származtathat."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 a jelszógenerátorban"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "A [jelszógenerátor](./password_generator.md) entrópiaforrásként ezt is használhatja: **BIP85**. Így az általa támogatott jelszótípusoknál determinisztikusan származtat jelszót egy betöltött seedből."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "Verziótörténet"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "A SeedSigner BIP85-tel származtatott **GPG**-kulcsainak származtatási sémája a kiadások során változott; lásd: [A BIP85 GPG verziótörténete](./bip85_gpg_version_history.md). A sima BIP85 gyermekseedek a szabványos BIP85-útvonalat használják."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,59 +511,2508 @@ msgstr "Kapcsolódó oldalak"
 msgid "BIP85 GPG Version History"
 msgstr "A BIP85 GPG verziótörténete"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "A SeedSigner a [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) szabványt valósítja meg a determinisztikus GPG-kulcsszármaztatáshoz. A származtatási séma több verzión át fejlődött, ahogy a specifikáció és az elérhető hardver kiforrott."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "Áttekintés"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "Verzió"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "Időszak"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "Tagek"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "Legfontosabb változás"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "2025-08-31 – 2025-09-14"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(csak fejlesztés, nincs kiadás)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "Első megvalósítás; minden kulcs a 828365-ös alkalmazást használja"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "2025-09-15 – 2026-03-08"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "Görbénként külön BIP85-alkalmazás"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "2026-03-09 – 2026-06"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "Egységes 828365-ös alkalmazás `key_type`-kódokkal"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "2026-06-tól"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "Különválasztott RSA- (828365) és ECC- (828366) alkalmazás"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "A specifikáció szerinti RSA-útvonal (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "Részletes leírás verziónként"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (fejlesztési — nem jelent meg)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "Az első működő megvalósítás. Minden görbe ugyanazt a BIP85-alkalmazásszámot és egy egyszerű `[param, index]` útvonalat használt."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**Alkalmazás**: `828365'` minden kulcstípushoz"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**Útvonalformátum**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Paraméter**: `{key_bits}` RSA-hoz (pl. 2048), `259` Curve25519-hez, `256` ECDSA-görbékhez"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**Görbék**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**Tagek**: Nincs — csak fejlesztési verzió. Ehhez a verzióhoz soha nem készültek kompatibilis upstream [bipsea](https://github.com/3rdIteration/bipsea) tesztvektorok."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (címkézett kiadások B4-től B8-ig)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "Minden görbe saját BIP85-alkalmazásszámot kapott. Az ECC 256 bitre korlátozódott."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**Alkalmazások**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "Görbe"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "Alkalmazás"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**Útvonalformátum**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**Kulcstípuskódok**: Nem használt — a görbét az alkalmazásszám kódolta"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**Görbék**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**Tagek**: `SS0.8.6+Satochip+Earthdiver-B4` – `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (címkézett kiadások: B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "Az összes görbét egyetlen alkalmazásszám alá vonta össze, `key_type` megkülönböztetővel. Új: P-384, P-521, Brainpool P-384, Brainpool P-512."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**Útvonalformátum**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**Kulcstípuskódok**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "Kód"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**Görbék**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**Tagek**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**Csak az ECC-kulcsok esetében nem kompatibilis változás.** Az RSA-kulcsszármaztatás megegyezik a v2-ével."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "Külön alkalmazásba választja szét az RSA-t és az ECC-t, és átrendezi az ECC `key_type`-kódjait úgy, hogy a legkevésbé használt görbe (Brainpool) kapja a 0-s kódot, ami csökkenti az átállás nehézségeit."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "Család"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (változatlan a v2-höz képest)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (új)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**Útvonalformátum**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**ECC-kulcstípuskódok** (átrendezve):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**RSA-kulcstípuskód**: 0 (változatlan a v2-höz képest)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**Görbék**: Ugyanazok, mint a v2-ben"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**Visszaállítja a BIP85-specifikáció szerinti RSA-származtatási útvonalat** (`m/83696968'/828365'/{bits}'/{index}'`, ismét a B8 sémájával összhangban). A v2/v3-ban bevezetett, megmaradt `0'` RSA `key_type`-megkülönböztető megszűnik. **Az ECC-származtatás nem változott a v3-hoz képest.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**Alkalmazások**: változatlanok a v3-hoz képest (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**ECC-kulcstípuskódok**: változatlanok a v3-hoz képest (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**RSA-kulcstípuskód**: kikerült az útvonalból"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**RSA-figyelmeztetés:** A B9–B12 firmware az extra `0'` megkülönböztetővel származtatta az RSA GPG-kulcsokat. Ezek a kulcsok a v4 alapértelmezett útvonalával már nem származtathatók újra. Ha B9–B12 firmware által mentett BIP85-metaadatokból állít helyre, az eszköz a mentett `ss_version` alapján automatikusan kiválasztja a megfelelő v2/v3 sémát (lásd alább a metaadatokon alapuló automatikus kiválasztásról szóló megjegyzéseket)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "Automatikus kiválasztás metaadatok alapján"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "BIP85-metaadatok importálásakor vagy betöltésekor a SeedSigner a `ss_version` mezőből (a kulcsot létrehozó firmware) határozza meg az egyes kulcsok származtatási sémáját, és `bip85_version` néven tárolja a memóriában lévő bejegyzésben. Az újraépítés, az ellenőrzés és az alkulcsok hozzáadása ezután ezt a kulcsonkénti sémát használja a globális `SETTING__BIP85_GPG_VERSION` beállítás helyett, így a régi kulcsok újabb firmware alatt is helyesen állnak helyre. A megfeleltetés a következő:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (legújabb)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "A vadonatúj kulcsok létrehozását továbbra is a kézi `SETTING__BIP85_GPG_VERSION` beállítás szabályozza, és ez az alapértelmezés akkor is, ha a metaadatok nem tartalmaznak `ss_version` értéket."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "Összefoglaló táblázat"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "Megjegyzés"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**A v0 soha nem jelent meg** — egyetlen címkézett kiadás vagy nyilvános build sem tartalmazza. A kompatibilis bipsea tesztvektorok a v1-től kezdve készültek."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**Az upstream SeedSigner (v0.8.7)** semmilyen GPG-támogatást **nem** tartalmaz. A fent leírt verziók mind a [3rdIteration](https://github.com/3rdIteration/SeedSigner) forkban találhatók."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "Lásd még"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — a GPG-funkciók felhasználói dokumentációja"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — önálló parancssori eszköz"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[bipsea tesztvektorok](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "SeedSigner OS lemezképek fordítása"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "A SeedSigner egy minimális, célra épített Linux-lemezképen fut, amelynek neve **SeedSigner OS**. A [Buildroottal](https://buildroot.org) készül, és egy nagyságrenddel kisebb, mint egy gyári Raspberry Pi OS lemezkép — induláskor a teljes rendszer betöltődik a RAM-ba, így a microSD-kártya eltávolítható, amint megjelenik az indítóképernyő."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "Az OS külön tárolóban található, amely itt a [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule-ként szerepel, kiadásonként rögzítve (lásd: [Tárolók és kiadások](./repositories.md))."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "Két build pipeline"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "Hardvercsalád"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "Eszközlánc"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "Hivatkozás"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Mainline Buildroot (a `opt/buildroot` submodule)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[OS-tároló: `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "A Rockchip Luckfox Pico gyártói SDK-ja, beépített SeedSignerrel"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[OS-tároló: `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "Az OS-tároló gyökerében lévő elosztószkript a megfelelő pipeline-hoz irányít:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "Gyors kezdés (Docker, reprodukálható build)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "Előfeltételek: Docker (Desktop vagy Engine) és `git`. Windowson a WSL2 ajánlott."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "Egy build nagyjából 25 perctől 2,5 óráig tart, és 20–30 GB szabad lemezterületet igényel. A kész lemezkép az SHA256-hashével együtt ide kerül: `images/`. Ennek a hashnek egyeznie kell az ugyanahhoz a taghez és laphoz közzétett kiadási lemezképével; így ellenőrizhetők a reprodukálható buildek."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Lapkonfigurációk"
+
+#: docs/building.md
+msgid "Board"
+msgstr "Lap"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "Lemezkép neve"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "Build opció"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "Build változatok"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — hozzáadja az NFC-olvasó szoftveres támogatását, a JavaCard kriptográfiai eszközeit és az okoskártya-funkciókhoz szükséges DIY eszközöket. Ezt ajánljuk, ha nem biztos benne, melyiket válassza."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — hálózatkezelést (SSH, git, curl, WiFi), írható rootfst és a forrás MicroSD-ről való felülbírálását adja hozzá, hogy az alkalmazás forrásból is futtatható legyen. Sokkal kevésbé biztonságos — soha ne használja valódi pénzzel."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — megerősített, légréssel elszigetelt éles lemezkép (nincs hálózat, HDMI és soros konzol; Luckfoxon csak olvasható rootfs)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "A teljes mátrix — dev és non-dev, okoskártyás és okoskártya nélküli változat, valamint a platformonkénti kernelkonfiguráció — az OS-tároló [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) dokumentumában található."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Fordítás Docker nélkül / testreszabás"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Fordítás Docker nélkül](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[A Buildroot testreszabása](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[A SeedSigner OS felépítése](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "Fejlesztés"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[A SeedSigner OS fejlesztési munkafolyamata](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interaktív Docker-konténer (`--no-op`), valamint SSH- és WiFi-hozzáférés a dev lemezképekhez"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Fordítási útmutató Raspberry Pi OS-hez](./raspberry_pi_os_build_instructions.md) — az alkalmazás futtatása szabványos Raspberry Pi OS telepítésen"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[Asztali szimuláció](./desktop_simulation.md) — a SeedSigner futtatása hagyományos PC-n"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[Fejlesztői tippek](./developer_tips.md) és [kódstruktúra](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "CI-buildek"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "Ebben a tárolóban a `build-buildroot.yml` és a `build-luckfox.yml` az OS-tároló újrafelhasználható workflow-it indítja el a lemezképek elkészítéséhez. Minden pull requesthez automatikusan készül egy fejlesztői lemezkép, amely a PR ellenőrzései közül tölthető le."
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "A kód felépítése"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "A SeedSigner nagyjából a Model-View-Controller megközelítést követi. Mint egy tipikus webalkalmazásban (pl. Flask), a `View`-k szükség szerint hívhatók, akár az egyes webes URL-ek. A megjelenítés és a felhasználói interakció befejeztével a `View` dönti el, hová irányítsa tovább a felhasználót, hasonlóan ahhoz, ahogy egy webalkalmazás ezt adja vissza: `response.redirect(URL)`."
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "A `Controller` így végül meglehetősen lecsupaszított. Nincs szükség például a webalkalmazások `urls.py` fájljára, mert nem kell URL–`View` megfeleltetéseket karbantartani, hiszen valójában nem URL/HTTP-alapú útválasztást használunk."
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "A `View`-knak kezelniük kell a felhasználói interakciót, ezért `while True` ciklusok vannak bennük, amelyek felváltva várnak a felhasználói bevitelre, gyűjtik az adatokat, majd ennek megfelelően frissítik a felület elemeit. Webalkalmazásban nem találna ilyen ciklust, mert ott az ilyen interaktív bevitelt a böngésző kezeli a HTML/CSS/JS szintjén."
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`-ek: A tartós beállításokat, a memóriában lévő seedeket, az aktuális tárca adatait stb. tárolják."
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: A globális állapotot kezeli, és szabályozza a globális erőforrásokhoz való hozzáférést."
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`-k: Az egyes képernyők megvalósításai. Előkészítik a megjelenítendő adatokat. Példányosítaniuk kell azokat a megjelenítőobjektumokat is, amelyek ténylegesen kirajzolják a felületet."
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: Újrafelhasználható, formázott felületmegjelenítők."
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: A `templates` által használt alapvető, önálló felületelemek, például felső navigációs sáv, gombok, gomblisták, szövegmegjelenítők."
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "Egy tipikus webszerver-környezetben a `View` egy HTML-sablonnak (pl. Jinja) küldene adatokat, amely aztán dinamikusan töltené fel az oldalt HTML-elemekkel, például: `<input>`, `<button>`, `<img>` stb. Ennek felel meg nálunk az, ahogyan a `gui.screens` szükség szerint különféle `gui.components` elemekből állít össze egy felületmegjelenítőt."
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "A `Controller` globális singleton, amelyet bármely `View` szükség szerint elérhet és frissíthet."
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "Összeomlás hibakeresése (haladóknak)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "Ez az útmutató abban segít a felhasználóknak, hogy az összeomlások kivétel- és traceback-naplóit eljuttassák a fejlesztőknek a hibaelhárítás támogatásához."
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet vagy mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "Ha csak lehetséges, testneten idézze elő újra az összeomlást. Így elkerülheti, hogy véletlenül személyes adatokat áruljon el magáról vagy a Bitcoin-tranzakcióiról, illetve hogy pénzt veszítsen."
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "Hálózatra csatlakoztatott SeedSigner"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "Fejlesztéshez és teszteléshez SSH-n keresztüli hálózati hozzáférést javaslunk az összeomlási naplók megtekintéséhez. Az USB-s internetmegosztás beállításához kövesse [ezt](usb_relay.md) az útmutatót. Raspberry Pi Zero W esetén WiFi-hez is csatlakozhat."
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "Légréssel elszigetelt hibakeresési összeállítás"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Mainnetes használathoz ne csatlakoztassa az eszközt hálózathoz. Helyette csatlakoztasson egy HDMI-kijelzőt (internet nélkül) és egy USB-billentyűzetet. Ehhez egy HDMI-adapter és egy micro USB–USB-A adapter szükséges. Mindkettőt a SeedSigner bekapcsolása előtt dugja be. A SeedSigner `pi` felhasználójának jelszava: `raspberry`."
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "A hibakeresés lépései"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "Miután bejelentkezett `pi` felhasználóként (HDMI-n vagy SSH-n):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "Engedélyezze a **debug** beállítást. Ez a fork a `settings.json` fájlban tárolja a beállításokat, nem a régi `settings.ini` fájlban."
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "SeedSigner OS-en a fájl az írható adatkönyvtárban található, pl. `/mnt/microsd/settings.json` (Pi-jellegű buildek) vagy `/mnt/sdcard/settings.json` (Luckfox). Fejlesztői checkout esetén a forráskönyvtárban lévő `settings.json`."
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "Állítsa be ezt: `\"debug\": \"E\"`:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "SettingsQR segítségével is átkapcsolhatja. Mentsen egy másolatot, majd indítsa újra az alkalmazást."
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "Állítsa le a SeedSigner systemd-folyamatát:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "Indítsa el kézzel a Python-alkalmazást a forráskönyvtárból:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "A SeedSigner most hibakeresési naplózással fut. Hagyja csatlakoztatva a kijelzőhöz és a billentyűzethez, idézze elő újra az összeomlást, és a traceback megjelenik a HDMI-kijelzőn (és a naplókba is bekerül)."
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "A forkban további diagnosztikai képernyők is vannak a Settings → Hardware menüben: **Test hardening** és **Memory info**."
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "Asztali szimulációs mód"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "A SeedSigner fejlesztéshez és teszteléshez hagyományos PC-n is futtatható. Ez a mód a számítógép kijelzőjét és kameráját használja, és **nem** való valódi seedek vagy privát kulcsok kezelésére."
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "Telepítés"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Telepítse a Python-függőségeket:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "Futtassa az alkalmazást:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "Induláskor egy figyelmeztető indítóképernyő emlékezteti arra, hogy az asztali mód csak tesztelésre szolgál."
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "QR-beolvasás (pyzbar) Windowson"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "A QR-beolvasáshoz a natív ZBar könyvtárat csomagoló [pyzbar](https://pypi.org/project/pyzbar/) szükséges. A `requirements.txt` a saját [pyzbar-forkunkat](https://github.com/seedsigner/pyzbar) rögzíti (`c3c2378` commit), amelynek `decode()` függvénye támogatja a bináris QR-formátumokhoz, például a SeedQR-hez használt `binary=` kulcsszavas argumentumot."
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "Linuxon a natív könyvtárat is telepíteni kell (`sudo apt install libzbar0`). Windowson nincs ennek megfelelő csomagkezelős lépés: a fork csak forráskódot tartalmaz, ezért a függőségek telepítése után saját kezűleg kell pótolnia a ZBar DLL-jeit. A hivatalos PyPI-s `pyzbar` wheel tartalmazza ezeket; másolja ki belőle a két DLL-t a telepített fork csomagkönyvtárába:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "A fork `zbar_library.py` fájlja 64 bites Windowson a csomagkönyvtárból tölti be a `libzbar-64.dll` fájlt (és függőségét, a `libiconv.dll` fájlt). Ezek nélkül a pyzbar importálása `FileNotFoundError: Could not find module 'libiconv.dll'` hibával meghiúsul, és a QR-beolvasás futásidőben letiltódik (a `DecodeQR.is_qr_scanner_available()` False értéket ad vissza)."
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "Ugyanez a két DLL bármely Python-verzióval működik; másolja be őket újra, ha valaha friss környezetbe telepíti újra a pyzbart."
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "Vezérlés"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "A Waveshare HAT fizikai gombjai a billentyűzethez vannak rendelve:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "Hardvergomb"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "Billentyű"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "Fel"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "Felfelé nyíl"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "Le"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "Lefelé nyíl"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "Balra"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "Balra nyíl"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "Jobbra"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "Jobbra nyíl"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "Középső"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "1-es gomb"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "2-es gomb"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "3-as gomb"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "A szimulált képernyő alatt egy sor kattintható képernyőgomb is látható. Ezekre kattintani ugyanolyan, mint a hozzájuk tartozó billentyűket megnyomni."
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "Kamera kiválasztása"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "Az asztali mód bármely, az operációs rendszer által felismert kamerát használhatja. Az aktív eszköz itt választható ki: **Settings → Hardware**. Ez a menü legördülő listában, név szerint mutatja az észlelt kamerákat."
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "A kijelző 240×240-es vagy 320×240-es képernyőt szimulálhat. A kívánt méretet itt válassza ki: **Settings → Hardware → Display type**."
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "Fejlesztői eszköz beállítása"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "A v0.6.0 óta a hivatalos kiadások a saját [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/) rendszerünket használják. A gyors fejlesztési ciklusokra törekvő közreműködők azonban bármely friss, szabványos Raspberry Pi OS lemezképet használhatják. Ezt az útmutatót a `raspios_arm64 2025-12-04` lemezképpel teszteltük."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "A beállításhoz már nem kell kézzel lefordítani a Pythont, és egy adott régi OS-lemezkép sem szükséges."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "A telepítéshez a Pi-nek internetkapcsolatra van szüksége a könyvtárak és a kód letöltéséhez.<br>Ha a Pi nem rendelkezik beépített Wi-Fi-vel, két lehetősége van:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "Hajtsa végre ezeket a lépéseket egy másik, beépített Wi-Fi-vel rendelkező Raspberry Pi-n, majd ha elkészült, helyezze át az SD-kártyát a cél Pi-be."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "VAGY konfigurálja közvetlenül a Pi-t, a számítógép internetkapcsolatát USB-n keresztül megosztva. Az útmutatót [itt](usb_relay.md) találja."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "A Pi beépített Wi-Fi-jét csak helyi fejlesztői környezet kialakításához használja, soha ne valódi pénzhez vagy bináris lemezkép készítéséhez."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "A következő lépésekhez csatlakoztasson billentyűzetet és monitort a Raspberry Pi-hez, vagy lépjen be rá SSH-n keresztül."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "Az OS-lemezkép kiírása"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "A [Raspberry Pi Imager](https://www.raspberrypi.com/software/) segítségével írjon ki egy friss Raspberry Pi OS (vagy Raspberry Pi OS Lite) lemezképet egy microSD-kártyára (legalább 4 GB). A 32 bites és a 64 bites lemezkép is működik, de a régebbi eszközökhöz, például a Pi Zeróhoz, a Pi1-hez vagy a Pi2-höz 32 bites Raspberry Pi OS lemezkép szükséges."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "A Pi konfigurálása"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Indítsa el a Raspberry Pi rendszerkonfigurációs eszközét (System Configuration):"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "Állítsa be a következőket:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: engedélyezés"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: engedélyezés (opcionális, csak I2C-alapú kijelzőkhöz szükséges)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "Tiltsa le a soros porton keresztüli bejelentkezési shellt"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "Hagyja engedélyezve a soros port hardverét"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "Amikor kilép a rendszerkonfigurációs eszközből, a felszólításra indítsa újra a gépet, majd folytassa."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "Rendszerfüggőségek telepítése"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "A SeedSigner klónozása"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Python-függőségek telepítése"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "Ha jogosultsági hibába ütközik, használja a `pip3 install --break-system-packages` parancsot, vagy telepítsen virtuális környezetbe:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "A SeedSigner futtatása"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Libre Computer La Frite (AML-S805X-AC) Raspberry Pi OS 12 alatt"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "Ha La Frite-on Raspberry Pi OS 12 (Bookworm) fut, előfordulhat, hogy az SPI0 CS0-t alapból a `spi-nor` foglalja le, és nem érhető el `/dev/spidev0.0` néven."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "Előfeltételek"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "A La Frite SPI-overlayeinek engedélyezése a 24-es lábhoz (CS0)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "Az egyesítés (merge) után indítsa újra az eszközt."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "A `spi0.0` tartós hozzákötése ehhez: `spidev`"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "Hozza létre ezt: `/etc/systemd/system/spi0-spidev.service`:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "Engedélyezze:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "Ellenőrizze:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "Majd futtassa:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "USB-webkamera támogatása"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "Telepítse a webkamera függőségeit:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "Ellenőrizze, hogy a rendszer észleli-e a kamerát:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "La Frite-on a `/dev/video0` gyakran az Amlogic dekódere, az USB-webkamera pedig jellemzően a `/dev/video1`. Ellenőrizze a `v4l2-ctl --list-devices` paranccsal, és az USB-kamera eszközcsomópontját adja meg a `io_config.json` fájlban."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "Futtassa a SeedSigner I/O-tesztjét, és ellenőrizze a felületen a kameraképet:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "Tippek fejlesztőknek"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "Új seed gyors létrehozása teszteléshez"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "Hozzon létre egy új, 12 vagy 24 szavas seedet itt: [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "Lépjen be egy olyan `python3`-környezetbe, amelyben telepítve van az `embit` könyvtár (pl. a saját gépén, SSH-n a SeedSignerre stb.)."
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "Indítson egy `python3` REPL-munkamenetet a következő beírásával:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "Illessze be az alábbi kódot (a seedkifejezést cserélje le az újonnan létrehozott mnemonikra):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "A fenti példa seedkifejezéssel ezt kell látnia:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "Illessze be a kimenetet egy [QR-kód-generátorba](https://www.the-qrcode-generator.com/)."
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "Indítsa el a SeedSigner felületét, hogy seedet importáljon QR-kódból. Olvassa be az új QR-kódot, és már kész is!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "Haladó fejlesztői megjegyzések"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "SD-kártya mentése"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "Bármilyen méretű SD-kártyát menthet és visszaállíthat, de a folyamat nem túl hatékony. Minél nagyobb a forrás SD-kártya, annál nagyobb lesz a mentés, és annál tovább tart elkészíteni (új SD-kártyára visszaírni pedig még tovább), még akkor is, ha a kártya nagy része üres."
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "A mentett lemezkép azonos vagy nagyobb méretű SD-kártyára állítható vissza. Az ismétlődő fejlesztői munkához erősen ajánlott kisebb kártyát használni, amelyet könnyebb menteni és visszaállítani. Ha a lemezkép már stabil, szükség esetén írja ki nagyobb kártyára (bár a SeedSignerhez valójában nincs értelme nagy SD-kártyát használni; egy 8 GB-os SD-kártya bőven elég)."
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "A mentés készítésének lépései:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "Helyezze be az SD-kártyát egy Mac- vagy Linux-gépbe"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "Ellenőrizze az SD-kártya nevét:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "Az eszköz a legtöbb rendszeren nagy valószínűséggel ez lesz: `/dev/disk1`."
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "Készítsen tömörített mentést a `dd` és a `gzip` segítségével. Vegye figyelembe, hogy az SD-kártyára úgy hivatkozunk, hogy a lemez neve elé egy `r` betűt teszünk, ami gyorsítja a klónozást:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "A folyamat körülbelül 15 percig tart, és jellemzően nagyjából 1,1 GB-os lemezképet hoz létre."
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "Visszaállítás mentésből"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "A mentett lemezkép visszaállításához használja a Raspberry Pi Imagert. Ne feledje, hogy csak az eredetivel azonos vagy annál nagyobb méretű SD-kártyára írhatja ki."
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "Kockával készült seed ellenőrzése"
+
+#: docs/dice_verification.md
+msgid "The intention of this documentation is to describe how to verify the seed generation code used in SeedSigner against other independent tools, to prove that they all generate the same results, despite them using different programming languages and code libraries.<br><br> As it is an important step to verify all software releases being used to ensure that the installation files downloaded have not been compromised, the same is true especially for the seed generation procedure which unknowingly might not work as expected due to bugs or even on purpose.<br><br> This guide describes how this can be achieved.<br><br> As usual: Don't Trust, Verify!<br> <br><br> **Note:**<br> **Do NOT use this with any seed you want to use later with real funds. This exercise is only for checking that the independent codebases get to the same end result!**<br> **However, if you do want to check your real seed phrases you should download the Ian Coleman and/or Bitcoiner.Guide tools onto an airgapped, ephemeral computer (e.g. using Tails-OS) and perform these tests on there. Destroy/abandon the Tails-OS afterwards.**<br> **Never input seed phrases that you intend to use to store real funds onto an internet-connected computer!!!** <br><br><br>"
+msgstr "Ez a dokumentáció azt írja le, hogyan ellenőrizhető a SeedSigner seedgeneráló kódja más, független eszközökkel, bizonyítva, hogy mindegyik ugyanazt az eredményt adja, noha eltérő programozási nyelveket és kódkönyvtárakat használnak.<br><br> Fontos lépés minden használt szoftverkiadás ellenőrzése, hogy a letöltött telepítőfájlok biztosan ne legyenek kompromittálva, és ez különösen igaz a seedgenerálásra, amely hibák miatt vagy akár szándékosan, észrevétlenül is működhet a várttól eltérően.<br><br> Ez az útmutató leírja, hogyan végezhető el ez az ellenőrzés.<br><br> Mint mindig: Ne bízz, ellenőrizz!<br> <br><br> **Megjegyzés:**<br> **NE használja ezt olyan seeddel, amelyet később valódi pénzhez szeretne használni. Ez a gyakorlat csak annak ellenőrzésére szolgál, hogy a független kódbázisok ugyanarra a végeredményre jutnak!**<br> **Ha azonban valóban a tényleges seedkifejezéseit szeretné ellenőrizni, töltse le az Ian Coleman- és/vagy a Bitcoiner.Guide-eszközöket egy légréssel elszigetelt, ideiglenes számítógépre (pl. Tails-OS használatával), és ott végezze el ezeket a teszteket. Utána semmisítse meg/hagyja el a Tails-OS-t.**<br> **Soha ne írjon be olyan seedkifejezést internetre csatlakozó számítógépbe, amelyen valódi pénzt szándékozik tárolni!!!** <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "99 Dice Rolls / 24 Seed Words Example"
+msgstr "Példa: 99 kockadobás / 24 seedszó"
+
+#: docs/dice_verification.md
+msgid "The following 99 dice roll results are used in the verification steps as an example for a 24-word seed:<br>"
+msgstr "Az ellenőrzési lépésekben a következő 99 kockadobás-eredményt használjuk példaként egy 24 szavas seedhez:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 24 seed words are:<br>"
+msgstr "A hozzá tartozó 24 seedszó:<br>"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "(Scroll down near the end to see result values for a 50 dice rolls / 12 seed words example)"
+msgstr "(Az 50 kockadobás / 12 seedszó példa eredményeihez görgessen le majdnem a végéig)"
+
+#: docs/dice_verification.md
+msgid "Creating seed via Dice rolls in SeedSigner (here v0.6.0)"
+msgstr "Seed létrehozása kockadobásokkal a SeedSignerben (itt v0.6.0)"
+
+#: docs/dice_verification.md
+msgid "First we create a new seed based on dice rolls in SeedSigner:<br><br> Power on your SeedSigner, go to the 'Tools' menu and select 'New Seed' (with the dice symbols):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+msgstr "Először létrehozunk egy új, kockadobásokon alapuló seedet a SeedSignerben:<br><br> Kapcsolja be a SeedSignert, lépjen a „Tools” menübe, és válassza a „New Seed” lehetőséget (a kocka szimbólumokkal):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Select '24 words (99 rolls)' and on the next screen enter the dice numbers one after another:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+msgstr "Válassza a „24 words (99 rolls)” lehetőséget, majd a következő képernyőn egymás után írja be a dobott számokat:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Go on until the end (99 dice roll numbers):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+msgstr "Folytassa a végéig (99 kockadobás száma):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "After that the 24 seed words are shown (in 6 screens of 4 words each):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+msgstr "Ezután megjelenik a 24 seedszó (6 képernyőn, egyenként 4 szó):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "The fingerprint for this seed is:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Having now created a dice-based seed in the SeedSigner, we will go on to compare those details to what appears in the:"
+msgstr "Ennek a seednek az ujjlenyomata:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Most, hogy létrehoztunk egy kockaalapú seedet a SeedSignerben, összehasonlítjuk az adatait azzal, ami a következőkben jelenik meg:"
+
+#: docs/dice_verification.md
+msgid "Sparrow desktop wallet software"
+msgstr "A Sparrow asztali tárcaszoftver"
+
+#: docs/dice_verification.md
+msgid "Ian Coleman's Mnemonic Code Converter website"
+msgstr "Ian Coleman Mnemonic Code Converter weboldala"
+
+#: docs/dice_verification.md
+msgid "Seed Tool website"
+msgstr "A Seed Tool weboldal"
+
+#: docs/dice_verification.md
+msgid "We will create a wallet to have the complete zpub and receive/change addresses to check against the two web pages.<br> SeedSigner currently supports BlueWallet, Nunchuk, Sparrow and Specter Desktop. Here we will use Sparrow wallet as an example.<br>"
+msgstr "Létrehozunk egy tárcát, hogy rendelkezésre álljon a teljes zpub, valamint a fogadási és a visszajáró címek, amelyeket a két weboldallal összevethetünk.<br> A SeedSigner jelenleg a BlueWallet, a Nunchuk, a Sparrow és a Specter Desktop tárcát támogatja. Itt a Sparrow tárcát használjuk példaként.<br>"
+
+#: docs/dice_verification.md
+msgid "Keep the SeedSigner open and the newly created seed still loaded as we will need it in the next step. <br><br><br>"
+msgstr "Hagyja bekapcsolva a SeedSignert, betöltve az újonnan létrehozott seeddel, mert a következő lépésben szükség lesz rá. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Create new wallet from seed in Sparrow Wallet to see xpub/zpub and addresses"
+msgstr "Új tárca létrehozása a seedből a Sparrow Walletben az xpub/zpub és a címek megtekintéséhez"
+
+#: docs/dice_verification.md
+msgid "Go to https://www.sparrowwallet.com/download/ and download the release version supported by your operating system.<br><br> Open Sparrow Wallet, go to the 'File' menu and select 'New Wallet'. Enter a name (e.g. test), and click 'Create Wallet'.<br><br> Click 'Airgapped Hardware Wallet' (1) and click on the 'Scan' button in the SeedSigner entry (2) which will open the camera scan screen:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+msgstr "Lépjen a https://www.sparrowwallet.com/download/ oldalra, és töltse le az operációs rendszere által támogatott kiadást.<br><br> Nyissa meg a Sparrow Walletet, lépjen a „File” menübe, és válassza a „New Wallet” lehetőséget. Írjon be egy nevet (pl. test), majd kattintson a „Create Wallet” gombra.<br><br> Kattintson az „Airgapped Hardware Wallet” lehetőségre (1), majd a SeedSigner bejegyzésnél a „Scan” gombra (2); ekkor megnyílik a kamerás beolvasás képernyője:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "On SeedSigner go to the seed just created and click 'Export Xpub':<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+msgstr "A SeedSigneren lépjen az imént létrehozott seedhez, és kattintson az „Export Xpub” lehetőségre:<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Follow these menu entries in SeedSigner:<br>"
+msgstr "Kövesse ezeket a menüpontokat a SeedSigneren:<br>"
+
+#: docs/dice_verification.md
+msgid "Export Xpub --> Single Sig --> Native Segwit --> Sparrow<br>"
+msgstr "Export Xpub → Single Sig → Native Segwit → Sparrow<br>"
+
+#: docs/dice_verification.md
+msgid "Click 'Export Xpub' and SeedSigner will show an animated QR code to be scanned in Sparrow Wallet (where we are still in the wallet creation).<br> Scan the QR code SeedSigner is showing in Sparrow Wallet.<br><br> The wallet has now been created in Sparrow. Click 'Apply' button to finalize. The wallet's settings screen now looks like this:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+msgstr "Kattintson az „Export Xpub” lehetőségre; a SeedSigner egy animált QR-kódot jelenít meg, amelyet a Sparrow Wallettel kell beolvasni (ahol még a tárca létrehozásánál tartunk).<br> Olvassa be a Sparrow Walletbe a SeedSigner által mutatott QR-kódot.<br><br> A tárca ezzel létrejött a Sparrow-ban. A véglegesítéshez kattintson az „Apply” gombra. A tárca beállítási képernyője most így néz ki:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "We will later use this to verify: (1) fingerprint, (2) zpub (click this button to switch between xpub and zpub!) and (3) addresses on the 'Addresses' tab. <br><br><br>"
+msgstr "Később ezt fogjuk használni a következők ellenőrzésére: (1) ujjlenyomat, (2) zpub (erre a gombra kattintva válthat az xpub és a zpub között!) és (3) címek az „Addresses” lapon. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Ian Coleman BIP39 website"
+msgstr "Ellenőrzés Ian Coleman BIP39-weboldalával"
+
+#: docs/dice_verification.md
+msgid "Go to https://iancoleman.io/bip39 and check 'Show entropy details' (1):<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+msgstr "Lépjen a https://iancoleman.io/bip39 oldalra, és jelölje be a „Show entropy details” opciót (1):<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Verification of (1) fingerprint, (2) zpub and (3) generated addresses"
+msgstr "Az (1) ujjlenyomat, a (2) zpub és a (3) létrehozott címek ellenőrzése"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint is not shown in the Ian Coleman tool (so cannot be verified here) <br><br> **Zpub:**<br> Scroll down to the 'Derivation Path' section, click on the 'BIP84' tab (1) and find the zpub in (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Ujjlenyomat:**<br> Az Ian Coleman-eszköz nem jeleníti meg az ujjlenyomatot (ezért itt nem ellenőrizhető) <br><br> **Zpub:**<br> Görgessen le a „Derivation Path” szakaszhoz, kattintson a „BIP84” lapra (1), és keresse meg a zpubot itt: (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> Hasonlítsa össze a Sparrow-ban lévő zpubbal:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner and Sparrow wallet. <br><br> **Addresses:**<br> Scroll down to the 'Derived Addresses' section and compare the receive addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+msgstr "A zpub ugyanaz, mint amit a SeedSigner és a Sparrow tárca mutat. <br><br> **Címek:**<br> Görgessen le a „Derived Addresses” szakaszhoz, és hasonlítsa össze a fogadási címeket a Sparrow-ban létrehozottakkal (a tárca „Addresses” lapja): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change 'External / Internal' to 1 (1): <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+msgstr "Ellenőrizze, hogy a fogadási címek mind egyeznek-e.<br><br> A visszajáró címek ellenőrzéséhez állítsa az „External / Internal” értékét 1-re (1): <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> Hasonlítsa össze a visszajáró címeket a Sparrow-ban létrehozottakkal (a tárca „Addresses” lapja): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the change addresses all match. <br><br><br>"
+msgstr "Ellenőrizze, hogy a visszajáró címek mind egyeznek-e. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Seed Tool website"
+msgstr "Ellenőrzés a Seed Tool weboldallal"
+
+#: docs/dice_verification.md
+msgid "Go to https://bitcoiner.guide/seed/ and click on 'Seed Generation Input' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+msgstr "Lépjen a https://bitcoiner.guide/seed/ oldalra, és kattintson a „Seed Generation Input” elemre (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Then click on the 'Show the Entropy Section' tab (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+msgstr "Ezután kattintson a „Show the Entropy Section” lapra (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Enter the 99 dice numbers in (1), in (2) change back to 'Hex', check that (3) is still '24 Words' and the calculated seed words are shown in (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+msgstr "Írja be a 99 dobott számot itt: (1), a (2) helyen állítsa vissza „Hex” értékre, és ellenőrizze, hogy a (3) továbbra is „24 Words”; a kiszámított seedszavak itt jelennek meg: (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Seed words shown are the same as in SeedSigner and the Ian Coleman web tool seen before. <br><br>"
+msgstr "A megjelenő seedszavak ugyanazok, mint amelyeket korábban a SeedSignerben és Ian Coleman webes eszközében láttunk. <br><br>"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint can be seen here (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Scroll down to the 'Derived Addresses' section (1), click on it, make sure that '84' is selected for 'Purpose' (2) and check the zpub at (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Ujjlenyomat:**<br> Az ujjlenyomat itt látható (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Görgessen le a „Derived Addresses” szakaszhoz (1), kattintson rá, győződjön meg róla, hogy a „Purpose” értéke „84” (2), és ellenőrizze a zpubot itt: (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> Hasonlítsa össze a Sparrow-ban lévő zpubbal:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner, Sparrow and Ian Coleman tool. <br><br> **Addresses:**<br> Scroll down a little bit where the receive addresses are shown and compare to the ones generated in Sparrow ('Addresses' tab of the wallet):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+msgstr "A zpub ugyanaz, mint amit a SeedSigner, a Sparrow és az Ian Coleman-eszköz mutat. <br><br> **Címek:**<br> Görgessen kicsit lejjebb, ahol a fogadási címek láthatók, és hasonlítsa össze őket a Sparrow-ban létrehozottakkal (a tárca „Addresses” lapja):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change the 'Receive/Change' dropdown box to '1 (Change)' (1): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+msgstr "Ellenőrizze, hogy a fogadási címek mind egyeznek-e.<br><br> A visszajáró címek ellenőrzéséhez állítsa a „Receive/Change” legördülő listát „1 (Change)” értékre (1): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> Hasonlítsa össze a visszajáró címeket a Sparrow-ban létrehozottakkal (a tárca „Addresses” lapja): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "50 Dice Rolls / 12 Seed Words Example"
+msgstr "Példa: 50 kockadobás / 12 seedszó"
+
+#: docs/dice_verification.md
+msgid "SeedSigner supports the creation of mnemonic seeds both with 12 or 24 seed words corresponding to 50 or 99 dice rolls. Below are some example result values for using 50 dice rolls only.<br><br> All the steps shown can be executed the same way, just select the '12 words (50 rolls)' option in SeedSigner and change the 'Mnemonic Length' dropdown boxes in both web tools to '12 Words'.<br><br>"
+msgstr "A SeedSigner 12 és 24 seedszavas mnemonikus seedek létrehozását egyaránt támogatja, ami 50, illetve 99 kockadobásnak felel meg. Az alábbiakban csak 50 kockadobással kapott példaeredmények láthatók.<br><br> Minden bemutatott lépés ugyanígy végrehajtható, csak a SeedSignerben a „12 words (50 rolls)” lehetőséget válassza, és mindkét webes eszközben állítsa a „Mnemonic Length” legördülő listát „12 Words” értékre.<br><br>"
+
+#: docs/dice_verification.md
+msgid "50 dice roll results as an example for a 12-word seed:<br>"
+msgstr "50 kockadobás eredménye példaként egy 12 szavas seedhez:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 12 seed words are:<br>"
+msgstr "A hozzá tartozó 12 seedszó:<br>"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
+
+#: docs/dice_verification.md
+msgid "Fingerprint:<br>"
+msgstr "Ujjlenyomat:<br>"
+
+#: docs/dice_verification.md
+msgid "8d9cced8"
+msgstr "8d9cced8"
+
+#: docs/dice_verification.md
+msgid "Zpub:<br>"
+msgstr "Zpub:<br>"
+
+#: docs/dice_verification.md
+msgid "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+msgstr "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+
+#: docs/dice_verification.md
+msgid "Addresses:<br> Receive:<br>"
+msgstr "Címek:<br> Fogadási:<br>"
+
+#: docs/dice_verification.md
+msgid "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+msgstr "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+
+#: docs/dice_verification.md
+msgid "Change:<br>"
+msgstr "Visszajáró:<br>"
+
+#: docs/dice_verification.md
+msgid "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+msgstr "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+
+#: docs/dice_verification.md
+msgid "What did we achieve now?<br>"
+msgstr "Mit értünk el ezzel?<br>"
+
+#: docs/dice_verification.md
+msgid "We created a dice-based seed in SeedSigner and set up a wallet using this seed in Sparrow wallet (as this is what a seed is used for).<br><br> We double-checked in two different web tools implementing different methods for seed creation that what SeedSigner generates perfectly matches up with what the other tools calculate based on the same dice entropy used.<br>"
+msgstr "Létrehoztunk egy kockaalapú seedet a SeedSignerben, és ezzel a seeddel beállítottunk egy tárcát a Sparrow Walletben (hiszen a seed erre való).<br><br> Két különböző webes eszközzel, amelyek eltérő módszerekkel valósítják meg a seed létrehozását, ellenőriztük, hogy a SeedSigner által előállított adatok tökéletesen egyeznek azzal, amit a többi eszköz ugyanabból a kockaentrópiából számít ki.<br>"
+
+#: docs/dice_verification.md
+msgid "So congratulations if the fingerprints, zpubs and addresses all match up in your example so you can be much more confident that nothing is wrong with your generated seed."
+msgstr "Gratulálunk tehát, ha a példájában az ujjlenyomatok, a zpubok és a címek mind egyeznek: így sokkal biztosabb lehet abban, hogy a létrehozott seeddel nincs semmi baj."
+
+#: docs/dice_verification.md
+msgid "Command Line Tool"
+msgstr "Parancssori eszköz"
+
+#: docs/dice_verification.md
+msgid "_(for more advanced/python-savvy users)_"
+msgstr "_(haladóbb, Pythonban jártas felhasználóknak)_"
+
+#: docs/dice_verification.md
+msgid "Run the exact same SeedSigner mnemonic generation code from the command line to quickly test and externally verify the results."
+msgstr "Futtassa parancssorból pontosan ugyanazt a mnemonikgeneráló kódot, amelyet a SeedSigner használ, hogy gyorsan tesztelhesse és külsőleg ellenőrizhesse az eredményeket."
+
+#: docs/dice_verification.md
+msgid "Create a python virtualenv (out of the scope of this doc) and install dependencies:"
+msgstr "Hozzon létre egy Python virtualenvet (ennek leírása meghaladja e dokumentum kereteit), és telepítse a függőségeket:"
+
+#: docs/dice_verification.md
+msgid "Then run the utility script with `-h` to view the usage instructions:"
+msgstr "Ezután futtassa a segédszkriptet a `-h` kapcsolóval a használati útmutató megtekintéséhez:"
+
+#: docs/dice_verification.md
+msgid "How to get the same results in iancoleman.io"
+msgstr "Hogyan kaphatja meg ugyanezeket az eredményeket az iancoleman.io oldalon"
+
+#: docs/dice_verification.md
+msgid "Always specify your expected length in the \"Mnemonic Length\" droplist (defaults to \"Use Raw Entropy (3 words per 32 bits)\")."
+msgstr "Mindig adja meg a várt hosszt a „Mnemonic Length” legördülő listában (alapértelmezése: „Use Raw Entropy (3 words per 32 bits)”)."
+
+#: docs/dice_verification.md
+msgid "Dice Rolls: Do NOT use the \"Dice [1-6]\" option; select \"Base 10 [0-9]\" or \"Hex [0-9A-F]\""
+msgstr "Kockadobások: NE használja a „Dice [1-6]” opciót; válassza a „Base 10 [0-9]” vagy a „Hex [0-9A-F]” lehetőséget"
+
+#: docs/dice_verification.md
+msgid "Zero-indexed dice rolls: Select \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Nullától számozott kockadobások: válassza a „Base 6 [0-5]”, a „Base 10 [0-9]” vagy a „Hex [0-9A-F]” lehetőséget"
+
+#: docs/dice_verification.md
+msgid "Coin Flips: Select \"Binary [0-1]\", \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Pénzfeldobások: válassza a „Binary [0-1]”, a „Base 6 [0-5]”, a „Base 10 [0-9]” vagy a „Hex [0-9A-F]” lehetőséget"
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
 msgstr "Electrum seed-kifejezések támogatása"
 
+#: docs/electrum.md
+msgid "SeedSigner supports loading of [Electrum's SegWit seed phrases](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system). This is considered an Advanced feature that is disabled by default."
+msgstr "A SeedSigner támogatja az [Electrum SegWit seedkifejezéseinek](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system) betöltését. Ez haladó funkciónak számít, amely alapból ki van kapcsolva."
+
+#: docs/electrum.md
+msgid "Some SeedSigner functionality is deliberately disabled when using an Electrum mnemonic:"
+msgstr "Electrum mnemonik használatakor a SeedSigner egyes funkciói szándékosan le vannak tiltva:"
+
+#: docs/electrum.md
+msgid "Not applicable for Electrum seed types"
+msgstr "Az Electrum seedtípusokra nem alkalmazható"
+
+#: docs/electrum.md
+msgid "SeedQR backups"
+msgstr "SeedQR-mentések"
+
+#: docs/electrum.md
+msgid "Since Electrum seeds are not supported by other SeedQR implementations, it would be dangerous to use SeedQR as a backup tool for Electrum seeds and is thus disabled"
+msgstr "Mivel más SeedQR-megvalósítások nem támogatják az Electrum seedeket, veszélyes lenne a SeedQR-t az Electrum seedek mentésére használni, ezért ez le van tiltva"
+
+#: docs/electrum.md
+msgid "Custom derivations"
+msgstr "Egyéni származtatások"
+
+#: docs/electrum.md
+msgid "Hard-coded derivation path and script types in SeedSigner to match Electrum wallet software. These are m/0h for single sig and m/1h for multisig"
+msgstr "A SeedSignerben rögzítettek a származtatási útvonal és a szkripttípusok, hogy egyezzenek az Electrum tárcaszoftverrel. Ezek: m/0h egyaláírásos és m/1h többaláírásos tárcához"
+
+#: docs/electrum.md
+msgid "User-chosen custom derivations are thus not supported for Electrum seeds"
+msgstr "Electrum seedeknél ezért a felhasználó által választott egyéni származtatások nem támogatottak"
+
 #: docs/feature_roadmap.md
 msgid "Feature Roadmap"
 msgstr "Tervezett funkciók"
+
+#: docs/feature_roadmap.md
+msgid "**Historical document.** This roadmap predates the smartcard fork and describes the original SeedSigner v0.5.0 preview milestones. It is kept for reference only and is no longer maintained."
+msgstr "**Történeti dokumentum.** Ez az ütemterv régebbi az okoskártyás forknál, és az eredeti SeedSigner v0.5.0 előzetes mérföldköveit írja le. Csak hivatkozásként őrizzük meg, már nem tartjuk karban."
+
+#: docs/feature_roadmap.md
+msgid "For what the software actually does today, see the [documentation index](./README.md) and the [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md). For current development focus, see the repository's issues and releases."
+msgstr "Arról, hogy a szoftver ma ténylegesen mit tud, lásd a [dokumentáció tartalomjegyzékét](./README.md) és a [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md) fájlt. A jelenlegi fejlesztési irányokat a tároló issue-i és kiadásai mutatják."
+
+#: docs/feature_roadmap.md
+msgid "Original v0.5.0 plan (archived)"
+msgstr "Az eredeti v0.5.0-s terv (archivált)"
+
+#: docs/feature_roadmap.md
+msgid "Current focus: v0.5.0 preview releases."
+msgstr "Jelenlegi fókusz: a v0.5.0 előzetes kiadásai."
+
+#: docs/feature_roadmap.md
+msgid "*Note: It may or may not make sense to do minor bugfix preview releases along the way (e.g. 1.0 -> 1.1).*"
+msgstr "*Megjegyzés: Lehet, hogy érdemes, lehet, hogy nem érdemes útközben kisebb, hibajavító előzetes kiadásokat is készíteni (pl. 1.0 -> 1.1).*"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 1.x"
+msgstr "v0.5.0 1.x előzetes kiadás"
+
+#: docs/feature_roadmap.md
+msgid "Scan SeedQR/CompactSeedQR"
+msgstr "SeedQR/CompactSeedQR beolvasása"
+
+#: docs/feature_roadmap.md
+msgid "Add/Edit passphrase"
+msgstr "Jelszó hozzáadása/szerkesztése"
+
+#: docs/feature_roadmap.md
+msgid "View seed words with configurable warnings"
+msgstr "Seedszavak megtekintése beállítható figyelmeztetésekkel"
+
+#: docs/feature_roadmap.md
+msgid "Export xpub with configurable warnings and flow determined by Settings"
+msgstr "Xpub exportálása beállítható figyelmeztetésekkel és a beállítások által meghatározott folyamattal"
+
+#: docs/feature_roadmap.md
+msgid "Scan PSBT"
+msgstr "PSBT beolvasása"
+
+#: docs/feature_roadmap.md
+msgid "Full PSBT review screens"
+msgstr "Teljes PSBT-áttekintő képernyők"
+
+#: docs/feature_roadmap.md
+msgid "\"Full Spend\" (no change) warning"
+msgstr "„Full Spend” (nincs visszajáró) figyelmeztetés"
+
+#: docs/feature_roadmap.md
+msgid "Fully verify PSBT change addresses"
+msgstr "A PSBT visszajáró címeinek teljes ellenőrzése"
+
+#: docs/feature_roadmap.md
+msgid "Send signed PSBT via QR"
+msgstr "Aláírt PSBT küldése QR-kóddal"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness UP/DOWN"
+msgstr "QR-megjelenítés sötétítése/fényereje FEL/LE"
+
+#: docs/feature_roadmap.md
+msgid "Subset of configurable Settings; persistent Settings storage"
+msgstr "A konfigurálható beállítások egy része; a beállítások tartós tárolása"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR integration proof-of-concept"
+msgstr "SettingsQR-integráció, koncepcióigazolás"
+
+#: docs/feature_roadmap.md
+msgid "Screens will be functional but not necessarily in their final presentation state (icons, text, positioning, etc.)."
+msgstr "A képernyők működőképesek lesznek, de nem feltétlenül a végleges megjelenésükkel (ikonok, szöveg, elhelyezés stb.)."
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 2.x"
+msgstr "v0.5.0 2.x előzetes kiadás"
+
+#: docs/feature_roadmap.md
+msgid "Existing screen refinement (visual presentation, text, etc.)"
+msgstr "A meglévő képernyők finomítása (megjelenés, szöveg stb.)"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via image entropy"
+msgstr "Új seed létrehozása képi entrópiából"
+
+#: docs/feature_roadmap.md
+msgid "Manual mnemonic seed word entry"
+msgstr "Mnemonik seedszavainak kézi bevitele"
+
+#: docs/feature_roadmap.md
+msgid "12th/24th word calculation"
+msgstr "A 12./24. szó kiszámítása"
+
+#: docs/feature_roadmap.md
+msgid "SeedQR/CompactSeedQR manual transcription UI with configurable UI style (dots vs grid)"
+msgstr "SeedQR/CompactSeedQR kézi átmásolási felülete beállítható stílussal (pontok vagy rács)"
+
+#: docs/feature_roadmap.md
+msgid "Single sig address scan and verification"
+msgstr "Egyaláírásos címek beolvasása és ellenőrzése"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR standalone UI refinement"
+msgstr "Az önálló SettingsQR-felület finomítása"
+
+#: docs/feature_roadmap.md
+msgid "Fix broken tests"
+msgstr "A hibás tesztek javítása"
+
+#: docs/feature_roadmap.md
+msgid "All GUI Components support scrollable Screens"
+msgstr "Minden GUI-komponens támogatja a görgethető képernyőket"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 3.x"
+msgstr "v0.5.0 3.x előzetes kiadás"
+
+#: docs/feature_roadmap.md
+msgid "Settings: I/O Test"
+msgstr "Beállítások: I/O-teszt"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via dice rolls"
+msgstr "Új seed létrehozása kockadobásokkal"
+
+#: docs/feature_roadmap.md
+msgid "Custom derivation paths in xpub export flow"
+msgstr "Egyéni származtatási útvonalak az xpub-exportálási folyamatban"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness, framerate, density(?) controls in transparent overlay"
+msgstr "QR-megjelenítés sötétítésének/fényerejének, képfrissítésének és sűrűségének(?) vezérlői átlátszó fedőrétegen"
+
+#: docs/feature_roadmap.md
+msgid "HRF partner logo on startup"
+msgstr "HRF-partnerlogó indításkor"
+
+#: docs/feature_roadmap.md
+msgid "Improve test suite coverage"
+msgstr "A tesztkészlet lefedettségének javítása"
+
+#: docs/feature_roadmap.md
+msgid "Further existing screen refinement"
+msgstr "A meglévő képernyők további finomítása"
+
+#: docs/feature_roadmap.md
+msgid "\"Final\" bugfixes"
+msgstr "„Végső” hibajavítások"
+
+#: docs/feature_roadmap.md
+msgid "Initial v0.5.0 Release"
+msgstr "Az első v0.5.0-s kiadás"
+
+#: docs/feature_roadmap.md
+msgid "All of the above!"
+msgstr "A fentiek mindegyike!"
+
+#: docs/feature_roadmap.md
+msgid "Beyond v0.5.0"
+msgstr "A v0.5.0 után"
+
+#: docs/feature_roadmap.md
+msgid "These features will not be included in the initial v0.5.0 release and will have varying degrees of priority for subsequent releases (or possibly not at all)."
+msgstr "Ezek a funkciók nem lesznek benne az első v0.5.0-s kiadásban, és a későbbi kiadásokban eltérő prioritást kapnak (vagy esetleg egyáltalán nem kerülnek bele)."
+
+#: docs/feature_roadmap.md
+msgid "Multisig wallet descriptor QR scan(?) and address verification(?)"
+msgstr "Többaláírásos tárcaleíró beolvasása QR-kódból(?) és címek ellenőrzése(?)"
+
+#: docs/feature_roadmap.md
+msgid "Sign taproot transactions"
+msgstr "Taproot-tranzakciók aláírása"
+
+#: docs/feature_roadmap.md
+msgid "Multi-language support (Transifex free for open source projects)"
+msgstr "Többnyelvű támogatás (a Transifex nyílt forráskódú projekteknek ingyenes)"
+
+#: docs/feature_roadmap.md
+msgid "Multisig: sign PSBT with multiple keys at once"
+msgstr "Többaláírásos: PSBT aláírása egyszerre több kulccsal"
+
+#: docs/feature_roadmap.md
+msgid "Custom OS, possibly with swappable SD card PSBT and multisig wallet descriptor storage"
+msgstr "Egyéni OS, lehetőleg cserélhető SD-kártyán tárolt PSBT-kkel és többaláírásos tárcaleírókkal"
+
+#: docs/feature_roadmap.md
+msgid "Decoy game mode at launch (Snake, Tetris, Sudoku...?)"
+msgstr "Álcázó játékmód indításkor (Snake, Tetris, Sudoku...?)"
+
+#: docs/feature_roadmap.md
+msgid "BIP-39 wordlists in additional languages"
+msgstr "BIP-39 szólisták további nyelveken"
+
+#: docs/feature_roadmap.md
+msgid "Address message signing"
+msgstr "Üzenet aláírása címmel"
+
+#: docs/feature_roadmap.md
+msgid "UI color scheme customization"
+msgstr "A felület színsémájának testreszabása"
+
+#: docs/feature_roadmap.md
+msgid "Specify missing entropy for 12th/24th word calculation"
+msgstr "A hiányzó entrópia megadása a 12./24. szó kiszámításához"
+
+#: docs/feature_roadmap.md
+msgid "v0.6 and Beyond...?"
+msgstr "v0.6 és azután...?"
+
+#: docs/feature_roadmap.md
+msgid "Alternate hardware profile / touchscreen"
+msgstr "Alternatív hardverprofil / érintőképernyő"
+
+#: docs/feature_roadmap.md
+msgid "PGP signer"
+msgstr "PGP-aláíró"
+
+#: docs/feature_roadmap.md
+msgid "Liquid?"
+msgstr "Liquid?"
+
+#: docs/gpg_tools.md
+msgid "For environments without `gpg2`, a standalone console script is available at `tools/bip85_pgp.py`. It prompts for a mnemonic, derives a BIP85-based key, optionally adds a trio of subkeys of a chosen type, can add extra subkey sets, and prints the public or private key in ASCII-armored form."
+msgstr "`gpg2` nélküli környezetekhez önálló konzolos szkript áll rendelkezésre itt: `tools/bip85_pgp.py`. Bekér egy mnemonikot, BIP85-alapú kulcsot származtat, igény szerint hozzáad egy választott típusú, három alkulcsból álló készletet, további alkulcskészleteket is hozzáadhat, és ASCII-armor formátumban írja ki a nyilvános vagy a privát kulcsot."
+
+#: docs/gpg_tools.md
+msgid "Within the **File Operations** submenu the **Sign** option offers two workflows. Selecting **File** prompts for a file on the microSD card and a private key from the local GPG keyring; a detached signature (`.sig`) is saved alongside the original file."
+msgstr "A **File Operations** almenüben a **Sign** lehetőség két munkafolyamatot kínál. A **File** választásakor bekér egy fájlt a microSD-kártyáról és egy privát kulcsot a helyi GPG-kulcstartóból; a különálló aláírást (`.sig`) az eredeti fájl mellé menti."
+
+#: docs/gpg_tools.md
+msgid "The **Encrypt** and **Decrypt** options invoke the native ``gpg`` binary rather than the pure-Python ``pgpy`` library so large files are processed quickly.  Encryption can optionally sign the file before writing the ASCII-armored result, and decryption automatically verifies any embedded signature."
+msgstr "A **Encrypt** és a **Decrypt** lehetőség a tisztán Pythonban írt ``pgpy`` könyvtár helyett a natív ``gpg`` binárist hívja meg, így a nagy fájlokat is gyorsan feldolgozza. A titkosítás igény szerint alá is írhatja a fájlt az ASCII-armor formátumú eredmény kiírása előtt, a visszafejtés pedig automatikusan ellenőrzi a beágyazott aláírást, ha van."
+
+#: docs/gpg_tools.md
+msgid "Choosing **Manifest** creates a `sha256.txt` file listing each file's SHA256 hash and signs it in one step, saving both `sha256.txt` and `sha256.txt.sig` to the same microSD folder. The manifest uses the same format as the `sha256sum` utility so it can be verified with the existing **Verify Signature** workflow. When the `sha256sum` utility isn't available (such as on Windows), SeedSigner calculates the hashes internally for both manifest creation and verification so the workflow still works."
+msgstr "A **Manifest** választásakor egy lépésben létrejön és alá is íródik egy `sha256.txt` fájl, amely az egyes fájlok SHA256-hashét sorolja fel; a `sha256.txt` és a `sha256.txt.sig` ugyanabba a microSD-mappába kerül. A manifest ugyanazt a formátumot használja, mint a `sha256sum` segédprogram, ezért a meglévő **Verify Signature** munkafolyamattal ellenőrizhető. Ha a `sha256sum` segédprogram nem érhető el (például Windowson), a SeedSigner a manifest létrehozásakor és ellenőrzésekor is belsőleg számítja ki a hasheket, így a munkafolyamat továbbra is működik."
+
+#: docs/gpg_tools.md
+msgid "The **Verify Signature** option lists files in the working folder, pairs each selected file with its detached signature (`.sig` or `.asc`) when present, and runs `gpg --verify`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly. Beyond cryptographic validity, SeedSigner checks *who* signed: filenames are matched against a per-project whitelist of trusted signers (`src/seedsigner/models/gpg_trusted_projects.py`), and the result screen shows the project name plus the full fingerprint(s) of every valid signer. A signature from a key not associated with the file's project (or an untracked key for a known project) raises a blocking warning that must be acknowledged before the success screen; files from untracked projects are shown neutrally. See [GPG Trusted Signers by Project](./gpg_trusted_signers.md) for the full list of tracked projects, their signers, and evidence links."
+msgstr "A **Verify Signature** lehetőség kilistázza a munkamappa fájljait, minden kiválasztott fájlhoz hozzápárosítja a különálló aláírását (`.sig` vagy `.asc`), ha van, majd lefuttatja ezt: `gpg --verify`. A clearsign módon aláírt fájlokat (pl. a COLDCARD `signatures.txt` fájlját) közvetlenül ellenőrzi. A kriptográfiai érvényességen túl a SeedSigner azt is ellenőrzi, *ki* írta alá: a fájlneveket a megbízható aláírók projektenkénti engedélyezőlistájával (`src/seedsigner/models/gpg_trusted_projects.py`) veti össze, az eredményképernyő pedig a projekt nevét és minden érvényes aláíró teljes ujjlenyomatát mutatja. Ha az aláírás olyan kulccsal készült, amely nem a fájl projektjéhez tartozik (vagy egy ismert projektnél nem követett kulccsal), blokkoló figyelmeztetés jelenik meg, amelyet tudomásul kell venni, mielőtt a sikert jelző képernyő megjelenik; a nem követett projektek fájljai semlegesen jelennek meg. A követett projektek, aláíróik és a bizonyítékokra mutató hivatkozások teljes listája: [Megbízható GPG-aláírók projektenként](./gpg_trusted_signers.md)."
+
+#: docs/gpg_tools.md
+msgid "Additional menu options can export existing GPG keys. Public keys are written to the microSD card in ASCII armor, while private keys are first exported and then symmetrically encrypted with a user-provided passphrase before being saved."
+msgstr "További menüpontokkal exportálhatók a meglévő GPG-kulcsok. A nyilvános kulcsok ASCII-armor formátumban kerülnek a microSD-kártyára, a privát kulcsokat pedig az eszköz először exportálja, majd mentés előtt a felhasználó által megadott jelszóval szimmetrikusan titkosítja."
+
+#: docs/gpg_tools.md
+msgid "The **Advanced** submenu offers more key management through **Subkey Operations** and **User ID Operations**. A dedicated **BIP85 Metadata** menu lets you save or load BIP85 derivation data as JSON (via file, animated QR, or Seedkeeper) and rebuild a key when the original seed is available. The metadata includes the SeedSigner version that created the key, and saving to microSD writes one file per derived key, named `BIP85_<first 4>_<last 4>.json` after the primary key's shortened fingerprint (so multiple keys from the same seed are all preserved). When BIP85 data is loaded, SeedSigner automatically selects the derivation scheme matching the firmware version that created the key (`bip85_version`), so keys from earlier releases (such as B9–B12) are rebuilt/verified correctly; this is stored per-key and overrides the global manual version for that key. **Add Subkeys** attaches three new subkeys—encryption, authentication, and signing—to an existing primary key, with the user selecting the key type (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1, or Ed25519). If the primary key was derived via BIP85, these additional subkeys are deterministically derived via BIP85 and continue from the last subkey index. SeedSigner automatically selects the matching seed from BIP85 metadata and verifies that the seed and index match the existing key before derivation, warning if the required seed is not loaded. Other options can revoke or delete existing subkeys, change their expiration, or export up to three selected subkey secrets (one signing, one encryption, one authentication) as a passphrase-protected armored file, animated QR, or directly onto a smartcard. Deleting is rarely necessary—revoking a subkey is almost always preferred. For BIP85-derived keys, only the most recently indexed subkey can be deleted to preserve deterministic derivation."
+msgstr "A **Advanced** almenü további kulcskezelési lehetőségeket kínál: **Subkey Operations** és **User ID Operations**. Egy külön **BIP85 Metadata** menüben JSON-ként mentheti vagy töltheti be a BIP85 származtatási adatokat (fájlból, animált QR-kóddal vagy Seedkeeperrel), és újraépíthet egy kulcsot, ha az eredeti seed rendelkezésre áll. A metaadatok tartalmazzák a kulcsot létrehozó SeedSigner verzióját; microSD-re mentéskor származtatott kulcsonként egy fájl készül, amelynek neve az elsődleges kulcs rövidített ujjlenyomata alapján `BIP85_<first 4>_<last 4>.json` (így az ugyanabból a seedből származó több kulcs mind megmarad). BIP85-adatok betöltésekor a SeedSigner automatikusan a kulcsot létrehozó firmware-verziónak megfelelő származtatási sémát választja (`bip85_version`), ezért a korábbi kiadásokból (például B9–B12) származó kulcsok helyesen épülnek újra, illetve ellenőrződnek; ez kulcsonként tárolódik, és az adott kulcsnál felülbírálja a globális, kézzel beállított verziót. A **Add Subkeys** három új alkulcsot — titkosító, hitelesítő és aláíró — csatol egy meglévő elsődleges kulcshoz; a kulcstípust a felhasználó választja ki (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1 vagy Ed25519). Ha az elsődleges kulcs BIP85-tel lett származtatva, ezek a további alkulcsok is determinisztikusan, BIP85-tel származnak, és az utolsó alkulcsindextől folytatódnak. A SeedSigner a BIP85-metaadatok alapján automatikusan kiválasztja a megfelelő seedet, és a származtatás előtt ellenőrzi, hogy a seed és az index egyezik-e a meglévő kulccsal; figyelmeztet, ha a szükséges seed nincs betöltve. Más lehetőségekkel visszavonhatók vagy törölhetők a meglévő alkulcsok, módosítható a lejáratuk, illetve legfeljebb három kiválasztott alkulcs titka (egy aláíró, egy titkosító, egy hitelesítő) exportálható jelszóval védett, armor formátumú fájlként, animált QR-kódként vagy közvetlenül okoskártyára. Törlésre ritkán van szükség — az alkulcs visszavonása szinte mindig jobb megoldás. BIP85-tel származtatott kulcsoknál csak a legutolsó indexű alkulcs törölhető, hogy a származtatás determinisztikus maradjon."
+
+#: docs/gpg_tools.md
+msgid "For SeedSignerOS, everything is stateless. If running on desktop or some other normal system, you will be interacting with your system GPG2 install..."
+msgstr "SeedSignerOS alatt minden állapotmentes. Ha asztali gépen vagy más hagyományos rendszeren futtatja, a rendszer saját GPG2-telepítésével dolgozik..."
+
+#: docs/gpg_tools.md
+msgid "During import, SeedSigner prompts for the key type, user name, email address, and expiration date. The expiration defaults to **the end of 2029 for RSA 2048 keys and the end of 2035 for all other key types**. (Noting that NIST guidelines have RSA2048 deprecated in 2030 and non-quantum safe keys, including ECC keys, being discontinued for government applications after 2035)"
+msgstr "Importáláskor a SeedSigner bekéri a kulcstípust, a felhasználónevet, az e-mail-címet és a lejárati dátumot. Az alapértelmezett lejárat **RSA 2048 kulcsoknál 2029 vége, minden más kulcstípusnál 2035 vége**. (Megjegyzendő, hogy a NIST irányelvei szerint az RSA2048 2030-ban elavulttá válik, a nem kvantumbiztos kulcsok, köztük az ECC-kulcsok kormányzati alkalmazása pedig 2035 után megszűnik)"
+
+#: docs/gpg_tools.md
+msgid "Note: The key derivation with BIP85 is deterministic, meaning the key and fingerprint will always be the same, but metadata like the username, email address and expiration date can be changed. (And are not saved on-device, but can be exported to a Smartcard, etc)"
+msgstr "Megjegyzés: A BIP85-ös kulcsszármaztatás determinisztikus, vagyis a kulcs és az ujjlenyomat mindig ugyanaz lesz, de a metaadatok, például a felhasználónév, az e-mail-cím és a lejárati dátum módosíthatók. (Ezeket az eszköz nem menti el, de exportálhatók okoskártyára stb.)"
+
+#: docs/gpg_tools.md
+msgid "Existing GPG keys can also be exported. After selecting a key, SeedSigner offers to save the ASCII-armored public key either to the microSD card or directly to a connected Seedkeeper smartcard. On Seedkeeper, the key is saved as ASCII-armored text so it can be copied and pasted easily."
+msgstr "Meglévő GPG-kulcsok is exportálhatók. A kulcs kiválasztása után a SeedSigner felajánlja, hogy az ASCII-armor formátumú nyilvános kulcsot a microSD-kártyára vagy közvetlenül egy csatlakoztatott Seedkeeper okoskártyára mentse. A Seedkeeperen a kulcs ASCII-armor szövegként tárolódik, hogy könnyen másolható és beilleszthető legyen."
+
+#: docs/gpg_tools.md
+msgid "SmartPGP Applet Installation"
+msgstr "A SmartPGP applet telepítése"
 
 #: docs/gpg_trusted_signers.md
 msgid "GPG Trusted Signers by Project"
 msgstr "Megbízható GPG-aláírók projektenként"
 
+#: docs/gpg_trusted_signers.md
+msgid "The **GPG Tools → File Operations → Verify Signature** workflow cryptographically verifies a file's signature, then checks *who* signed it. A valid signature from the wrong project (e.g. an Electrum builder key \"signing\" a Bitcoin Core release) is still dangerous, so SeedSigner maps filenames to projects and fingerprints to expected signers via `src/seedsigner/models/gpg_trusted_projects.py`."
+msgstr "A **GPG Tools → File Operations → Verify Signature** munkafolyamat kriptográfiailag ellenőrzi egy fájl aláírását, majd azt is, hogy *ki* írta alá. A rossz projekttől származó érvényes aláírás (pl. ha egy Electrum-készítő kulcsa „ír alá” egy Bitcoin Core-kiadást) is veszélyes, ezért a SeedSigner a `src/seedsigner/models/gpg_trusted_projects.py` segítségével projektekhez rendeli a fájlneveket, és a várt aláírókhoz az ujjlenyomatokat."
+
+#: docs/gpg_trusted_signers.md
+msgid "**How the result is shown:**"
+msgstr "**Hogyan jelenik meg az eredmény:**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Situation"
+msgstr "Helyzet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Result"
+msgstr "Eredmény"
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project **and** at least one signer is trusted for that project"
+msgstr "A fájl egy ismert projekthez tartozik, **és** legalább egy aláíró megbízható az adott projektnél"
+
+#: docs/gpg_trusted_signers.md
+msgid "Success screen showing the project name and full 40-character fingerprint(s) of the valid signer(s). Multi-signature files pass if *any* signer is in the project's set."
+msgstr "A sikert jelző képernyő a projekt nevével és az érvényes aláíró(k) teljes, 40 karakteres ujjlenyomatával. A több aláírással ellátott fájlok akkor felelnek meg, ha *bármelyik* aláíró szerepel a projekt készletében."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project but the signer belongs to a different tracked project"
+msgstr "A fájl egy ismert projekthez tartozik, de az aláíró egy másik követett projekté"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning naming both projects; you must acknowledge (\"I Understand\") before the success screen."
+msgstr "Blokkoló figyelmeztetés, amely mindkét projektet megnevezi; a sikert jelző képernyő előtt tudomásul kell vennie („I Understand”)."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project and the signer is not tracked at all"
+msgstr "A fájl egy ismert projekthez tartozik, és az aláíró egyáltalán nem követett"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning for an unknown key; same acknowledgment flow."
+msgstr "Ismeretlen kulcsra figyelmeztető, blokkoló képernyő; a tudomásulvétel menete ugyanaz."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filename matches no tracked project (or is ambiguous, e.g. a bare `SHA256SUMS` that can't be attributed to one project)"
+msgstr "A fájlnév egyetlen követett projekthez sem illeszkedik (vagy nem egyértelmű, pl. egy puszta `SHA256SUMS`, amely nem köthető egyetlen projekthez)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Neutral success screen with fingerprints only — no trust judgment is made."
+msgstr "Semleges, sikert jelző képernyő, csak ujjlenyomatokkal — a megbízhatóságról nem születik ítélet."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filenames are matched case-insensitively; one trailing detached-signature extension (`.sig` or `.asc`) is stripped before matching, so `foo.tar.gz.sig` matches the patterns for `foo.tar.gz`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly without a data-file pairing step."
+msgstr "A fájlnevek egyeztetése nem különbözteti meg a kis- és nagybetűket; az egyeztetés előtt a különálló aláírás egyetlen záró kiterjesztése (`.sig` vagy `.asc`) lekerül, így a `foo.tar.gz.sig` illeszkedik a `foo.tar.gz` mintáira. A clearsign módon aláírt fájlok (pl. a COLDCARD `signatures.txt` fájlja) ellenőrzése közvetlenül, adatfájllal való párosítás nélkül történik."
+
+#: docs/gpg_trusted_signers.md
+msgid "**Keep this page and `src/seedsigner/models/gpg_trusted_projects.py` consistent whenever entries change.**"
+msgstr "**A bejegyzések bármely módosításakor tartsa összhangban ezt az oldalt és a `src/seedsigner/models/gpg_trusted_projects.py` fájlt.**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://seedsigner.org"
+msgstr "Weboldal: https://seedsigner.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/SeedSigner/seedsigner/releases"
+msgstr "Kiadások: https://github.com/SeedSigner/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner-*` images (`.img`, `.zip`) with detached signatures; `SHA256SUMS` manifest."
+msgstr "Kiadott fájlok: `seedsigner-*` lemezképek (`.img`, `.zip`) különálló aláírásokkal; `SHA256SUMS` manifest."
+
+#: docs/gpg_trusted_signers.md
+msgid "Signer"
+msgstr "Aláíró"
+
+#: docs/gpg_trusted_signers.md
+msgid "Bundled key"
+msgstr "Mellékelt kulcs"
+
+#: docs/gpg_trusted_signers.md
+msgid "Keith Mukai"
+msgstr "Keith Mukai"
+
+#: docs/gpg_trusted_signers.md
+msgid "ShieldSigner"
+msgstr "ShieldSigner"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://cryptoguide.tips"
+msgstr "Weboldal: https://cryptoguide.tips"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/3rdIteration/seedsigner/releases"
+msgstr "Kiadások: https://github.com/3rdIteration/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner_os.*-smartcard.img[.zip]` OS images, `seedsigner-luckfox-pico-*` files for Luckfox Pico devices, and a versioned `SHA256SUMS` manifest (e.g. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) with detached signatures."
+msgstr "Kiadott fájlok: `seedsigner_os.*-smartcard.img[.zip]` OS-lemezképek, `seedsigner-luckfox-pico-*` fájlok Luckfox Pico eszközökhöz, valamint egy verziózott `SHA256SUMS` manifest (pl. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) különálló aláírásokkal."
+
+#: docs/gpg_trusted_signers.md
+msgid "Steve Rothery (CryptoGuide)"
+msgstr "Steve Rothery (CryptoGuide)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: ShieldSigner is a fork of SeedSigner (see [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) and [docs/repositories.md](./repositories.md)). Its release artifacts reuse the upstream `seedsigner_os.` filename prefix, so the whitelist patterns are scoped to fork-specific names (`-smartcard.`, `-luckfox`, versioned `SHA256SUMS`). Where a name still matches both projects (the versioned manifest), attribution falls back to the signer's fingerprint."
+msgstr "Megjegyzés: A ShieldSigner a SeedSigner forkja (lásd: [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) és [docs/repositories.md](./repositories.md)). A kiadott fájljai újra felhasználják az upstream `seedsigner_os.` fájlnévelőtagot, ezért az engedélyezőlista mintái a forkra jellemző nevekre korlátozódnak (`-smartcard.`, `-luckfox`, verziózott `SHA256SUMS`). Ahol egy név még így is mindkét projektre illeszkedik (a verziózott manifest), ott az aláíró ujjlenyomata dönti el a hovatartozást."
+
+#: docs/gpg_trusted_signers.md
+msgid "Sparrow Wallet"
+msgstr "Sparrow Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://sparrowwallet.com"
+msgstr "Weboldal: https://sparrowwallet.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/sparrowwallet/sparrow/releases"
+msgstr "Kiadások: https://github.com/sparrowwallet/sparrow/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `sparrow-*` installers with detached signatures; manifest file named `manifest`."
+msgstr "Kiadott fájlok: `sparrow-*` telepítők különálló aláírásokkal; a manifestfájl neve `manifest`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Craig Raw"
+msgstr "Craig Raw"
+
+#: docs/gpg_trusted_signers.md
+msgid "Liana Wallet"
+msgstr "Liana Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://liana.wiki"
+msgstr "Weboldal: https://liana.wiki"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/wizardsardine/liana/releases"
+msgstr "Kiadások: https://github.com/wizardsardine/liana/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `liana-*` installers with detached signatures; checksums use the `shasums` naming convention."
+msgstr "Kiadott fájlok: `liana-*` telepítők különálló aláírásokkal; az ellenőrzőösszegek a `shasums` elnevezési konvenciót követik."
+
+#: docs/gpg_trusted_signers.md
+msgid "Edouard Paris"
+msgstr "Edouard Paris"
+
+#: docs/gpg_trusted_signers.md
+msgid "Krux Firmware"
+msgstr "Krux firmware"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://kruxfirmware.com"
+msgstr "Weboldal: https://kruxfirmware.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/selfcustody/krux/releases"
+msgstr "Kiadások: https://github.com/selfcustody/krux/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `krux-*` firmware files with a `.sig` sidecar."
+msgstr "Kiadott fájlok: `krux-*` firmware-fájlok, mellettük egy `.sig` fájllal."
+
+#: docs/gpg_trusted_signers.md
+msgid "qlrd"
+msgstr "qlrd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the published `.sig` files are **not OpenPGP signatures** (they are a small non-PGP binary blob, consistent across releases), so GPG verification of Krux firmware reports \"no valid OpenPGP data\" regardless of imported keys. The qlrd key is retained for reference; it also expired on 2026-05-14."
+msgstr "Ismert korlátozás: a közzétett `.sig` fájlok **nem OpenPGP-aláírások** (kis méretű, nem PGP bináris adatok, minden kiadásban egységesen), ezért a Krux firmware GPG-ellenőrzése az importált kulcsoktól függetlenül ezt jelzi: „no valid OpenPGP data”. A qlrd-kulcsot hivatkozásként megőrizzük; ez a kulcs 2026-05-14-én le is járt."
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Desktop"
+msgstr "Specter Desktop"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://specterdesktop.com"
+msgstr "Weboldal: https://specterdesktop.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/cryptoadvance/specter-desktop/releases (moved from the old `keepkey` org)"
+msgstr "Kiadások: https://github.com/cryptoadvance/specter-desktop/releases (a régi `keepkey` szervezetből költözött át)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `specter-*` / `specterd-*` installers, `cryptoadvance_specter*` firmware, and a bare `SHA256SUMS` manifest (ambiguous with Bitcoin Core's — disambiguated by the signer's fingerprint)."
+msgstr "Kiadott fájlok: `specter-*` / `specterd-*` telepítők, `cryptoadvance_specter*` firmware és egy puszta `SHA256SUMS` manifest (összetéveszthető a Bitcoin Core-éval — az aláíró ujjlenyomata teszi egyértelművé)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Stepan Snigirev (previous signer)"
+msgstr "Stepan Snigirev (korábbi aláíró)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Signer 2026"
+msgstr "Specter Signer 2026"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: Stepan Snigirev's last signed release (v2.1.0-pre1, June 2024) predates the current two-year recency guideline; the key is retained deliberately so older releases remain verifiable. The Specter Signer 2026 key was fetched from a public keyserver and its fingerprint verified against the project's release announcements."
+msgstr "Megjegyzés: Stepan Snigirev utolsó aláírt kiadása (v2.1.0-pre1, 2024. június) régebbi, mint amit a jelenlegi kétéves frissességi irányelv megenged; a kulcsot szándékosan tartottuk meg, hogy a régebbi kiadások ellenőrizhetők maradjanak. A Specter Signer 2026 kulcs egy nyilvános kulcsszerverről származik, ujjlenyomatát a projekt kiadási közleményeivel vetettük össze."
+
+#: docs/gpg_trusted_signers.md
+msgid "Electrum"
+msgstr "Electrum"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://electrum.org"
+msgstr "Weboldal: https://electrum.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://download.electrum.org/ (per-version directories, each containing `.asc` signatures; no GitHub release objects)"
+msgstr "Kiadások: https://download.electrum.org/ (verziónkénti könyvtárak, mindegyikben `.asc` aláírásokkal; nincsenek GitHub-kiadások)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signatures. Releases are multi-signed by several builders; **any** of the keys below is trusted."
+msgstr "Kiadott fájlok: `Electrum-*` / `electrum-*` telepítők különálló aláírásokkal. A kiadásokat több készítő is aláírja; az alábbi kulcsok **bármelyike** megbízható."
+
+#: docs/gpg_trusted_signers.md
+msgid "Axel Gembe (SomberNight)"
+msgstr "Axel Gembe (SomberNight)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Thomas Voegtlin (ThomasV)"
+msgstr "Thomas Voegtlin (ThomasV)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy"
+msgstr "Emzy"
+
+#: docs/gpg_trusted_signers.md
+msgid "Felix B. (felixb_f321x)"
+msgstr "Felix B. (felixb_f321x)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian van Staa (svanstaa)"
+msgstr "Sebastian van Staa (svanstaa)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f321x and svanstaa keys were added from the key IDs observed in Electrum's published release signatures."
+msgstr "Emzy Bitcoin Core-kiadásokat is aláír (mindkét projektnél szerepel). A felixb_f321x- és a svanstaa-kulcsot az Electrum közzétett kiadási aláírásaiban talált kulcsazonosítók alapján vettük fel."
+
+#: docs/gpg_trusted_signers.md
+msgid "Bitcoin Core"
+msgstr "Bitcoin Core"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://bitcoincore.org"
+msgstr "Weboldal: https://bitcoincore.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://bitcoincore.org/en/releases/ (mirrored at https://github.com/bitcoin/bitcoin/releases)"
+msgstr "Kiadások: https://bitcoincore.org/en/releases/ (tükrözve itt: https://github.com/bitcoin/bitcoin/releases)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bitcoin-*` archives with detached signatures; bare `SHA256SUMS` manifest (ambiguous with Specter's — disambiguated by the signer's fingerprint)."
+msgstr "Kiadott fájlok: `bitcoin-*` archívumok különálló aláírásokkal; puszta `SHA256SUMS` manifest (összetéveszthető a Specterével — az aláíró ujjlenyomata teszi egyértelművé)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andrew \"Ava\" Chow (achow101)"
+msgstr "Andrew \"Ava\" Chow (achow101)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (CoinForensics)"
+msgstr "Michael Ford (CoinForensics)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
+msgstr "Michael Ford (fanquake) — második kulcs, nem azonos a fenti CoinForensics-kulccsal"
+
+#: docs/gpg_trusted_signers.md
+msgid "Dmitry Kalinkin (Dimitri)"
+msgstr "Dmitry Kalinkin (Dimitri)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Gloria Zhao"
+msgstr "Gloria Zhao"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matthew Zipkin"
+msgstr "Matthew Zipkin"
+
+#: docs/gpg_trusted_signers.md
+msgid "Oliver Gugger"
+msgstr "Oliver Gugger"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian Kung"
+msgstr "Sebastian Kung"
+
+#: docs/gpg_trusted_signers.md
+msgid "Will Clark"
+msgstr "Will Clark"
+
+#: docs/gpg_trusted_signers.md
+msgid "Wladimir J. van der Laan"
+msgstr "Wladimir J. van der Laan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matt Edwards (m3dwards)"
+msgstr "Matt Edwards (m3dwards)"
+
+#: docs/gpg_trusted_signers.md
+msgid "0xB10C"
+msgstr "0xB10C"
+
+#: docs/gpg_trusted_signers.md
+msgid "Hennadii Stepanov (hebasto)"
+msgstr "Hennadii Stepanov (hebasto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Ben Carman (benthecarman)"
+msgstr "Ben Carman (benthecarman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Marcel Fornasier (marleo)"
+msgstr "Marcel Fornasier (marleo)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sjors Provoost"
+msgstr "Sjors Provoost"
+
+#: docs/gpg_trusted_signers.md
+msgid "The fanquake, hebasto, benthecarman, marleo, and Sjors Provoost keys were added after auditing the v31.1 (July 2026) `SHA256SUMS` signatures: each key ID observed in that manifest was mapped to its primary fingerprint via a public keyserver. Note that several Bitcoin Core signers — including Sjors Provoost's key above (expired 2026-07-01, yet used for v31.1) and the Ava Chow key — have lapsed expirations; GPG still verifies signatures made with them cryptographically, so they remain trusted here."
+msgstr "A fanquake-, hebasto-, benthecarman-, marleo- és Sjors Provoost-kulcsot a v31.1 (2026. július) `SHA256SUMS` aláírásainak átvizsgálása után vettük fel: a manifestben talált minden kulcsazonosítóhoz egy nyilvános kulcsszerver segítségével megkerestük az elsődleges ujjlenyomatot. Vegye figyelembe, hogy több Bitcoin Core-aláíró kulcsa — köztük Sjors Provoost fenti kulcsa (2026-07-01-jén lejárt, mégis ezzel írták alá a v31.1-et) és Ava Chow kulcsa — már lejárt; a GPG az ezekkel készült aláírásokat kriptográfiailag továbbra is ellenőrzi, ezért itt megbízhatónak számítanak."
+
+#: docs/gpg_trusted_signers.md
+msgid "GnuPG"
+msgstr "GnuPG"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://gnupg.org"
+msgstr "Weboldal: https://gnupg.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://www.gnupg.org/download/ (source at https://github.com/gpg/gnupg)"
+msgstr "Kiadások: https://www.gnupg.org/download/ (forráskód: https://github.com/gpg/gnupg)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `gnupg-*` source archives with detached signatures, plus Gpg4Win's `gpg4win-*` Windows installers and source archives — since 2021 those are signed by the official GnuPG release keys (see https://www.gpg4win.org/package-integrity.html)."
+msgstr "Kiadott fájlok: `gnupg-*` forrásarchívumok különálló aláírásokkal, valamint a Gpg4Win `gpg4win-*` windowsos telepítői és forrásarchívumai — ezeket 2021 óta a hivatalos GnuPG-kiadási kulcsokkal írják alá (lásd: https://www.gpg4win.org/package-integrity.html)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andre Heinecke (release signing key)"
+msgstr "Andre Heinecke (kiadás-aláíró kulcs)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Werner Koch (dist signing 2020)"
+msgstr "Werner Koch (dist signing 2020)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Niibe Yutaka (GnuPG release key)"
+msgstr "Niibe Yutaka (GnuPG-kiadási kulcs)"
+
+#: docs/gpg_trusted_signers.md
+msgid "All three keys (plus a fourth, \"GnuPG.com Release Signing Key 2021\", which is not listed because it has not signed any release in the tracked window) are bundled together in the single `GNUPG_ReleaseKeys.asc` file. Current releases (gnupg-2.4.x and later) are signed by Werner Koch and/or Niibe Yutaka; older 2.0–2.3 era releases used yet other keys that predate this list."
+msgstr "Mindhárom kulcs (valamint egy negyedik, a „GnuPG.com Release Signing Key 2021”, amely azért nem szerepel a listában, mert a követett időszakban egyetlen kiadást sem írt alá) egyetlen fájlban, a `GNUPG_ReleaseKeys.asc` fájlban van mellékelve. A jelenlegi kiadásokat (gnupg-2.4.x és újabb) Werner Koch és/vagy Niibe Yutaka írja alá; a régebbi, 2.0–2.3 korabeli kiadások megint más, e listánál régebbi kulcsokat használtak."
+
+#: docs/gpg_trusted_signers.md
+msgid "COLDCARD (Coinkite)"
+msgstr "COLDCARD (Coinkite)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://coldcard.com"
+msgstr "Weboldal: https://coldcard.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware downloads: https://coldcard.com/downloads (source repo without GitHub releases: https://github.com/Coldcard/firmware); upgrade instructions at https://coldcard.com/docs/upgrade/"
+msgstr "Firmware-letöltések: https://coldcard.com/downloads (forrástároló GitHub-kiadások nélkül: https://github.com/Coldcard/firmware); frissítési útmutató: https://coldcard.com/docs/upgrade/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `*-coldcard.dfu` firmware files. The release manifest `signatures.txt` (published in the source repo's `releases/` directory) is **clearsigned** (signature embedded in the file) and verified directly; its SHA-256 hashes cover the `.dfu` files."
+msgstr "Kiadott fájlok: `*-coldcard.dfu` firmware-fájlok. A kiadási manifest, a `signatures.txt` (a forrástároló `releases/` könyvtárában közzétéve) **clearsign módon van aláírva** (az aláírás a fájlba van ágyazva), és közvetlenül ellenőrizhető; SHA-256-hashei a `.dfu` fájlokra vonatkoznak."
+
+#: docs/gpg_trusted_signers.md
+msgid "Peter D. Gray"
+msgstr "Peter D. Gray"
+
+#: docs/gpg_trusted_signers.md
+msgid "Trezor Suite (SatoshiLabs)"
+msgstr "Trezor Suite (SatoshiLabs)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://trezor.io"
+msgstr "Weboldal: https://trezor.io"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/trezor/trezor-suite/releases"
+msgstr "Kiadások: https://github.com/trezor/trezor-suite/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `trezor-suite-*` installers with detached signatures. Only the desktop app is tracked — SatoshiLabs does not publish GPG signatures for device firmware, which is verified through other means (see https://wiki.trezor.io)."
+msgstr "Kiadott fájlok: `trezor-suite-*` telepítők különálló aláírásokkal. Csak az asztali alkalmazást követjük — a SatoshiLabs nem tesz közzé GPG-aláírásokat az eszközök firmware-éhez, azt más módon kell ellenőrizni (lásd: https://wiki.trezor.io)."
+
+#: docs/gpg_trusted_signers.md
+msgid "SatoshiLabs 2021 Signing Key"
+msgstr "SatoshiLabs 2021-es aláírókulcs"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/Foundation-Devices/passport-firmware/releases (redirect target of the old `Foundation-Devices/Passport` repo)"
+msgstr "Kiadások: https://github.com/Foundation-Devices/passport-firmware/releases (ide irányít át a régi `Foundation-Devices/Passport` tároló)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `passport-fw-*` firmware files with detached signatures."
+msgstr "Kiadott fájlok: `passport-fw-*` firmware-fájlok különálló aláírásokkal."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ken Carpenter"
+msgstr "Ken Carpenter"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: the latest published release (v1.1.0, August 2022) predates the two-year recency window and was signed with Ken Carpenter's older \"GitHub\" key (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), which is not bundled. No newer releases have been published in the tracked window, so no action was taken."
+msgstr "Megjegyzés: a legutóbbi közzétett kiadás (v1.1.0, 2022. augusztus) régebbi a kétéves frissességi időszaknál, és Ken Carpenter régebbi „GitHub” kulcsával (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`) írták alá, amely nincs mellékelve. A követett időszakban nem jelent meg újabb kiadás, ezért nem történt intézkedés."
+
+#: docs/gpg_trusted_signers.md
+msgid "BIP39 Tool (Ian Coleman)"
+msgstr "BIP39-eszköz (Ian Coleman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://iancoleman.io/bip39/"
+msgstr "Weboldal: https://iancoleman.io/bip39/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/iancoleman/bip39-standalone/releases"
+msgstr "Kiadások: https://github.com/iancoleman/bip39-standalone/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bip39-standalone*` archives with detached signatures."
+msgstr "Kiadott fájlok: `bip39-standalone*` archívumok különálló aláírásokkal."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ian Coleman"
+msgstr "Ian Coleman"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the currently published signatures are made with an older key (key ID `8DA6044ECA5B2250`) that does not match the bundled public key, so verification of recent releases reports \"Signing key not found\" until the matching key is imported manually."
+msgstr "Ismert korlátozás: a jelenleg közzétett aláírások egy régebbi kulccsal készültek (kulcsazonosító: `8DA6044ECA5B2250`), amely nem egyezik a mellékelt nyilvános kulccsal, ezért a friss kiadások ellenőrzése a „Signing key not found” üzenetet adja, amíg kézzel nem importálja a megfelelő kulcsot."
+
+#: docs/gpg_trusted_signers.md
+msgid "BitBox02 (Shift Crypto)"
+msgstr "BitBox02 (Shift Crypto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://shiftcrypto.ch"
+msgstr "Weboldal: https://shiftcrypto.ch"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; app releases at https://github.com/shiftcrypto/bitbox02-app"
+msgstr "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; az alkalmazás kiadásai: https://github.com/shiftcrypto/bitbox02-app"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `firmware-bitbox*`, `bitbox02-*` files, and `assertion*` reproducibility-build assertion files. Shift Crypto does not publish conventional GitHub release signatures for the firmware; integrity is established through reproducible builds — the `assertion` files record that independent rebuilds produced byte-identical output. Verify the assertions' signature with the key below and confirm the recorded hashes match the downloaded artifacts."
+msgstr "Kiadott fájlok: `firmware-bitbox*`, `bitbox02-*` fájlok és `assertion*` fájlok, amelyek a build reprodukálhatóságát igazolják. A Shift Crypto nem tesz közzé hagyományos GitHub-kiadási aláírásokat a firmware-hez; a sértetlenséget reprodukálható buildek igazolják — az `assertion` fájlok rögzítik, hogy a független újrafordítások bájtra azonos kimenetet adtak. Ellenőrizze ezeknek a fájloknak az aláírását az alábbi kulccsal, és győződjön meg róla, hogy a bennük rögzített hashek egyeznek a letöltött fájlokéval."
+
+#: docs/gpg_trusted_signers.md
+msgid "ShiftCrypto Security"
+msgstr "ShiftCrypto Security"
+
+#: docs/gpg_trusted_signers.md
+msgid "Not tracked"
+msgstr "Nem követett"
+
+#: docs/gpg_trusted_signers.md
+msgid "Files whose names match no project above (including Tails, which was previously bundled but removed because its public key is stale — it lacks the EdDSA subkey used by current signatures) are verified cryptographically and shown neutrally: SeedSigner reports the valid signer's fingerprint(s) without making a trust judgment."
+msgstr "Azokat a fájlokat, amelyek neve egyetlen fenti projektre sem illeszkedik (köztük a Tails fájljait, amelynek kulcsa korábban mellékelve volt, de elavultsága miatt kikerült — hiányzik belőle a jelenlegi aláírásokhoz használt EdDSA-alkulcs), a SeedSigner kriptográfiailag ellenőrzi és semlegesen jeleníti meg: közli az érvényes aláíró(k) ujjlenyomatát, de a megbízhatóságról nem mond ítéletet."
+
 #: docs/hardware.md
 msgid "Hardware Shopping and Assembly"
 msgstr "Hardver beszerzése és összeszerelése"
 
+#: docs/hardware.md
+msgid "This page covers choosing, buying and assembling the hardware for a SeedSigner. For the software side, start with the [Quick starts](./README.md#quick-starts)."
+msgstr "Ez az oldal a SeedSignerhez szükséges hardver kiválasztásáról, beszerzéséről és összeszereléséről szól. A szoftveres részhez kezdje a [gyors útmutatókkal](./README.md#quick-starts)."
+
+#: docs/hardware.md
+msgid "Choose a platform"
+msgstr "Platform kiválasztása"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi** (any model with a 40-pin GPIO header) — the classic build. Use a Waveshare 1.3\" 240x240 LCD HAT or the SeedSigner Plus Hat."
+msgstr "**Raspberry Pi** (bármely 40 tűs GPIO-csatlakozóval rendelkező modell) — a klasszikus összeállítás. Használjon Waveshare 1.3\" 240x240 LCD HAT-et vagy SeedSigner Plus Hatet."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico** — three routes:"
+msgstr "**Luckfox Pico** — három lehetőség:"
+
+#: docs/hardware.md
+msgid "**Pico Mini / Pro-Max + adaptor board** — the adaptor presents a standard Raspberry Pi-style 40-pin header, so it works with existing Waveshare display hats. Design files: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+msgstr "**Pico Mini / Pro-Max + adapterlap** — az adapter szabványos, Raspberry Pi-jellegű 40 tűs csatlakozót biztosít, így működik a meglévő Waveshare kijelző-HAT-ekkel. Tervfájlok: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico (all-in-one)** — a single board for the Luckfox Pico Mini with the 2.8\" display, buttons and SEC1210 smartcard interface. [Board design files](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+msgstr "**SeedSigner-Plus Smartcard Pico (minden egyben)** — egyetlen lap a Luckfox Pico Minihez, a 2,8\"-es kijelzővel, gombokkal és SEC1210 okoskártya-illesztővel. [A lap tervfájljai](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Pi**."
+msgstr "**Luckfox Pico Pi**."
+
+#: docs/hardware.md
+msgid "**Libre Computer La Frite** AML-S805X-AC (USB camera)."
+msgstr "**Libre Computer La Frite** AML-S805X-AC (USB-kamera)."
+
+#: docs/hardware.md
+msgid "Shopping list"
+msgstr "Bevásárlólista"
+
+#: docs/hardware.md
+msgid "See the [Shopping List](./shopping_list.md) for the full component list, including the parts available from the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "A teljes alkatrészlistát lásd a [bevásárlólistában](./shopping_list.md), beleértve a [Crypto Guide áruházban](https://cryptoguide.tips/shop/) kapható alkatrészeket is."
+
+#: docs/hardware.md
+msgid "At a minimum you need:"
+msgstr "Legalább ezekre van szüksége:"
+
+#: docs/hardware.md
+msgid "A main board (Raspberry Pi / Luckfox Pico / La Frite)"
+msgstr "Egy alaplap (Raspberry Pi / Luckfox Pico / La Frite)"
+
+#: docs/hardware.md
+msgid "A compatible camera"
+msgstr "Egy kompatibilis kamera"
+
+#: docs/hardware.md
+msgid "A supported display (or the all-in-one SeedSigner-Plus Smartcard Pico)"
+msgstr "Egy támogatott kijelző (vagy a mindent egyben tartalmazó SeedSigner-Plus Smartcard Pico)"
+
+#: docs/hardware.md
+msgid "A microSD card"
+msgstr "Egy microSD-kártya"
+
+#: docs/hardware.md
+msgid "For smartcard features: a smartcard reader (e.g. the SEC1210 hat) and JavaCards"
+msgstr "Az okoskártya-funkciókhoz: okoskártya-olvasó (pl. a SEC1210 hat) és JavaCardok"
+
+#: docs/hardware.md
+msgid "Boards, cameras and displays"
+msgstr "Lapok, kamerák és kijelzők"
+
+#: docs/hardware.md
+msgid "Main boards and cameras: [Shopping List → Main Board and Camera](./shopping_list.md#main-board-and-camera)"
+msgstr "Alaplapok és kamerák: [Bevásárlólista → Alaplap és kamera](./shopping_list.md#main-board-and-camera)"
+
+#: docs/hardware.md
+msgid "Displays: [Shopping List → Display](./shopping_list.md#display) and the display table in [Hardware platform support](./hardware_platform_support.md)"
+msgstr "Kijelzők: [Bevásárlólista → Kijelző](./shopping_list.md#display), valamint a kijelzők táblázata itt: [Hardverplatformok támogatása](./hardware_platform_support.md)"
+
+#: docs/hardware.md
+msgid "Pin mappings and profiles: [IO config](./io_config.md)"
+msgstr "Lábkiosztások és profilok: [IO-konfiguráció](./io_config.md)"
+
+#: docs/hardware.md
+msgid "Smartcard hardware"
+msgstr "Okoskártya-hardver"
+
+#: docs/hardware.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers and wiring"
+msgstr "[Okoskártyák integrálása és telepítése](./smartcard_support_installation.md) — olvasók és bekötés"
+
+#: docs/hardware.md
+msgid "[Electronics designs](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — smartcard hats and the all-in-one Luckfox board"
+msgstr "[Elektronikai tervek](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — okoskártyás hatek és a mindent egyben tartalmazó Luckfox-lap"
+
+#: docs/hardware.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what to flash onto a card"
+msgstr "[Mellékelt JavaCard appletek](./javacard_applets.md) — mit telepítsen a kártyára"
+
+#: docs/hardware.md
+msgid "Cases and assembly"
+msgstr "Házak és összeszerelés"
+
+#: docs/hardware.md
+msgid "Free 3D-printable cases live in the [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) folder:"
+msgstr "Ingyenes, 3D-nyomtatható házakat az [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) mappában talál:"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill and more"
+msgstr "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill és továbbiak"
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Mini/Max adaptor boards** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+msgstr "**Luckfox Pico Mini/Max adapterlapok** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (the camera is held with 2x M2 6–8 mm screws; the body and faceplate depend on the mounting method and board revision)"
+msgstr "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (a kamerát 2 db M2-es, 6–8 mm-es csavar rögzíti; a ház és az előlap a rögzítési módtól és a lap revíziójától függ)"
+
+#: docs/hardware.md
+msgid "Ready-made cases and kits are also sold at the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Kész házak és készletek a [Crypto Guide áruházban](https://cryptoguide.tips/shop/) is kaphatók."
+
+#: docs/hardware.md
+msgid "Related hardware docs"
+msgstr "Kapcsolódó hardverdokumentáció"
+
+#: docs/hardware.md
+msgid "[Battery](./battery.md) — battery monitoring hardware"
+msgstr "[Akkumulátor](./battery.md) — akkumulátorfigyelő hardver"
+
+#: docs/hardware.md
+msgid "[Legacy hardware](./legacy_hardware.md) — older Raspberry Pi revisions"
+msgstr "[Régi hardver](./legacy_hardware.md) — régebbi Raspberry Pi-revíziók"
+
 #: docs/hardware_platform_support.md
 msgid "Hardware Platform Support"
 msgstr "Támogatott hardverplatformok"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports multiple hardware platforms via runtime profile detection and per-platform IO mappings."
+msgstr "A SeedSigner futásidejű profilfelismeréssel és platformonkénti IO-hozzárendelésekkel több hardverplatformot támogat."
+
+#: docs/hardware_platform_support.md
+msgid "For a consolidated per-profile mapping table and GPIO40 header reference, see `docs/io_config.md`."
+msgstr "Az összevont, profilonkénti hozzárendelési táblázatot és a GPIO40-csatlakozó leírását lásd itt: `docs/io_config.md`."
+
+#: docs/hardware_platform_support.md
+msgid "Where platform support is defined"
+msgstr "Hol van meghatározva a platformtámogatás"
+
+#: docs/hardware_platform_support.md
+msgid "Source of truth for supported models, detection regex patterns, and IO pin maps."
+msgstr "A támogatott modellek, a felismeréshez használt reguláris kifejezések és az IO-lábkiosztások elsődleges forrása."
+
+#: docs/hardware_platform_support.md
+msgid "Loads platform definitions and resolves runtime profile to hardware profile."
+msgstr "Betölti a platformdefiníciókat, és a futásidejű profilhoz meghatározza a hardverprofilt."
+
+#: docs/hardware_platform_support.md
+msgid "Detects runtime profile from `/proc/device-tree/model`."
+msgstr "Felismeri a futásidejű profilt ebből: `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Applies platform defaults for hardware profile, display config, and camera rotation."
+msgstr "Alkalmazza a hardverprofil, a kijelzőkonfiguráció és a kameraelforgatás platformfüggő alapértékeit."
+
+#: docs/hardware_platform_support.md
+msgid "How detection works"
+msgstr "Hogyan működik a felismerés"
+
+#: docs/hardware_platform_support.md
+msgid "Device model string is read from `/proc/device-tree/model`."
+msgstr "Az eszköz modellnevét innen olvassa be: `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Regex patterns in `io_config.json` are matched to select a `runtime_profile`."
+msgstr "A `io_config.json` reguláris kifejezéseinek illesztésével választja ki a `runtime_profile` értékét."
+
+#: docs/hardware_platform_support.md
+msgid "Runtime profile is mapped to a hardware profile (`shortname`, e.g. `RPI_40`)."
+msgstr "A futásidejű profilhoz hardverprofilt rendel (`shortname`, pl. `RPI_40`)."
+
+#: docs/hardware_platform_support.md
+msgid "Hardware profile pin mappings are used by hardware modules (display, buttons, camera)."
+msgstr "A hardverprofil lábkiosztását a hardvermodulok (kijelző, gombok, kamera) használják."
+
+#: docs/hardware_platform_support.md
+msgid "Supported platform profiles"
+msgstr "Támogatott platformprofilok"
+
+#: docs/hardware_platform_support.md
+msgid "Current profiles in `io_config.json`:"
+msgstr "A `io_config.json` jelenlegi profiljai:"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_40` (Raspberry Pi 40-pin variants, includes Zero/Zero W/Zero 2 W and newer Pis)"
+msgstr "`RPI_40` (40 tűs Raspberry Pi-változatok, köztük a Zero/Zero W/Zero 2 W és az újabb Pi-k)"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_26` (legacy Raspberry Pi 26-pin variants)"
+msgstr "`RPI_26` (régi, 26 tűs Raspberry Pi-változatok)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_22` (Luckfox Pico 22-pin)"
+msgstr "`FOX_22` (Luckfox Pico, 22 tűs)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_40` (Luckfox Pico 40-pin)"
+msgstr "`FOX_40` (Luckfox Pico, 40 tűs)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_PI` (Luckfox Pico Pi)"
+msgstr "`FOX_PI` (Luckfox Pico Pi)"
+
+#: docs/hardware_platform_support.md
+msgid "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB camera)"
+msgstr "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB-kamera)"
+
+#: docs/hardware_platform_support.md
+msgid "Supported displays"
+msgstr "Támogatott kijelzők"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports several SPI display modules. The active display driver is selected via **Settings → Hardware → Display type** (or via a SettingsQR)."
+msgstr "A SeedSigner többféle SPI-kijelzőmodult támogat. Az aktív kijelző-illesztőprogram itt választható ki: **Settings → Hardware → Display type** (vagy SettingsQR segítségével)."
+
+#: docs/hardware_platform_support.md docs/shopping_list.md
+msgid "Display"
+msgstr "Kijelző"
+
+#: docs/hardware_platform_support.md
+msgid "Config value"
+msgstr "Konfigurációs érték"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution"
+msgstr "Felbontás"
+
+#: docs/hardware_platform_support.md docs/io_config.md
+msgid "Driver"
+msgstr "Illesztőprogram"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.3\" LCD HAT (ST7789)"
+msgstr "Waveshare 1.3\" LCD HAT (ST7789)"
+
+#: docs/hardware_platform_support.md
+msgid "Default; original SeedSigner display"
+msgstr "Alapértelmezett; az eredeti SeedSigner-kijelző"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240 (e.g. 2.0\" IPS)"
+msgstr "ST7789 320×240 (pl. 2.0\" IPS)"
+
+#: docs/hardware_platform_support.md
+msgid "Natively portrait; 90° rotation applied"
+msgstr "Eredetileg álló tájolású; 90°-os elforgatással"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.44\" LCD HAT (ST7735S)"
+msgstr "Waveshare 1.44\" LCD HAT (ST7735S)"
+
+#: docs/hardware_platform_support.md
+msgid "UI renders at 240×240 and downscales"
+msgstr "A felület 240×240-ben rajzolódik ki, majd lekicsinyítve jelenik meg"
+
+#: docs/hardware_platform_support.md
+msgid "ILI9341 320×240"
+msgstr "ILI9341 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "Beta support"
+msgstr "Béta támogatás"
+
+#: docs/hardware_platform_support.md
+msgid "The Waveshare 1.3\" and 1.44\" LCD HATs share the same GPIO40 header pinout and use the same `RPI_40` hardware profile — only the display driver setting differs. See `docs/io_config.md` for wiring details."
+msgstr "A Waveshare 1.3\" és 1.44\" LCD HAT-ek GPIO40-csatlakozójának lábkiosztása azonos, és ugyanazt a `RPI_40` hardverprofilt használják — csak a kijelző-illesztőprogram beállítása tér el. A bekötés részleteit lásd itt: `docs/io_config.md`."
+
+#: docs/hardware_platform_support.md
+msgid "Display switching shortcut (very-long-press)"
+msgstr "Gyors kijelzőváltás (nagyon hosszú nyomás)"
+
+#: docs/hardware_platform_support.md
+msgid "While on the **home screen**, holding the joystick in one direction for **5 seconds or more** will switch the display driver without navigating to Settings. This is useful when the current display setting doesn't match the physical hardware (e.g. after swapping HATs) and the screen is unreadable."
+msgstr "A **kezdőképernyőn** a joystickot egy irányban **legalább 5 másodpercig** nyomva tartva a beállítások megnyitása nélkül válthat kijelző-illesztőprogramot. Ez akkor hasznos, ha a jelenlegi kijelzőbeállítás nem felel meg a fizikai hardvernek (pl. HAT-csere után), és a képernyő olvashatatlan."
+
+#: docs/hardware_platform_support.md
+msgid "Joystick direction"
+msgstr "Joystick iránya"
+
+#: docs/hardware_platform_support.md
+msgid "Switches to"
+msgstr "Erre vált"
+
+#: docs/hardware_platform_support.md
+msgid "**Up** (hold 5 s)"
+msgstr "**Fel** (5 mp nyomva tartás)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 240×240"
+msgstr "ST7789 240×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Right** (hold 5 s)"
+msgstr "**Jobbra** (5 mp nyomva tartás)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240"
+msgstr "ST7789 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Down** (hold 5 s)"
+msgstr "**Le** (5 mp nyomva tartás)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7735 128×128"
+msgstr "ST7735 128×128"
+
+#: docs/hardware_platform_support.md
+msgid "The setting is persisted if **Persistent Settings** is enabled. After switching, the home screen re-renders automatically with the new display dimensions."
+msgstr "A beállítás megmarad, ha a **Persistent Settings** engedélyezve van. Váltás után a kezdőképernyő automatikusan újrarajzolódik az új kijelzőmérettel."
+
+#: docs/hardware_platform_support.md
+msgid "Button GPIO mapping format"
+msgstr "A gombok GPIO-hozzárendelésének formátuma"
+
+#: docs/hardware_platform_support.md
+msgid "Button mappings live under each model's `buttons` object."
+msgstr "A gombhozzárendelések az egyes modellek `buttons` objektumában találhatók."
+
+#: docs/hardware_platform_support.md
+msgid "Accepted entry formats:"
+msgstr "Elfogadott bejegyzésformátumok:"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip1\", 25]`"
+msgstr "Példa: `[\"/dev/gpiochip1\", 25]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+msgstr "Példa: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`[line]` (platforms using global line numbering with periphery)"
+msgstr "`[line]` (a peripheryvel globális vonalszámozást használó platformokhoz)"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[58]`"
+msgstr "Példa: `[58]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[6, \"pull_up\"]`"
+msgstr "Példa: `[6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`bias` is optional. When present as the last string element (e.g. `[chip, line, \"pull_up\"]` or `[line, \"pull_up\"]`), it is passed to `periphery.GPIO(..., bias=<value>)`. When absent, input GPIO is opened without an explicit bias."
+msgstr "A `bias` opcionális. Ha utolsó karakterlánc-elemként szerepel (pl. `[chip, line, \"pull_up\"]` vagy `[line, \"pull_up\"]`), a rendszer átadja ennek: `periphery.GPIO(..., bias=<value>)`. Ha hiányzik, a GPIO-bemenet explicit bias nélkül nyílik meg."
+
+#: docs/hardware_platform_support.md
+msgid "For Raspberry Pi profiles (`RPI_40`, `RPI_26`), button entries are configured with inline `\"pull_up\"` bias to match active-low button reads."
+msgstr "A Raspberry Pi-profiloknál (`RPI_40`, `RPI_26`) a gombbejegyzések beágyazott `\"pull_up\"` biasszal vannak beállítva, az aktív alacsony gombolvasásnak megfelelően."
+
+#: docs/hardware_platform_support.md
+msgid "IO mapping summary by profile"
+msgstr "Az IO-hozzárendelések összefoglalója profilonként"
+
+#: docs/hardware_platform_support.md
+msgid "This is a quick reference summary of the mappings currently defined in `src/seedsigner/hardware/io_config.json`."
+msgstr "Ez a `src/seedsigner/hardware/io_config.json` fájlban jelenleg meghatározott hozzárendelések gyors áttekintése."
+
+#: docs/hardware_platform_support.md
+msgid "Display:"
+msgstr "Kijelző:"
+
+#: docs/hardware_platform_support.md
+msgid "SPI: `bus 0`, `device 0`"
+msgstr "SPI: `bus 0`, `device 0`"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`):"
+msgstr "Gombok (mindegyik ezzel: `\"pull_up\"`):"
+
+#: docs/hardware_platform_support.md
+msgid "Camera:"
+msgstr "Kamera:"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `480x480`"
+msgstr "Felbontás: `480x480`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `4`"
+msgstr "Képkockasebesség: `4`"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video12`"
+msgstr "Eszköz: `/dev/video12`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `GREY`"
+msgstr "Képpontformátum: `GREY`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `6`"
+msgstr "Képkockasebesség: `6`"
+
+#: docs/hardware_platform_support.md
+msgid "Display (explicit gpiochip + line selectors; 7J1 header, Waveshare-compatible physical pin positions):"
+msgstr "Kijelző (explicit gpiochip- és vonalkijelöléssel; 7J1 csatlakozó, Waveshare-kompatibilis fizikai lábpozíciók):"
+
+#: docs/hardware_platform_support.md
+msgid "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+msgstr "`dc`: `[\"/dev/gpiochip1\", 79]` (22-es láb, sysfs 480, GPIOX_0)"
+
+#: docs/hardware_platform_support.md
+msgid "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+msgstr "`rst`: `[\"/dev/gpiochip1\", 20]` (13-as láb, sysfs 421, GPIOH_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+msgstr "`bl`: `[\"/dev/gpiochip1\", 25]` (18-as láb, sysfs 426, GPIOH_9)"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`; explicit gpiochip + line mappings):"
+msgstr "Gombok (mindegyik ezzel: `\"pull_up\"`; explicit gpiochip- és vonal-hozzárendelések):"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+msgstr "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (31-es láb, sysfs 503, GPIOAO_2)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+msgstr "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (35-ös láb, sysfs 487, GPIOX_7)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+msgstr "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (29-es láb, sysfs 477, GPIODV_27)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+msgstr "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (37-es láb, sysfs 485, GPIOX_5)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+msgstr "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (33-as láb, sysfs 486, GPIOX_6)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+msgstr "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (40-es láb, sysfs 484, GPIOX_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+msgstr "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (38-as láb, sysfs 483, GPIOX_3)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+msgstr "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (36-os láb, sysfs 482, GPIOX_2)"
+
+#: docs/hardware_platform_support.md
+msgid "Camera (USB):"
+msgstr "Kamera (USB):"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video1`"
+msgstr "Eszköz: `/dev/video1`"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `1280x720`"
+msgstr "Felbontás: `1280x720`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `YUYV`"
+msgstr "Képpontformátum: `YUYV`"
 
 #: docs/io_config.md
 msgid "IO Config Reference"
@@ -1158,10 +3688,6 @@ msgstr "Gyors útmutató 07 — SLIP-39 biztonsági mentés"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "A SLIP-39 részekre osztja a seedet; a helyreállításhoz a részek egy minimális száma (a küszöb) szükséges. Ez az útmutató 3-ból 2-es mentést készít, és a részeket SeedKeeper kártyákon tárolja."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "A SLIP-39 **alapból ki van kapcsolva**. Először kapcsolja be ezt: **SLIP39 seeds**, itt: **Settings → Advanced**. Ha később bővíteni szeretné a mentést, kapcsolja be ezt is: **Extendable SLIP39 shares**."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

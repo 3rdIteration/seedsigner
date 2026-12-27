@@ -70,20 +70,20 @@ It's important to note here that QR codes can encode data in a number of differe
     <tr><td align="center"><img src="img/qrcode_capacity.png"><br/><em><a href="https://www.qrcode.com/en/about/version.html">qrcode.com</a></em></td></tr>
 </table>
 
-QR codes are typically used to encode a website url, in which case the "Alphanumeric" format has to be used (the encoded data can consist of upper- and lowercase letters, numbers, and certain allowed symbols).
+QR codes are typically used to encode a website url, in which case the "Alphanumeric" format can be used (the encoded data can consist of uppercase letters, numbers, and certain allowed symbols; lowercase letters need the less efficient "Binary" format).
 
 If you have a long url like `https://ohnoihavealongurl.com` (29 characters), the chart shows that it would not fit in a 21x21 QR code; its max capacity is 25 alphanumeric chars. But it's within the 47-char capacity of the 25x25 size.
 
 ### Bit efficiency matters
 Notice that the "Numeric" column has greater capacity. This is because when you have fewer possible characters to encode, it takes less data to specify each one.
 
-Alphanumeric format supports 44 possible characters. They are encoded as pairs, so that means there are 44^2 = 1,936 possible pairings to describe. Each pair can then be encoded using 11 bits:
+Alphanumeric format supports 45 possible characters. They are encoded as pairs, so that means there are 45^2 = 2,025 possible pairings to describe. Each pair can then be encoded using 11 bits:
 
 ```
 2^11 = 2048
 ```
 
-If you only used 10 bits, you could only specify 2^10 = 1,024 possible values; not nearly enough for the 1,936 possible pairings. 11 bits is the best this format can do.
+If you only used 10 bits, you could only specify 2^10 = 1,024 possible values; not nearly enough for the 2,025 possible pairings. 11 bits is the best this format can do.
 
 The Numeric format is able to store 3 digits using just 10 bits. The largest possible 3-digit number is `999`, therefore 10 bits (2^10 = 1,024) is sufficient.
 

@@ -91,7 +91,7 @@ The Satochip verifies the transaction on-card before signing. The signed result 
 returned as a PSBT QR to scan back into your wallet.
 
 Message signing (proving address ownership) is available from
-**Seeds → seed → Sign message** with the Satochip selected as the signer.
+**Seeds**: choose the seed, then **Sign message**, with the Satochip selected as the signer.
 
 ### Signing timeouts
 
@@ -144,7 +144,7 @@ Settings → Advanced:
 - **Satochip pre-sign dummies** (0–12, default 6)
 - **Satochip post-sign dummies** (0–12, default 6)
 - **Satochip in-tx dummies** (1–5, default 3)
-- **Satochip dummy probability** (0–100 %, default 50 %)
+- **Satochip dummy prob** (0–100 %, default 50 %)
 
 Dummy operations carry no information about your transaction, so more dummies means
 slower signing but a less useful timing signal for an attacker. The defaults are a

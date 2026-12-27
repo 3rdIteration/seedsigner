@@ -169,7 +169,7 @@ TRUSTED_PROJECTS: Dict[str, TrustedProject] = {
         file_patterns=(_p(r"^trezor-suite-"),),
     ),
     "casa": TrustedProject(
-        name="Casa Passport (Foundation Devices)",
+        name="Passport (Foundation Devices)",
         fingerprints=frozenset({
             "5DBE7F185293935315E56E31CFE1890AB7FC8B64",  # Ken Carpenter
         }),

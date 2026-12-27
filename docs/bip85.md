@@ -24,7 +24,7 @@ their own documentation.)
 
 A finalized child seed behaves like a normal seed:
 
-- **Seed Options → Export xpub / Address explorer / Sign message**
+- **Export xpub**, **Address explorer** and **Sign message** on its options screen
 - **Backup seed** (words, SeedQR, or to a SeedKeeper)
 - Scan a PSBT to sign with it.
 

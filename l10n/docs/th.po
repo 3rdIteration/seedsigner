@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: th\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: การสร้างและพัฒนา](./os/lu
 msgid "Battery calibration (UPS HAT)"
 msgstr "การปรับเทียบแบตเตอรี่ (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner ใช้งานร่วมกับ [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm) ได้ทันทีโดยไม่ต้องตั้งค่าเพิ่ม แบตเตอรี่ 1000mAh ที่ให้มาใช้งานได้ประมาณ 4 ชั่วโมง"
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "มาตรวัดแบตเตอรี่ยังใช้ได้กับฮาร์ดแวร์ใดก็ตามที่ใช้ชิปวัดแบตเตอรี่ INA219 ซึ่งต่อผ่าน I2C ที่แอดเดรส `0x43`"
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "เส้นโค้งแบตเตอรี่และการสอบเทียบ"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "การสอบเทียบจะรันการทดสอบคายประจุจาก **Tools → Battery Calibration** โดยบันทึกค่าแรงดันไฟฟ้าทุกนาทีระหว่างที่อุปกรณ์คายประจุ จากนั้นบันทึกดังกล่าวจะถูกแปลงเป็นเส้นโค้งแรงดันต่อเปอร์เซ็นต์ทีละขั้น 5% แล้วเขียนลงการ์ด microSD เป็นไฟล์ `custom_battery_discharge_curve.json` (ในไดเรกทอรี MicroSD)"
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "โดยค่าเริ่มต้น มาตรวัดแบตเตอรี่จะถือว่าใช้เซลล์ LiPo มาตรฐาน 3.7V"
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "ตอนบูต SeedSigner จะโหลดเส้นโค้งที่กำหนดเองหากมีอยู่ มิฉะนั้นจะกลับไปใช้เส้นโค้งเริ่มต้นที่มีมาในตัว"
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "Seed ลูกแบบ BIP85"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) สร้าง **Seed ลูก** จาก Seed แม่ในแบบที่ให้ผลแน่นอน Seed แม่และดัชนีเดียวกันจะให้ Seed ลูกเดียวกันเสมอ คุณจึงสำรองวลี Seed เพียงชุดเดียวแล้วสร้างกระเป๋าลูกจากชุดนั้นได้มากเท่าที่ต้องการ"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "การรองรับ BIP85 ของ SeedSigner ช่วยให้คุณสร้าง Seed ลูก โหลด และใช้งานได้เหมือน Seed อื่น ๆ ในหน่วยความจำ (BIP85 ยังใช้กับ[กุญแจ GPG](./gpg_tools.md) ซึ่งมีเอกสารแยกต่างหาก)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "การสร้าง Seed ลูก"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "โหลด Seed **หลัก**"
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "ในหน้า **Seed Options** ของ Seed ให้เลือก **BIP-85 child seed**"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "เลือกจำนวนคำของ Seed ลูก: **12**, **18** หรือ **24 คำ**"
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "เลือก **ดัชนี** (0, 1, 2, …) ดัชนีที่ต่างกันจะให้ Seed ลูกที่ต่างกัน"
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner จะสร้าง Seed ลูกและแสดงให้เห็น คุณตรวจสอบหรือคัดลอกได้เหมือน Seed ทั่วไป หรือสรุปเข้าหน่วยความจำเพื่อใช้เซ็น"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "ต้องเปิด **BIP-85 child seeds** ใน **Settings → Advanced** (เปิดไว้เป็นค่าเริ่มต้น)"
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "การใช้ Seed ลูก"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "Seed ลูกที่สรุปแล้วทำงานเหมือน Seed ปกติ:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (คำ, SeedQR หรือลงการ์ด SeedKeeper)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "สแกน PSBT เพื่อเซ็น"
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "เนื่องจากการสร้างกุญแจให้ผลแน่นอน คุณจึง**ไม่**จำเป็นต้องสำรอง Seed ลูกแต่ละชุด การสำรอง Seed แม่และจดดัชนีไว้ก็เพียงพอ นี่คือจุดประสงค์ของ BIP85 และเป็นความเสี่ยงของมันด้วย กล่าวคือ ใครก็ตามที่มี Seed แม่จะสร้าง Seed ลูกได้ทุกชุด"
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 ในเครื่องมือสร้างรหัสผ่าน"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "[เครื่องมือสร้างรหัสผ่าน](./password_generator.md) ใช้ **BIP85** เป็นแหล่งเอนโทรปีเพื่อสร้างรหัสผ่านแบบให้ผลแน่นอนจาก Seed ที่โหลดไว้ได้ สำหรับชนิดรหัสผ่านที่รองรับ"
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "ประวัติเวอร์ชัน"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "กุญแจ **GPG** ที่ SeedSigner สร้างจาก BIP85 มีการเปลี่ยนรูปแบบการสร้างกุญแจในแต่ละรุ่น ดู[ประวัติเวอร์ชัน BIP85 GPG](./bip85_gpg_version_history.md) ส่วน Seed ลูก BIP85 ทั่วไปใช้เส้นทาง BIP85 มาตรฐาน"
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,39 +511,1004 @@ msgstr "ที่เกี่ยวข้อง"
 msgid "BIP85 GPG Version History"
 msgstr "ประวัติเวอร์ชันของ BIP85 GPG"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner ใช้ [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) ในการสร้างกุญแจ GPG แบบให้ผลแน่นอน รูปแบบการสร้างกุญแจมีการพัฒนาผ่านหลายเวอร์ชัน ตามความสมบูรณ์ที่เพิ่มขึ้นของข้อกำหนดและฮาร์ดแวร์ที่มี"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "ภาพรวม"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "เวอร์ชัน"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "ช่วงเวลา"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "แท็ก"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "การเปลี่ยนแปลงสำคัญ"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31 ส.ค. – 14 ก.ย. 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(ใช้ในการพัฒนาเท่านั้น ไม่มีการออกรุ่น)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "การทำงานรุ่นแรก กุญแจทั้งหมดใช้ app 828365"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15 ก.ย. 2025 – 8 มี.ค. 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "แยก app ของ BIP85 ตามเส้นโค้ง"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9 มี.ค. 2026 – มิ.ย. 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "รวมเป็น app 828365 เดียวพร้อมรหัส `key_type`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "มิ.ย. 2026 เป็นต้นไป"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "แยก app ของ RSA (828365) และ ECC (828366)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "เส้นทาง RSA ตามข้อกำหนด (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "รายละเอียดของแต่ละเวอร์ชัน"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (ช่วงพัฒนา — ไม่ได้เผยแพร่)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "การทำงานรุ่นแรกที่ใช้งานได้ ทุกเส้นโค้งใช้หมายเลข app ของ BIP85 เดียวกันและเส้นทาง `[param, index]` แบบง่าย"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**App**: `828365'` สำหรับกุญแจทุกชนิด"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**รูปแบบเส้นทาง**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Param**: `{key_bits}` สำหรับ RSA (เช่น 2048), `259` สำหรับ Curve25519, `256` สำหรับเส้นโค้ง ECDSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**เส้นโค้ง**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**แท็ก**: ไม่มี — ใช้ในการพัฒนาเท่านั้น ไม่เคยมีการสร้างเวกเตอร์ทดสอบของ [bipsea](https://github.com/3rdIteration/bipsea) ต้นทางที่เข้ากันได้สำหรับเวอร์ชันนี้"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (รุ่นที่ติดแท็ก B4 ถึง B8)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "เส้นโค้งแต่ละแบบมีหมายเลข app ของ BIP85 เป็นของตัวเอง ECC จำกัดไว้ที่ 256 บิต"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**App**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "เส้นโค้ง"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "App"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**รูปแบบเส้นทาง**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**รหัสชนิดกุญแจ**: ไม่ใช้ — เส้นโค้งถูกเข้ารหัสไว้ในหมายเลข app"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**เส้นโค้ง**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**แท็ก**: `SS0.8.6+Satochip+Earthdiver-B4` ถึง `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (รุ่นที่ติดแท็ก B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "รวมเส้นโค้งทั้งหมดไว้ใต้หมายเลข app เดียว โดยใช้ `key_type` เป็นตัวแยก เพิ่ม P-384, P-521, Brainpool P-384, Brainpool P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**รูปแบบเส้นทาง**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**รหัสชนิดกุญแจ**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "รหัส"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**เส้นโค้ง**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**แท็ก**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**การเปลี่ยนแปลงที่ไม่เข้ากันกับเวอร์ชันก่อน เฉพาะกุญแจ ECC** การสร้างกุญแจ RSA เหมือนกับ v2 ทุกประการ"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "แยก RSA และ ECC เป็นคนละ app และกำหนดรหัส `key_type` ของ ECC ใหม่ เพื่อให้เส้นโค้งที่ใช้น้อยที่สุด (Brainpool) อยู่ที่รหัส 0 ช่วยลดความยุ่งยากในการย้าย"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "ตระกูล"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (ไม่เปลี่ยนจาก v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (ใหม่)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**รูปแบบเส้นทาง**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**รหัสชนิดกุญแจ ECC** (กำหนดใหม่):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**รหัสชนิดกุญแจ RSA**: 0 (ไม่เปลี่ยนจาก v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**เส้นโค้ง**: เหมือนกับ v2"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**นำเส้นทางการสร้างกุญแจ RSA ตามข้อกำหนด BIP85 กลับมาใช้** (`m/83696968'/828365'/{bits}'/{index}'` ซึ่งกลับไปตรงกับรูปแบบของ B8) ตัวแยก `key_type` ของ RSA ค่า `0'` ที่ตกค้างมาจาก v2/v3 ถูกตัดออก **การสร้างกุญแจ ECC ไม่เปลี่ยนจาก v3**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**App**: ไม่เปลี่ยนจาก v3 (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**รหัสชนิดกุญแจ ECC**: ไม่เปลี่ยนจาก v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**รหัสชนิดกุญแจ RSA**: ตัดออกจากเส้นทาง"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**คำเตือนเกี่ยวกับ RSA:** เฟิร์มแวร์ B9–B12 สร้างกุญแจ GPG แบบ RSA โดยมีตัวแยก `0'` เพิ่มเข้ามา กุญแจเหล่านั้นสร้างซ้ำด้วยเส้นทางเริ่มต้นของ v4 ไม่ได้อีกต่อไป เมื่อกู้คืนจากข้อมูลเมตา BIP85 ที่บันทึกโดยเฟิร์มแวร์ B9–B12 อุปกรณ์จะเลือกรูปแบบ v2/v3 ที่ตรงกันโดยอัตโนมัติจาก `ss_version` ที่บันทึกไว้ (ดูหมายเหตุเรื่องการเลือกอัตโนมัติจากข้อมูลเมตาด้านล่าง)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "การเลือกอัตโนมัติจากข้อมูลเมตา"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "เมื่อนำเข้าหรือโหลดข้อมูลเมตา BIP85 SeedSigner จะหารูปแบบที่ใช้สร้างกุญแจแต่ละดอกจากฟิลด์ `ss_version` (เฟิร์มแวร์ที่สร้างกุญแจนั้น) แล้วเก็บเป็น `bip85_version` ในรายการที่อยู่ในหน่วยความจำ จากนั้นการสร้างใหม่ / ตรวจสอบ / เพิ่มกุญแจย่อย จะใช้รูปแบบเฉพาะของกุญแจนั้นแทนการตั้งค่ากลาง `SETTING__BIP85_GPG_VERSION` กุญแจเก่าจึงกู้คืนได้ถูกต้องแม้ใช้เฟิร์มแวร์รุ่นใหม่กว่า การจับคู่เป็นดังนี้:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (ล่าสุด)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "การตั้งค่า `SETTING__BIP85_GPG_VERSION` ด้วยตนเองยังคงควบคุมการสร้างกุญแจใหม่ทั้งหมด และเป็นค่าเริ่มต้นเมื่อข้อมูลเมตาไม่มี `ss_version`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "ตารางสรุป"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "หมายเหตุ"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 ไม่เคยเผยแพร่** — ไม่มีรุ่นที่ติดแท็กหรือ build สาธารณะใดมีเวอร์ชันนี้ เวกเตอร์ทดสอบ bipsea ที่เข้ากันได้เริ่มสร้างตั้งแต่ v1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**SeedSigner ต้นทาง (v0.8.7)** **ไม่มี**การรองรับ GPG ใด ๆ ทุกเวอร์ชันที่อธิบายข้างต้นอยู่ใน fork ของ [3rdIteration](https://github.com/3rdIteration/SeedSigner)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "ดูเพิ่มเติม"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — เอกสารฟีเจอร์ GPG สำหรับผู้ใช้"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — เครื่องมือ CLI แบบทำงานเดี่ยว"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[เวกเตอร์ทดสอบ bipsea](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "การสร้างอิมเมจ SeedSigner OS"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner ทำงานบนอิมเมจ Linux ขนาดเล็กที่สร้างขึ้นโดยเฉพาะ เรียกว่า **SeedSigner OS** สร้างด้วย [Buildroot](https://buildroot.org) และเล็กกว่าอิมเมจ Raspberry Pi OS มาตรฐานราวสิบเท่า ทั้งระบบจะถูกโหลดเข้า RAM ตอนบูต จึงถอดการ์ด microSD ออกได้เมื่อหน้าจอเริ่มต้นปรากฏขึ้น"
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "OS อยู่ใน repository แยกต่างหาก รวมไว้ที่นี่เป็น git submodule [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) และตรึงเวอร์ชันไว้ตามแต่ละรุ่น (ดู [Repository และรุ่นที่เผยแพร่](./repositories.md))"
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "ไปป์ไลน์การสร้างสองแบบ"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "ตระกูลฮาร์ดแวร์"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "ชุดเครื่องมือ"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "เอกสารอ้างอิง"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Buildroot สายหลัก (submodule `opt/buildroot`)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[`docs/building.md` ใน repo ของ OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "Rockchip Luckfox Pico SDK ของผู้ผลิต โดยใส่ SeedSigner เพิ่มเข้าไป"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[`docs/luckfox/README.md` ใน repo ของ OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "ตัวเลือกเส้นทางที่ root ของ repo OS จะส่งต่อไปยังไปป์ไลน์ที่ถูกต้อง:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "เริ่มต้นอย่างรวดเร็ว (Docker, build ที่ทำซ้ำได้)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "สิ่งที่ต้องมีก่อน: Docker (Desktop หรือ Engine) และ `git` บน Windows แนะนำให้ใช้ WSL2"
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "การ build ใช้เวลาประมาณ 25 นาทีถึง 2.5 ชั่วโมง และต้องมีพื้นที่ดิสก์ว่าง 20–30 GB อิมเมจที่เสร็จแล้วจะถูกเขียนลงใน `images/` พร้อมแฮช SHA256 ซึ่งแฮชนี้ควรตรงกับอิมเมจรีลีสที่เผยแพร่สำหรับแท็กและบอร์ดเดียวกัน นี่คือวิธีตรวจสอบ build ที่ทำซ้ำได้"
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "การตั้งค่าบอร์ด"
+
+#: docs/building.md
+msgid "Board"
+msgstr "บอร์ด"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "ชื่ออิมเมจ"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "ตัวเลือกการ build"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "รูปแบบการ build"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — เพิ่มชุดซอฟต์แวร์เครื่องอ่าน NFC เครื่องมือเข้ารหัส JavaCard และเครื่องมือ DIY ที่จำเป็นสำหรับฟีเจอร์สมาร์ตการ์ด แนะนำหากไม่แน่ใจว่าควรเลือกแบบไหน"
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — เพิ่มระบบเครือข่าย (SSH, git, curl, WiFi) rootfs ที่เขียนได้ และการใช้ซอร์สจาก MicroSD แทน เพื่อให้รันแอปจากซอร์สได้ ปลอดภัยน้อยกว่ามาก — ห้ามใช้กับเงินจริงโดยเด็ดขาด"
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — อิมเมจสำหรับใช้งานจริงที่เสริมความปลอดภัยและเป็น air-gap (ไม่มีเครือข่าย HDMI หรือคอนโซลอนุกรม และ rootfs อ่านได้อย่างเดียวบน Luckfox)"
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "ตารางเปรียบเทียบฉบับเต็ม ทั้ง dev กับ non-dev, smartcard กับ non-smartcard และการตั้งค่าเคอร์เนลของแต่ละแพลตฟอร์ม อยู่ใน [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) ของ repo OS"
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "การ build โดยไม่ใช้ Docker / การปรับแต่ง"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[การ build โดยไม่ใช้ Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[การปรับแต่ง Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[โครงสร้างของ SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "การพัฒนา"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[ขั้นตอนการพัฒนา SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — คอนเทนเนอร์ Docker แบบโต้ตอบ (`--no-op`) และการเข้าถึงอิมเมจ dev ผ่าน SSH/WiFi"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[คำแนะนำการ build บน Raspberry Pi OS](./raspberry_pi_os_build_instructions.md) — การรันแอปบน Raspberry Pi OS ที่ติดตั้งแบบมาตรฐาน"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[การจำลองบนเดสก์ท็อป](./desktop_simulation.md) — รัน SeedSigner บน PC ทั่วไป"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[เคล็ดลับสำหรับนักพัฒนา](./developer_tips.md) และ[โครงสร้างโค้ด](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "การ build ด้วย CI"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "`build-buildroot.yml` และ `build-luckfox.yml` ใน repository นี้เรียกใช้ workflow ที่นำกลับมาใช้ซ้ำได้ของ repo OS เพื่อสร้างอิมเมจ ทุก pull request จะมีการสร้างอิมเมจสำหรับพัฒนาโดยอัตโนมัติ ดาวน์โหลดได้จากการตรวจสอบ (checks) ของ PR"
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "โครงสร้างโค้ด"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner ใช้แนวทาง Model-View-Controller อย่างคร่าว ๆ เช่นเดียวกับเว็บแอปทั่วไป (เช่น Flask) `View` แต่ละตัวถูกเรียกใช้ได้ตามต้องการเหมือน URL แต่ละรายการบนเว็บ เมื่อแสดงผลและโต้ตอบกับผู้ใช้เสร็จแล้ว `View` จะตัดสินใจว่าจะพาผู้ใช้ไปที่ใดต่อ คล้ายกับเว็บแอปที่คืนค่า `response.redirect(URL)`"
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "ดังนั้น `Controller` จึงค่อนข้างเรียบง่าย ตัวอย่างเช่น ไม่จำเป็นต้องมี `urls.py` แบบเว็บแอป เพราะไม่มีการจับคู่ URL กับ `View` ให้ต้องดูแล เนื่องจากเราไม่ได้ใช้การกำหนดเส้นทางแบบ URL/HTTP จริง ๆ"
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "`View` ต้องจัดการการโต้ตอบกับผู้ใช้ จึงมีลูป `while True` ที่วนระหว่างการรอข้อมูลจากผู้ใช้ การรวบรวมข้อมูล และการอัปเดตองค์ประกอบ UI ตามนั้น คุณจะไม่พบวงรอบแบบนี้ในเว็บแอป เพราะการรับข้อมูลแบบโต้ตอบเช่นนี้จัดการในเบราว์เซอร์ที่ระดับ HTML/CSS/JS"
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`: เก็บการตั้งค่าถาวร Seed ในหน่วยความจำ ข้อมูลกระเป๋าปัจจุบัน ฯลฯ"
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: จัดการสถานะของทั้งระบบและควบคุมการเข้าถึงทรัพยากรส่วนกลาง"
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`: ส่วนการทำงานของแต่ละหน้าจอ เตรียมข้อมูลที่เกี่ยวข้องสำหรับแสดงผล และต้องสร้างอ็อบเจกต์แสดงผลที่จะเรนเดอร์ UI จริงด้วย"
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: ตัวเรนเดอร์ UI ที่จัดรูปแบบแล้วและนำกลับมาใช้ซ้ำได้"
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: องค์ประกอบ UI พื้นฐานแต่ละชิ้นที่ `templates` นำไปใช้ เช่น แถบนำทางด้านบน ปุ่ม รายการปุ่ม และการแสดงข้อความ"
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "ในบริบทของเว็บเซิร์ฟเวอร์ทั่วไป `View` จะส่งข้อมูลไปยังเทมเพลต HTML (เช่น Jinja) ซึ่งจะเติมองค์ประกอบ HTML อย่าง `<input>`, `<button>`, `<img>` ฯลฯ ลงในหน้าเว็บแบบไดนามิก เปรียบได้กับ `gui.screens` ของเราที่สร้างตัวเรนเดอร์ UI โดยประกอบ `gui.components` ต่าง ๆ เข้าด้วยกันตามต้องการ"
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller` เป็น singleton ส่วนกลางที่ `View` ใดก็เข้าถึงและอัปเดตได้ตามต้องการ"
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "การดีบักเมื่อแอปล่ม (ผู้ใช้ขั้นสูง)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "คำแนะนำนี้ช่วยให้ผู้ใช้ส่งบันทึก exception และ traceback เมื่อโปรแกรมล่มให้นักพัฒนา เพื่อช่วยในการแก้ปัญหา"
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet กับ Mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "หากทำได้ ให้ทำให้เกิดอาการล่มซ้ำบน testnet วิธีนี้ช่วยเลี่ยงการเปิดเผยข้อมูลส่วนตัวของคุณหรือธุรกรรม Bitcoin โดยไม่ตั้งใจ และเลี่ยงการสูญเสียเงิน"
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "SeedSigner ที่เชื่อมต่อเครือข่าย"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "สำหรับการพัฒนาและทดสอบ เราแนะนำให้เข้าถึงผ่านเครือข่ายด้วย SSH เพื่อดูบันทึกการล่ม ทำตาม[คำแนะนำเหล่านี้](usb_relay.md) เพื่อตั้งค่าการส่งต่ออินเทอร์เน็ตผ่าน USB บน Raspberry Pi Zero W คุณเชื่อมต่อ WiFi ได้ด้วย"
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "การตั้งค่าดีบักแบบ air-gap"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "สำหรับการใช้งานบน mainnet ห้ามเชื่อมต่ออุปกรณ์กับเครือข่าย ให้ต่อจอ HDMI (ไม่มีอินเทอร์เน็ต) และคีย์บอร์ด USB แทน ซึ่งต้องใช้อะแดปเตอร์ HDMI และอะแดปเตอร์ micro USB เป็น USB-A เสียบทั้งสองอย่างก่อนเปิดเครื่อง SeedSigner รหัสผ่านของผู้ใช้ `pi` บน SeedSigner คือ `raspberry`"
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "ขั้นตอนการดีบัก"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "เมื่อเข้าสู่ระบบเป็น `pi` แล้ว (HDMI หรือ SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "เปิดการตั้งค่า **debug** fork นี้เก็บการตั้งค่าไว้ใน `settings.json` ไม่ใช่ `settings.ini` แบบเดิม"
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "บน SeedSigner OS ไฟล์จะอยู่ใต้ไดเรกทอรีข้อมูลที่เขียนได้ เช่น `/mnt/microsd/settings.json` (build แบบ Pi) หรือ `/mnt/sdcard/settings.json` (Luckfox) ส่วนใน checkout สำหรับพัฒนาคือ `settings.json` ในไดเรกทอรีซอร์ส"
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "ตั้งค่า `\"debug\": \"E\"`:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "คุณสลับค่านี้ผ่าน SettingsQR ได้เช่นกัน บันทึกสำเนาไว้ แล้วรีสตาร์ตแอป"
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "หยุดโปรเซส systemd ของ SeedSigner:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "เริ่มแอป Python ด้วยตนเองจากไดเรกทอรีซอร์ส:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "ตอนนี้ SeedSigner ควรทำงานพร้อมบันทึกดีบักแล้ว ต่อจอและคีย์บอร์ดทิ้งไว้ ทำให้เกิดอาการล่มซ้ำ แล้ว traceback จะแสดงบนจอ HDMI (และเขียนลงบันทึกด้วย)"
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "fork นี้ยังมีหน้าจอ **Test hardening** และ **Memory info** ใน Settings → Hardware สำหรับการวินิจฉัยเพิ่มเติม"
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "โหมดจำลองบนเดสก์ท็อป"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner รันบน PC ทั่วไปได้เพื่อการพัฒนาและทดสอบ โหมดนี้ใช้จอและกล้องของคอมพิวเตอร์ และ**ไม่ได้**มีไว้สำหรับจัดการ Seed หรือกุญแจส่วนตัวจริง"
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "การติดตั้ง"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "ติดตั้งแพ็กเกจ Python ที่จำเป็น:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "รันแอปพลิเคชัน:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "เมื่อเริ่มทำงาน หน้าจอคำเตือนจะแจ้งเตือนว่าโหมดเดสก์ท็อปมีไว้สำหรับการทดสอบเท่านั้น"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "การสแกน QR (pyzbar) บน Windows"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "การสแกน QR ต้องใช้ [pyzbar](https://pypi.org/project/pyzbar/) ซึ่งเป็นตัวห่อไลบรารี ZBar แบบเนทีฟ ไฟล์ `requirements.txt` ตรึงไว้ที่ [fork ของ pyzbar](https://github.com/seedsigner/pyzbar) ของเรา (commit `c3c2378`) ซึ่ง `decode()` รองรับอาร์กิวเมนต์แบบคีย์เวิร์ด `binary=` ที่ใช้กับรูปแบบ QR แบบไบนารี เช่น SeedQR"
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "บน Linux คุณต้องติดตั้งไลบรารีเนทีฟด้วย (`sudo apt install libzbar0`) ส่วนบน Windows ไม่มีขั้นตอนเทียบเท่าผ่านตัวจัดการแพ็กเกจ เพราะ fork นี้มีเฉพาะซอร์สโค้ด ดังนั้นหลังติดตั้งแพ็กเกจที่จำเป็นแล้ว คุณต้องหา DLL ของ ZBar มาใส่เอง wheel `pyzbar` อย่างเป็นทางการบน PyPI มี DLL เหล่านี้รวมอยู่ ให้คัดลอก DLL ทั้งสองไฟล์ออกมาใส่ในไดเรกทอรีแพ็กเกจของ fork ที่ติดตั้งไว้:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "`zbar_library.py` ของ fork จะโหลด `libzbar-64.dll` (และ `libiconv.dll` ที่ไฟล์นี้ต้องใช้) จากไดเรกทอรีแพ็กเกจบน Windows 64 บิต หากไม่มีไฟล์เหล่านี้ การ import pyzbar จะล้มเหลวด้วย `FileNotFoundError: Could not find module 'libiconv.dll'` และการสแกน QR จะถูกปิดขณะรัน (`DecodeQR.is_qr_scanner_available()` คืนค่า False)"
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "DLL สองไฟล์เดียวกันนี้ใช้ได้กับ Python ทุกเวอร์ชัน ให้คัดลอกใหม่หากคุณติดตั้ง pyzbar อีกครั้งในสภาพแวดล้อมใหม่"
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "การควบคุม"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "ปุ่มจริงของ Waveshare HAT ถูกจับคู่กับคีย์บอร์ดของคุณดังนี้:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "ปุ่มบนฮาร์ดแวร์"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "ปุ่มบนคีย์บอร์ด"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "ขึ้น"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "ลูกศรขึ้น"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "ลง"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "ลูกศรลง"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "ซ้าย"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "ลูกศรซ้าย"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "ขวา"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "ลูกศรขวา"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "กลาง"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "ปุ่ม 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "ปุ่ม 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "ปุ่ม 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "ใต้หน้าจอจำลองยังมีแถวปุ่มบนหน้าจอที่คลิกได้ การคลิกปุ่มเหล่านี้เทียบเท่ากับการกดปุ่มที่ตรงกัน"
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "การเลือกกล้อง"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "โหมดเดสก์ท็อปใช้กล้องใดก็ได้ที่ระบบปฏิบัติการรู้จัก เลือกอุปกรณ์ที่จะใช้ได้จากเมนู **Settings → Hardware** ซึ่งแสดงรายการแบบเลื่อนลงของกล้องที่ตรวจพบตามชื่อ"
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "จอแสดงผลจำลองได้ทั้งขนาด 240×240 และ 320×240 เลือกขนาดที่ต้องการจาก **Settings → Hardware → Display type**"
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "การตั้งค่าอุปกรณ์สำหรับพัฒนา"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "ตั้งแต่ v0.6.0 รุ่นทางการใช้ [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/) ที่เราปรับแต่งเอง อย่างไรก็ตาม ผู้ร่วมพัฒนาโครงการที่ต้องการวงจรการพัฒนาที่รวดเร็วสามารถใช้อิมเมจ Raspberry Pi OS มาตรฐานรุ่นใหม่ ๆ ใดก็ได้ คู่มือนี้ทดสอบกับ `raspios_arm64 2025-12-04`"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "การตั้งค่านี้ไม่ต้องคอมไพล์ Python ด้วยตนเองหรือใช้อิมเมจ OS รุ่นเก่าที่เจาะจงอีกต่อไป"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "ขั้นตอนการติดตั้งต้องมีการเชื่อมต่ออินเทอร์เน็ตบน Pi เพื่อดาวน์โหลดไลบรารีและโค้ดที่จำเป็น<br>หาก Pi ของคุณไม่มี Wi-Fi ในตัว มีสองทางเลือก:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "ทำขั้นตอนเหล่านี้บน Raspberry Pi อีกเครื่องที่มี Wi-Fi ในตัว แล้วย้ายการ์ด SD ไปยัง Pi เครื่องเป้าหมายเมื่อเสร็จ"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "หรือตั้งค่า Pi โดยตรงด้วยการส่งต่ออินเทอร์เน็ตของคอมพิวเตอร์ผ่าน USB ดูคำแนะนำ[ที่นี่](usb_relay.md)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "ใช้ Wi-Fi ในตัวของ Pi เฉพาะเมื่อตั้งค่าสภาพแวดล้อมสำหรับพัฒนาในเครื่องเท่านั้น ห้ามใช้กับเงินจริงหรือการสร้างไบนารีอิมเมจโดยเด็ดขาด"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "สำหรับขั้นตอนต่อไปนี้ คุณต้องต่อคีย์บอร์ดและจอกับ Raspberry Pi หรือเข้าผ่าน SSH"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "เขียนอิมเมจ OS"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "ใช้ [Raspberry Pi Imager](https://www.raspberrypi.com/software/) เขียนอิมเมจ Raspberry Pi OS (หรือ Raspberry Pi OS Lite) รุ่นใหม่ลงการ์ด microSD (4 GB ขึ้นไป) ใช้อิมเมจ 32 บิตหรือ 64 บิตก็ได้ แต่อุปกรณ์รุ่นเก่าอย่าง Pi Zero, Pi1 หรือ Pi2 ต้องใช้อิมเมจ Raspberry Pi OS 32 บิต"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "ตั้งค่า Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "เปิดเครื่องมือ System Configuration ของ Raspberry Pi:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "ตั้งค่าดังนี้:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: เปิดใช้งาน"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: เปิดใช้งาน (ไม่บังคับ จำเป็นเฉพาะจอแบบ I2C)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "ปิดเชลล์เข้าสู่ระบบผ่านพอร์ตอนุกรม"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "เปิดฮาร์ดแวร์พอร์ตอนุกรมไว้ตามเดิม"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "เมื่อออกจากเครื่องมือ System Configuration ให้รีบูตเมื่อระบบถาม แล้วทำต่อ"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "ติดตั้งแพ็กเกจระบบที่ต้องใช้"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "โคลน SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "ติดตั้งแพ็กเกจ Python ที่ต้องใช้"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "หากพบข้อผิดพลาดเรื่องสิทธิ์ ให้ใช้ `pip3 install --break-system-packages` หรือติดตั้งภายใน virtual environment:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "รัน SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Libre Computer La Frite (AML-S805X-AC) บน Raspberry Pi OS 12"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "เมื่อใช้ Raspberry Pi OS 12 (Bookworm) บน La Frite นั้น SPI0 CS0 อาจถูก `spi-nor` จับจองไว้ และไม่ปรากฏเป็น `/dev/spidev0.0` โดยค่าเริ่มต้น"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "สิ่งที่ต้องมีก่อน"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "เปิดใช้ SPI overlay ของ La Frite สำหรับขา 24 (CS0)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "รีบูตหลังจาก merge"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "ผูก `spi0.0` กับ `spidev` อย่างถาวร"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "สร้าง `/etc/systemd/system/spi0-spidev.service`:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "เปิดใช้งาน:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "ตรวจสอบ:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "จากนั้นรัน:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "การรองรับเว็บแคม USB"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "ติดตั้งแพ็กเกจที่เว็บแคมต้องใช้:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "ตรวจว่าระบบพบกล้อง:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "บน La Frite `/dev/video0` มักเป็นตัวถอดรหัสของ Amlogic ส่วนเว็บแคม USB มักเป็น `/dev/video1` ยืนยันด้วย `v4l2-ctl --list-devices` แล้วใช้โหนดของกล้อง USB ใน `io_config.json`"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "รันการทดสอบ I/O ของ SeedSigner และตรวจการจับภาพจากกล้องผ่าน UI:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "เคล็ดลับสำหรับนักพัฒนา"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "สร้าง Seed ใหม่อย่างรวดเร็วเพื่อใช้ทดสอบ"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "สร้าง Seed ใหม่ขนาด 12 หรือ 24 คำผ่าน [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)"
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "เข้าใช้สภาพแวดล้อม `python3` ที่ติดตั้งไลบรารี `embit` ไว้ (เช่น เครื่องของคุณเอง หรือ SSH เข้า SeedSigner เป็นต้น)"
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "เริ่มเซสชัน REPL ของ `python3` โดยพิมพ์:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "วางโค้ดต่อไปนี้ (แทนที่วลี Seed ด้วย Mnemonic ที่คุณเพิ่งสร้าง):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "สำหรับวลี Seed ตัวอย่างข้างต้น คุณควรเห็น:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "นำผลลัพธ์ไปวางใน[เครื่องมือสร้าง QR code](https://www.the-qrcode-generator.com/)"
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "เปิด UI ของ SeedSigner เพื่อนำเข้า Seed จาก QR code สแกน QR code ใหม่ แล้วก็พร้อมใช้งาน!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "หมายเหตุสำหรับนักพัฒนาขั้นสูง"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "สำรองการ์ด SD"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "คุณสำรองและกู้คืนการ์ด SD ได้ทุกขนาด แต่กระบวนการนี้ไม่ค่อยมีประสิทธิภาพนัก ยิ่งการ์ด SD ต้นทางใหญ่ ไฟล์สำรองก็ยิ่งใหญ่และใช้เวลาสร้างนานขึ้น (และใช้เวลานานยิ่งกว่าเมื่อเขียนกลับลงการ์ด SD ใบใหม่) แม้ว่าพื้นที่ส่วนใหญ่ของการ์ดจะว่างเปล่าก็ตาม"
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "คุณกู้คืนอิมเมจสำรองลงการ์ด SD ที่มีขนาดเท่ากันหรือใหญ่กว่าได้ แนะนำอย่างยิ่งให้ทำงานพัฒนาที่ต้องทำซ้ำ ๆ บนการ์ดขนาดเล็กซึ่งสำรองและกู้คืนได้ง่ายกว่า เมื่ออิมเมจเสถียรแล้วค่อยเขียนลงการ์ดที่ใหญ่กว่าหากจำเป็น (แต่จริง ๆ แล้วไม่มีเหตุผลที่จะใช้การ์ด SD ขนาดใหญ่กับ SeedSigner การ์ด SD ขนาด 8GB ก็ใหญ่เกินพอ)"
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "ขั้นตอนการสร้างไฟล์สำรอง:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "ใส่การ์ด SD ในเครื่อง Mac/Linux"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "ตรวจสอบชื่อของการ์ด SD:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "ในระบบส่วนใหญ่ อุปกรณ์น่าจะเป็น `/dev/disk1`"
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "สร้างไฟล์สำรองแบบบีบอัดด้วย `dd` และ `gzip` โปรดสังเกตว่าเราอ้างถึงการ์ด SD โดยเติม `r` หน้าชื่อดิสก์ เพื่อให้กระบวนการโคลนเร็วขึ้น:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "กระบวนการนี้ควรใช้เวลาประมาณ 15 นาที และโดยทั่วไปจะได้อิมเมจขนาดราว 1.1GB"
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "การกู้คืนจากไฟล์สำรอง"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "หากต้องการกู้คืนจากอิมเมจสำรอง ให้ใช้ Raspberry Pi Imager โปรดจำไว้ว่าคุณเขียนได้เฉพาะลงการ์ด SD ที่มีขนาดเท่ากับหรือใหญ่กว่าการ์ด SD ต้นฉบับเท่านั้น"
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "การตรวจสอบการสร้าง Seed ด้วยลูกเต๋า"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
@@ -1158,10 +2204,6 @@ msgstr "คู่มือเริ่มต้น 07 — สำรองแบ�
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 แบ่ง Seed ออกเป็นหลายส่วน และต้องใช้จำนวนขั้นต่ำ (เกณฑ์) จึงจะประกอบกลับได้ คู่มือนี้สร้างการสำรองแบบ 2 จาก 3 และเก็บแต่ละส่วนไว้ในการ์ด SeedKeeper"
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 **ปิดไว้เป็นค่าเริ่มต้น** ให้เปิด **SLIP39 seeds** ใน **Settings → Advanced** ก่อน และเปิด **Extendable SLIP39 shares** หากวางแผนจะขยายการสำรองในภายหลัง"
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

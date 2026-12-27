@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: bouwen en ontwikkelen](./os/luckfox/README.md) — inclus
 msgid "Battery calibration (UPS HAT)"
 msgstr "Batterijkalibratie (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner werkt zonder aanpassingen met de [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). De standaardaccu van 1000 mAh gaat ongeveer 4 uur mee."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "De accumeter werkt ook met alle hardware die een INA219-accumeter gebruikt die via I2C op adres `0x43` is aangesloten."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "Accucurves en kalibratie"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "De kalibratie voert de ontlaadtest uit via **Tools → Battery Calibration** en registreert elke minuut een spanningsmeting terwijl het apparaat ontlaadt. Dat logboek wordt omgezet in een curve van spanning naar percentage in stappen van 5% en als `custom_battery_discharge_curve.json` op de microSD-kaart weggeschreven (in de MicroSD-map)."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "Standaard gaat de accumeter uit van een gewone LiPo-cel van 3,7 V."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "Bij het opstarten laadt SeedSigner de aangepaste curve als die bestaat; anders gebruikt hij de ingebouwde standaardcurve."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "BIP85-kindseeds"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) leidt op deterministische wijze **child-seeds** af van een parent-seed. Dezelfde parent-seed en index leveren altijd dezelfde child op. Je kunt dus van één seedzin een back-up maken en er zoveel child-wallets van afleiden als je wilt."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "Met de BIP85-ondersteuning van SeedSigner kun je een child-seed genereren, laden en gebruiken als elke andere seed in het geheugen. (BIP85 wordt ook gebruikt voor [GPG-sleutels](./gpg_tools.md), die hun eigen documentatie hebben.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "Een child-seed genereren"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "Laad de **hoofdseed**."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "Kies **BIP-85 child seed** op het scherm **Seed Options** van de seed."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "Kies het aantal woorden van de kindseed: **12**, **18** of **24 woorden**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "Kies de **index** (0, 1, 2, …). Verschillende indexen geven verschillende child-seeds."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner leidt de child-seed af en toont hem. Je kunt hem verifiëren of overschrijven zoals elke seed, of hem afronden zodat hij in het geheugen staat om mee te ondertekenen."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds** moet ingeschakeld zijn bij **Settings → Advanced** (standaard ingeschakeld)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "Een child-seed gebruiken"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "Een afgeronde child-seed gedraagt zich als een gewone seed:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (woorden, SeedQR of naar een SeedKeeper)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "Een PSBT scannen om die te ondertekenen."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "Omdat de afleiding deterministisch is, hoef je **niet** van elke child-seed een back-up te maken: een back-up van de parent-seed en een notitie van de index zijn genoeg. Dat is het nut van BIP85, maar ook het risico: iedereen die de parent-seed heeft, kan elke child-seed afleiden."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 in de wachtwoordgenerator"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "De [wachtwoordgenerator](./password_generator.md) kan **BIP85** als entropiebron gebruiken om deterministisch een wachtwoord af te leiden van een geladen seed, voor de wachtwoordtypen die dit ondersteunen."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "Versiegeschiedenis"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "Het afleidingsschema van de met BIP85 afgeleide **GPG**-sleutels van SeedSigner is in de loop van de releases veranderd; zie de [versiegeschiedenis van BIP85 GPG](./bip85_gpg_version_history.md). Gewone BIP85-child-seeds gebruiken het standaard BIP85-pad."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,67 +511,3164 @@ msgstr "Zie ook"
 msgid "BIP85 GPG Version History"
 msgstr "Versiegeschiedenis van BIP85 GPG"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner implementeert [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) voor deterministische afleiding van GPG-sleutels. Het afleidingsschema heeft meerdere versies doorlopen naarmate de specificatie en de beschikbare hardware volwassener werden."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "Overzicht"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "Versie"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "Periode"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "Tags"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "Belangrijkste wijziging"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31 aug – 14 sep 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(alleen ontwikkeling, geen release)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "Eerste implementatie; alle sleutels gebruiken app 828365"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15 sep 2025 – 8 mrt 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "Aparte BIP85-app per curve"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9 mrt 2026 – jun 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "Eén gezamenlijke app 828365 met `key_type`-codes"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "Vanaf jun 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "Aparte apps voor RSA (828365) en ECC (828366)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "RSA-pad volgens de specificatie (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "Gedetailleerde beschrijving per versie"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (ontwikkeling — niet uitgebracht)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "Eerste werkende implementatie. Elke curve gebruikte hetzelfde BIP85-appnummer en een eenvoudig pad `[param, index]`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**App**: `828365'` voor alle sleuteltypen"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**Padindeling**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Param**: `{key_bits}` voor RSA (bijv. 2048), `259` voor Curve25519, `256` voor ECDSA-curves"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**Tags**: geen — alleen voor ontwikkeling. De compatibele upstream-testvectoren van [bipsea](https://github.com/3rdIteration/bipsea) zijn voor deze versie nooit gegenereerd."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (getagde releases B4 tot en met B8)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "Elke curve kreeg een eigen BIP85-appnummer. ECC was beperkt tot 256 bits."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**Apps**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "Curve"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "App"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**Padindeling**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**Sleuteltypecodes**: niet gebruikt — de curve lag vast in het appnummer"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` tot en met `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (getagde releases B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "Alle curves samengebracht onder één appnummer met `key_type` als onderscheidend veld. P-384, P-521, Brainpool P-384 en Brainpool P-512 toegevoegd."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**Padindeling**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**Sleuteltypecodes**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "Code"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**Brekende wijziging, alleen voor ECC-sleutels.** De afleiding van RSA-sleutels is identiek aan v2."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "Splitst RSA en ECC in aparte apps en wijst de `key_type`-codes voor ECC opnieuw toe, zodat de minst gebruikte curve (Brainpool) code 0 krijgt. Dat maakt de overstap eenvoudiger."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "Familie"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (ongewijzigd ten opzichte van v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (nieuw)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**Padindeling**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**ECC-sleuteltypecodes** (opnieuw toegewezen):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**RSA-sleuteltypecode**: 0 (ongewijzigd ten opzichte van v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**Curves**: gelijk aan v2"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**Herstelt het RSA-afleidingspad volgens de BIP85-specificatie** (`m/83696968'/828365'/{bits}'/{index}'`, weer in lijn met het B8-schema). Het overgebleven onderscheidende RSA-veld `key_type` met waarde `0'`, geïntroduceerd in v2/v3, vervalt. **De ECC-afleiding is ongewijzigd ten opzichte van v3.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**Apps**: ongewijzigd ten opzichte van v3 (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**ECC-sleuteltypecodes**: ongewijzigd ten opzichte van v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**RSA-sleuteltypecode**: uit het pad verwijderd"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**RSA-waarschuwing:** firmware B9–B12 leidde RSA-GPG-sleutels af met het extra onderscheidende veld `0'`. Die sleutels zijn met het standaardpad van v4 niet meer opnieuw af te leiden. Bij het herstellen vanuit BIP85-metadata die door firmware B9–B12 is opgeslagen, kiest het apparaat automatisch het bijbehorende v2/v3-schema op basis van de opgeslagen `ss_version` (zie de opmerkingen over automatische selectie via metadata hieronder)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "Automatische selectie via metadata"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "Wanneer BIP85-metadata wordt geïmporteerd of geladen, bepaalt SeedSigner het afleidingsschema van elke sleutel uit het veld `ss_version` (de firmware die de sleutel heeft gemaakt) en slaat het als `bip85_version` op bij het item in het geheugen. Opnieuw opbouwen, verifiëren en subsleutels toevoegen gebruiken vervolgens dat schema per sleutel in plaats van de algemene instelling `SETTING__BIP85_GPG_VERSION`, zodat oude sleutels ook onder nieuwere firmware correct worden hersteld. De toewijzing is:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (nieuwste)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "De handmatige instelling `SETTING__BIP85_GPG_VERSION` bepaalt nog steeds hoe geheel nieuwe sleutels worden gegenereerd en is de standaard wanneer de metadata geen `ss_version` bevat."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "Overzichtstabel"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "Opmerkingen"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 is nooit uitgebracht** — geen enkele getagde release of openbare build bevat deze versie. De compatibele bipsea-testvectoren zijn gegenereerd vanaf v1."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**Upstream SeedSigner (v0.8.7)** bevat **geen** enkele GPG-ondersteuning. Alle hierboven beschreven versies staan in de fork van [3rdIteration](https://github.com/3rdIteration/SeedSigner)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "Zie ook"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — gebruikersdocumentatie over de GPG-functies"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — zelfstandig CLI-hulpprogramma"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[bipsea-testvectoren](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "SeedSigner OS-images bouwen"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner draait op een minimale, speciaal hiervoor gebouwde Linux-image met de naam **SeedSigner OS**. Die wordt gebouwd met [Buildroot](https://buildroot.org) en is een orde van grootte kleiner dan een standaardimage van Raspberry Pi OS. Het hele systeem wordt bij het opstarten in het RAM geladen, dus je kunt de microSD-kaart verwijderen zodra het opstartscherm verschijnt."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "Het OS staat in een aparte repository, die hier als git-submodule [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) is opgenomen en per release is vastgezet (zie [Repository's en releases](./repositories.md))."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "Twee buildpipelines"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "Hardwarefamilie"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "Toolchain"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "Referentie"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Mainline Buildroot (de submodule `opt/buildroot`)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[OS-repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "Leveranciers-SDK van Rockchip voor de Luckfox Pico, met SeedSigner erin geïnjecteerd"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[OS-repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "Een verdeelscript in de hoofdmap van de OS-repo start de juiste pipeline:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "Snelstart (Docker, reproduceerbare build)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "Vereisten: Docker (Desktop of Engine) en `git`. Op Windows wordt WSL2 aanbevolen."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "Een build duurt ongeveer 25 minuten tot 2,5 uur en vraagt 20–30 GB vrije schijfruimte. De voltooide image wordt samen met de SHA256-hash naar `images/` geschreven. Deze hash moet overeenkomen met die van de gepubliceerde release-image voor dezelfde tag en hetzelfde bord; zo worden reproduceerbare builds geverifieerd."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Bordconfiguraties"
+
+#: docs/building.md
+msgid "Board"
+msgstr "Bord"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "Naam van de image"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "Buildoptie"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "Buildvarianten"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — voegt de NFC-lezerstack, JavaCard-cryptotools en doe-het-zelf-tools toe die nodig zijn voor de smartcardfuncties. Aanbevolen als je niet zeker weet welke je moet kiezen."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — voegt netwerkfuncties (SSH, git, curl, wifi), een beschrijfbaar rootfs en een MicroSD-bronoverride toe, zodat de app vanuit de broncode kan draaien. Veel minder veilig — gebruik deze variant nooit met echt geld."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — geharde, air-gapped productie-image (geen netwerk, HDMI of seriële console; alleen-lezen rootfs op Luckfox)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "De volledige matrix — dev en non-dev, smartcard en non-smartcard, en de kernelconfiguratie per platform — staat in [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) van de OS-repo."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Bouwen zonder Docker / aanpassen"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Bouwen zonder Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[Buildroot aanpassen](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[Structuur van SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "Ontwikkeling"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[Ontwikkelworkflow voor SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactieve Docker-container (`--no-op`) en SSH-/wifi-toegang tot dev-images"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Bouwinstructies voor Raspberry Pi OS](./raspberry_pi_os_build_instructions.md) — de app draaien op een standaardinstallatie van Raspberry Pi OS"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[Desktopsimulatie](./desktop_simulation.md) — SeedSigner op een gewone pc draaien"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[Tips voor ontwikkelaars](./developer_tips.md) en [codestructuur](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "CI-builds"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "`build-buildroot.yml` en `build-luckfox.yml` in deze repository starten de herbruikbare workflows van de OS-repo om images te bouwen. Voor elke pull request wordt automatisch een development-image gebouwd, die je via de PR-checks kunt downloaden."
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "Codestructuur"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner volgt grofweg een Model-View-Controller-aanpak. Net als in een gewone webapp (bijv. Flask) kunnen de `View`s naar behoefte worden aangeroepen, zoals afzonderlijke web-URL's. Als de weergave en de interactie met de gebruiker klaar zijn, bepaalt de `View` waar de gebruiker daarna naartoe gaat, vergelijkbaar met een webapp die een `response.redirect(URL)` teruggeeft."
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "De `Controller` blijft daardoor vrij kaal. Er is bijvoorbeeld geen `urls.py` nodig zoals in een webapp, want er zijn geen koppelingen van URL naar `View` om te onderhouden: we gebruiken immers geen aanpak met URL's en HTTP-routing."
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "`View`s moeten de interactie met de gebruiker afhandelen. Daarom zijn er `while True`-lussen die afwisselend op invoer wachten, gegevens verzamelen en vervolgens de UI-componenten bijwerken. Zo'n lus vind je niet in een webapp, omdat dit soort interactieve invoer daar in de browser op HTML/CSS/JS-niveau wordt afgehandeld."
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`s: bewaren de persistente instellingen, de seeds in het geheugen, de huidige walletgegevens enz."
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: beheert de algehele toestand en regelt de toegang tot globale resources."
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`s: de implementatie van elk scherm. Bereidt de relevante gegevens voor weergave voor. Moet ook de weergaveobjecten instantiëren die de UI daadwerkelijk renderen."
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: herbruikbare, opgemaakte UI-renderers."
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: afzonderlijke basiselementen van de UI die door de `templates` worden gebruikt, zoals de bovenste navigatiebalk, knoppen, knoppenlijsten en tekstweergaven."
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "Op een gewone webserver zou de `View` gegevens naar een HTML-template (bijv. Jinja) sturen, die de pagina vervolgens dynamisch vult met HTML-elementen als `<input>`, `<button>`, `<img>` enz. Dat is vergelijkbaar met onze `gui.screens`, die een UI-renderer opbouwen door naar behoefte verschillende `gui.components` samen te voegen."
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller` is een globale singleton die elke `View` naar behoefte kan benaderen en bijwerken."
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "Een crash onderzoeken (gevorderden)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "Met deze instructies kunnen gebruikers logs van crash-exceptions en tracebacks aan ontwikkelaars geven om het oplossen van problemen te vergemakkelijken."
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet of mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "Reproduceer een crash waar mogelijk op testnet. Zo voorkom je dat je per ongeluk privégegevens over jezelf of je bitcointransacties prijsgeeft, of geld verliest."
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "SeedSigner met netwerkverbinding"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "Voor ontwikkelen en testen raden we netwerktoegang via SSH aan om crashlogs te bekijken. Volg [deze](usb_relay.md) instructies om een USB-relay voor internettoegang in te stellen. Op een Raspberry Pi Zero W kun je ook met wifi verbinden."
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "Air-gapped debugopstelling"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Verbind je apparaat bij gebruik op mainnet niet met een netwerk. Sluit in plaats daarvan een HDMI-scherm (zonder internet) en een USB-toetsenbord aan. Hiervoor heb je een HDMI-adapter en een adapter van micro-USB naar USB-A nodig. Sluit beide aan voordat je SeedSigner inschakelt. Het wachtwoord van de SeedSigner-gebruiker `pi` is `raspberry`."
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "Stappen voor het debuggen"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "Zodra je bent aangemeld als `pi` (via HDMI of SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "Schakel de instelling **debug** in. Deze fork bewaart instellingen in `settings.json`, niet in de oude `settings.ini`."
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "Op SeedSigner OS staat het bestand onder de beschrijfbare gegevensmap, bijv. `/mnt/microsd/settings.json` (Pi-achtige builds) of `/mnt/sdcard/settings.json` (Luckfox). Bij een ontwikkelcheckout is het `settings.json` in de bronmap."
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "Stel `\"debug\": \"E\"` in:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "Je kunt de instelling ook met een SettingsQR omzetten. Bewaar een kopie en start de app daarna opnieuw."
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "Stop het systemd-proces van SeedSigner:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "Start de Python-app handmatig vanuit de bronmap:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "SeedSigner draait nu als het goed is met debuglogging. Laat het scherm en het toetsenbord aangesloten en reproduceer de crash; de traceback verschijnt dan op het HDMI-scherm (en wordt naar de logs geschreven)."
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "De fork heeft onder Settings → Hardware ook de schermen **Test hardening** en **Memory info** voor aanvullende diagnostiek."
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "Desktopsimulatie"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner kan voor ontwikkeling en tests op een gewone pc draaien. Deze modus gebruikt het scherm en de camera van je computer en is **niet** bedoeld voor echte seeds of privésleutels."
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "Installatie"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Installeer de Python-vereisten:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "Start de applicatie:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "Bij het opstarten herinnert een waarschuwingsscherm je eraan dat de desktopmodus alleen voor tests is."
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "QR-codes scannen (pyzbar) op Windows"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "Voor het scannen van QR-codes is [pyzbar](https://pypi.org/project/pyzbar/) nodig, een wrapper om de native ZBar-bibliotheek. `requirements.txt` legt onze [pyzbar-fork](https://github.com/seedsigner/pyzbar) vast (commit `c3c2378`), waarvan `decode()` het keyword-argument `binary=` ondersteunt dat wordt gebruikt voor binaire QR-formaten zoals SeedQR."
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "Op Linux installeer je ook de native bibliotheek (`sudo apt install libzbar0`). Op Windows bestaat er geen vergelijkbare stap met een pakketbeheerder: de fork bevat alleen broncode, dus na het installeren van de vereisten moet je de DLL's van ZBar zelf aanleveren. De officiële `pyzbar`-wheel van PyPI bevat ze; kopieer de twee DLL's daaruit naar de pakketmap van de geïnstalleerde fork:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "De `zbar_library.py` van de fork laadt op 64-bits Windows `libzbar-64.dll` (en de afhankelijkheid `libiconv.dll`) uit de pakketmap. Zonder deze bestanden mislukt het importeren van pyzbar met `FileNotFoundError: Could not find module 'libiconv.dll'` en wordt het scannen van QR-codes tijdens runtime uitgeschakeld (`DecodeQR.is_qr_scanner_available()` geeft False terug)."
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "Dezelfde twee DLL's werken voor elke Python-versie; kopieer ze opnieuw als je pyzbar ooit in een nieuwe omgeving herinstalleert."
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "Bediening"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "De fysieke knoppen van de Waveshare HAT zijn aan je toetsenbord toegewezen:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "Hardwareknop"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "Toets op het toetsenbord"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "Omhoog"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "Pijl omhoog"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "Omlaag"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "Pijl omlaag"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "Links"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "Pijl links"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "Rechts"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "Pijl rechts"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "Midden"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "Toets 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "Toets 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "Toets 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "Onder het gesimuleerde scherm staat ook een rij klikbare knoppen. Op deze knoppen klikken is hetzelfde als de bijbehorende toetsen indrukken."
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "Camera kiezen"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "De desktopmodus kan elke camera gebruiken die je besturingssysteem herkent. Je kiest het actieve apparaat in het menu **Settings → Hardware**, dat een keuzelijst toont met de namen van de gevonden camera's."
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "Het scherm kan een beeld van 240×240 of 320×240 simuleren. Kies het gewenste formaat via **Settings → Hardware → Display type**."
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "Een ontwikkelapparaat instellen"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "Sinds v0.6.0 gebruiken officiële releases ons eigen [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). Wie aan het project bijdraagt en snelle ontwikkelcycli wil, kan echter elke recente standaardimage van Raspberry Pi OS gebruiken. Deze gids is getest met `raspios_arm64 2025-12-04`."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "Je hoeft voor de installatie Python niet meer handmatig te compileren en hebt ook geen specifieke oude OS-image meer nodig."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "Voor de installatie heeft de Pi een internetverbinding nodig om de benodigde bibliotheken en code te downloaden.<br>Heeft je Pi geen ingebouwde wifi, dan heb je twee opties:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "Voer deze stappen uit op een andere Raspberry Pi met ingebouwde wifi en verplaats de SD-kaart daarna naar de uiteindelijke Pi."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "OF configureer de Pi rechtstreeks door via USB de internetverbinding van je computer te gebruiken. Zie de instructies [hier](usb_relay.md)."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "Gebruik de ingebouwde wifi van de Pi alleen als je een lokale ontwikkelomgeving opzet, nooit voor echt geld of om binaire images te maken."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "Voor de volgende stappen moet je een toetsenbord en monitor op de Raspberry Pi aansluiten of er via SSH op inloggen."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "De OS-image flashen"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "Schrijf met [Raspberry Pi Imager](https://www.raspberrypi.com/software/) een recente image van Raspberry Pi OS (of Raspberry Pi OS Lite) naar een microSD-kaart (4 GB of groter). Zowel de 32-bits als de 64-bits image werkt, maar oudere apparaten zoals de Pi Zero, Pi1 of Pi2 hebben een 32-bits image van Raspberry Pi OS nodig."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "De Pi configureren"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Start het systeemconfiguratieprogramma van de Raspberry Pi:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "Stel het volgende in:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: inschakelen"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: inschakelen (optioneel, alleen nodig voor I2C-schermen)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "Schakel de login-shell via de seriële poort uit"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "Laat de hardware van de seriële poort ingeschakeld"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "Start opnieuw op wanneer daarom wordt gevraagd bij het afsluiten van het systeemconfiguratieprogramma en ga daarna verder."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "Systeemafhankelijkheden installeren"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "SeedSigner klonen"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Python-afhankelijkheden installeren"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "Krijg je fouten over rechten, gebruik dan `pip3 install --break-system-packages` of installeer in een virtuele omgeving:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "SeedSigner starten"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Libre Computer La Frite (AML-S805X-AC) op Raspberry Pi OS 12"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "Bij Raspberry Pi OS 12 (Bookworm) op La Frite kan SPI0 CS0 door `spi-nor` zijn geclaimd en standaard niet als `/dev/spidev0.0` beschikbaar zijn."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "Vereisten"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "SPI-overlays van La Frite inschakelen voor pin 24 (CS0)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "Start na het samenvoegen opnieuw op."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "`spi0.0` permanent aan `spidev` koppelen"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "Maak `/etc/systemd/system/spi0-spidev.service` aan:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "Schakel de service in:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "Controleer:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "Voer daarna uit:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "Ondersteuning voor USB-webcams"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "Installeer de afhankelijkheden voor de webcam:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "Controleer of de camera wordt gevonden:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "Op La Frite is `/dev/video0` vaak de Amlogic-decoder en is de USB-webcam meestal `/dev/video1`. Controleer dit met `v4l2-ctl --list-devices` en gebruik de node van de USB-camera in `io_config.json`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "Voer de I/O-test van SeedSigner uit en controleer in de UI of de camera beeld opneemt:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "Tips voor ontwikkelaars"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "Snel een nieuwe seed genereren om mee te testen"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "Genereer een nieuwe seed van 12 of 24 woorden via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "Open een `python3`-omgeving waarin de bibliotheek `embit` is geïnstalleerd (bijv. je eigen lokale machine, via SSH op de SeedSigner enz.)."
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "Start een `python3`-REPL-sessie door dit te typen:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "Plak de volgende code (vervang de seedzin door je zojuist gegenereerde mnemonic):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "Voor de voorbeeldseedzin hierboven hoor je dit te zien:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "Plak de uitvoer in een [QR-codegenerator](https://www.the-qrcode-generator.com/)."
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "Ga in de UI van SeedSigner naar het importeren van een seed via een QR-code. Scan de nieuwe QR-code en je kunt aan de slag!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "Geavanceerde opmerkingen voor ontwikkelaars"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "Een back-up van een SD-kaart maken"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "Je kunt een back-up maken en terugzetten van een SD-kaart van elke grootte, maar het proces is wat inefficiënt. Hoe groter de bronkaart, hoe groter de back-up en hoe langer het duurt om hem te maken (en nog langer om hem naar een nieuwe SD-kaart terug te schrijven), ook als het grootste deel van de kaart leeg is."
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "Je kunt een back-upimage terugzetten op een SD-kaart van dezelfde grootte of groter. We raden sterk aan om herhaald ontwikkelwerk op een kleinere kaart te doen, waarvan je makkelijker een back-up maakt en terugzet. Schrijf de image pas naar een grotere kaart als hij stabiel is en alleen als dat nodig is (er is overigens geen echte reden om voor SeedSigner een grote SD-kaart te gebruiken; een SD-kaart van 8 GB is ruim voldoende)."
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "Stappen om een back-up te maken:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "Plaats de SD-kaart in een Mac- of Linux-machine"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "Controleer de naam van je SD-kaart:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "Op de meeste systemen is het apparaat waarschijnlijk `/dev/disk1`."
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "Maak een gecomprimeerde back-up met `dd` en `gzip`. Let op: we verwijzen naar de SD-kaart met een `r` vóór de schijfnaam om het klonen te versnellen:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "Dit duurt ongeveer 15 minuten en levert meestal een image van ruwweg 1,1 GB op."
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "Een back-up terugzetten"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "Gebruik de Raspberry Pi Imager om je back-upimage terug te zetten. Denk eraan dat je hem alleen naar een SD-kaart kunt schrijven die even groot is als of groter is dan de oorspronkelijke SD-kaart."
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "Seedgeneratie met dobbelstenen controleren"
+
+#: docs/dice_verification.md
+msgid "The intention of this documentation is to describe how to verify the seed generation code used in SeedSigner against other independent tools, to prove that they all generate the same results, despite them using different programming languages and code libraries.<br><br> As it is an important step to verify all software releases being used to ensure that the installation files downloaded have not been compromised, the same is true especially for the seed generation procedure which unknowingly might not work as expected due to bugs or even on purpose.<br><br> This guide describes how this can be achieved.<br><br> As usual: Don't Trust, Verify!<br> <br><br> **Note:**<br> **Do NOT use this with any seed you want to use later with real funds. This exercise is only for checking that the independent codebases get to the same end result!**<br> **However, if you do want to check your real seed phrases you should download the Ian Coleman and/or Bitcoiner.Guide tools onto an airgapped, ephemeral computer (e.g. using Tails-OS) and perform these tests on there. Destroy/abandon the Tails-OS afterwards.**<br> **Never input seed phrases that you intend to use to store real funds onto an internet-connected computer!!!** <br><br><br>"
+msgstr "Deze documentatie beschrijft hoe je de code voor seedgeneratie in SeedSigner kunt verifiëren met andere, onafhankelijke tools, om aan te tonen dat ze allemaal dezelfde resultaten geven, ondanks verschillende programmeertalen en codebibliotheken.<br><br> Het is een belangrijke stap om alle gebruikte softwarereleases te verifiëren, zodat je zeker weet dat de gedownloade installatiebestanden niet zijn gecompromitteerd. Dat geldt des te meer voor de procedure voor seedgeneratie, die door bugs of zelfs met opzet ongemerkt anders kan werken dan verwacht.<br><br> Deze gids beschrijft hoe je dat doet.<br><br> Zoals altijd: Don't Trust, Verify!<br> <br><br> **Opmerking:**<br> **Gebruik dit NIET met een seed die je later met echt geld wilt gebruiken. Deze oefening dient alleen om te controleren of de onafhankelijke codebases op hetzelfde eindresultaat uitkomen!**<br> **Wil je toch je echte seedzinnen controleren, download dan de tools van Ian Coleman en/of Bitcoiner.Guide naar een air-gapped, tijdelijke computer (bijv. met Tails-OS) en voer deze tests daarop uit. Vernietig/verlaat de Tails-OS daarna.**<br> **Voer seedzinnen waarmee je echt geld wilt bewaren nooit in op een computer die met internet is verbonden!!!** <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "99 Dice Rolls / 24 Seed Words Example"
+msgstr "Voorbeeld met 99 dobbelsteenworpen / 24 seedwoorden"
+
+#: docs/dice_verification.md
+msgid "The following 99 dice roll results are used in the verification steps as an example for a 24-word seed:<br>"
+msgstr "De volgende uitkomsten van 99 dobbelsteenworpen worden in de verificatiestappen gebruikt als voorbeeld voor een seed van 24 woorden:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 24 seed words are:<br>"
+msgstr "De bijbehorende 24 seedwoorden zijn:<br>"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "(Scroll down near the end to see result values for a 50 dice rolls / 12 seed words example)"
+msgstr "(Scrol omlaag tot bijna het einde voor de uitkomsten van een voorbeeld met 50 dobbelsteenworpen / 12 seedwoorden)"
+
+#: docs/dice_verification.md
+msgid "Creating seed via Dice rolls in SeedSigner (here v0.6.0)"
+msgstr "Een seed maken met dobbelsteenworpen in SeedSigner (hier v0.6.0)"
+
+#: docs/dice_verification.md
+msgid "First we create a new seed based on dice rolls in SeedSigner:<br><br> Power on your SeedSigner, go to the 'Tools' menu and select 'New Seed' (with the dice symbols):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+msgstr "Eerst maken we in SeedSigner een nieuwe seed op basis van dobbelsteenworpen:<br><br> Schakel je SeedSigner in, ga naar het menu 'Tools' en kies 'New Seed' (met de dobbelsteensymbolen):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Select '24 words (99 rolls)' and on the next screen enter the dice numbers one after another:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+msgstr "Kies '24 words (99 rolls)' en voer op het volgende scherm de dobbelsteengetallen een voor een in:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Go on until the end (99 dice roll numbers):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+msgstr "Ga door tot het einde (99 dobbelsteengetallen):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "After that the 24 seed words are shown (in 6 screens of 4 words each):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+msgstr "Daarna worden de 24 seedwoorden getoond (op 6 schermen met elk 4 woorden):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "The fingerprint for this seed is:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Having now created a dice-based seed in the SeedSigner, we will go on to compare those details to what appears in the:"
+msgstr "De vingerafdruk van deze seed is:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Nu we in de SeedSigner een seed met dobbelstenen hebben gemaakt, vergelijken we die gegevens met wat er te zien is in:"
+
+#: docs/dice_verification.md
+msgid "Sparrow desktop wallet software"
+msgstr "De desktopwalletsoftware Sparrow"
+
+#: docs/dice_verification.md
+msgid "Ian Coleman's Mnemonic Code Converter website"
+msgstr "De website Mnemonic Code Converter van Ian Coleman"
+
+#: docs/dice_verification.md
+msgid "Seed Tool website"
+msgstr "De website Seed Tool"
+
+#: docs/dice_verification.md
+msgid "We will create a wallet to have the complete zpub and receive/change addresses to check against the two web pages.<br> SeedSigner currently supports BlueWallet, Nunchuk, Sparrow and Specter Desktop. Here we will use Sparrow wallet as an example.<br>"
+msgstr "We maken een wallet om de volledige zpub en de ontvangst- en wisselgeldadressen te kunnen vergelijken met de twee webpagina's.<br> SeedSigner ondersteunt momenteel BlueWallet, Nunchuk, Sparrow en Specter Desktop. Hier gebruiken we Sparrow wallet als voorbeeld.<br>"
+
+#: docs/dice_verification.md
+msgid "Keep the SeedSigner open and the newly created seed still loaded as we will need it in the next step. <br><br><br>"
+msgstr "Laat de SeedSigner aanstaan met de nieuwe seed geladen; die hebben we in de volgende stap nodig. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Create new wallet from seed in Sparrow Wallet to see xpub/zpub and addresses"
+msgstr "Een nieuwe wallet van de seed maken in Sparrow Wallet om de xpub/zpub en adressen te zien"
+
+#: docs/dice_verification.md
+msgid "Go to https://www.sparrowwallet.com/download/ and download the release version supported by your operating system.<br><br> Open Sparrow Wallet, go to the 'File' menu and select 'New Wallet'. Enter a name (e.g. test), and click 'Create Wallet'.<br><br> Click 'Airgapped Hardware Wallet' (1) and click on the 'Scan' button in the SeedSigner entry (2) which will open the camera scan screen:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+msgstr "Ga naar https://www.sparrowwallet.com/download/ en download de releaseversie die je besturingssysteem ondersteunt.<br><br> Open Sparrow Wallet, ga naar het menu 'File' en kies 'New Wallet'. Voer een naam in (bijv. test) en klik op 'Create Wallet'.<br><br> Klik op 'Airgapped Hardware Wallet' (1) en klik bij SeedSigner op de knop 'Scan' (2); het camerascherm om te scannen wordt geopend:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "On SeedSigner go to the seed just created and click 'Export Xpub':<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+msgstr "Ga op SeedSigner naar de zojuist gemaakte seed en kies 'Export Xpub':<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Follow these menu entries in SeedSigner:<br>"
+msgstr "Volg deze menu-items in SeedSigner:<br>"
+
+#: docs/dice_verification.md
+msgid "Export Xpub --> Single Sig --> Native Segwit --> Sparrow<br>"
+msgstr "Export Xpub → Single Sig → Native Segwit → Sparrow<br>"
+
+#: docs/dice_verification.md
+msgid "Click 'Export Xpub' and SeedSigner will show an animated QR code to be scanned in Sparrow Wallet (where we are still in the wallet creation).<br> Scan the QR code SeedSigner is showing in Sparrow Wallet.<br><br> The wallet has now been created in Sparrow. Click 'Apply' button to finalize. The wallet's settings screen now looks like this:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+msgstr "Kies 'Export Xpub'; SeedSigner toont een geanimeerde QR-code die je in Sparrow Wallet scant (waar we nog bezig zijn met het maken van de wallet).<br> Scan in Sparrow Wallet de QR-code die SeedSigner toont.<br><br> De wallet is nu in Sparrow gemaakt. Klik op de knop 'Apply' om af te ronden. Het instellingenscherm van de wallet ziet er nu zo uit:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "We will later use this to verify: (1) fingerprint, (2) zpub (click this button to switch between xpub and zpub!) and (3) addresses on the 'Addresses' tab. <br><br><br>"
+msgstr "Hiermee controleren we later: (1) de vingerafdruk, (2) de zpub (klik op deze knop om tussen xpub en zpub te wisselen!) en (3) de adressen op het tabblad 'Addresses'. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Ian Coleman BIP39 website"
+msgstr "Verifiëren met de BIP39-website van Ian Coleman"
+
+#: docs/dice_verification.md
+msgid "Go to https://iancoleman.io/bip39 and check 'Show entropy details' (1):<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+msgstr "Ga naar https://iancoleman.io/bip39 en vink 'Show entropy details' (1) aan:<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Verification of (1) fingerprint, (2) zpub and (3) generated addresses"
+msgstr "Verificatie van (1) de vingerafdruk, (2) de zpub en (3) de gegenereerde adressen"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint is not shown in the Ian Coleman tool (so cannot be verified here) <br><br> **Zpub:**<br> Scroll down to the 'Derivation Path' section, click on the 'BIP84' tab (1) and find the zpub in (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Vingerafdruk:**<br> De tool van Ian Coleman toont de vingerafdruk niet (die kan hier dus niet worden geverifieerd) <br><br> **Zpub:**<br> Scrol omlaag naar het gedeelte 'Derivation Path', klik op het tabblad 'BIP84' (1) en zoek de zpub bij (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> Vergelijk die met de zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner and Sparrow wallet. <br><br> **Addresses:**<br> Scroll down to the 'Derived Addresses' section and compare the receive addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+msgstr "De zpub is gelijk aan die in SeedSigner en Sparrow wallet. <br><br> **Adressen:**<br> Scrol omlaag naar het gedeelte 'Derived Addresses' en vergelijk de ontvangstadressen met de adressen die Sparrow heeft gegenereerd (tabblad 'Addresses' van de wallet): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change 'External / Internal' to 1 (1): <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+msgstr "Controleer of alle ontvangstadressen overeenkomen.<br><br> Zet 'External / Internal' op 1 (1) om de wisselgeldadressen te verifiëren: <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> Vergelijk de wisselgeldadressen met de adressen die Sparrow heeft gegenereerd (tabblad 'Addresses' van de wallet): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the change addresses all match. <br><br><br>"
+msgstr "Controleer of alle wisselgeldadressen overeenkomen. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Seed Tool website"
+msgstr "Verifiëren met de website Seed Tool"
+
+#: docs/dice_verification.md
+msgid "Go to https://bitcoiner.guide/seed/ and click on 'Seed Generation Input' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+msgstr "Ga naar https://bitcoiner.guide/seed/ en klik op 'Seed Generation Input' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Then click on the 'Show the Entropy Section' tab (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+msgstr "Klik daarna op het tabblad 'Show the Entropy Section' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Enter the 99 dice numbers in (1), in (2) change back to 'Hex', check that (3) is still '24 Words' and the calculated seed words are shown in (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+msgstr "Voer bij (1) de 99 dobbelsteengetallen in, zet (2) terug op 'Hex' en controleer of (3) nog op '24 Words' staat; de berekende seedwoorden staan bij (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Seed words shown are the same as in SeedSigner and the Ian Coleman web tool seen before. <br><br>"
+msgstr "De getoonde seedwoorden zijn gelijk aan die in SeedSigner en in de eerder gebruikte webtool van Ian Coleman. <br><br>"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint can be seen here (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Scroll down to the 'Derived Addresses' section (1), click on it, make sure that '84' is selected for 'Purpose' (2) and check the zpub at (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Vingerafdruk:**<br> De vingerafdruk staat hier (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Scrol omlaag naar het gedeelte 'Derived Addresses' (1), klik erop, zorg dat bij 'Purpose' '84' is gekozen (2) en controleer de zpub bij (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> Vergelijk die met de zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner, Sparrow and Ian Coleman tool. <br><br> **Addresses:**<br> Scroll down a little bit where the receive addresses are shown and compare to the ones generated in Sparrow ('Addresses' tab of the wallet):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+msgstr "De zpub is gelijk aan die in SeedSigner, Sparrow en de tool van Ian Coleman. <br><br> **Adressen:**<br> Scrol een stukje omlaag naar de ontvangstadressen en vergelijk ze met de adressen die Sparrow heeft gegenereerd (tabblad 'Addresses' van de wallet):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change the 'Receive/Change' dropdown box to '1 (Change)' (1): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+msgstr "Controleer of alle ontvangstadressen overeenkomen.<br><br> Zet de keuzelijst 'Receive/Change' op '1 (Change)' (1) om de wisselgeldadressen te verifiëren: <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> Vergelijk de wisselgeldadressen met de adressen die Sparrow heeft gegenereerd (tabblad 'Addresses' van de wallet): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "50 Dice Rolls / 12 Seed Words Example"
+msgstr "Voorbeeld met 50 dobbelsteenworpen / 12 seedwoorden"
+
+#: docs/dice_verification.md
+msgid "SeedSigner supports the creation of mnemonic seeds both with 12 or 24 seed words corresponding to 50 or 99 dice rolls. Below are some example result values for using 50 dice rolls only.<br><br> All the steps shown can be executed the same way, just select the '12 words (50 rolls)' option in SeedSigner and change the 'Mnemonic Length' dropdown boxes in both web tools to '12 Words'.<br><br>"
+msgstr "SeedSigner kan mnemonic-seeds van 12 of 24 seedwoorden maken, met respectievelijk 50 of 99 dobbelsteenworpen. Hieronder staan voorbeelduitkomsten voor slechts 50 dobbelsteenworpen.<br><br> Alle getoonde stappen kun je op dezelfde manier uitvoeren; kies in SeedSigner alleen de optie '12 words (50 rolls)' en zet in beide webtools de keuzelijst 'Mnemonic Length' op '12 Words'.<br><br>"
+
+#: docs/dice_verification.md
+msgid "50 dice roll results as an example for a 12-word seed:<br>"
+msgstr "Uitkomsten van 50 dobbelsteenworpen als voorbeeld voor een seed van 12 woorden:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 12 seed words are:<br>"
+msgstr "De bijbehorende 12 seedwoorden zijn:<br>"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
+
+#: docs/dice_verification.md
+msgid "Fingerprint:<br>"
+msgstr "Vingerafdruk:<br>"
+
+#: docs/dice_verification.md
+msgid "8d9cced8"
+msgstr "8d9cced8"
+
+#: docs/dice_verification.md
+msgid "Zpub:<br>"
+msgstr "Zpub:<br>"
+
+#: docs/dice_verification.md
+msgid "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+msgstr "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+
+#: docs/dice_verification.md
+msgid "Addresses:<br> Receive:<br>"
+msgstr "Adressen:<br> Ontvangst:<br>"
+
+#: docs/dice_verification.md
+msgid "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+msgstr "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+
+#: docs/dice_verification.md
+msgid "Change:<br>"
+msgstr "Wisselgeld:<br>"
+
+#: docs/dice_verification.md
+msgid "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+msgstr "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+
+#: docs/dice_verification.md
+msgid "What did we achieve now?<br>"
+msgstr "Wat hebben we nu bereikt?<br>"
+
+#: docs/dice_verification.md
+msgid "We created a dice-based seed in SeedSigner and set up a wallet using this seed in Sparrow wallet (as this is what a seed is used for).<br><br> We double-checked in two different web tools implementing different methods for seed creation that what SeedSigner generates perfectly matches up with what the other tools calculate based on the same dice entropy used.<br>"
+msgstr "We hebben in SeedSigner een seed met dobbelstenen gemaakt en met die seed een wallet ingesteld in Sparrow wallet (want daar is een seed voor).<br><br> In twee verschillende webtools, die seedgeneratie elk op een andere manier implementeren, hebben we dubbel gecontroleerd dat wat SeedSigner genereert precies overeenkomt met wat de andere tools uit dezelfde dobbelsteenentropie berekenen.<br>"
+
+#: docs/dice_verification.md
+msgid "So congratulations if the fingerprints, zpubs and addresses all match up in your example so you can be much more confident that nothing is wrong with your generated seed."
+msgstr "Gefeliciteerd dus als de vingerafdrukken, zpubs en adressen in jouw voorbeeld allemaal overeenkomen: je kunt er dan veel meer op vertrouwen dat er niets mis is met je gegenereerde seed."
+
+#: docs/dice_verification.md
+msgid "Command Line Tool"
+msgstr "Opdrachtregelprogramma"
+
+#: docs/dice_verification.md
+msgid "_(for more advanced/python-savvy users)_"
+msgstr "_(voor gevorderde gebruikers en gebruikers met Python-kennis)_"
+
+#: docs/dice_verification.md
+msgid "Run the exact same SeedSigner mnemonic generation code from the command line to quickly test and externally verify the results."
+msgstr "Voer precies dezelfde code voor mnemonic-generatie van SeedSigner uit vanaf de opdrachtregel, om de resultaten snel te testen en extern te verifiëren."
+
+#: docs/dice_verification.md
+msgid "Create a python virtualenv (out of the scope of this doc) and install dependencies:"
+msgstr "Maak een Python-virtualenv (valt buiten het bestek van dit document) en installeer de afhankelijkheden:"
+
+#: docs/dice_verification.md
+msgid "Then run the utility script with `-h` to view the usage instructions:"
+msgstr "Voer daarna het hulpscript uit met `-h` om de gebruiksinstructies te zien:"
+
+#: docs/dice_verification.md
+msgid "How to get the same results in iancoleman.io"
+msgstr "Dezelfde resultaten krijgen op iancoleman.io"
+
+#: docs/dice_verification.md
+msgid "Always specify your expected length in the \"Mnemonic Length\" droplist (defaults to \"Use Raw Entropy (3 words per 32 bits)\")."
+msgstr "Geef in de keuzelijst \"Mnemonic Length\" altijd de verwachte lengte op (standaard staat die op \"Use Raw Entropy (3 words per 32 bits)\")."
+
+#: docs/dice_verification.md
+msgid "Dice Rolls: Do NOT use the \"Dice [1-6]\" option; select \"Base 10 [0-9]\" or \"Hex [0-9A-F]\""
+msgstr "Dobbelsteenworpen: gebruik NIET de optie \"Dice [1-6]\"; kies \"Base 10 [0-9]\" of \"Hex [0-9A-F]\""
+
+#: docs/dice_verification.md
+msgid "Zero-indexed dice rolls: Select \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Dobbelsteenworpen die vanaf nul tellen: kies \"Base 6 [0-5]\", \"Base 10 [0-9]\" of \"Hex [0-9A-F]\""
+
+#: docs/dice_verification.md
+msgid "Coin Flips: Select \"Binary [0-1]\", \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Muntworpen: kies \"Binary [0-1]\", \"Base 6 [0-5]\", \"Base 10 [0-9]\" of \"Hex [0-9A-F]\""
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
 msgstr "Ondersteuning voor Electrum-seedzinnen"
 
+#: docs/electrum.md
+msgid "SeedSigner supports loading of [Electrum's SegWit seed phrases](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system). This is considered an Advanced feature that is disabled by default."
+msgstr "SeedSigner kan [SegWit-seedzinnen van Electrum](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system) laden. Dit geldt als een geavanceerde functie en is standaard uitgeschakeld."
+
+#: docs/electrum.md
+msgid "Some SeedSigner functionality is deliberately disabled when using an Electrum mnemonic:"
+msgstr "Sommige functies van SeedSigner zijn bewust uitgeschakeld wanneer je een Electrum-mnemonic gebruikt:"
+
+#: docs/electrum.md
+msgid "Not applicable for Electrum seed types"
+msgstr "Niet van toepassing op Electrum-seedtypen"
+
+#: docs/electrum.md
+msgid "SeedQR backups"
+msgstr "SeedQR-back-ups"
+
+#: docs/electrum.md
+msgid "Since Electrum seeds are not supported by other SeedQR implementations, it would be dangerous to use SeedQR as a backup tool for Electrum seeds and is thus disabled"
+msgstr "Omdat andere SeedQR-implementaties geen Electrum-seeds ondersteunen, zou het gevaarlijk zijn om SeedQR als back-upmiddel voor Electrum-seeds te gebruiken; daarom is dit uitgeschakeld"
+
+#: docs/electrum.md
+msgid "Custom derivations"
+msgstr "Aangepaste derivatiepaden"
+
+#: docs/electrum.md
+msgid "Hard-coded derivation path and script types in SeedSigner to match Electrum wallet software. These are m/0h for single sig and m/1h for multisig"
+msgstr "Het derivatiepad en de scripttypen liggen in SeedSigner vast, zodat ze overeenkomen met de Electrum-walletsoftware. Dit zijn m/0h voor single sig en m/1h voor multisig"
+
+#: docs/electrum.md
+msgid "User-chosen custom derivations are thus not supported for Electrum seeds"
+msgstr "Door de gebruiker gekozen derivatiepaden worden daarom niet ondersteund voor Electrum-seeds"
+
 #: docs/feature_roadmap.md
 msgid "Feature Roadmap"
 msgstr "Geplande functies"
+
+#: docs/feature_roadmap.md
+msgid "**Historical document.** This roadmap predates the smartcard fork and describes the original SeedSigner v0.5.0 preview milestones. It is kept for reference only and is no longer maintained."
+msgstr "**Historisch document.** Deze roadmap dateert van vóór de smartcard-fork en beschrijft de oorspronkelijke mijlpalen voor de previews van SeedSigner v0.5.0. Hij wordt alleen als naslag bewaard en niet meer onderhouden."
+
+#: docs/feature_roadmap.md
+msgid "For what the software actually does today, see the [documentation index](./README.md) and the [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md). For current development focus, see the repository's issues and releases."
+msgstr "Zie de [documentatie-index](./README.md) en de [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md) voor wat de software nu echt doet. Bekijk de issues en releases van de repository om te zien waar de ontwikkeling zich nu op richt."
+
+#: docs/feature_roadmap.md
+msgid "Original v0.5.0 plan (archived)"
+msgstr "Oorspronkelijk plan voor v0.5.0 (gearchiveerd)"
+
+#: docs/feature_roadmap.md
+msgid "Current focus: v0.5.0 preview releases."
+msgstr "Huidige focus: previewreleases van v0.5.0."
+
+#: docs/feature_roadmap.md
+msgid "*Note: It may or may not make sense to do minor bugfix preview releases along the way (e.g. 1.0 -> 1.1).*"
+msgstr "*Opmerking: het kan al dan niet zinvol zijn om tussendoor previewreleases met kleine bugfixes uit te brengen (bijv. 1.0 -> 1.1).*"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 1.x"
+msgstr "v0.5.0 Pre-release 1.x"
+
+#: docs/feature_roadmap.md
+msgid "Scan SeedQR/CompactSeedQR"
+msgstr "SeedQR/CompactSeedQR scannen"
+
+#: docs/feature_roadmap.md
+msgid "Add/Edit passphrase"
+msgstr "Wachtwoordzin toevoegen/bewerken"
+
+#: docs/feature_roadmap.md
+msgid "View seed words with configurable warnings"
+msgstr "Seedwoorden bekijken met instelbare waarschuwingen"
+
+#: docs/feature_roadmap.md
+msgid "Export xpub with configurable warnings and flow determined by Settings"
+msgstr "Xpub exporteren, met instelbare waarschuwingen en een stappenvolgorde die door de instellingen wordt bepaald"
+
+#: docs/feature_roadmap.md
+msgid "Scan PSBT"
+msgstr "PSBT scannen"
+
+#: docs/feature_roadmap.md
+msgid "Full PSBT review screens"
+msgstr "Volledige schermen voor PSBT-controle"
+
+#: docs/feature_roadmap.md
+msgid "\"Full Spend\" (no change) warning"
+msgstr "Waarschuwing \"Full Spend\" (geen wisselgeld)"
+
+#: docs/feature_roadmap.md
+msgid "Fully verify PSBT change addresses"
+msgstr "Wisselgeldadressen van een PSBT volledig verifiëren"
+
+#: docs/feature_roadmap.md
+msgid "Send signed PSBT via QR"
+msgstr "Ondertekende PSBT via QR verzenden"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness UP/DOWN"
+msgstr "Helderheid van de QR-weergave verlagen/verhogen met OMHOOG/OMLAAG"
+
+#: docs/feature_roadmap.md
+msgid "Subset of configurable Settings; persistent Settings storage"
+msgstr "Een deel van de instelbare instellingen; persistente opslag van instellingen"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR integration proof-of-concept"
+msgstr "Proof-of-concept van de SettingsQR-integratie"
+
+#: docs/feature_roadmap.md
+msgid "Screens will be functional but not necessarily in their final presentation state (icons, text, positioning, etc.)."
+msgstr "De schermen werken, maar hebben niet per se al hun definitieve vormgeving (pictogrammen, tekst, positionering enz.)."
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 2.x"
+msgstr "v0.5.0 Pre-release 2.x"
+
+#: docs/feature_roadmap.md
+msgid "Existing screen refinement (visual presentation, text, etc.)"
+msgstr "Verfijning van bestaande schermen (vormgeving, tekst enz.)"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via image entropy"
+msgstr "Nieuwe seed maken met entropie uit een afbeelding"
+
+#: docs/feature_roadmap.md
+msgid "Manual mnemonic seed word entry"
+msgstr "Seedwoorden van een mnemonic handmatig invoeren"
+
+#: docs/feature_roadmap.md
+msgid "12th/24th word calculation"
+msgstr "Berekening van het 12e/24e woord"
+
+#: docs/feature_roadmap.md
+msgid "SeedQR/CompactSeedQR manual transcription UI with configurable UI style (dots vs grid)"
+msgstr "UI om SeedQR/CompactSeedQR handmatig over te nemen, met instelbare UI-stijl (stippen of raster)"
+
+#: docs/feature_roadmap.md
+msgid "Single sig address scan and verification"
+msgstr "Single sig-adressen scannen en verifiëren"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR standalone UI refinement"
+msgstr "Verfijning van de zelfstandige SettingsQR-UI"
+
+#: docs/feature_roadmap.md
+msgid "Fix broken tests"
+msgstr "Kapotte tests repareren"
+
+#: docs/feature_roadmap.md
+msgid "All GUI Components support scrollable Screens"
+msgstr "Alle GUI-componenten ondersteunen scrolbare schermen"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 3.x"
+msgstr "v0.5.0 Pre-release 3.x"
+
+#: docs/feature_roadmap.md
+msgid "Settings: I/O Test"
+msgstr "Instellingen: I/O-test"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via dice rolls"
+msgstr "Nieuwe seed maken met dobbelsteenworpen"
+
+#: docs/feature_roadmap.md
+msgid "Custom derivation paths in xpub export flow"
+msgstr "Aangepaste derivatiepaden bij het exporteren van een xpub"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness, framerate, density(?) controls in transparent overlay"
+msgstr "Bediening voor dimmen/helderheid, framesnelheid en dichtheid(?) van de QR-weergave in een transparante overlay"
+
+#: docs/feature_roadmap.md
+msgid "HRF partner logo on startup"
+msgstr "Partnerlogo van HRF bij het opstarten"
+
+#: docs/feature_roadmap.md
+msgid "Improve test suite coverage"
+msgstr "Testdekking verbeteren"
+
+#: docs/feature_roadmap.md
+msgid "Further existing screen refinement"
+msgstr "Verdere verfijning van bestaande schermen"
+
+#: docs/feature_roadmap.md
+msgid "\"Final\" bugfixes"
+msgstr "\"Definitieve\" bugfixes"
+
+#: docs/feature_roadmap.md
+msgid "Initial v0.5.0 Release"
+msgstr "Eerste v0.5.0-release"
+
+#: docs/feature_roadmap.md
+msgid "All of the above!"
+msgstr "Al het bovenstaande!"
+
+#: docs/feature_roadmap.md
+msgid "Beyond v0.5.0"
+msgstr "Na v0.5.0"
+
+#: docs/feature_roadmap.md
+msgid "These features will not be included in the initial v0.5.0 release and will have varying degrees of priority for subsequent releases (or possibly not at all)."
+msgstr "Deze functies komen niet in de eerste v0.5.0-release en krijgen een wisselende prioriteit in latere releases (of komen er mogelijk helemaal niet)."
+
+#: docs/feature_roadmap.md
+msgid "Multisig wallet descriptor QR scan(?) and address verification(?)"
+msgstr "QR-scan van multisig-wallet-descriptors(?) en adresverificatie(?)"
+
+#: docs/feature_roadmap.md
+msgid "Sign taproot transactions"
+msgstr "Taproot-transacties ondertekenen"
+
+#: docs/feature_roadmap.md
+msgid "Multi-language support (Transifex free for open source projects)"
+msgstr "Ondersteuning voor meerdere talen (Transifex is gratis voor opensourceprojecten)"
+
+#: docs/feature_roadmap.md
+msgid "Multisig: sign PSBT with multiple keys at once"
+msgstr "Multisig: een PSBT met meerdere sleutels tegelijk ondertekenen"
+
+#: docs/feature_roadmap.md
+msgid "Custom OS, possibly with swappable SD card PSBT and multisig wallet descriptor storage"
+msgstr "Eigen OS, mogelijk met opslag van PSBT's en multisig-wallet-descriptors op een verwisselbare SD-kaart"
+
+#: docs/feature_roadmap.md
+msgid "Decoy game mode at launch (Snake, Tetris, Sudoku...?)"
+msgstr "Afleidingsmodus met een spel bij het opstarten (Snake, Tetris, Sudoku...?)"
+
+#: docs/feature_roadmap.md
+msgid "BIP-39 wordlists in additional languages"
+msgstr "BIP-39-woordenlijsten in meer talen"
+
+#: docs/feature_roadmap.md
+msgid "Address message signing"
+msgstr "Berichten ondertekenen met een adres"
+
+#: docs/feature_roadmap.md
+msgid "UI color scheme customization"
+msgstr "Kleurenschema van de UI aanpassen"
+
+#: docs/feature_roadmap.md
+msgid "Specify missing entropy for 12th/24th word calculation"
+msgstr "Ontbrekende entropie opgeven voor de berekening van het 12e/24e woord"
+
+#: docs/feature_roadmap.md
+msgid "v0.6 and Beyond...?"
+msgstr "v0.6 en verder...?"
+
+#: docs/feature_roadmap.md
+msgid "Alternate hardware profile / touchscreen"
+msgstr "Alternatief hardwareprofiel / touchscreen"
+
+#: docs/feature_roadmap.md
+msgid "PGP signer"
+msgstr "PGP-ondertekenaar"
+
+#: docs/feature_roadmap.md
+msgid "Liquid?"
+msgstr "Liquid?"
+
+#: docs/gpg_tools.md
+msgid "For environments without `gpg2`, a standalone console script is available at `tools/bip85_pgp.py`. It prompts for a mnemonic, derives a BIP85-based key, optionally adds a trio of subkeys of a chosen type, can add extra subkey sets, and prints the public or private key in ASCII-armored form."
+msgstr "Voor omgevingen zonder `gpg2` is er een zelfstandig consolescript: `tools/bip85_pgp.py`. Het vraagt om een mnemonic, leidt een sleutel op basis van BIP85 af, voegt desgewenst een drietal subsleutels van een gekozen type toe, kan extra sets subsleutels toevoegen en geeft de publieke of privésleutel in ASCII-armored vorm weer."
+
+#: docs/gpg_tools.md
+msgid "Within the **File Operations** submenu the **Sign** option offers two workflows. Selecting **File** prompts for a file on the microSD card and a private key from the local GPG keyring; a detached signature (`.sig`) is saved alongside the original file."
+msgstr "In het submenu **File Operations** biedt de optie **Sign** twee werkwijzen. Kies je **File**, dan wordt gevraagd om een bestand op de microSD-kaart en een privésleutel uit de lokale GPG-sleutelring; een losse handtekening (`.sig`) wordt naast het oorspronkelijke bestand opgeslagen."
+
+#: docs/gpg_tools.md
+msgid "The **Encrypt** and **Decrypt** options invoke the native ``gpg`` binary rather than the pure-Python ``pgpy`` library so large files are processed quickly.  Encryption can optionally sign the file before writing the ASCII-armored result, and decryption automatically verifies any embedded signature."
+msgstr "De opties **Encrypt** en **Decrypt** roepen de native ``gpg``-binary aan in plaats van de pure Python-bibliotheek ``pgpy``, zodat grote bestanden snel worden verwerkt.  Bij het versleutelen kan het bestand desgewenst worden ondertekend voordat het ASCII-armored resultaat wordt weggeschreven, en bij het ontsleutelen wordt een ingesloten handtekening automatisch geverifieerd."
+
+#: docs/gpg_tools.md
+msgid "Choosing **Manifest** creates a `sha256.txt` file listing each file's SHA256 hash and signs it in one step, saving both `sha256.txt` and `sha256.txt.sig` to the same microSD folder. The manifest uses the same format as the `sha256sum` utility so it can be verified with the existing **Verify Signature** workflow. When the `sha256sum` utility isn't available (such as on Windows), SeedSigner calculates the hashes internally for both manifest creation and verification so the workflow still works."
+msgstr "Kies je **Manifest**, dan wordt een bestand `sha256.txt` met de SHA256-hash van elk bestand gemaakt en in dezelfde stap ondertekend; zowel `sha256.txt` als `sha256.txt.sig` wordt in dezelfde map op de microSD-kaart opgeslagen. Het manifest heeft dezelfde indeling als bij het hulpprogramma `sha256sum`, dus je kunt het verifiëren met de bestaande werkwijze **Verify Signature**. Is het hulpprogramma `sha256sum` niet beschikbaar (zoals op Windows), dan berekent SeedSigner de hashes intern, zowel bij het maken als bij het verifiëren van het manifest, zodat de werkwijze blijft werken."
+
+#: docs/gpg_tools.md
+msgid "The **Verify Signature** option lists files in the working folder, pairs each selected file with its detached signature (`.sig` or `.asc`) when present, and runs `gpg --verify`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly. Beyond cryptographic validity, SeedSigner checks *who* signed: filenames are matched against a per-project whitelist of trusted signers (`src/seedsigner/models/gpg_trusted_projects.py`), and the result screen shows the project name plus the full fingerprint(s) of every valid signer. A signature from a key not associated with the file's project (or an untracked key for a known project) raises a blocking warning that must be acknowledged before the success screen; files from untracked projects are shown neutrally. See [GPG Trusted Signers by Project](./gpg_trusted_signers.md) for the full list of tracked projects, their signers, and evidence links."
+msgstr "De optie **Verify Signature** toont de bestanden in de werkmap, koppelt elk gekozen bestand aan de losse handtekening (`.sig` of `.asc`) als die aanwezig is en voert `gpg --verify` uit. Clearsigned bestanden (bijv. `signatures.txt` van COLDCARD) worden rechtstreeks geverifieerd. Naast de cryptografische geldigheid controleert SeedSigner *wie* er heeft ondertekend: bestandsnamen worden vergeleken met een whitelist van vertrouwde ondertekenaars per project (`src/seedsigner/models/gpg_trusted_projects.py`), en het resultaatscherm toont de projectnaam plus de volledige vingerafdruk(ken) van elke geldige ondertekenaar. Een handtekening van een sleutel die niet bij het project van het bestand hoort (of een niet-gevolgde sleutel bij een bekend project) geeft een blokkerende waarschuwing die je moet bevestigen voordat het successcherm verschijnt; bestanden van niet-gevolgde projecten worden neutraal getoond. Zie [Vertrouwde GPG-ondertekenaars per project](./gpg_trusted_signers.md) voor de volledige lijst van gevolgde projecten, hun ondertekenaars en links naar het bewijs."
+
+#: docs/gpg_tools.md
+msgid "Additional menu options can export existing GPG keys. Public keys are written to the microSD card in ASCII armor, while private keys are first exported and then symmetrically encrypted with a user-provided passphrase before being saved."
+msgstr "Met andere menuopties kun je bestaande GPG-sleutels exporteren. Publieke sleutels worden in ASCII-armor naar de microSD-kaart geschreven; privésleutels worden eerst geëxporteerd en dan symmetrisch versleuteld met een door jou opgegeven wachtwoordzin voordat ze worden opgeslagen."
+
+#: docs/gpg_tools.md
+msgid "The **Advanced** submenu offers more key management through **Subkey Operations** and **User ID Operations**. A dedicated **BIP85 Metadata** menu lets you save or load BIP85 derivation data as JSON (via file, animated QR, or Seedkeeper) and rebuild a key when the original seed is available. The metadata includes the SeedSigner version that created the key, and saving to microSD writes one file per derived key, named `BIP85_<first 4>_<last 4>.json` after the primary key's shortened fingerprint (so multiple keys from the same seed are all preserved). When BIP85 data is loaded, SeedSigner automatically selects the derivation scheme matching the firmware version that created the key (`bip85_version`), so keys from earlier releases (such as B9–B12) are rebuilt/verified correctly; this is stored per-key and overrides the global manual version for that key. **Add Subkeys** attaches three new subkeys—encryption, authentication, and signing—to an existing primary key, with the user selecting the key type (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1, or Ed25519). If the primary key was derived via BIP85, these additional subkeys are deterministically derived via BIP85 and continue from the last subkey index. SeedSigner automatically selects the matching seed from BIP85 metadata and verifies that the seed and index match the existing key before derivation, warning if the required seed is not loaded. Other options can revoke or delete existing subkeys, change their expiration, or export up to three selected subkey secrets (one signing, one encryption, one authentication) as a passphrase-protected armored file, animated QR, or directly onto a smartcard. Deleting is rarely necessary—revoking a subkey is almost always preferred. For BIP85-derived keys, only the most recently indexed subkey can be deleted to preserve deterministic derivation."
+msgstr "Het submenu **Advanced** biedt meer sleutelbeheer via **Subkey Operations** en **User ID Operations**. Met het aparte menu **BIP85 Metadata** kun je BIP85-afleidingsgegevens als JSON opslaan of laden (via een bestand, geanimeerde QR-code of SeedKeeper) en een sleutel opnieuw opbouwen als de oorspronkelijke seed beschikbaar is. De metadata bevat de SeedSigner-versie die de sleutel heeft gemaakt. Bij opslaan op microSD wordt per afgeleide sleutel één bestand weggeschreven, met de naam `BIP85_<first 4>_<last 4>.json` naar de verkorte vingerafdruk van de primaire sleutel (zodat meerdere sleutels van dezelfde seed allemaal bewaard blijven). Wanneer BIP85-gegevens worden geladen, kiest SeedSigner automatisch het afleidingsschema dat hoort bij de firmwareversie die de sleutel heeft gemaakt (`bip85_version`), zodat sleutels uit eerdere releases (zoals B9–B12) correct opnieuw worden opgebouwd en geverifieerd; dit wordt per sleutel opgeslagen en gaat voor die sleutel vóór de algemene handmatige versie. **Add Subkeys** voegt drie nieuwe subsleutels — voor versleuteling, authenticatie en ondertekening — toe aan een bestaande primaire sleutel, waarbij je het sleuteltype kiest (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1 of Ed25519). Is de primaire sleutel via BIP85 afgeleid, dan worden deze extra subsleutels ook deterministisch via BIP85 afgeleid en gaan ze verder vanaf de laatste subsleutelindex. SeedSigner kiest automatisch de bijbehorende seed uit de BIP85-metadata en controleert vóór de afleiding of de seed en index bij de bestaande sleutel passen; je krijgt een waarschuwing als de vereiste seed niet is geladen. Met andere opties kun je bestaande subsleutels intrekken of verwijderen, hun vervaldatum wijzigen of maximaal drie gekozen geheime subsleutels (één voor ondertekening, één voor versleuteling, één voor authenticatie) exporteren als een met een wachtwoordzin beveiligd armored bestand, als geanimeerde QR-code of rechtstreeks naar een smartcard. Verwijderen is zelden nodig — een subsleutel intrekken heeft bijna altijd de voorkeur. Bij sleutels die via BIP85 zijn afgeleid, kan alleen de subsleutel met de meest recente index worden verwijderd, zodat de deterministische afleiding behouden blijft."
+
+#: docs/gpg_tools.md
+msgid "For SeedSignerOS, everything is stateless. If running on desktop or some other normal system, you will be interacting with your system GPG2 install..."
+msgstr "Op SeedSignerOS is alles stateless. Draai je op een desktop of een ander gewoon systeem, dan werk je met de GPG2-installatie van je systeem..."
+
+#: docs/gpg_tools.md
+msgid "During import, SeedSigner prompts for the key type, user name, email address, and expiration date. The expiration defaults to **the end of 2029 for RSA 2048 keys and the end of 2035 for all other key types**. (Noting that NIST guidelines have RSA2048 deprecated in 2030 and non-quantum safe keys, including ECC keys, being discontinued for government applications after 2035)"
+msgstr "Bij het importeren vraagt SeedSigner om het sleuteltype, de gebruikersnaam, het e-mailadres en de vervaldatum. De vervaldatum is standaard **eind 2029 voor RSA 2048-sleutels en eind 2035 voor alle andere sleuteltypen**. (Volgens de NIST-richtlijnen is RSA2048 vanaf 2030 verouderd en mogen niet-kwantumveilige sleutels, waaronder ECC-sleutels, na 2035 niet meer voor overheidstoepassingen worden gebruikt)"
+
+#: docs/gpg_tools.md
+msgid "Note: The key derivation with BIP85 is deterministic, meaning the key and fingerprint will always be the same, but metadata like the username, email address and expiration date can be changed. (And are not saved on-device, but can be exported to a Smartcard, etc)"
+msgstr "Opmerking: de sleutelafleiding met BIP85 is deterministisch. De sleutel en vingerafdruk zijn dus altijd hetzelfde, maar metadata zoals de gebruikersnaam, het e-mailadres en de vervaldatum kan worden gewijzigd. (Die wordt niet op het apparaat opgeslagen, maar kan wel worden geëxporteerd naar een smartcard enz.)"
+
+#: docs/gpg_tools.md
+msgid "Existing GPG keys can also be exported. After selecting a key, SeedSigner offers to save the ASCII-armored public key either to the microSD card or directly to a connected Seedkeeper smartcard. On Seedkeeper, the key is saved as ASCII-armored text so it can be copied and pasted easily."
+msgstr "Je kunt ook bestaande GPG-sleutels exporteren. Nadat je een sleutel hebt gekozen, biedt SeedSigner aan om de ASCII-armored publieke sleutel op de microSD-kaart of rechtstreeks op een verbonden SeedKeeper-smartcard op te slaan. Op de SeedKeeper wordt de sleutel als ASCII-armored tekst opgeslagen, zodat je hem makkelijk kunt kopiëren en plakken."
+
+#: docs/gpg_tools.md
+msgid "SmartPGP Applet Installation"
+msgstr "De SmartPGP-applet installeren"
 
 #: docs/gpg_trusted_signers.md
 msgid "GPG Trusted Signers by Project"
 msgstr "Vertrouwde GPG-ondertekenaars per project"
 
+#: docs/gpg_trusted_signers.md
+msgid "The **GPG Tools → File Operations → Verify Signature** workflow cryptographically verifies a file's signature, then checks *who* signed it. A valid signature from the wrong project (e.g. an Electrum builder key \"signing\" a Bitcoin Core release) is still dangerous, so SeedSigner maps filenames to projects and fingerprints to expected signers via `src/seedsigner/models/gpg_trusted_projects.py`."
+msgstr "De werkwijze **GPG Tools → File Operations → Verify Signature** verifieert de handtekening van een bestand cryptografisch en controleert daarna *wie* het heeft ondertekend. Een geldige handtekening van het verkeerde project (bijv. een sleutel van een Electrum-builder die een Bitcoin Core-release \"ondertekent\") is nog steeds gevaarlijk. Daarom koppelt SeedSigner bestandsnamen aan projecten en vingerafdrukken aan verwachte ondertekenaars via `src/seedsigner/models/gpg_trusted_projects.py`."
+
+#: docs/gpg_trusted_signers.md
+msgid "**How the result is shown:**"
+msgstr "**Hoe het resultaat wordt getoond:**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Situation"
+msgstr "Situatie"
+
+#: docs/gpg_trusted_signers.md
+msgid "Result"
+msgstr "Resultaat"
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project **and** at least one signer is trusted for that project"
+msgstr "Het bestand hoort bij een bekend project **en** ten minste één ondertekenaar is voor dat project vertrouwd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Success screen showing the project name and full 40-character fingerprint(s) of the valid signer(s). Multi-signature files pass if *any* signer is in the project's set."
+msgstr "Successcherm met de projectnaam en de volledige vingerafdruk(ken) van 40 tekens van de geldige ondertekenaar(s). Bestanden met meerdere handtekeningen worden goedgekeurd als *een van* de ondertekenaars in de set van het project staat."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project but the signer belongs to a different tracked project"
+msgstr "Het bestand hoort bij een bekend project, maar de ondertekenaar hoort bij een ander gevolgd project"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning naming both projects; you must acknowledge (\"I Understand\") before the success screen."
+msgstr "Blokkerende waarschuwing die beide projecten noemt; je moet die bevestigen (\"I Understand\") voordat het successcherm verschijnt."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project and the signer is not tracked at all"
+msgstr "Het bestand hoort bij een bekend project en de ondertekenaar wordt helemaal niet gevolgd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning for an unknown key; same acknowledgment flow."
+msgstr "Blokkerende waarschuwing voor een onbekende sleutel; dezelfde bevestiging."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filename matches no tracked project (or is ambiguous, e.g. a bare `SHA256SUMS` that can't be attributed to one project)"
+msgstr "De bestandsnaam hoort bij geen enkel gevolgd project (of is niet eenduidig, bijv. een kale `SHA256SUMS` die niet aan één project kan worden toegeschreven)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Neutral success screen with fingerprints only — no trust judgment is made."
+msgstr "Neutraal successcherm met alleen vingerafdrukken — er wordt geen oordeel over vertrouwen gegeven."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filenames are matched case-insensitively; one trailing detached-signature extension (`.sig` or `.asc`) is stripped before matching, so `foo.tar.gz.sig` matches the patterns for `foo.tar.gz`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly without a data-file pairing step."
+msgstr "Bij het vergelijken van bestandsnamen wordt geen onderscheid gemaakt tussen hoofdletters en kleine letters; één afsluitende extensie van een losse handtekening (`.sig` of `.asc`) wordt vooraf verwijderd, zodat `foo.tar.gz.sig` overeenkomt met de patronen voor `foo.tar.gz`. Clearsigned bestanden (bijv. `signatures.txt` van COLDCARD) worden rechtstreeks geverifieerd, zonder stap om ze aan een gegevensbestand te koppelen."
+
+#: docs/gpg_trusted_signers.md
+msgid "**Keep this page and `src/seedsigner/models/gpg_trusted_projects.py` consistent whenever entries change.**"
+msgstr "**Houd deze pagina en `src/seedsigner/models/gpg_trusted_projects.py` consistent wanneer er items wijzigen.**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://seedsigner.org"
+msgstr "Website: https://seedsigner.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/SeedSigner/seedsigner/releases"
+msgstr "Releases: https://github.com/SeedSigner/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner-*` images (`.img`, `.zip`) with detached signatures; `SHA256SUMS` manifest."
+msgstr "Artefacten: `seedsigner-*`-images (`.img`, `.zip`) met losse handtekeningen; `SHA256SUMS`-manifest."
+
+#: docs/gpg_trusted_signers.md
+msgid "Signer"
+msgstr "Ondertekenaar"
+
+#: docs/gpg_trusted_signers.md
+msgid "Bundled key"
+msgstr "Meegeleverde sleutel"
+
+#: docs/gpg_trusted_signers.md
+msgid "Keith Mukai"
+msgstr "Keith Mukai"
+
+#: docs/gpg_trusted_signers.md
+msgid "ShieldSigner"
+msgstr "ShieldSigner"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://cryptoguide.tips"
+msgstr "Website: https://cryptoguide.tips"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/3rdIteration/seedsigner/releases"
+msgstr "Releases: https://github.com/3rdIteration/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner_os.*-smartcard.img[.zip]` OS images, `seedsigner-luckfox-pico-*` files for Luckfox Pico devices, and a versioned `SHA256SUMS` manifest (e.g. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) with detached signatures."
+msgstr "Artefacten: OS-images `seedsigner_os.*-smartcard.img[.zip]`, bestanden `seedsigner-luckfox-pico-*` voor Luckfox Pico-apparaten en een `SHA256SUMS`-manifest met versienummer (bijv. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) met losse handtekeningen."
+
+#: docs/gpg_trusted_signers.md
+msgid "Steve Rothery (CryptoGuide)"
+msgstr "Steve Rothery (CryptoGuide)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: ShieldSigner is a fork of SeedSigner (see [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) and [docs/repositories.md](./repositories.md)). Its release artifacts reuse the upstream `seedsigner_os.` filename prefix, so the whitelist patterns are scoped to fork-specific names (`-smartcard.`, `-luckfox`, versioned `SHA256SUMS`). Where a name still matches both projects (the versioned manifest), attribution falls back to the signer's fingerprint."
+msgstr "Opmerking: ShieldSigner is een fork van SeedSigner (zie [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) en [docs/repositories.md](./repositories.md)). De release-artefacten hergebruiken het bestandsnaamvoorvoegsel `seedsigner_os.` van upstream, dus de whitelistpatronen zijn beperkt tot namen die specifiek zijn voor de fork (`-smartcard.`, `-luckfox`, `SHA256SUMS` met versienummer). Waar een naam toch bij beide projecten past (het manifest met versienummer), wordt het bestand toegeschreven op basis van de vingerafdruk van de ondertekenaar."
+
+#: docs/gpg_trusted_signers.md
+msgid "Sparrow Wallet"
+msgstr "Sparrow Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://sparrowwallet.com"
+msgstr "Website: https://sparrowwallet.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/sparrowwallet/sparrow/releases"
+msgstr "Releases: https://github.com/sparrowwallet/sparrow/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `sparrow-*` installers with detached signatures; manifest file named `manifest`."
+msgstr "Artefacten: `sparrow-*`-installatieprogramma's met losse handtekeningen; het manifestbestand heet `manifest`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Craig Raw"
+msgstr "Craig Raw"
+
+#: docs/gpg_trusted_signers.md
+msgid "Liana Wallet"
+msgstr "Liana Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://liana.wiki"
+msgstr "Website: https://liana.wiki"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/wizardsardine/liana/releases"
+msgstr "Releases: https://github.com/wizardsardine/liana/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `liana-*` installers with detached signatures; checksums use the `shasums` naming convention."
+msgstr "Artefacten: `liana-*`-installatieprogramma's met losse handtekeningen; controlesommen gebruiken de naamconventie `shasums`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Edouard Paris"
+msgstr "Edouard Paris"
+
+#: docs/gpg_trusted_signers.md
+msgid "Krux Firmware"
+msgstr "Krux-firmware"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://kruxfirmware.com"
+msgstr "Website: https://kruxfirmware.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/selfcustody/krux/releases"
+msgstr "Releases: https://github.com/selfcustody/krux/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `krux-*` firmware files with a `.sig` sidecar."
+msgstr "Artefacten: `krux-*`-firmwarebestanden met een bijbehorend `.sig`-bestand."
+
+#: docs/gpg_trusted_signers.md
+msgid "qlrd"
+msgstr "qlrd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the published `.sig` files are **not OpenPGP signatures** (they are a small non-PGP binary blob, consistent across releases), so GPG verification of Krux firmware reports \"no valid OpenPGP data\" regardless of imported keys. The qlrd key is retained for reference; it also expired on 2026-05-14."
+msgstr "Bekende beperking: de gepubliceerde `.sig`-bestanden zijn **geen OpenPGP-handtekeningen** (het zijn kleine binaire blobs die geen PGP zijn, bij alle releases hetzelfde), dus GPG-verificatie van Krux-firmware meldt \"no valid OpenPGP data\", ongeacht de geïmporteerde sleutels. De sleutel van qlrd wordt als naslag bewaard; die is bovendien op 2026-05-14 verlopen."
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Desktop"
+msgstr "Specter Desktop"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://specterdesktop.com"
+msgstr "Website: https://specterdesktop.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/cryptoadvance/specter-desktop/releases (moved from the old `keepkey` org)"
+msgstr "Releases: https://github.com/cryptoadvance/specter-desktop/releases (verplaatst vanuit de oude organisatie `keepkey`)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `specter-*` / `specterd-*` installers, `cryptoadvance_specter*` firmware, and a bare `SHA256SUMS` manifest (ambiguous with Bitcoin Core's — disambiguated by the signer's fingerprint)."
+msgstr "Artefacten: installatieprogramma's `specter-*` / `specterd-*`, firmware `cryptoadvance_specter*` en een kaal `SHA256SUMS`-manifest (niet eenduidig, want Bitcoin Core gebruikt dezelfde naam — onderscheiden op basis van de vingerafdruk van de ondertekenaar)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Stepan Snigirev (previous signer)"
+msgstr "Stepan Snigirev (vorige ondertekenaar)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Signer 2026"
+msgstr "Specter Signer 2026"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: Stepan Snigirev's last signed release (v2.1.0-pre1, June 2024) predates the current two-year recency guideline; the key is retained deliberately so older releases remain verifiable. The Specter Signer 2026 key was fetched from a public keyserver and its fingerprint verified against the project's release announcements."
+msgstr "Opmerking: de laatste door Stepan Snigirev ondertekende release (v2.1.0-pre1, juni 2024) is ouder dan de huidige richtlijn van twee jaar toestaat; de sleutel is bewust behouden, zodat oudere releases verifieerbaar blijven. De sleutel Specter Signer 2026 is opgehaald van een openbare keyserver en de vingerafdruk is geverifieerd aan de hand van de releaseaankondigingen van het project."
+
+#: docs/gpg_trusted_signers.md
+msgid "Electrum"
+msgstr "Electrum"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://electrum.org"
+msgstr "Website: https://electrum.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://download.electrum.org/ (per-version directories, each containing `.asc` signatures; no GitHub release objects)"
+msgstr "Releases: https://download.electrum.org/ (mappen per versie, elk met `.asc`-handtekeningen; geen releaseobjecten op GitHub)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signatures. Releases are multi-signed by several builders; **any** of the keys below is trusted."
+msgstr "Artefacten: installatieprogramma's `Electrum-*` / `electrum-*` met losse handtekeningen. Releases worden door meerdere builders ondertekend; **elk** van de onderstaande sleutels wordt vertrouwd."
+
+#: docs/gpg_trusted_signers.md
+msgid "Axel Gembe (SomberNight)"
+msgstr "Axel Gembe (SomberNight)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Thomas Voegtlin (ThomasV)"
+msgstr "Thomas Voegtlin (ThomasV)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy"
+msgstr "Emzy"
+
+#: docs/gpg_trusted_signers.md
+msgid "Felix B. (felixb_f321x)"
+msgstr "Felix B. (felixb_f321x)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian van Staa (svanstaa)"
+msgstr "Sebastian van Staa (svanstaa)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f321x and svanstaa keys were added from the key IDs observed in Electrum's published release signatures."
+msgstr "Emzy ondertekent ook releases van Bitcoin Core (vermeld onder beide projecten). De sleutels van felixb_f321x en svanstaa zijn toegevoegd op basis van de sleutel-ID's in de gepubliceerde releasehandtekeningen van Electrum."
+
+#: docs/gpg_trusted_signers.md
+msgid "Bitcoin Core"
+msgstr "Bitcoin Core"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://bitcoincore.org"
+msgstr "Website: https://bitcoincore.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://bitcoincore.org/en/releases/ (mirrored at https://github.com/bitcoin/bitcoin/releases)"
+msgstr "Releases: https://bitcoincore.org/en/releases/ (gespiegeld op https://github.com/bitcoin/bitcoin/releases)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bitcoin-*` archives with detached signatures; bare `SHA256SUMS` manifest (ambiguous with Specter's — disambiguated by the signer's fingerprint)."
+msgstr "Artefacten: `bitcoin-*`-archieven met losse handtekeningen; een kaal `SHA256SUMS`-manifest (niet eenduidig, want Specter gebruikt dezelfde naam — onderscheiden op basis van de vingerafdruk van de ondertekenaar)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andrew \"Ava\" Chow (achow101)"
+msgstr "Andrew \"Ava\" Chow (achow101)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (CoinForensics)"
+msgstr "Michael Ford (CoinForensics)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
+msgstr "Michael Ford (fanquake) — tweede sleutel, een andere dan die van CoinForensics hierboven"
+
+#: docs/gpg_trusted_signers.md
+msgid "Dmitry Kalinkin (Dimitri)"
+msgstr "Dmitry Kalinkin (Dimitri)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Gloria Zhao"
+msgstr "Gloria Zhao"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matthew Zipkin"
+msgstr "Matthew Zipkin"
+
+#: docs/gpg_trusted_signers.md
+msgid "Oliver Gugger"
+msgstr "Oliver Gugger"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian Kung"
+msgstr "Sebastian Kung"
+
+#: docs/gpg_trusted_signers.md
+msgid "Will Clark"
+msgstr "Will Clark"
+
+#: docs/gpg_trusted_signers.md
+msgid "Wladimir J. van der Laan"
+msgstr "Wladimir J. van der Laan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matt Edwards (m3dwards)"
+msgstr "Matt Edwards (m3dwards)"
+
+#: docs/gpg_trusted_signers.md
+msgid "0xB10C"
+msgstr "0xB10C"
+
+#: docs/gpg_trusted_signers.md
+msgid "Hennadii Stepanov (hebasto)"
+msgstr "Hennadii Stepanov (hebasto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Ben Carman (benthecarman)"
+msgstr "Ben Carman (benthecarman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Marcel Fornasier (marleo)"
+msgstr "Marcel Fornasier (marleo)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sjors Provoost"
+msgstr "Sjors Provoost"
+
+#: docs/gpg_trusted_signers.md
+msgid "The fanquake, hebasto, benthecarman, marleo, and Sjors Provoost keys were added after auditing the v31.1 (July 2026) `SHA256SUMS` signatures: each key ID observed in that manifest was mapped to its primary fingerprint via a public keyserver. Note that several Bitcoin Core signers — including Sjors Provoost's key above (expired 2026-07-01, yet used for v31.1) and the Ava Chow key — have lapsed expirations; GPG still verifies signatures made with them cryptographically, so they remain trusted here."
+msgstr "De sleutels van fanquake, hebasto, benthecarman, marleo en Sjors Provoost zijn toegevoegd na controle van de `SHA256SUMS`-handtekeningen van v31.1 (juli 2026): elke sleutel-ID in dat manifest is via een openbare keyserver aan de primaire vingerafdruk gekoppeld. Let op: van meerdere ondertekenaars van Bitcoin Core — waaronder de sleutel van Sjors Provoost hierboven (verlopen op 2026-07-01, maar toch gebruikt voor v31.1) en die van Ava Chow — is de vervaldatum verstreken; GPG verifieert de daarmee gemaakte handtekeningen cryptografisch nog steeds, dus ze blijven hier vertrouwd."
+
+#: docs/gpg_trusted_signers.md
+msgid "GnuPG"
+msgstr "GnuPG"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://gnupg.org"
+msgstr "Website: https://gnupg.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://www.gnupg.org/download/ (source at https://github.com/gpg/gnupg)"
+msgstr "Releases: https://www.gnupg.org/download/ (broncode op https://github.com/gpg/gnupg)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `gnupg-*` source archives with detached signatures, plus Gpg4Win's `gpg4win-*` Windows installers and source archives — since 2021 those are signed by the official GnuPG release keys (see https://www.gpg4win.org/package-integrity.html)."
+msgstr "Artefacten: `gnupg-*`-bronarchieven met losse handtekeningen, plus de Windows-installatieprogramma's en bronarchieven `gpg4win-*` van Gpg4Win — sinds 2021 worden die ondertekend met de officiële GnuPG-releasesleutels (zie https://www.gpg4win.org/package-integrity.html)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andre Heinecke (release signing key)"
+msgstr "Andre Heinecke (sleutel voor releaseondertekening)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Werner Koch (dist signing 2020)"
+msgstr "Werner Koch (dist signing 2020)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Niibe Yutaka (GnuPG release key)"
+msgstr "Niibe Yutaka (GnuPG-releasesleutel)"
+
+#: docs/gpg_trusted_signers.md
+msgid "All three keys (plus a fourth, \"GnuPG.com Release Signing Key 2021\", which is not listed because it has not signed any release in the tracked window) are bundled together in the single `GNUPG_ReleaseKeys.asc` file. Current releases (gnupg-2.4.x and later) are signed by Werner Koch and/or Niibe Yutaka; older 2.0–2.3 era releases used yet other keys that predate this list."
+msgstr "Alle drie de sleutels (plus een vierde, \"GnuPG.com Release Signing Key 2021\", die niet is vermeld omdat die in de gevolgde periode geen enkele release heeft ondertekend) zitten samen in één bestand, `GNUPG_ReleaseKeys.asc`. Huidige releases (gnupg-2.4.x en later) zijn ondertekend door Werner Koch en/of Niibe Yutaka; oudere releases uit de tijd van 2.0–2.3 gebruikten weer andere sleutels, van vóór deze lijst."
+
+#: docs/gpg_trusted_signers.md
+msgid "COLDCARD (Coinkite)"
+msgstr "COLDCARD (Coinkite)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://coldcard.com"
+msgstr "Website: https://coldcard.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware downloads: https://coldcard.com/downloads (source repo without GitHub releases: https://github.com/Coldcard/firmware); upgrade instructions at https://coldcard.com/docs/upgrade/"
+msgstr "Firmwaredownloads: https://coldcard.com/downloads (bronrepository zonder GitHub-releases: https://github.com/Coldcard/firmware); upgrade-instructies op https://coldcard.com/docs/upgrade/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `*-coldcard.dfu` firmware files. The release manifest `signatures.txt` (published in the source repo's `releases/` directory) is **clearsigned** (signature embedded in the file) and verified directly; its SHA-256 hashes cover the `.dfu` files."
+msgstr "Artefacten: `*-coldcard.dfu`-firmwarebestanden. Het releasemanifest `signatures.txt` (gepubliceerd in de map `releases/` van de bronrepository) is **clearsigned** (de handtekening zit in het bestand zelf) en wordt rechtstreeks geverifieerd; de SHA-256-hashes erin gelden voor de `.dfu`-bestanden."
+
+#: docs/gpg_trusted_signers.md
+msgid "Peter D. Gray"
+msgstr "Peter D. Gray"
+
+#: docs/gpg_trusted_signers.md
+msgid "Trezor Suite (SatoshiLabs)"
+msgstr "Trezor Suite (SatoshiLabs)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://trezor.io"
+msgstr "Website: https://trezor.io"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/trezor/trezor-suite/releases"
+msgstr "Releases: https://github.com/trezor/trezor-suite/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `trezor-suite-*` installers with detached signatures. Only the desktop app is tracked — SatoshiLabs does not publish GPG signatures for device firmware, which is verified through other means (see https://wiki.trezor.io)."
+msgstr "Artefacten: `trezor-suite-*`-installatieprogramma's met losse handtekeningen. Alleen de desktopapp wordt gevolgd — SatoshiLabs publiceert geen GPG-handtekeningen voor de apparaatfirmware, die op een andere manier wordt geverifieerd (zie https://wiki.trezor.io)."
+
+#: docs/gpg_trusted_signers.md
+msgid "SatoshiLabs 2021 Signing Key"
+msgstr "SatoshiLabs 2021 Signing Key"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/Foundation-Devices/passport-firmware/releases (redirect target of the old `Foundation-Devices/Passport` repo)"
+msgstr "Releases: https://github.com/Foundation-Devices/passport-firmware/releases (doel van de omleiding vanaf de oude repo `Foundation-Devices/Passport`)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `passport-fw-*` firmware files with detached signatures."
+msgstr "Artefacten: `passport-fw-*`-firmwarebestanden met losse handtekeningen."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ken Carpenter"
+msgstr "Ken Carpenter"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: the latest published release (v1.1.0, August 2022) predates the two-year recency window and was signed with Ken Carpenter's older \"GitHub\" key (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), which is not bundled. No newer releases have been published in the tracked window, so no action was taken."
+msgstr "Opmerking: de nieuwste gepubliceerde release (v1.1.0, augustus 2022) is ouder dan de periode van twee jaar en is ondertekend met de oudere \"GitHub\"-sleutel van Ken Carpenter (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), die niet is meegeleverd. In de gevolgde periode zijn geen nieuwere releases gepubliceerd, dus er is geen actie ondernomen."
+
+#: docs/gpg_trusted_signers.md
+msgid "BIP39 Tool (Ian Coleman)"
+msgstr "BIP39 Tool (Ian Coleman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://iancoleman.io/bip39/"
+msgstr "Website: https://iancoleman.io/bip39/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/iancoleman/bip39-standalone/releases"
+msgstr "Releases: https://github.com/iancoleman/bip39-standalone/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bip39-standalone*` archives with detached signatures."
+msgstr "Artefacten: `bip39-standalone*`-archieven met losse handtekeningen."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ian Coleman"
+msgstr "Ian Coleman"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the currently published signatures are made with an older key (key ID `8DA6044ECA5B2250`) that does not match the bundled public key, so verification of recent releases reports \"Signing key not found\" until the matching key is imported manually."
+msgstr "Bekende beperking: de momenteel gepubliceerde handtekeningen zijn gemaakt met een oudere sleutel (sleutel-ID `8DA6044ECA5B2250`) die niet overeenkomt met de meegeleverde publieke sleutel. Verificatie van recente releases meldt daarom \"Signing key not found\" totdat je de juiste sleutel handmatig importeert."
+
+#: docs/gpg_trusted_signers.md
+msgid "BitBox02 (Shift Crypto)"
+msgstr "BitBox02 (Shift Crypto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://shiftcrypto.ch"
+msgstr "Website: https://shiftcrypto.ch"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; app releases at https://github.com/shiftcrypto/bitbox02-app"
+msgstr "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; appreleases op https://github.com/shiftcrypto/bitbox02-app"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `firmware-bitbox*`, `bitbox02-*` files, and `assertion*` reproducibility-build assertion files. Shift Crypto does not publish conventional GitHub release signatures for the firmware; integrity is established through reproducible builds — the `assertion` files record that independent rebuilds produced byte-identical output. Verify the assertions' signature with the key below and confirm the recorded hashes match the downloaded artifacts."
+msgstr "Artefacten: bestanden `firmware-bitbox*` en `bitbox02-*`, en `assertion*`-verklaringsbestanden voor reproduceerbare builds. Shift Crypto publiceert voor de firmware geen gebruikelijke releasehandtekeningen op GitHub; de integriteit wordt vastgesteld met reproduceerbare builds — de `assertion`-bestanden leggen vast dat onafhankelijke builds uitvoer hebben opgeleverd die byte voor byte identiek is. Verifieer de handtekening van de verklaringen met de onderstaande sleutel en controleer of de vastgelegde hashes overeenkomen met de gedownloade artefacten."
+
+#: docs/gpg_trusted_signers.md
+msgid "ShiftCrypto Security"
+msgstr "ShiftCrypto Security"
+
+#: docs/gpg_trusted_signers.md
+msgid "Not tracked"
+msgstr "Niet gevolgd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Files whose names match no project above (including Tails, which was previously bundled but removed because its public key is stale — it lacks the EdDSA subkey used by current signatures) are verified cryptographically and shown neutrally: SeedSigner reports the valid signer's fingerprint(s) without making a trust judgment."
+msgstr "Bestanden waarvan de naam bij geen enkel project hierboven past (waaronder Tails, dat eerder was meegeleverd maar is verwijderd omdat de publieke sleutel verouderd is — de EdDSA-subsleutel die de huidige handtekeningen gebruiken ontbreekt erin) worden cryptografisch geverifieerd en neutraal getoond: SeedSigner meldt de vingerafdruk(ken) van de geldige ondertekenaar zonder een oordeel over vertrouwen te geven."
+
 #: docs/hardware.md
 msgid "Hardware Shopping and Assembly"
 msgstr "Hardware kopen en monteren"
+
+#: docs/hardware.md
+msgid "This page covers choosing, buying and assembling the hardware for a SeedSigner. For the software side, start with the [Quick starts](./README.md#quick-starts)."
+msgstr "Deze pagina gaat over het kiezen, kopen en in elkaar zetten van de hardware voor een SeedSigner. Begin voor de softwarekant met de [snelstartgidsen](./README.md#quick-starts)."
+
+#: docs/hardware.md
+msgid "Choose a platform"
+msgstr "Kies een platform"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi** (any model with a 40-pin GPIO header) — the classic build. Use a Waveshare 1.3\" 240x240 LCD HAT or the SeedSigner Plus Hat."
+msgstr "**Raspberry Pi** (elk model met een 40-pins GPIO-header) — de klassieke uitvoering. Gebruik een Waveshare 1.3\" 240x240 LCD HAT of de SeedSigner Plus Hat."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico** — three routes:"
+msgstr "**Luckfox Pico** — drie mogelijkheden:"
+
+#: docs/hardware.md
+msgid "**Pico Mini / Pro-Max + adaptor board** — the adaptor presents a standard Raspberry Pi-style 40-pin header, so it works with existing Waveshare display hats. Design files: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+msgstr "**Pico Mini / Pro-Max + adapterbord** — de adapter biedt een standaard 40-pins header in Raspberry Pi-stijl, zodat bestaande Waveshare-schermhats erop werken. Ontwerpbestanden: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico (all-in-one)** — a single board for the Luckfox Pico Mini with the 2.8\" display, buttons and SEC1210 smartcard interface. [Board design files](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+msgstr "**SeedSigner-Plus Smartcard Pico (alles-in-één)** — één bord voor de Luckfox Pico Mini met het 2,8\"-scherm, knoppen en de SEC1210-smartcardinterface. [Ontwerpbestanden van het bord](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Pi**."
+msgstr "**Luckfox Pico Pi**."
+
+#: docs/hardware.md
+msgid "**Libre Computer La Frite** AML-S805X-AC (USB camera)."
+msgstr "**Libre Computer La Frite** AML-S805X-AC (USB-camera)."
+
+#: docs/hardware.md
+msgid "Shopping list"
+msgstr "Boodschappenlijst"
+
+#: docs/hardware.md
+msgid "See the [Shopping List](./shopping_list.md) for the full component list, including the parts available from the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Zie de [boodschappenlijst](./shopping_list.md) voor de volledige lijst met onderdelen, inclusief de onderdelen die in de [winkel van Crypto Guide](https://cryptoguide.tips/shop/) verkrijgbaar zijn."
+
+#: docs/hardware.md
+msgid "At a minimum you need:"
+msgstr "Je hebt minimaal nodig:"
+
+#: docs/hardware.md
+msgid "A main board (Raspberry Pi / Luckfox Pico / La Frite)"
+msgstr "Een moederbord (Raspberry Pi / Luckfox Pico / La Frite)"
+
+#: docs/hardware.md
+msgid "A compatible camera"
+msgstr "Een compatibele camera"
+
+#: docs/hardware.md
+msgid "A supported display (or the all-in-one SeedSigner-Plus Smartcard Pico)"
+msgstr "Een ondersteund scherm (of de alles-in-één SeedSigner-Plus Smartcard Pico)"
+
+#: docs/hardware.md
+msgid "A microSD card"
+msgstr "Een microSD-kaart"
+
+#: docs/hardware.md
+msgid "For smartcard features: a smartcard reader (e.g. the SEC1210 hat) and JavaCards"
+msgstr "Voor smartcardfuncties: een smartcardlezer (bijv. de SEC1210-hat) en JavaCards"
+
+#: docs/hardware.md
+msgid "Boards, cameras and displays"
+msgstr "Borden, camera's en schermen"
+
+#: docs/hardware.md
+msgid "Main boards and cameras: [Shopping List → Main Board and Camera](./shopping_list.md#main-board-and-camera)"
+msgstr "Moederborden en camera's: [Boodschappenlijst → Moederbord en camera](./shopping_list.md#main-board-and-camera)"
+
+#: docs/hardware.md
+msgid "Displays: [Shopping List → Display](./shopping_list.md#display) and the display table in [Hardware platform support](./hardware_platform_support.md)"
+msgstr "Schermen: [Boodschappenlijst → Scherm](./shopping_list.md#display) en de schermtabel in [Ondersteunde hardwareplatforms](./hardware_platform_support.md)"
+
+#: docs/hardware.md
+msgid "Pin mappings and profiles: [IO config](./io_config.md)"
+msgstr "Pintoewijzingen en profielen: [IO-configuratie](./io_config.md)"
+
+#: docs/hardware.md
+msgid "Smartcard hardware"
+msgstr "Smartcardhardware"
+
+#: docs/hardware.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers and wiring"
+msgstr "[Smartcards integreren en installeren](./smartcard_support_installation.md) — lezers en bedrading"
+
+#: docs/hardware.md
+msgid "[Electronics designs](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — smartcard hats and the all-in-one Luckfox board"
+msgstr "[Elektronicaontwerpen](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — smartcardhats en het alles-in-één-bord voor de Luckfox"
+
+#: docs/hardware.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what to flash onto a card"
+msgstr "[Meegeleverde JavaCard-applets](./javacard_applets.md) — wat je op een kaart installeert"
+
+#: docs/hardware.md
+msgid "Cases and assembly"
+msgstr "Behuizingen en montage"
+
+#: docs/hardware.md
+msgid "Free 3D-printable cases live in the [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) folder:"
+msgstr "Gratis 3D-printbare behuizingen staan in de map [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures):"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill and more"
+msgstr "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill en meer"
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Mini/Max adaptor boards** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+msgstr "**Adapterborden voor Luckfox Pico Mini/Max** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (the camera is held with 2x M2 6–8 mm screws; the body and faceplate depend on the mounting method and board revision)"
+msgstr "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (de camera wordt vastgezet met 2x M2-schroeven van 6–8 mm; de behuizing en frontplaat hangen af van de montagewijze en de bordrevisie)"
+
+#: docs/hardware.md
+msgid "Ready-made cases and kits are also sold at the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Kant-en-klare behuizingen en kits zijn ook te koop in de [winkel van Crypto Guide](https://cryptoguide.tips/shop/)."
+
+#: docs/hardware.md
+msgid "Related hardware docs"
+msgstr "Verwante hardwaredocumentatie"
+
+#: docs/hardware.md
+msgid "[Battery](./battery.md) — battery monitoring hardware"
+msgstr "[Accu](./battery.md) — hardware voor accubewaking"
+
+#: docs/hardware.md
+msgid "[Legacy hardware](./legacy_hardware.md) — older Raspberry Pi revisions"
+msgstr "[Oudere hardware](./legacy_hardware.md) — oudere Raspberry Pi-revisies"
 
 #: docs/hardware_platform_support.md
 msgid "Hardware Platform Support"
 msgstr "Ondersteunde hardwareplatforms"
 
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports multiple hardware platforms via runtime profile detection and per-platform IO mappings."
+msgstr "SeedSigner ondersteunt meerdere hardwareplatforms door het runtimeprofiel te detecteren en per platform IO-toewijzingen te gebruiken."
+
+#: docs/hardware_platform_support.md
+msgid "For a consolidated per-profile mapping table and GPIO40 header reference, see `docs/io_config.md`."
+msgstr "Zie `docs/io_config.md` voor een samengevoegde tabel met de toewijzingen per profiel en een overzicht van de GPIO40-header."
+
+#: docs/hardware_platform_support.md
+msgid "Where platform support is defined"
+msgstr "Waar platformondersteuning is vastgelegd"
+
+#: docs/hardware_platform_support.md
+msgid "Source of truth for supported models, detection regex patterns, and IO pin maps."
+msgstr "De leidende bron voor ondersteunde modellen, regex-patronen voor detectie en IO-pintoewijzingen."
+
+#: docs/hardware_platform_support.md
+msgid "Loads platform definitions and resolves runtime profile to hardware profile."
+msgstr "Laadt platformdefinities en zet het runtimeprofiel om naar een hardwareprofiel."
+
+#: docs/hardware_platform_support.md
+msgid "Detects runtime profile from `/proc/device-tree/model`."
+msgstr "Detecteert het runtimeprofiel uit `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Applies platform defaults for hardware profile, display config, and camera rotation."
+msgstr "Past platformstandaarden toe voor het hardwareprofiel, de schermconfiguratie en de camerarotatie."
+
+#: docs/hardware_platform_support.md
+msgid "How detection works"
+msgstr "Hoe de detectie werkt"
+
+#: docs/hardware_platform_support.md
+msgid "Device model string is read from `/proc/device-tree/model`."
+msgstr "De modelnaam van het apparaat wordt gelezen uit `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Regex patterns in `io_config.json` are matched to select a `runtime_profile`."
+msgstr "De regex-patronen in `io_config.json` worden ermee vergeleken om een `runtime_profile` te kiezen."
+
+#: docs/hardware_platform_support.md
+msgid "Runtime profile is mapped to a hardware profile (`shortname`, e.g. `RPI_40`)."
+msgstr "Het runtimeprofiel wordt aan een hardwareprofiel gekoppeld (`shortname`, bijv. `RPI_40`)."
+
+#: docs/hardware_platform_support.md
+msgid "Hardware profile pin mappings are used by hardware modules (display, buttons, camera)."
+msgstr "De hardwaremodules (scherm, knoppen, camera) gebruiken de pintoewijzingen van het hardwareprofiel."
+
+#: docs/hardware_platform_support.md
+msgid "Supported platform profiles"
+msgstr "Ondersteunde platformprofielen"
+
+#: docs/hardware_platform_support.md
+msgid "Current profiles in `io_config.json`:"
+msgstr "Huidige profielen in `io_config.json`:"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_40` (Raspberry Pi 40-pin variants, includes Zero/Zero W/Zero 2 W and newer Pis)"
+msgstr "`RPI_40` (Raspberry Pi-varianten met 40 pins, waaronder Zero/Zero W/Zero 2 W en nieuwere Pi's)"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_26` (legacy Raspberry Pi 26-pin variants)"
+msgstr "`RPI_26` (oudere Raspberry Pi-varianten met 26 pins)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_22` (Luckfox Pico 22-pin)"
+msgstr "`FOX_22` (Luckfox Pico met 22 pins)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_40` (Luckfox Pico 40-pin)"
+msgstr "`FOX_40` (Luckfox Pico met 40 pins)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_PI` (Luckfox Pico Pi)"
+msgstr "`FOX_PI` (Luckfox Pico Pi)"
+
+#: docs/hardware_platform_support.md
+msgid "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB camera)"
+msgstr "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB-camera)"
+
+#: docs/hardware_platform_support.md
+msgid "Supported displays"
+msgstr "Ondersteunde schermen"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports several SPI display modules. The active display driver is selected via **Settings → Hardware → Display type** (or via a SettingsQR)."
+msgstr "SeedSigner ondersteunt meerdere SPI-schermmodules. Je kiest de actieve schermdriver via **Settings → Hardware → Display type** (of via een SettingsQR)."
+
+#: docs/hardware_platform_support.md docs/shopping_list.md
+msgid "Display"
+msgstr "Scherm"
+
+#: docs/hardware_platform_support.md
+msgid "Config value"
+msgstr "Configuratiewaarde"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution"
+msgstr "Resolutie"
+
+#: docs/hardware_platform_support.md docs/io_config.md
+msgid "Driver"
+msgstr "Driver"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.3\" LCD HAT (ST7789)"
+msgstr "Waveshare 1.3\" LCD HAT (ST7789)"
+
+#: docs/hardware_platform_support.md
+msgid "Default; original SeedSigner display"
+msgstr "Standaard; het oorspronkelijke SeedSigner-scherm"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240 (e.g. 2.0\" IPS)"
+msgstr "ST7789 320×240 (bijv. 2.0\" IPS)"
+
+#: docs/hardware_platform_support.md
+msgid "Natively portrait; 90° rotation applied"
+msgstr "Van zichzelf staand; er wordt een rotatie van 90° toegepast"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.44\" LCD HAT (ST7735S)"
+msgstr "Waveshare 1.44\" LCD HAT (ST7735S)"
+
+#: docs/hardware_platform_support.md
+msgid "UI renders at 240×240 and downscales"
+msgstr "UI wordt op 240×240 gerenderd en verkleind"
+
+#: docs/hardware_platform_support.md
+msgid "ILI9341 320×240"
+msgstr "ILI9341 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "Beta support"
+msgstr "Bètaondersteuning"
+
+#: docs/hardware_platform_support.md
+msgid "The Waveshare 1.3\" and 1.44\" LCD HATs share the same GPIO40 header pinout and use the same `RPI_40` hardware profile — only the display driver setting differs. See `docs/io_config.md` for wiring details."
+msgstr "De Waveshare 1.3\" en 1.44\" LCD HAT's hebben dezelfde GPIO40-headerindeling en gebruiken hetzelfde hardwareprofiel `RPI_40` — alleen de instelling voor de schermdriver verschilt. Zie `docs/io_config.md` voor details over de bedrading."
+
+#: docs/hardware_platform_support.md
+msgid "Display switching shortcut (very-long-press)"
+msgstr "Snelkoppeling om van scherm te wisselen (zeer lang indrukken)"
+
+#: docs/hardware_platform_support.md
+msgid "While on the **home screen**, holding the joystick in one direction for **5 seconds or more** will switch the display driver without navigating to Settings. This is useful when the current display setting doesn't match the physical hardware (e.g. after swapping HATs) and the screen is unreadable."
+msgstr "Als je op het **beginscherm** de joystick **5 seconden of langer** in één richting houdt, wordt van schermdriver gewisseld zonder dat je naar Settings hoeft. Dat is handig wanneer de huidige scherminstelling niet bij de fysieke hardware past (bijv. na het verwisselen van HAT's) en het scherm onleesbaar is."
+
+#: docs/hardware_platform_support.md
+msgid "Joystick direction"
+msgstr "Richting van de joystick"
+
+#: docs/hardware_platform_support.md
+msgid "Switches to"
+msgstr "Wisselt naar"
+
+#: docs/hardware_platform_support.md
+msgid "**Up** (hold 5 s)"
+msgstr "**Omhoog** (5 s vasthouden)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 240×240"
+msgstr "ST7789 240×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Right** (hold 5 s)"
+msgstr "**Rechts** (5 s vasthouden)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240"
+msgstr "ST7789 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Down** (hold 5 s)"
+msgstr "**Omlaag** (5 s vasthouden)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7735 128×128"
+msgstr "ST7735 128×128"
+
+#: docs/hardware_platform_support.md
+msgid "The setting is persisted if **Persistent Settings** is enabled. After switching, the home screen re-renders automatically with the new display dimensions."
+msgstr "De instelling blijft bewaard als **Persistent Settings** is ingeschakeld. Na het wisselen wordt het beginscherm automatisch opnieuw gerenderd met de nieuwe schermafmetingen."
+
+#: docs/hardware_platform_support.md
+msgid "Button GPIO mapping format"
+msgstr "Indeling van GPIO-toewijzingen voor knoppen"
+
+#: docs/hardware_platform_support.md
+msgid "Button mappings live under each model's `buttons` object."
+msgstr "Knoptoewijzingen staan bij elk model onder het object `buttons`."
+
+#: docs/hardware_platform_support.md
+msgid "Accepted entry formats:"
+msgstr "Toegestane indelingen:"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip1\", 25]`"
+msgstr "Voorbeeld: `[\"/dev/gpiochip1\", 25]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+msgstr "Voorbeeld: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`[line]` (platforms using global line numbering with periphery)"
+msgstr "`[line]` (platforms die met periphery een globale lijnnummering gebruiken)"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[58]`"
+msgstr "Voorbeeld: `[58]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[6, \"pull_up\"]`"
+msgstr "Voorbeeld: `[6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`bias` is optional. When present as the last string element (e.g. `[chip, line, \"pull_up\"]` or `[line, \"pull_up\"]`), it is passed to `periphery.GPIO(..., bias=<value>)`. When absent, input GPIO is opened without an explicit bias."
+msgstr "`bias` is optioneel. Staat het als laatste string-element in de lijst (bijv. `[chip, line, \"pull_up\"]` of `[line, \"pull_up\"]`), dan wordt het doorgegeven aan `periphery.GPIO(..., bias=<value>)`. Ontbreekt het, dan wordt de GPIO-ingang zonder expliciete bias geopend."
+
+#: docs/hardware_platform_support.md
+msgid "For Raspberry Pi profiles (`RPI_40`, `RPI_26`), button entries are configured with inline `\"pull_up\"` bias to match active-low button reads."
+msgstr "Voor Raspberry Pi-profielen (`RPI_40`, `RPI_26`) zijn de knoppen geconfigureerd met een inline `\"pull_up\"`-bias, passend bij het active-low uitlezen van de knoppen."
+
+#: docs/hardware_platform_support.md
+msgid "IO mapping summary by profile"
+msgstr "Overzicht van IO-toewijzingen per profiel"
+
+#: docs/hardware_platform_support.md
+msgid "This is a quick reference summary of the mappings currently defined in `src/seedsigner/hardware/io_config.json`."
+msgstr "Dit is een beknopt overzicht van de toewijzingen die momenteel in `src/seedsigner/hardware/io_config.json` zijn vastgelegd."
+
+#: docs/hardware_platform_support.md
+msgid "Display:"
+msgstr "Scherm:"
+
+#: docs/hardware_platform_support.md
+msgid "SPI: `bus 0`, `device 0`"
+msgstr "SPI: `bus 0`, `device 0`"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`):"
+msgstr "Knoppen (allemaal met `\"pull_up\"`):"
+
+#: docs/hardware_platform_support.md
+msgid "Camera:"
+msgstr "Camera:"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `480x480`"
+msgstr "Resolutie: `480x480`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `4`"
+msgstr "Framesnelheid: `4`"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video12`"
+msgstr "Apparaat: `/dev/video12`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `GREY`"
+msgstr "Pixelformaat: `GREY`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `6`"
+msgstr "Framesnelheid: `6`"
+
+#: docs/hardware_platform_support.md
+msgid "Display (explicit gpiochip + line selectors; 7J1 header, Waveshare-compatible physical pin positions):"
+msgstr "Scherm (expliciete selectors voor gpiochip + lijn; 7J1-header, fysieke pinposities compatibel met Waveshare):"
+
+#: docs/hardware_platform_support.md
+msgid "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+msgstr "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+
+#: docs/hardware_platform_support.md
+msgid "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+msgstr "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+msgstr "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`; explicit gpiochip + line mappings):"
+msgstr "Knoppen (allemaal met `\"pull_up\"`; expliciete toewijzingen van gpiochip + lijn):"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+msgstr "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+msgstr "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+msgstr "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+msgstr "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+msgstr "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+msgstr "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+msgstr "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+msgstr "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+
+#: docs/hardware_platform_support.md
+msgid "Camera (USB):"
+msgstr "Camera (USB):"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video1`"
+msgstr "Apparaat: `/dev/video1`"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `1280x720`"
+msgstr "Resolutie: `1280x720`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `YUYV`"
+msgstr "Pixelformaat: `YUYV`"
+
 #: docs/io_config.md
 msgid "IO Config Reference"
 msgstr "Naslag IO-configuratie"
 
+#: docs/io_config.md
+msgid "This document summarizes the hardware mappings in `src/seedsigner/hardware/io_config.json` and how to add new profiles."
+msgstr "Dit document vat de hardwaretoewijzingen in `src/seedsigner/hardware/io_config.json` samen en legt uit hoe je nieuwe profielen toevoegt."
+
+#: docs/io_config.md
+msgid "GPIO40 Header (Raspberry Pi style physical pinout)"
+msgstr "GPIO40-header (fysieke pinindeling in Raspberry Pi-stijl)"
+
+#: docs/io_config.md
+msgid "The table below uses standard 40-pin physical numbering and highlights:"
+msgstr "De tabel hieronder gebruikt de standaard fysieke nummering met 40 pins en laat dit zien:"
+
+#: docs/io_config.md
+msgid "Waveshare 1.3\" LCD HAT signals (`DC`, `RST`, `BL`, keys)"
+msgstr "Signalen van de Waveshare 1.3\" LCD HAT (`DC`, `RST`, `BL`, toetsen)"
+
+#: docs/io_config.md
+msgid "UART (`UART-TX`, `UART-RX`; e.g., SEC1210 smart card reader)"
+msgstr "UART (`UART-TX`, `UART-RX`; bijv. SEC1210-smartcardlezer)"
+
+#: docs/io_config.md
+msgid "I2C (`I2C-SDA`, `I2C-SCL`; e.g., NFC reader, battery monitor, or touchscreen interface)"
+msgstr "I2C (`I2C-SDA`, `I2C-SCL`; bijv. NFC-lezer, accumonitor of touchscreeninterface)"
+
+#: docs/io_config.md
+msgid "Power / Ground"
+msgstr "Voeding / massa"
+
+#: docs/io_config.md
+msgid "Left Pin"
+msgstr "Linkerpin"
+
+#: docs/io_config.md
+msgid "Left Signal"
+msgstr "Linkersignaal"
+
+#: docs/io_config.md
+msgid "Right Signal"
+msgstr "Rechtersignaal"
+
+#: docs/io_config.md
+msgid "Right Pin"
+msgstr "Rechterpin"
+
+#: docs/io_config.md
+msgid "GPIO2 / SDA1 (`I2C-SDA`)"
+msgstr "GPIO2 / SDA1 (`I2C-SDA`)"
+
+#: docs/io_config.md
+msgid "GPIO3 / SCL1 (`I2C-SCL`)"
+msgstr "GPIO3 / SCL1 (`I2C-SCL`)"
+
+#: docs/io_config.md
+msgid "GND"
+msgstr "GND"
+
+#: docs/io_config.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/io_config.md
+msgid "GPIO14 / TXD0 (`UART-TX`)"
+msgstr "GPIO14 / TXD0 (`UART-TX`)"
+
+#: docs/io_config.md
+msgid "GPIO15 / RXD0 (`UART-RX`)"
+msgstr "GPIO15 / RXD0 (`UART-RX`)"
+
+#: docs/io_config.md
+msgid "GPIO17"
+msgstr "GPIO17"
+
+#: docs/io_config.md
+msgid "GPIO18"
+msgstr "GPIO18"
+
+#: docs/io_config.md
+msgid "GPIO27 (`LCD-RST`)"
+msgstr "GPIO27 (`LCD-RST`)"
+
+#: docs/io_config.md
+msgid "GPIO22"
+msgstr "GPIO22"
+
+#: docs/io_config.md
+msgid "GPIO23"
+msgstr "GPIO23"
+
+#: docs/io_config.md
+msgid "GPIO24 (`LCD-BL`)"
+msgstr "GPIO24 (`LCD-BL`)"
+
+#: docs/io_config.md
+msgid "GPIO10 / MOSI (`LCD-MOSI`)"
+msgstr "GPIO10 / MOSI (`LCD-MOSI`)"
+
+#: docs/io_config.md
+msgid "GPIO9 / MISO"
+msgstr "GPIO9 / MISO"
+
+#: docs/io_config.md
+msgid "GPIO25 (`LCD-DC`)"
+msgstr "GPIO25 (`LCD-DC`)"
+
+#: docs/io_config.md
+msgid "GPIO11 / SCLK (`LCD-SCLK`)"
+msgstr "GPIO11 / SCLK (`LCD-SCLK`)"
+
+#: docs/io_config.md
+msgid "GPIO8 / CE0 (`LCD-CS`)"
+msgstr "GPIO8 / CE0 (`LCD-CS`)"
+
+#: docs/io_config.md
+msgid "GPIO7 / CE1"
+msgstr "GPIO7 / CE1"
+
+#: docs/io_config.md
+msgid "GPIO0 / ID_SD (`I2C0-SDA`)"
+msgstr "GPIO0 / ID_SD (`I2C0-SDA`)"
+
+#: docs/io_config.md
+msgid "GPIO1 / ID_SC (`I2C0-SCL`)"
+msgstr "GPIO1 / ID_SC (`I2C0-SCL`)"
+
+#: docs/io_config.md
+msgid "GPIO5 (`KEY_LEFT`)"
+msgstr "GPIO5 (`KEY_LEFT`)"
+
+#: docs/io_config.md
+msgid "GPIO6 (`KEY_UP`)"
+msgstr "GPIO6 (`KEY_UP`)"
+
+#: docs/io_config.md
+msgid "GPIO12"
+msgstr "GPIO12"
+
+#: docs/io_config.md
+msgid "GPIO13 (`KEY_PRESS`)"
+msgstr "GPIO13 (`KEY_PRESS`)"
+
+#: docs/io_config.md
+msgid "GPIO19 (`KEY_DOWN`)"
+msgstr "GPIO19 (`KEY_DOWN`)"
+
+#: docs/io_config.md
+msgid "GPIO16 (`KEY3`)"
+msgstr "GPIO16 (`KEY3`)"
+
+#: docs/io_config.md
+msgid "GPIO26 (`KEY_RIGHT`)"
+msgstr "GPIO26 (`KEY_RIGHT`)"
+
+#: docs/io_config.md
+msgid "GPIO20 (`KEY2`)"
+msgstr "GPIO20 (`KEY2`)"
+
+#: docs/io_config.md
+msgid "GPIO21 (`KEY1`)"
+msgstr "GPIO21 (`KEY1`)"
+
+#: docs/io_config.md
+msgid "Waveshare SPI display pin notes"
+msgstr "Opmerkingen over de pins van Waveshare-SPI-schermen"
+
+#: docs/io_config.md
+msgid "The Waveshare 1.3\" LCD HAT (ST7789, 240×240) and 1.44\" LCD HAT (ST7735S, 128×128) share the same GPIO40 header pinout:"
+msgstr "De Waveshare 1.3\" LCD HAT (ST7789, 240×240) en 1.44\" LCD HAT (ST7735S, 128×128) hebben dezelfde GPIO40-headerindeling:"
+
+#: docs/io_config.md
+msgid "`SPI0_MOSI`: pin `19` (`GPIO10`)"
+msgstr "`SPI0_MOSI`: pin `19` (`GPIO10`)"
+
+#: docs/io_config.md
+msgid "`SPI0_SCLK`: pin `23` (`GPIO11`)"
+msgstr "`SPI0_SCLK`: pin `23` (`GPIO11`)"
+
+#: docs/io_config.md
+msgid "`CS` / `LCD-CS` (`SPI0_CE0`): pin `24` (`GPIO8`)"
+msgstr "`CS` / `LCD-CS` (`SPI0_CE0`): pin `24` (`GPIO8`)"
+
+#: docs/io_config.md
+msgid "`DC`: pin `22` (`GPIO25`)"
+msgstr "`DC`: pin `22` (`GPIO25`)"
+
+#: docs/io_config.md
+msgid "`RST`: pin `13` (`GPIO27`)"
+msgstr "`RST`: pin `13` (`GPIO27`)"
+
+#: docs/io_config.md
+msgid "`BL`: pin `18` (`GPIO24`)"
+msgstr "`BL`: pin `18` (`GPIO24`)"
+
+#: docs/io_config.md
+msgid "Power: pin `1` (`3V3`)"
+msgstr "Voeding: pin `1` (`3V3`)"
+
+#: docs/io_config.md
+msgid "Ground: e.g. pin `6` (`GND`)"
+msgstr "Massa: bijv. pin `6` (`GND`)"
+
+#: docs/io_config.md
+msgid "Both HATs use the same `RPI_40` hardware profile — the only difference is the display driver setting:"
+msgstr "Beide HAT's gebruiken hetzelfde hardwareprofiel `RPI_40` — het enige verschil is de instelling voor de schermdriver:"
+
+#: docs/io_config.md
+msgid "HAT"
+msgstr "HAT"
+
+#: docs/io_config.md
+msgid "Display setting"
+msgstr "Scherminstelling"
+
+#: docs/io_config.md
+msgid "1.3\" LCD HAT (240×240)"
+msgstr "1.3\" LCD HAT (240×240)"
+
+#: docs/io_config.md
+msgid "`st7789_240x240` (default)"
+msgstr "`st7789_240x240` (standaard)"
+
+#: docs/io_config.md
+msgid "1.44\" LCD HAT (128×128)"
+msgstr "1.44\" LCD HAT (128×128)"
+
+#: docs/io_config.md
+msgid "To use the 1.44\" HAT, change the **Display type** setting to `st7735 128x128` (or use a SettingsQR with `disp_conf=st7735_128x128`)."
+msgstr "Zet voor de 1.44\" HAT de instelling **Display type** op `st7735 128x128` (of gebruik een SettingsQR met `disp_conf=st7735_128x128`)."
+
+#: docs/io_config.md
+msgid "CS and the three wiring options"
+msgstr "CS en de drie bedradingsopties"
+
+#: docs/io_config.md
+msgid "When `\"cs\"` is **not** set to `\"disabled\"`, the kernel manages the CE GPIO (e.g. CE0/GPIO8 for `spi_device: 0`) as a pure output — it drives the pin low before each transfer and high afterwards.  What matters for the display is the **LCD CS pin state**, which is determined by whichever path you choose:"
+msgstr "Als `\"cs\"` **niet** op `\"disabled\"` staat, beheert de kernel de CE-GPIO (bijv. CE0/GPIO8 voor `spi_device: 0`) als een zuivere uitgang: vóór elke overdracht wordt de pin laag gemaakt en erna hoog.  Voor het scherm telt de **toestand van de LCD-CS-pin**, en die hangt af van de gekozen route:"
+
+#: docs/io_config.md
+msgid "LCD CS wiring"
+msgstr "Bedrading van LCD-CS"
+
+#: docs/io_config.md
+msgid "CE wiring"
+msgstr "Bedrading van CE"
+
+#: docs/io_config.md
+msgid "Display works?"
+msgstr "Werkt het scherm?"
+
+#: docs/io_config.md
+msgid "Tied to GND"
+msgstr "Verbonden met GND"
+
+#: docs/io_config.md
+msgid "Not connected to LCD"
+msgstr "Niet verbonden met LCD"
+
+#: docs/io_config.md
+msgid "✅ Yes"
+msgstr "✅ Ja"
+
+#: docs/io_config.md
+msgid "LCD always selected; CE is irrelevant. Use `\"cs\": \"disabled\"`."
+msgstr "LCD altijd geselecteerd; CE doet er niet toe. Gebruik `\"cs\": \"disabled\"`."
+
+#: docs/io_config.md
+msgid "Connected to LCD CS"
+msgstr "Verbonden met LCD-CS"
+
+#: docs/io_config.md
+msgid "⚠️ Risky"
+msgstr "⚠️ Riskant"
+
+#: docs/io_config.md
+msgid "GND and CE fight when CE goes high. Do not do this."
+msgstr "GND en CE werken elkaar tegen wanneer CE hoog wordt. Doe dit niet."
+
+#: docs/io_config.md
+msgid "Wired to CE0"
+msgstr "Bedraad naar CE0"
+
+#: docs/io_config.md
+msgid "CE0 connected to LCD CS"
+msgstr "CE0 verbonden met LCD-CS"
+
+#: docs/io_config.md
+msgid "Standard HAT wiring; default config."
+msgstr "Standaardbedrading van een HAT; standaardconfiguratie."
+
+#: docs/io_config.md
+msgid "Floating"
+msgstr "Zwevend"
+
+#: docs/io_config.md
+msgid "CE0 not wired to LCD"
+msgstr "CE0 niet met LCD bedraad"
+
+#: docs/io_config.md
+msgid "❌ No"
+msgstr "❌ Nee"
+
+#: docs/io_config.md
+msgid "**Silent failure** — SPI transfers succeed in software but LCD ignores all bytes."
+msgstr "**Stille fout** — SPI-overdrachten slagen in de software, maar het LCD negeert alle bytes."
+
+#: docs/io_config.md
+msgid "**Key insight:** if the LCD CS pin is **permanently tied to GND**, the LCD is always selected and will receive every SPI byte regardless of whether the SBC's CE pin is connected.  The CE pin becomes irrelevant.  In this case the `spidev` device (e.g. `/dev/spidev0.0`) still works, but you should add `\"cs\": \"disabled\"` to make the configuration explicit and to prevent the kernel from driving the CE GPIO unnecessarily."
+msgstr "**Belangrijk inzicht:** als de LCD-CS-pin **permanent met GND is verbonden**, is het LCD altijd geselecteerd en ontvangt het elke SPI-byte, ongeacht of de CE-pin van de SBC is aangesloten.  De CE-pin doet er dan niet toe.  In dat geval werkt het `spidev`-apparaat (bijv. `/dev/spidev0.0`) nog steeds, maar je kunt het beste `\"cs\": \"disabled\"` toevoegen om de configuratie expliciet te maken en te voorkomen dat de kernel de CE-GPIO onnodig aanstuurt."
+
+#: docs/io_config.md
+msgid "**Silent failure:** if LCD CS is **floating** (not tied to GND and not wired to CE), every `SPI.transfer()` call succeeds in software — no exception, no `errno` — but the LCD ignores every byte.  The display stays blank with no error.  The driver logs a `WARNING` at startup when kernel-managed CS is active to alert you to this risk."
+msgstr "**Stille fout:** als LCD-CS **zwevend** is (niet met GND verbonden en niet met CE bedraad), slaagt elke aanroep van `SPI.transfer()` in de software — geen exception, geen `errno` — maar negeert het LCD elke byte.  Het scherm blijft leeg zonder foutmelding.  De driver logt bij het opstarten een `WARNING` wanneer CS door de kernel wordt beheerd, om je op dit risico te wijzen."
+
+#: docs/io_config.md
+msgid "CS tied to ground (no GPIO chip-select)"
+msgstr "CS met massa verbonden (geen chip-select via GPIO)"
+
+#: docs/io_config.md
+msgid "If there are no other devices on the SPI bus, the simplest and most robust wiring is to tie the LCD CS pin directly to GND.  Leave the SBC CE pin unconnected (or simply don't wire it to the LCD).  Then add `\"cs\": \"disabled\"` to the `display` section of the profile:"
+msgstr "Als er geen andere apparaten op de SPI-bus zitten, is het rechtstreeks met GND verbinden van de LCD-CS-pin de eenvoudigste en robuustste bedrading.  Laat de CE-pin van de SBC onaangesloten (of verbind hem gewoon niet met het LCD).  Voeg daarna `\"cs\": \"disabled\"` toe aan het gedeelte `display` van het profiel:"
+
+#: docs/io_config.md
+msgid "When `\"cs\": \"disabled\"` is present the driver opens the SPI device with the `SPI_NO_CS` kernel flag (`0x40`), which prevents the kernel from asserting or de-asserting any CE GPIO.  The display is always selected via the hardwired ground connection, and the RST line handles the hardware reset during initialisation."
+msgstr "Als `\"cs\": \"disabled\"` aanwezig is, opent de driver het SPI-apparaat met de kernelvlag `SPI_NO_CS` (`0x40`), die voorkomt dat de kernel een CE-GPIO activeert of deactiveert.  Het scherm is altijd geselecteerd via de vaste verbinding met massa, en de RST-lijn verzorgt de hardwarereset tijdens de initialisatie."
+
+#: docs/io_config.md
+msgid "If the display is blank and you are using kernel-managed CS, check:"
+msgstr "Is het scherm leeg en gebruik je door de kernel beheerde CS, controleer dan:"
+
+#: docs/io_config.md
+msgid "The CE pin is physically connected to the LCD CS pin, **or** LCD CS is tied to GND."
+msgstr "Of de CE-pin fysiek met de LCD-CS-pin is verbonden, **of** dat LCD-CS met GND is verbonden."
+
+#: docs/io_config.md
+msgid "The correct `spi_device` index matches the CE pin used (e.g. `0` → CE0/GPIO8, `1` → CE1/GPIO7 on a Raspberry Pi)."
+msgstr "Of de juiste index voor `spi_device` bij de gebruikte CE-pin hoort (bijv. `0` → CE0/GPIO8, `1` → CE1/GPIO7 op een Raspberry Pi)."
+
+#: docs/io_config.md
+msgid "If there is only one device on the bus, prefer `\"cs\": \"disabled\"` + LCD CS to GND."
+msgstr "Is er maar één apparaat op de bus, kies dan liever `\"cs\": \"disabled\"` + LCD-CS naar GND."
+
+#: docs/io_config.md
+msgid "Hardware profile mapping summary"
+msgstr "Overzicht van toewijzingen per hardwareprofiel"
+
+#: docs/io_config.md
+msgid "Values shown are exactly how mappings are stored in `io_config.json`."
+msgstr "De getoonde waarden zijn precies zoals de toewijzingen in `io_config.json` zijn opgeslagen."
+
+#: docs/io_config.md
+msgid "Profile"
+msgstr "Profiel"
+
+#: docs/io_config.md
+msgid "Runtime profile"
+msgstr "Runtimeprofiel"
+
+#: docs/io_config.md
+msgid "Display (`dc/rst/bl`)"
+msgstr "Scherm (`dc/rst/bl`)"
+
+#: docs/io_config.md
+msgid "Buttons"
+msgstr "Knoppen"
+
+#: docs/io_config.md
+msgid "**Note:** Raspberry Pi profiles use explicit `/dev/gpiochip0` selectors for display and button pins and do not include a `pixelformat` camera setting. PiCamera uses its own capture format (always RGB) and the OpenCV fallback handles pixel format conversion internally, so a V4L2-style `pixelformat` field is not applicable. The `pixelformat` setting is only used by Luckfox and other V4L2-based camera backends."
+msgstr "**Opmerking:** Raspberry Pi-profielen gebruiken expliciete `/dev/gpiochip0`-selectors voor scherm- en knoppins en bevatten geen camera-instelling `pixelformat`. PiCamera gebruikt een eigen opnameformaat (altijd RGB) en de OpenCV-fallback zet pixelformaten intern om, dus een veld `pixelformat` in V4L2-stijl is niet van toepassing. De instelling `pixelformat` wordt alleen gebruikt door Luckfox en andere camerabackends op basis van V4L2."
+
+#: docs/io_config.md
+msgid "**Luckfox Pico note:** GPIO pins on Luckfox Pico boards often require additional configuration beyond what is possible in python-periphery or standard Linux GPIO tools. See the [Luckfox startup workflow — GPIO button configuration](https://github.com/3rdIteration/seedsigner-luckfox-pico/blob/master/docs/LUCKFOX_STARTUP_WORKFLOW.md#gpio-button-configuration) documentation for details."
+msgstr "**Opmerking over Luckfox Pico:** GPIO-pins op Luckfox Pico-borden vereisen vaak extra configuratie die niet mogelijk is met python-periphery of de standaard-GPIO-tools van Linux. Zie de documentatie [Opstartworkflow van Luckfox — configuratie van GPIO-knoppen](https://github.com/3rdIteration/seedsigner-luckfox-pico/blob/master/docs/LUCKFOX_STARTUP_WORKFLOW.md#gpio-button-configuration) voor details."
+
+#: docs/io_config.md
+msgid "Supported pin selector formats"
+msgstr "Ondersteunde indelingen voor pinselectors"
+
+#: docs/io_config.md
+msgid "`buttons` currently accepts all of the following:"
+msgstr "`buttons` accepteert momenteel al het volgende:"
+
+#: docs/io_config.md
+msgid "`\"disabled\"` — the button will not be initialized and will never register as pressed"
+msgstr "`\"disabled\"` — de knop wordt niet geïnitialiseerd en registreert nooit een druk"
+
+#: docs/io_config.md
+msgid "`display` selectors are consumed directly by `periphery.GPIO(...)` and therefore can be either chip/line or a global line selector."
+msgstr "`display`-selectors worden rechtstreeks door `periphery.GPIO(...)` gebruikt en kunnen dus een chip/lijn-selector of een globale lijnselector zijn."
+
+#: docs/io_config.md
+msgid "How to add a new hardware profile"
+msgstr "Een nieuw hardwareprofiel toevoegen"
+
+#: docs/io_config.md
+msgid "Add a new model entry to `src/seedsigner/hardware/io_config.json`:"
+msgstr "Voeg een nieuw modelitem toe aan `src/seedsigner/hardware/io_config.json`:"
+
+#: docs/io_config.md
+msgid "Use a unique `runtime_profile` and `shortname`."
+msgstr "Gebruik een unieke `runtime_profile` en `shortname`."
+
+#: docs/io_config.md
+msgid "Ensure regexes are specific enough to avoid matching unrelated boards."
+msgstr "Zorg dat de regexen specifiek genoeg zijn om niet met andere borden overeen te komen."
+
+#: docs/io_config.md
+msgid "Prefer adding pull-up bias on button inputs where hardware is active-low."
+msgstr "Voeg bij voorkeur een pull-up-bias toe aan knopingangen waar de hardware active-low is."
+
+#: docs/io_config.md
+msgid "Add/update tests in:"
+msgstr "Voeg tests toe of werk ze bij in:"
+
+#: docs/io_config.md
+msgid "`tests/test_luckfox_camera_backend.py` (if runtime profile affects camera handling)"
+msgstr "`tests/test_luckfox_camera_backend.py` (als het runtimeprofiel invloed heeft op de cameraverwerking)"
+
+#: docs/io_config.md
+msgid "Validate locally:"
+msgstr "Valideer lokaal:"
+
 #: docs/javacard_applets.md
 msgid "Bundled JavaCard Applets"
 msgstr "Meegeleverde JavaCard-applets"
+
+#: docs/javacard_applets.md
+msgid "This fork ships a set of pre-built JavaCard applets and can build more from source. This page explains **what each applet is and does**, and **which one to install**."
+msgstr "Deze fork levert een set kant-en-klare JavaCard-applets mee en kan er meer uit broncode bouwen. Deze pagina legt uit **wat elke applet is en doet** en **welke je moet installeren**."
+
+#: docs/javacard_applets.md
+msgid "If you are looking at the **Install Applet** list on the device and wondering which file to pick, jump to [Which applet should I install?](#which-applet-should-i-install)."
+msgstr "Kijk je op het apparaat naar de lijst **Install Applet** en vraag je je af welk bestand je moet kiezen, ga dan naar [Welke applet moet ik installeren?](#which-applet-should-i-install)."
+
+#: docs/javacard_applets.md
+msgid "**Official Satochip documentation:** for the vendor's own guides to the Satochip, SeedKeeper and Satodime ecosystems, see the [Satochip quick-start documentation](https://satochip.io/quick-start/). This page covers how the applets are used *from SeedSigner*."
+msgstr "**Officiële documentatie van Satochip:** zie de [snelstartdocumentatie van Satochip](https://satochip.io/quick-start/) voor de eigen gidsen van de leverancier over de ecosystemen van Satochip, SeedKeeper en Satodime. Deze pagina beschrijft hoe je de applets *vanuit SeedSigner* gebruikt."
+
+#: docs/javacard_applets.md
+msgid "Where the applets come from"
+msgstr "Waar de applets vandaan komen"
+
+#: docs/javacard_applets.md
+msgid "The files live in the repository's [`javacard-cap/`](https://github.com/3rdIteration/seedsigner/tree/dev/javacard-cap) directory and are copied onto the SeedSigner OS image. On the device they appear under **Tools → Smartcard Tools → DIY Tools → Install Applet** and can be flashed straight to a blank JavaCard."
+msgstr "De bestanden staan in de map [`javacard-cap/`](https://github.com/3rdIteration/seedsigner/tree/dev/javacard-cap) van de repository en worden naar de image van SeedSigner OS gekopieerd. Op het apparaat staan ze onder **Tools → Smartcard Tools → DIY Tools → Install Applet** en kun je ze rechtstreeks op een lege JavaCard installeren."
+
+#: docs/javacard_applets.md
+msgid "`javacard-cap/javacard-cap.sha256` pins each file by SHA-256. A test (`tests/test_javacard_cap_manifest.py`) verifies the manifest on every ordinary test run, so a corrupted or substituted CAP is caught before it can be flashed."
+msgstr "`javacard-cap/javacard-cap.sha256` legt elk bestand vast met SHA-256. Een test (`tests/test_javacard_cap_manifest.py`) verifieert het manifest bij elke gewone testrun, zodat een beschadigde of verwisselde CAP wordt opgemerkt voordat die kan worden geïnstalleerd."
+
+#: docs/javacard_applets.md
+msgid "The applets"
+msgstr "De applets"
+
+#: docs/javacard_applets.md
+msgid "CAP file"
+msgstr "CAP-bestand"
+
+#: docs/javacard_applets.md
+msgid "Applet"
+msgstr "Applet"
+
+#: docs/javacard_applets.md
+msgid "What it is for"
+msgstr "Waarvoor het dient"
+
+#: docs/javacard_applets.md
+msgid "Menu"
+msgstr "Menu"
+
+#: docs/javacard_applets.md
+msgid "PIN-protected storage for BIP-39 seeds, passphrases, multisig descriptors, generic secrets and GPG/BIP85 data"
+msgstr "Met een PIN beveiligde opslag voor BIP-39-seeds, wachtwoordzinnen, multisig-descriptors, algemene geheimen en GPG-/BIP85-gegevens"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → SeedKeeper Functions"
+msgstr "Tools → Smartcard Tools → SeedKeeper Functions"
+
+#: docs/javacard_applets.md
+msgid "**SeedKeeper + NDEF**"
+msgstr "**SeedKeeper + NDEF**"
+
+#: docs/javacard_applets.md
+msgid "The same SeedKeeper applet **plus** a small companion NDEF applet, so the card can answer NFC tag reads and carry a \"tap to open\" record for the Seedkeeper phone app"
+msgstr "Dezelfde SeedKeeper-applet **plus** een kleine bijbehorende NDEF-applet, zodat de kaart als NFC-tag kan worden uitgelezen en een \"tik om te openen\"-record voor de Seedkeeper-telefoonapp kan bevatten"
+
+#: docs/javacard_applets.md
+msgid "A seed-bearing signing card: store a seed, export xpubs, verify/sign PSBTs and messages on-card, 2FA"
+msgstr "Een ondertekenkaart met een seed: bewaar een seed, exporteer xpubs, verifieer/onderteken PSBT's en berichten op de kaart, 2FA"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → Satochip Functions"
+msgstr "Tools → Smartcard Tools → Satochip Functions"
+
+#: docs/javacard_applets.md
+msgid "A *bearer* card: pre-generated key slots you can seal/unseal and spend, with no PIN"
+msgstr "Een *bearer*-kaart (wie hem heeft, kan erover beschikken): vooraf gegenereerde sleutelslots die je kunt verzegelen/ontzegelen en uitgeven, zonder PIN"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → Satodime Functions"
+msgstr "Tools → Smartcard Tools → Satodime Functions"
+
+#: docs/javacard_applets.md
+msgid "Status Keycard applet: store a seed, export xpubs, sign PSBTs; PIN/PUK management and optional duress PIN"
+msgstr "Status Keycard-applet: bewaar een seed, exporteer xpubs, onderteken PSBT's; PIN-/PUK-beheer en een optionele dwang-PIN"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → KeyCard Functions"
+msgstr "Tools → Smartcard Tools → KeyCard Functions"
+
+#: docs/javacard_applets.md
+msgid "**Specter-DIY** MemoryCard"
+msgstr "**Specter-DIY** MemoryCard"
+
+#: docs/javacard_applets.md
+msgid "A simple secure-element store for one BIP-39 mnemonic, with a card PIN"
+msgstr "Eenvoudige opslag in een secure element voor één BIP-39-mnemonic, met een kaart-PIN"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → Specter-DIY Functions"
+msgstr "Tools → Smartcard Tools → Specter-DIY Functions"
+
+#: docs/javacard_applets.md
+msgid "**SmartPGP** (RSA-2048)"
+msgstr "**SmartPGP** (RSA-2048)"
+
+#: docs/javacard_applets.md
+msgid "Open-source OpenPGP smart card applet ([github-af/SmartPGP](https://github.com/github-af/SmartPGP)); installed with a random serial; used by the GPG Tools' SmartGPG flows"
+msgstr "Opensource-applet voor OpenPGP-smartcards ([github-af/SmartPGP](https://github.com/github-af/SmartPGP)); geïnstalleerd met een willekeurig serienummer; gebruikt door de SmartGPG-functies van GPG Tools"
+
+#: docs/javacard_applets.md
+msgid "GPG Tools → SmartGPG"
+msgstr "GPG Tools → SmartGPG"
+
+#: docs/javacard_applets.md
+msgid "**SmartPGP** (RSA-4096)"
+msgstr "**SmartPGP** (RSA-4096)"
+
+#: docs/javacard_applets.md
+msgid "As above, built for RSA-4096 keys"
+msgstr "Zoals hierboven, gebouwd voor RSA-4096-sleutels"
+
+#: docs/javacard_applets.md
+msgid "**VivoKey OTP**"
+msgstr "**VivoKey OTP**"
+
+#: docs/javacard_applets.md
+msgid "YubiKey-compatible TOTP authenticator — turns the card into a hardware one-time-password token you can use anywhere a YubiKey OTP/TOTP is accepted (see [VivoKey/OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator))"
+msgstr "YubiKey-compatibele TOTP-authenticator — maakt van de kaart een hardwaretoken voor eenmalige wachtwoorden, bruikbaar overal waar YubiKey-OTP/TOTP wordt geaccepteerd (zie [VivoKey/OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator))"
+
+#: docs/javacard_applets.md
+msgid "— (install only)"
+msgstr "— (alleen installeren)"
+
+#: docs/javacard_applets.md
+msgid "A **legacy SeedKeeper v0.1** CAP also exists, but only as a hardware-test fixture under [`tests/javacard-cap-legacy/`](https://github.com/3rdIteration/seedsigner/blob/dev/tests/javacard-cap-legacy/README.md). It is deliberately **not** offered in the on-device installer. See [SeedKeeper v0.1](#seedkeeper-v01-legacy) below."
+msgstr "Er bestaat ook een **oude SeedKeeper v0.1**-CAP, maar alleen als testfixture voor hardware onder [`tests/javacard-cap-legacy/`](https://github.com/3rdIteration/seedsigner/blob/dev/tests/javacard-cap-legacy/README.md). Die wordt bewust **niet** aangeboden in het installatiemenu op het apparaat. Zie [SeedKeeper v0.1](#seedkeeper-v01-legacy) hieronder."
+
+#: docs/javacard_applets.md
+msgid "Which applet should I install?"
+msgstr "Welke applet moet ik installeren?"
+
+#: docs/javacard_applets.md
+msgid "The device's menu is the quickest guide. Your choices depend on what you want to do:"
+msgstr "Het menu van het apparaat is de snelste wegwijzer. Wat je kiest, hangt af van wat je wilt doen:"
+
+#: docs/javacard_applets.md
+msgid "I want to store seeds / passphrases / descriptors on a card — SeedKeeper"
+msgstr "Ik wil seeds / wachtwoordzinnen / descriptors op een kaart bewaren — SeedKeeper"
+
+#: docs/javacard_applets.md
+msgid "Install **`SeedKeeper-0.2-official.cap`**."
+msgstr "Installeer **`SeedKeeper-0.2-official.cap`**."
+
+#: docs/javacard_applets.md
+msgid "`SeedKeeper-0.2-official.cap` contains the standard `536565644B6565706572` package only."
+msgstr "`SeedKeeper-0.2-official.cap` bevat alleen het standaardpakket `536565644B6565706572`."
+
+#: docs/javacard_applets.md
+msgid "`SeedKeeper-Ndef-v0.2-0.1.cap` contains the **same** SeedKeeper applet **plus** a companion NDEF applet (`...01`). It is otherwise identical and stores secrets the same way."
+msgstr "`SeedKeeper-Ndef-v0.2-0.1.cap` bevat **dezelfde** SeedKeeper-applet **plus** een bijbehorende NDEF-applet (`...01`). Verder is die identiek en bewaart die geheimen op dezelfde manier."
+
+#: docs/javacard_applets.md
+msgid "Pick the **NDEF** build only if you want the card to behave as an NFC tag. In practice that means: tapping the card on an Android phone can pop up the Seedkeeper mobile app (the card carries an \"Android App Launch\" NDEF record for `org.satochip.seedkeeper`), or you want to read/write arbitrary NDEF payloads from SeedSigner's **Configure NDEF** menu. If you never tap the card on a phone and only use it with SeedSigner, the plain build is enough."
+msgstr "Kies de **NDEF**-build alleen als je wilt dat de kaart zich als NFC-tag gedraagt. In de praktijk betekent dat: als je de kaart tegen een Android-telefoon houdt, kan de mobiele Seedkeeper-app verschijnen (de kaart bevat een NDEF-record \"Android App Launch\" voor `org.satochip.seedkeeper`), of je wilt vanuit het SeedSigner-menu **Configure NDEF** willekeurige NDEF-payloads lezen/schrijven. Houd je de kaart nooit tegen een telefoon en gebruik je hem alleen met SeedSigner, dan is de gewone build genoeg."
+
+#: docs/javacard_applets.md
+msgid "Both builds are fully usable by SeedSigner. The on-device **Configure NDEF** and **Use Seedkeeper App Link** options in the SeedKeeper card settings only do something useful on the NDEF build."
+msgstr "Beide builds zijn volledig bruikbaar met SeedSigner. De opties **Configure NDEF** en **Use Seedkeeper App Link** in de SeedKeeper-kaartinstellingen op het apparaat hebben alleen nut bij de NDEF-build."
+
+#: docs/javacard_applets.md
+msgid "**DIY shortcut:** in the Install Applet list, choose **8 KB** storage unless you have a reason not to. It is the default and is enough for a handful of seeds, passphrases and descriptors."
+msgstr "**Kort advies voor doe-het-zelvers:** kies in de lijst Install Applet **8 KB** opslag, tenzij je een reden hebt om dat niet te doen. Dat is de standaard en genoeg voor een handvol seeds, wachtwoordzinnen en descriptors."
+
+#: docs/javacard_applets.md
+msgid "I want a card that signs transactions itself — Satochip"
+msgstr "Ik wil een kaart die zelf transacties ondertekent — Satochip"
+
+#: docs/javacard_applets.md
+msgid "Install **`SatoChip-0.12-official.cap`**. This is a full signing card. You can import a seed, export xpubs for a watch-only wallet, and have the card verify and sign PSBTs (and messages) directly. See [Satochip](./satochip.md)."
+msgstr "Installeer **`SatoChip-0.12-official.cap`**. Dit is een volwaardige ondertekenkaart. Je kunt een seed importeren, xpubs voor een watch-only wallet exporteren en de kaart PSBT's (en berichten) rechtstreeks laten verifiëren en ondertekenen. Zie [Satochip](./satochip.md)."
+
+#: docs/javacard_applets.md
+msgid "I want a bearer card — Satodime"
+msgstr "Ik wil een bearer-kaart — Satodime"
+
+#: docs/javacard_applets.md
+msgid "Install **`SatoDime-0.1.2-official.cap`**. A Satodime has key slots whose private keys the card generated and never reveals until you *unseal* a slot. It has **no PIN**. See [Satodime](./satodime.md)."
+msgstr "Installeer **`SatoDime-0.1.2-official.cap`**. Een Satodime heeft sleutelslots waarvan de kaart de privésleutels zelf heeft gegenereerd en die ze nooit prijsgeeft totdat je een slot *ontzegelt*. Hij heeft **geen PIN**. Zie [Satodime](./satodime.md)."
+
+#: docs/javacard_applets.md
+msgid "I want to use a Status Keycard — Keycard"
+msgstr "Ik wil een Status Keycard gebruiken — Keycard"
+
+#: docs/javacard_applets.md
+msgid "Install **`Keycard_v3.2.cap`**, then enable **KeyCard support** in Settings → Advanced. See [Keycard](./keycard.md)."
+msgstr "Installeer **`Keycard_v3.2.cap`** en schakel daarna **KeyCard support** in via Settings → Advanced. Zie [Keycard](./keycard.md)."
+
+#: docs/javacard_applets.md
+msgid "I want a simple mnemonic card — Specter-DIY"
+msgstr "Ik wil een eenvoudige mnemonic-kaart — Specter-DIY"
+
+#: docs/javacard_applets.md
+msgid "Install **`SpecterDIY.cap`**, then enable **Specter-DIY support** in Settings → Advanced. See [Specter-DIY](./specter_diy.md)."
+msgstr "Installeer **`SpecterDIY.cap`** en schakel daarna **Specter-DIY support** in via Settings → Advanced. Zie [Specter-DIY](./specter_diy.md)."
+
+#: docs/javacard_applets.md
+msgid "I want an OpenPGP card — SmartPGP"
+msgstr "Ik wil een OpenPGP-kaart — SmartPGP"
+
+#: docs/javacard_applets.md
+msgid "Install **`SmartPGP-RSA2048.cap`** or **`SmartPGP-RSA4096.cap`**. [SmartPGP](https://github.com/github-af/SmartPGP) is an open-source OpenPGP smart card applet for JavaCard. It implements the OpenPGP card specification, so you can use the card for GPG key storage, encryption, signing and authentication with any OpenPGP-compatible software, and it supports RSA as well as elliptic-curve (ECC) keys — the two bundled CAPs differ only in the key sizes they are built for."
+msgstr "Installeer **`SmartPGP-RSA2048.cap`** of **`SmartPGP-RSA4096.cap`**. [SmartPGP](https://github.com/github-af/SmartPGP) is een opensource-applet voor OpenPGP-smartcards op JavaCard. Hij implementeert de specificatie voor OpenPGP-kaarten, dus je kunt de kaart met elke OpenPGP-compatibele software gebruiken om GPG-sleutels op te slaan, te versleutelen, te ondertekenen en te authenticeren. Hij ondersteunt zowel RSA- als elliptischecurve-sleutels (ECC) — de twee meegeleverde CAP's verschillen alleen in de sleutellengten waarvoor ze zijn gebouwd."
+
+#: docs/javacard_applets.md
+msgid "SeedSigner generates a random 4-byte serial and embeds it in the AID during installation, matching the [flexsecure applet procedure](https://github.com/DangerousThings/flexsecure-applets/blob/master/docs/applets/1-pgp.md). See [GPG Tools](./gpg_tools.md), including the **SmartGPG** menu for on-card key generation and PIN management."
+msgstr "SeedSigner genereert een willekeurig serienummer van 4 bytes en neemt dat tijdens de installatie op in de AID, volgens de [appletprocedure van flexsecure](https://github.com/DangerousThings/flexsecure-applets/blob/master/docs/applets/1-pgp.md). Zie [GPG Tools](./gpg_tools.md), inclusief het menu **SmartGPG** voor sleutelgeneratie op de kaart en PIN-beheer."
+
+#: docs/javacard_applets.md
+msgid "I want YubiKey-compatible TOTP — VivoKey OTP"
+msgstr "Ik wil YubiKey-compatibele TOTP — VivoKey OTP"
+
+#: docs/javacard_applets.md
+msgid "Install **`Vivokey-OTP.cap`**. The [VivoKey OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator) applet makes the JavaCard behave like a YubiKey for one-time passwords, so the same card you keep seeds on can also act as a hardware authenticator. SeedSigner installs and uninstalls it like any other applet; the TOTP secrets are managed with VivoKey tooling, not from SeedSigner's menus."
+msgstr "Installeer **`Vivokey-OTP.cap`**. Met de [VivoKey OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator)-applet gedraagt de JavaCard zich voor eenmalige wachtwoorden als een YubiKey, zodat dezelfde kaart waarop je seeds bewaart ook als hardware-authenticator kan dienen. SeedSigner installeert en verwijdert hem zoals elke andere applet; de TOTP-geheimen beheer je met de tools van VivoKey, niet via de menu's van SeedSigner."
+
+#: docs/javacard_applets.md
+msgid "Installing an applet"
+msgstr "Een applet installeren"
+
+#: docs/javacard_applets.md
+msgid "Smartcard Tools menu"
+msgstr "Menu Smartcard Tools"
 
 #: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
@@ -499,6 +3677,70 @@ msgstr "Ga naar **Tools → Smartcard Tools → DIY Tools**."
 #: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Choose **Install Applet**."
 msgstr "Kies **Install Applet**."
+
+#: docs/javacard_applets.md
+msgid "Select the `.cap` file. Files from the repository come first, followed by any `.cap` files in `javacard-cap/` on the MicroSD card (labelled **Internal** / **MicroSD** so you can tell them apart)."
+msgstr "Kies het `.cap`-bestand. Bestanden uit de repository staan bovenaan, gevolgd door eventuele `.cap`-bestanden in `javacard-cap/` op de microSD-kaart (gemarkeerd met **Internal** / **MicroSD**, zodat je ze uit elkaar kunt houden)."
+
+#: docs/javacard_applets.md
+msgid "For **SeedKeeper**, choose a storage size:"
+msgstr "Kies voor **SeedKeeper** een opslaggrootte:"
+
+#: docs/javacard_applets.md
+msgid "Button"
+msgstr "Knop"
+
+#: docs/javacard_applets.md
+msgid "Install parameter"
+msgstr "Installatieparameter"
+
+#: docs/javacard_applets.md
+msgid "For **SmartPGP**, SeedSigner generates a random serial number automatically."
+msgstr "Voor **SmartPGP** genereert SeedSigner automatisch een willekeurig serienummer."
+
+#: docs/javacard_applets.md
+msgid "Wait for the success screen."
+msgstr "Wacht op het successcherm."
+
+#: docs/javacard_applets.md
+msgid "DIY Tools menu"
+msgstr "Menu DIY Tools"
+
+#: docs/javacard_applets.md
+msgid "Requirements"
+msgstr "Vereisten"
+
+#: docs/javacard_applets.md
+msgid "A blank (or previously wiped) JavaCard. The J3H145 cards sold for Satochip/SeedKeeper use are typical."
+msgstr "Een lege (of eerder gewiste) JavaCard. De J3H145-kaarten die voor Satochip/SeedKeeper worden verkocht, zijn gebruikelijk."
+
+#: docs/javacard_applets.md
+msgid "A smart card reader. On a contactless/NFC reader, applet *installation* can be less reliable than on a contact reader; if an install fails, try a USB contact reader."
+msgstr "Een smartcardlezer. Op een contactloze lezer (NFC) kan het *installeren* van een applet minder betrouwbaar zijn dan op een contactlezer; probeer een USB-contactlezer als een installatie mislukt."
+
+#: docs/javacard_applets.md
+msgid "Installation uses the bundled `pygp` module — you do **not** need `gp.jar` or a separate GlobalPlatform install."
+msgstr "Voor de installatie wordt de meegeleverde module `pygp` gebruikt — je hebt `gp.jar` of een aparte GlobalPlatform-installatie **niet** nodig."
+
+#: docs/javacard_applets.md
+msgid "Uninstalling"
+msgstr "Verwijderen"
+
+#: docs/javacard_applets.md
+msgid "**DIY Tools → Uninstall Applet** lists the applets currently on the card, using friendly names (SeedKeeper, Satochip, Satodime, Keycard, SmartPGP, SpecterDIY, …). Uninstalling erases the applet's data and cannot be undone."
+msgstr "**DIY Tools → Uninstall Applet** toont de applets die nu op de kaart staan, met begrijpelijke namen (SeedKeeper, Satochip, Satodime, Keycard, SmartPGP, SpecterDIY, …). Verwijderen wist de gegevens van de applet en kan niet ongedaan worden gemaakt."
+
+#: docs/javacard_applets.md
+msgid "Card Keys menu"
+msgstr "Menu Card Keys"
+
+#: docs/javacard_applets.md
+msgid "Build applets from source (optional)"
+msgstr "Applets uit broncode bouwen (optioneel)"
+
+#: docs/javacard_applets.md
+msgid "**DIY Tools → Build Applets** compiles the Satochip/SeedKeeper/Satodime applets from source and writes the resulting `.cap` files into `javacard-cap/` on the MicroSD card, where **Install Applet** can then flash them."
+msgstr "**DIY Tools → Build Applets** compileert de Satochip-/SeedKeeper-/Satodime-applets uit broncode en schrijft de resulterende `.cap`-bestanden naar `javacard-cap/` op de microSD-kaart, waarna **Install Applet** ze kan installeren."
 
 #: docs/legacy_hardware.md
 msgid "Legacy Hardware Modifications"
@@ -1158,10 +4400,6 @@ msgstr "Snelstart 07 — SLIP-39-back-up"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 splitst een seed in shares; om hem te herstellen heb je een minimumaantal nodig (de drempel). Deze gids maakt een 2-van-3-back-up en bewaart de shares op SeedKeeper-kaarten."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 is **standaard uitgeschakeld**. Schakel eerst **SLIP39 seeds** in bij **Settings → Advanced**. Schakel **Extendable SLIP39 shares** in als je de back-up later wilt uitbreiden."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

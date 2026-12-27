@@ -13,12 +13,12 @@ an unsealed key. Everything here is designed to agree byte-for-byte with the off
 [Satodime apps](https://github.com/Toporin/Satodime-Android), so a card set up on one
 reads correctly on the other.
 
-Tools -> Smartcard -> Satodime.
+**Tools → Smartcard Tools → Satodime Functions**
 
 ## Claiming a card
 
 A factory-fresh Satodime has no owner. The first `SETUP` command claims it, generating
-the card's *unlock code* and handing it back exactly once — it can never be read again.
+the card's *unlock code* (the screens call it the **Ownership Key**) and handing it back exactly once — it can never be read again.
 SeedSigner claims a card the first time you ask it to do something that changes card
 state, after an explicit confirmation.
 
@@ -29,14 +29,13 @@ Satodime has **no PIN**. If you are ever asked to set one for a Satodime, that i
 The applet only checks the unlock code over a **contactless (NFC)** reader. Over a
 **contact** reader it skips the check entirely, so:
 
-- **Contact reader** — nothing to back up. SeedSigner claims the card and moves on.
-- **NFC reader** — SeedSigner walks you through backing the code up, because without it
-  an NFC-only setup can no longer seal, unseal, reset, *or even transfer* the card.
+- **Contact reader** — every operation works without the code.
+- **NFC reader** — the code is needed, because without it an NFC-only setup can no longer seal, unseal, reset, *or even transfer* the card.
 
-The backup flow shows the code as a QR and asks you to scan it back, so a code you never
+After a claim SeedSigner walks you through backing the code up, whichever reader you use. The backup flow shows the code as a QR and asks you to scan it back, so a code you never
 actually captured cannot be mistaken for a backup. You can additionally save it to the
 MicroSD card. Codes are held in RAM for the session only — they are never written to the
-device. Restore one later with Card Settings -> Restore Unlock Code.
+device. Restore one later with **Card Settings → Restore Ownership Key**.
 
 > **The unlock code is not theft protection.** Anyone holding the card and a contact
 > reader can unseal it without the code. It protects against a contactless attacker
@@ -76,16 +75,17 @@ a watch-only wallet that knows the slot's address.
 
 Electrum is the reference:
 
-1. **Read the slot's deposit address** in SeedSigner: Satodime -> View Deposit Addresses.
+1. **Read the slot's deposit address** in SeedSigner: **Key Slots**, choose the slot, then **View Address (QR)**.
    Use this address verbatim.
 2. **Create a watch-only wallet in Electrum** for that address:
    `File -> New/Restore`, choose *Import Bitcoin addresses or private keys*, and paste the
    address. This gives a wallet that can build transactions but cannot sign them.
 3. **Build the transaction** in Electrum as normal. Because the wallet has no keys, it
    produces an unsigned PSBT.
-4. **Export it as a QR code** and scan it with SeedSigner.
-5. In SeedSigner: Satodime -> **Sign Transaction**, pick the sealed Bitcoin slot, and
-   confirm. The slot is unsealed (one-way) and the transaction is signed.
+4. **Export it as a QR code.**
+5. In SeedSigner: **Key Slots**, choose the Bitcoin slot, then **Sign Transaction**, and
+   confirm. A sealed slot is unsealed first (one-way). Then scan the PSBT, review it and
+   sign.
 6. SeedSigner displays the **finished raw transaction** as a QR code — not a partially
    signed PSBT, because a single-key spend is complete once signed. Scan it with a
    broadcasting tool, or paste it into Electrum's `Tools -> Load transaction -> From text`.
@@ -99,7 +99,7 @@ Two things used to break this, both fixed:
   wallet built around the legacy address is watching a different address than the one the
   Satodime app shows, and any deposit made to it is invisible in that app. If you set up
   an Electrum wallet from an address SeedSigner showed before this fix, re-check it
-  against View Deposit Addresses.
+  against **View Address (QR)**.
 - **The key was silently dropped.** The screen that decides which key signs a PSBT
   matched on BIP32 fingerprints. An Electrum watch-only wallet exports a PSBT with no
   derivation data at all, so the check found nothing and fell through to the seed picker —

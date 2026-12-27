@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: vi\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: biên dịch và phát triển](./os/luckfox/README.md) �
 msgid "Battery calibration (UPS HAT)"
 msgstr "Hiệu chỉnh pin (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner hoạt động ngay với [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). Pin 1000mAh đi kèm cho thời gian chạy khoảng 4 giờ."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "Đồng hồ pin cũng hoạt động với mọi phần cứng dùng mạch đo pin INA219 kết nối qua I2C ở địa chỉ `0x43`."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "Đường cong pin và hiệu chuẩn"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "Quá trình hiệu chuẩn chạy bài kiểm tra xả pin từ **Tools → Battery Calibration**, ghi lại một mẫu điện áp mỗi phút trong khi thiết bị xả pin. Nhật ký đó được chuyển thành đường cong điện áp sang phần trăm theo từng bước 5% và ghi vào thẻ microSD dưới tên `custom_battery_discharge_curve.json` (trong thư mục MicroSD)."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "Theo mặc định, đồng hồ pin giả định dùng cell LiPo 3.7V tiêu chuẩn."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "Khi khởi động, SeedSigner tải đường cong tùy chỉnh nếu có; nếu không, nó dùng đường cong mặc định tích hợp sẵn."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "Seed con BIP85"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) dẫn xuất **seed con** từ một seed cha theo cách tất định. Cùng một seed cha và chỉ số luôn cho ra cùng một seed con, nên bạn có thể sao lưu một cụm từ khóa và dẫn xuất từ đó bao nhiêu ví con tùy ý."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "Tính năng BIP85 của SeedSigner cho phép bạn tạo một seed con, tải nó và dùng như bất kỳ seed nào khác trong bộ nhớ. (BIP85 cũng được dùng cho [khóa GPG](./gpg_tools.md), có tài liệu riêng.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "Tạo seed con"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "Tải seed **gốc**."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "Trên màn hình **Seed Options** của seed, chọn **BIP-85 child seed**."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "Chọn số từ của seed con: **12**, **18** hoặc **24 từ**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "Chọn **chỉ số** (0, 1, 2, …). Các chỉ số khác nhau cho ra các seed con khác nhau."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner dẫn xuất seed con và hiển thị nó. Bạn có thể xác nhận hoặc chép lại như bất kỳ seed nào, hoặc hoàn tất để đưa vào bộ nhớ và dùng để ký."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds** phải được bật trong **Settings → Advanced** (mặc định đã bật)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "Sử dụng seed con"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "Một seed con đã hoàn tất hoạt động như seed bình thường:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (các từ, SeedQR hoặc vào SeedKeeper)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "Quét PSBT để ký."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "Vì việc dẫn xuất là tất định, bạn **không** cần sao lưu từng seed con — chỉ cần sao lưu seed cha và ghi lại chỉ số là đủ. Đó là mục đích của BIP85, và cũng là rủi ro của nó: bất kỳ ai có seed cha đều có thể dẫn xuất mọi seed con."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 trong Trình tạo mật khẩu"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "[Trình tạo mật khẩu](./password_generator.md) có thể dùng **BIP85** làm nguồn entropy để dẫn xuất mật khẩu theo cách tất định từ một seed đã tải, với các loại mật khẩu mà nó hỗ trợ."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "Lịch sử phiên bản"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "Các khóa **GPG** dẫn xuất bằng BIP85 của SeedSigner đã thay đổi sơ đồ dẫn xuất qua các bản phát hành; xem [lịch sử phiên bản BIP85 GPG](./bip85_gpg_version_history.md). Các seed con BIP85 thông thường dùng đường dẫn BIP85 tiêu chuẩn."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,67 +511,3164 @@ msgstr "Liên quan"
 msgid "BIP85 GPG Version History"
 msgstr "Lịch sử phiên bản BIP85 GPG"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner triển khai [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) để dẫn xuất khóa GPG theo cách tất định. Sơ đồ dẫn xuất đã phát triển qua nhiều phiên bản khi đặc tả và phần cứng sẵn có dần hoàn thiện."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "Tổng quan"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "Phiên bản"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "Giai đoạn"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "Tag"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "Thay đổi chính"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31/8 – 14/9/2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(chỉ dùng khi phát triển, không phát hành)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "Bản triển khai đầu tiên; mọi khóa dùng app 828365"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15/9/2025 – 8/3/2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "App BIP85 riêng cho từng đường cong"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9/3/2026 – 6/2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "App 828365 thống nhất với các mã `key_type`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "Từ 6/2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "Tách app RSA (828365) và ECC (828366)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "Đường dẫn RSA theo đặc tả (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "Mô tả chi tiết từng phiên bản"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (bản phát triển — chưa phát hành)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "Bản triển khai chạy được đầu tiên. Mọi đường cong dùng chung một số app BIP85 và một đường dẫn `[param, index]` đơn giản."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**App**: `828365'` cho mọi loại khóa"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**Định dạng đường dẫn**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Param**: `{key_bits}` cho RSA (ví dụ 2048), `259` cho Curve25519, `256` cho các đường cong ECDSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**Đường cong**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**Tag**: Không có — chỉ dùng khi phát triển. Các vector kiểm thử tương thích của [bipsea](https://github.com/3rdIteration/bipsea) thượng nguồn chưa bao giờ được tạo cho phiên bản này."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (các bản phát hành có tag từ B4 đến B8)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "Mỗi đường cong có số app BIP85 riêng. ECC bị giới hạn ở 256 bit."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**App**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "Đường cong"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "App"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**Định dạng đường dẫn**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**Mã loại khóa**: Không dùng — đường cong được mã hóa trong số app"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**Đường cong**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**Tag**: `SS0.8.6+Satochip+Earthdiver-B4` đến `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (các bản phát hành có tag B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "Thống nhất mọi đường cong dưới một số app duy nhất với trường phân biệt `key_type`. Thêm P-384, P-521, Brainpool P-384, Brainpool P-512."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**Định dạng đường dẫn**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**Mã loại khóa**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "Mã"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**Đường cong**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**Tag**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**Thay đổi phá vỡ tương thích chỉ với khóa ECC.** Việc dẫn xuất khóa RSA giống hệt v2."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "Tách RSA và ECC thành các app riêng và ánh xạ lại các mã `key_type` của ECC để đường cong ít dùng nhất (Brainpool) nhận mã 0, giúp giảm trở ngại khi chuyển đổi."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "Họ"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (không đổi so với v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (mới)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**Định dạng đường dẫn**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**Mã loại khóa ECC** (đã ánh xạ lại):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**Mã loại khóa RSA**: 0 (không đổi so với v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**Đường cong**: Giống v2"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**Khôi phục đường dẫn dẫn xuất RSA theo đặc tả BIP85** (`m/83696968'/828365'/{bits}'/{index}'`, khớp trở lại với sơ đồ của B8). Trường phân biệt `key_type` của RSA là `0'`, còn sót lại từ v2/v3, đã bị bỏ. **Việc dẫn xuất ECC không đổi so với v3.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**App**: không đổi so với v3 (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**Mã loại khóa ECC**: không đổi so với v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**Mã loại khóa RSA**: đã bỏ khỏi đường dẫn"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**Cảnh báo RSA:** Firmware B9–B12 dẫn xuất khóa GPG RSA với trường phân biệt `0'` bổ sung. Các khóa đó không còn dẫn xuất lại được bằng đường dẫn mặc định của v4. Khi khôi phục từ siêu dữ liệu BIP85 do firmware B9–B12 lưu, thiết bị tự động chọn sơ đồ v2/v3 tương ứng từ `ss_version` đã lưu (xem ghi chú về tự động chọn theo siêu dữ liệu bên dưới)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "Tự động chọn theo siêu dữ liệu"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "Khi siêu dữ liệu BIP85 được nhập hoặc tải, SeedSigner xác định sơ đồ dẫn xuất của từng khóa từ trường `ss_version` (firmware đã tạo khóa) và lưu thành `bip85_version` trong mục nằm trong bộ nhớ. Sau đó, các thao tác dựng lại / xác nhận / thêm khóa con dùng sơ đồ riêng của từng khóa thay vì cài đặt chung `SETTING__BIP85_GPG_VERSION`, nên các khóa cũ được khôi phục đúng ngay cả trên firmware mới hơn. Ánh xạ như sau:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (mới nhất)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "Cài đặt thủ công `SETTING__BIP85_GPG_VERSION` vẫn quyết định việc tạo khóa hoàn toàn mới và là giá trị mặc định khi siêu dữ liệu không có `ss_version`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "Bảng tóm tắt"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "Ghi chú"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 chưa bao giờ được phát hành** — không có bản phát hành có tag hay bản build công khai nào chứa nó. Các vector kiểm thử bipsea tương thích được tạo từ v1 trở đi."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**SeedSigner thượng nguồn (v0.8.7)** **không** có bất kỳ hỗ trợ GPG nào. Mọi phiên bản mô tả ở trên đều thuộc bản fork [3rdIteration](https://github.com/3rdIteration/SeedSigner)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "Xem thêm"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — tài liệu về các tính năng GPG dành cho người dùng"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — công cụ CLI độc lập"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[Vector kiểm thử bipsea](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "Biên dịch ảnh SeedSigner OS"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner chạy trên một ảnh Linux tối giản, được xây dựng chuyên dụng, gọi là **SeedSigner OS**. Ảnh này được biên dịch bằng [Buildroot](https://buildroot.org) và nhỏ hơn ảnh Raspberry Pi OS gốc cả một bậc độ lớn — toàn bộ hệ thống được tải vào RAM khi khởi động, nên có thể rút thẻ microSD ngay khi màn hình chào xuất hiện."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "OS nằm trong một kho riêng, được đưa vào đây dưới dạng git submodule [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) và chốt theo từng bản phát hành (xem [Kho mã nguồn và bản phát hành](./repositories.md))."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "Hai quy trình build"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "Họ phần cứng"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "Bộ công cụ biên dịch"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "Tham khảo"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Buildroot chính thống (submodule `opt/buildroot`)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[`docs/building.md` trong kho OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "SDK Luckfox Pico của Rockchip, được chèn thêm SeedSigner"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[`docs/luckfox/README.md` trong kho OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "Một script điều phối ở thư mục gốc của kho OS sẽ chuyển đến đúng quy trình:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "Bắt đầu nhanh (Docker, build tái lập được)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "Yêu cầu: Docker (Desktop hoặc Engine) và `git`. Trên Windows, nên dùng WSL2."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "Một lần build mất khoảng 25 phút đến 2,5 giờ và cần 20–30 GB dung lượng đĩa trống. Ảnh hoàn chỉnh được ghi vào `images/` cùng với mã băm SHA256 của nó — mã băm này phải khớp với ảnh phát hành chính thức của cùng tag và bo mạch; đó là cách xác minh các bản build tái lập được."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Cấu hình bo mạch"
+
+#: docs/building.md
+msgid "Board"
+msgstr "Bo mạch"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "Tên ảnh"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "Tùy chọn build"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "Các biến thể build"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — thêm ngăn xếp đầu đọc NFC, các công cụ mật mã JavaCard và công cụ DIY cần cho các tính năng thẻ thông minh. Nên dùng nếu bạn không chắc nên chọn bản nào."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — thêm mạng (SSH, git, curl, WiFi), rootfs ghi được và khả năng ghi đè mã nguồn từ MicroSD để chạy ứng dụng từ mã nguồn. Kém an toàn hơn nhiều — không bao giờ dùng với tiền thật."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — ảnh chính thức đã gia cố, cách ly hoàn toàn (không có mạng, HDMI hay console nối tiếp; rootfs chỉ đọc trên Luckfox)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "Ma trận đầy đủ — dev và non-dev, có thẻ thông minh và không có thẻ thông minh, cùng cấu hình kernel theo từng nền tảng — được mô tả trong [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) của kho OS."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Build không dùng Docker / tùy chỉnh"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Build không dùng Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[Tùy chỉnh Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[Cấu trúc SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "Phát triển"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[Quy trình phát triển SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — container Docker tương tác (`--no-op`) và truy cập SSH/WiFi vào ảnh dev"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Hướng dẫn build trên Raspberry Pi OS](./raspberry_pi_os_build_instructions.md) — chạy ứng dụng trên bản cài Raspberry Pi OS tiêu chuẩn"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[Mô phỏng trên máy tính](./desktop_simulation.md) — chạy SeedSigner trên PC thông thường"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[Mẹo cho nhà phát triển](./developer_tips.md) và [cấu trúc mã nguồn](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "Build CI"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "`build-buildroot.yml` và `build-luckfox.yml` trong kho này gọi các workflow dùng lại được của kho OS để build ảnh. Mỗi pull request đều được tự động build một ảnh phát triển, có thể tải về từ phần checks của PR."
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "Cấu trúc mã nguồn"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner nhìn chung theo mô hình Model-View-Controller. Như trong một ứng dụng web điển hình (ví dụ Flask), các `View` có thể được gọi khi cần, giống như từng URL web riêng lẻ. Sau khi hoàn tất việc hiển thị và tương tác với người dùng, `View` sẽ quyết định chuyển người dùng đến đâu tiếp theo, tương tự như ứng dụng web trả về `response.redirect(URL)`."
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "Nhờ vậy `Controller` khá gọn nhẹ. Chẳng hạn, không cần `urls.py` như của ứng dụng web, vì không có ánh xạ nào từ URL sang `View` phải duy trì, do chúng ta thật ra không dùng cách định tuyến URL/HTTP."
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "Các `View` phải xử lý tương tác của người dùng, nên có các vòng lặp `while True` luân phiên giữa chờ người dùng nhập, thu thập dữ liệu rồi cập nhật các thành phần UI tương ứng. Bạn sẽ không thấy kiểu vòng lặp này trong ứng dụng web, vì loại nhập liệu tương tác đó được xử lý trong trình duyệt ở tầng HTML/CSS/JS."
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "Các `Model`: Lưu cài đặt bền vững, các seed trong bộ nhớ, thông tin ví hiện tại, v.v."
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: Quản lý trạng thái chung và kiểm soát quyền truy cập các tài nguyên toàn cục."
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "Các `View`: Phần triển khai của từng màn hình. Chuẩn bị dữ liệu cần thiết để hiển thị. Cũng phải khởi tạo các đối tượng hiển thị thực sự dựng UI."
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: Các bộ dựng UI đã định dạng, dùng lại được."
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: Các phần tử UI cơ bản, riêng lẻ được `templates` sử dụng, như thanh điều hướng trên cùng, nút, danh sách nút, vùng hiển thị văn bản."
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "Trong bối cảnh máy chủ web điển hình, `View` sẽ gửi dữ liệu đến một mẫu HTML (ví dụ Jinja), mẫu này sau đó tự động điền các phần tử HTML như `<input>`, `<button>`, `<img>`, v.v. vào trang. Điều này tương tự như `gui.screens` của chúng ta tạo một bộ dựng UI bằng cách ghép các `gui.components` khác nhau khi cần."
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller` là một singleton toàn cục mà mọi `View` đều có thể truy cập và cập nhật khi cần."
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "Gỡ lỗi khi ứng dụng bị treo (nâng cao)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "Các hướng dẫn này giúp người dùng cung cấp nhật ký ngoại lệ và traceback khi ứng dụng gặp sự cố cho nhà phát triển để hỗ trợ khắc phục."
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet và Mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "Bất cứ khi nào có thể, hãy tái hiện sự cố trên testnet. Như vậy bạn tránh vô tình tiết lộ thông tin riêng tư về bản thân, các giao dịch Bitcoin của mình, hoặc bị mất tiền."
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "SeedSigner có kết nối mạng"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "Để phát triển và kiểm thử, chúng tôi khuyên dùng kết nối mạng qua SSH để xem nhật ký sự cố. Làm theo [các hướng dẫn này](usb_relay.md) để thiết lập chuyển tiếp USB cho truy cập internet. Trên Raspberry Pi Zero W, bạn cũng có thể kết nối WiFi."
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "Thiết lập gỡ lỗi cách ly"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Khi dùng mainnet, không kết nối thiết bị với mạng. Thay vào đó, hãy nối một màn hình HDMI (không có internet) và một bàn phím USB. Việc này cần một bộ chuyển HDMI và một bộ chuyển micro USB sang USB-A. Cắm cả hai trước khi bật nguồn SeedSigner. Mật khẩu của người dùng `pi` trên SeedSigner là `raspberry`."
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "Các bước gỡ lỗi"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "Sau khi đăng nhập bằng `pi` (HDMI hoặc SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "Bật cài đặt **debug**. Bản fork này lưu cài đặt trong `settings.json`, không phải `settings.ini` cũ."
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "Trên SeedSigner OS, tệp nằm trong thư mục dữ liệu ghi được, ví dụ `/mnt/microsd/settings.json` (các bản build kiểu Pi) hoặc `/mnt/sdcard/settings.json` (Luckfox). Trên bản checkout để phát triển, đó là `settings.json` trong thư mục mã nguồn."
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "Đặt `\"debug\": \"E\"`:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "Bạn cũng có thể bật nó qua SettingsQR. Lưu một bản sao rồi khởi động lại ứng dụng."
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "Dừng tiến trình systemd của SeedSigner:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "Khởi động ứng dụng Python thủ công từ thư mục mã nguồn:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "Lúc này SeedSigner sẽ chạy với nhật ký gỡ lỗi. Giữ kết nối với màn hình và bàn phím, tái hiện sự cố, và traceback sẽ hiện trên màn hình HDMI (đồng thời được ghi vào nhật ký)."
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "Bản fork còn có màn hình **Test hardening** và **Memory info** trong Settings → Hardware để chẩn đoán thêm."
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "Chế độ mô phỏng trên máy tính"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner có thể chạy trên PC thông thường để phát triển và kiểm thử. Chế độ này dùng màn hình và camera của máy tính và **không** dành cho việc xử lý seed hay khóa riêng thật."
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "Cài đặt"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Cài các gói Python cần thiết:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "Chạy ứng dụng:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "Khi khởi động, một màn hình cảnh báo nhắc bạn rằng chế độ máy tính chỉ dùng để kiểm thử."
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "Quét QR (pyzbar) trên Windows"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "Việc quét QR cần [pyzbar](https://pypi.org/project/pyzbar/), một lớp bọc cho thư viện gốc ZBar. `requirements.txt` chốt [bản fork pyzbar](https://github.com/seedsigner/pyzbar) của chúng tôi (commit `c3c2378`), trong đó `decode()` hỗ trợ đối số từ khóa `binary=` dùng cho các định dạng QR nhị phân như SeedQR."
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "Trên Linux, bạn cũng cài thư viện gốc (`sudo apt install libzbar0`). Trên Windows không có bước tương đương bằng trình quản lý gói: bản fork chỉ phát hành mã nguồn, nên sau khi cài các gói cần thiết, bạn phải tự cung cấp các DLL của ZBar. Gói wheel `pyzbar` chính thức trên PyPI có kèm chúng; hãy chép hai DLL từ đó vào thư mục gói của bản fork đã cài:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "`zbar_library.py` của bản fork tải `libzbar-64.dll` (và thư viện phụ thuộc `libiconv.dll`) từ thư mục gói trên Windows 64 bit. Thiếu chúng, việc import pyzbar sẽ lỗi với `FileNotFoundError: Could not find module 'libiconv.dll'`, và chức năng quét QR bị tắt khi chạy (`DecodeQR.is_qr_scanner_available()` trả về False)."
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "Hai DLL này dùng được cho mọi phiên bản Python; hãy chép lại nếu bạn cài lại pyzbar vào một môi trường mới."
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "Điều khiển"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "Các nút vật lý của Waveshare HAT được ánh xạ sang bàn phím của bạn:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "Nút phần cứng"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "Phím trên bàn phím"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "Lên"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "Mũi tên lên"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "Xuống"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "Mũi tên xuống"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "Trái"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "Mũi tên trái"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "Phải"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "Mũi tên phải"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "Giữa"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "Phím 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "Phím 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "Phím 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "Một hàng nút bấm được cũng hiển thị bên dưới màn hình mô phỏng. Nhấp vào các nút này tương đương với nhấn các phím tương ứng."
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "Chọn camera"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "Chế độ máy tính có thể dùng bất kỳ camera nào mà hệ điều hành nhận ra. Có thể chọn thiết bị đang dùng từ menu **Settings → Hardware**, nơi hiển thị danh sách thả xuống gồm tên các camera được phát hiện."
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "Màn hình có thể mô phỏng kích thước 240×240 hoặc 320×240. Chọn kích thước mong muốn từ **Settings → Hardware → Display type**."
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "Thiết lập thiết bị phát triển"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "Từ v0.6.0, các bản phát hành chính thức dùng [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/) tùy biến của chúng tôi. Tuy nhiên, những người đóng góp muốn phát triển nhanh theo chu kỳ ngắn có thể dùng bất kỳ ảnh Raspberry Pi OS tiêu chuẩn nào gần đây. Hướng dẫn này đã được thử nghiệm với `raspios_arm64 2025-12-04`."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "Việc thiết lập không còn đòi hỏi biên dịch Python thủ công hay một ảnh OS cũ cụ thể."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "Quá trình cài đặt cần Pi có kết nối internet để tải các thư viện và mã nguồn cần thiết.<br>Nếu Pi của bạn không có Wi-Fi tích hợp, bạn có hai lựa chọn:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "Thực hiện các bước này trên một Raspberry Pi khác có Wi-Fi tích hợp, rồi chuyển thẻ SD sang Pi đích khi xong."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "HOẶC cấu hình trực tiếp trên Pi bằng cách chuyển tiếp qua kết nối internet của máy tính bằng USB. Xem hướng dẫn [tại đây](usb_relay.md)."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "Chỉ dùng Wi-Fi tích hợp của Pi khi bạn thiết lập môi trường phát triển cục bộ, không bao giờ dùng cho tiền thật hay để tạo ảnh nhị phân."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "Với các bước sau, bạn cần nối bàn phím và màn hình với Raspberry Pi hoặc SSH vào nó."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "Ghi ảnh OS"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "Dùng [Raspberry Pi Imager](https://www.raspberrypi.com/software/) để ghi một ảnh Raspberry Pi OS (hoặc Raspberry Pi OS Lite) gần đây vào thẻ microSD (từ 4 GB trở lên). Ảnh 32 bit hay 64 bit đều được, nhưng các thiết bị cũ như Pi Zero, Pi1 hoặc Pi2 cần ảnh Raspberry Pi OS 32 bit."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "Cấu hình Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Mở công cụ System Configuration của Raspberry Pi:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "Đặt các mục sau:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: bật"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: bật (tùy chọn, chỉ cần cho màn hình dùng I2C)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "Tắt shell đăng nhập qua cổng nối tiếp"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "Giữ phần cứng cổng nối tiếp ở trạng thái bật"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "Khi thoát công cụ System Configuration, hãy khởi động lại khi được nhắc rồi tiếp tục."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "Cài các gói phụ thuộc của hệ thống"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "Clone SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Cài các gói phụ thuộc Python"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "Nếu gặp lỗi quyền truy cập, hãy dùng `pip3 install --break-system-packages` hoặc cài trong môi trường ảo:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "Chạy SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Libre Computer La Frite (AML-S805X-AC) trên Raspberry Pi OS 12"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "Khi chạy Raspberry Pi OS 12 (Bookworm) trên La Frite, SPI0 CS0 có thể bị `spi-nor` chiếm và theo mặc định không xuất hiện dưới dạng `/dev/spidev0.0`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "Yêu cầu trước"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "Bật các overlay SPI của La Frite cho chân 24 (CS0)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "Khởi động lại sau khi hợp nhất."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "Gắn `spi0.0` với `spidev` một cách bền vững"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "Tạo `/etc/systemd/system/spi0-spidev.service`:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "Bật dịch vụ:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "Xác nhận:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "Sau đó chạy:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "Hỗ trợ webcam USB"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "Cài các gói phụ thuộc cho webcam:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "Xác nhận camera được phát hiện:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "Trên La Frite, `/dev/video0` thường là bộ giải mã Amlogic và webcam USB thường là `/dev/video1`. Xác nhận bằng `v4l2-ctl --list-devices` và dùng node camera USB trong `io_config.json`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "Chạy bài kiểm tra I/O của SeedSigner và xác nhận camera chụp được từ UI:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "Mẹo cho nhà phát triển"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "Tạo nhanh một seed mới để thử nghiệm"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "Tạo một seed 12 hoặc 24 từ mới qua [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "Truy cập một môi trường `python3` đã cài thư viện `embit` (ví dụ máy của bạn, SSH vào SeedSigner, v.v.)."
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "Bắt đầu một phiên REPL `python3` bằng cách gõ:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "Dán đoạn mã sau (thay cụm từ khóa bằng mnemonic bạn vừa tạo):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "Với cụm từ khóa ví dụ ở trên, bạn sẽ thấy:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "Lấy kết quả và dán vào một [trình tạo mã QR](https://www.the-qrcode-generator.com/)."
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "Mở UI của SeedSigner để nhập seed từ mã QR. Quét mã QR mới là xong!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "Ghi chú nâng cao cho nhà phát triển"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "Sao lưu thẻ SD"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "Bạn có thể sao lưu và khôi phục thẻ SD ở mọi dung lượng, nhưng quá trình này hơi kém hiệu quả. Thẻ SD nguồn càng lớn thì bản sao lưu càng lớn và càng mất nhiều thời gian để tạo (và còn lâu hơn khi ghi lại vào thẻ SD mới), ngay cả khi phần lớn thẻ còn trống."
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "Bạn có thể khôi phục ảnh sao lưu vào thẻ SD có dung lượng bằng hoặc lớn hơn. Chúng tôi đặc biệt khuyên nên làm các công việc phát triển lặp đi lặp lại trên thẻ nhỏ để dễ sao lưu và khôi phục hơn. Khi ảnh đã ổn định thì mới ghi sang thẻ lớn hơn, nếu cần (dù vậy, thật ra không có lý do gì để dùng thẻ SD lớn cho SeedSigner. Thẻ SD 8GB là quá đủ)."
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "Các bước tạo bản sao lưu:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "Lắp thẻ SD vào máy Mac/Linux"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "Xác nhận tên của thẻ SD:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "Trên hầu hết hệ thống, thiết bị rất có thể là `/dev/disk1`."
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "Tạo bản sao lưu nén bằng `dd` và `gzip`. Lưu ý rằng chúng ta tham chiếu thẻ SD bằng cách thêm `r` trước tên đĩa để tăng tốc quá trình sao chép:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "Quá trình này mất khoảng 15 phút và thường tạo ra một ảnh khoảng 1.1GB."
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "Khôi phục từ bản sao lưu"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "Để khôi phục từ ảnh sao lưu, hãy dùng Raspberry Pi Imager. Nhớ rằng bạn chỉ có thể ghi vào thẻ SD có dung lượng bằng hoặc lớn hơn thẻ SD gốc."
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "Xác minh việc tạo seed bằng xúc xắc"
+
+#: docs/dice_verification.md
+msgid "The intention of this documentation is to describe how to verify the seed generation code used in SeedSigner against other independent tools, to prove that they all generate the same results, despite them using different programming languages and code libraries.<br><br> As it is an important step to verify all software releases being used to ensure that the installation files downloaded have not been compromised, the same is true especially for the seed generation procedure which unknowingly might not work as expected due to bugs or even on purpose.<br><br> This guide describes how this can be achieved.<br><br> As usual: Don't Trust, Verify!<br> <br><br> **Note:**<br> **Do NOT use this with any seed you want to use later with real funds. This exercise is only for checking that the independent codebases get to the same end result!**<br> **However, if you do want to check your real seed phrases you should download the Ian Coleman and/or Bitcoiner.Guide tools onto an airgapped, ephemeral computer (e.g. using Tails-OS) and perform these tests on there. Destroy/abandon the Tails-OS afterwards.**<br> **Never input seed phrases that you intend to use to store real funds onto an internet-connected computer!!!** <br><br><br>"
+msgstr "Mục đích của tài liệu này là mô tả cách đối chiếu mã tạo seed dùng trong SeedSigner với các công cụ độc lập khác, để chứng minh rằng tất cả đều cho ra cùng kết quả dù dùng các ngôn ngữ lập trình và thư viện mã khác nhau.<br><br> Việc xác minh mọi bản phần mềm bạn dùng là bước quan trọng để bảo đảm các tệp cài đặt tải về không bị can thiệp; điều này càng đúng với quy trình tạo seed, vốn có thể hoạt động không như mong đợi mà bạn không hay biết, do lỗi hoặc thậm chí do cố ý.<br><br> Hướng dẫn này mô tả cách thực hiện điều đó.<br><br> Như thường lệ: Đừng tin, hãy xác minh!<br> <br><br> **Lưu ý:**<br> **KHÔNG làm việc này với bất kỳ seed nào bạn muốn dùng về sau với tiền thật. Bài thực hành này chỉ để kiểm tra rằng các mã nguồn độc lập cho ra cùng một kết quả cuối cùng!**<br> **Tuy nhiên, nếu bạn thật sự muốn kiểm tra cụm từ khóa thật của mình, hãy tải các công cụ của Ian Coleman và/hoặc Bitcoiner.Guide về một máy tính cách ly, dùng tạm thời (ví dụ dùng Tails-OS) và thực hiện các kiểm tra này trên đó. Sau đó hãy hủy/bỏ Tails-OS.**<br> **Không bao giờ nhập cụm từ khóa mà bạn định dùng để giữ tiền thật vào máy tính có kết nối internet!!!** <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "99 Dice Rolls / 24 Seed Words Example"
+msgstr "Ví dụ 99 lần tung xúc xắc / 24 từ khóa"
+
+#: docs/dice_verification.md
+msgid "The following 99 dice roll results are used in the verification steps as an example for a 24-word seed:<br>"
+msgstr "99 kết quả tung xúc xắc sau được dùng trong các bước xác minh làm ví dụ cho một seed 24 từ:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 24 seed words are:<br>"
+msgstr "24 từ khóa tương ứng là:<br>"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "(Scroll down near the end to see result values for a 50 dice rolls / 12 seed words example)"
+msgstr "(Cuộn xuống gần cuối để xem các giá trị kết quả cho ví dụ 50 lần tung xúc xắc / 12 từ khóa)"
+
+#: docs/dice_verification.md
+msgid "Creating seed via Dice rolls in SeedSigner (here v0.6.0)"
+msgstr "Tạo seed bằng cách tung xúc xắc trong SeedSigner (ở đây là v0.6.0)"
+
+#: docs/dice_verification.md
+msgid "First we create a new seed based on dice rolls in SeedSigner:<br><br> Power on your SeedSigner, go to the 'Tools' menu and select 'New Seed' (with the dice symbols):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+msgstr "Trước tiên chúng ta tạo một seed mới từ các lần tung xúc xắc trong SeedSigner:<br><br> Bật nguồn SeedSigner, vào menu 'Tools' và chọn 'New Seed' (có biểu tượng xúc xắc):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Select '24 words (99 rolls)' and on the next screen enter the dice numbers one after another:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+msgstr "Chọn '24 words (99 rolls)' và ở màn hình tiếp theo, nhập lần lượt từng số xúc xắc:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Go on until the end (99 dice roll numbers):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+msgstr "Tiếp tục cho đến hết (99 số từ các lần tung xúc xắc):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "After that the 24 seed words are shown (in 6 screens of 4 words each):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+msgstr "Sau đó 24 từ khóa được hiển thị (trên 6 màn hình, mỗi màn hình 4 từ):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "The fingerprint for this seed is:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Having now created a dice-based seed in the SeedSigner, we will go on to compare those details to what appears in the:"
+msgstr "Dấu vân tay của seed này là:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Sau khi đã tạo một seed từ xúc xắc trong SeedSigner, chúng ta sẽ so sánh các chi tiết đó với những gì hiển thị trong:"
+
+#: docs/dice_verification.md
+msgid "Sparrow desktop wallet software"
+msgstr "Phần mềm ví Sparrow trên máy tính"
+
+#: docs/dice_verification.md
+msgid "Ian Coleman's Mnemonic Code Converter website"
+msgstr "Trang web Mnemonic Code Converter của Ian Coleman"
+
+#: docs/dice_verification.md
+msgid "Seed Tool website"
+msgstr "Trang web Seed Tool"
+
+#: docs/dice_verification.md
+msgid "We will create a wallet to have the complete zpub and receive/change addresses to check against the two web pages.<br> SeedSigner currently supports BlueWallet, Nunchuk, Sparrow and Specter Desktop. Here we will use Sparrow wallet as an example.<br>"
+msgstr "Chúng ta sẽ tạo một ví để có zpub đầy đủ và các địa chỉ nhận/thối lại (receive/change) nhằm đối chiếu với hai trang web.<br> SeedSigner hiện hỗ trợ BlueWallet, Nunchuk, Sparrow và Specter Desktop. Ở đây chúng ta dùng ví Sparrow làm ví dụ.<br>"
+
+#: docs/dice_verification.md
+msgid "Keep the SeedSigner open and the newly created seed still loaded as we will need it in the next step. <br><br><br>"
+msgstr "Giữ SeedSigner đang mở và seed vừa tạo vẫn được tải, vì chúng ta sẽ cần nó ở bước tiếp theo. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Create new wallet from seed in Sparrow Wallet to see xpub/zpub and addresses"
+msgstr "Tạo ví mới từ seed trong Sparrow Wallet để xem xpub/zpub và các địa chỉ"
+
+#: docs/dice_verification.md
+msgid "Go to https://www.sparrowwallet.com/download/ and download the release version supported by your operating system.<br><br> Open Sparrow Wallet, go to the 'File' menu and select 'New Wallet'. Enter a name (e.g. test), and click 'Create Wallet'.<br><br> Click 'Airgapped Hardware Wallet' (1) and click on the 'Scan' button in the SeedSigner entry (2) which will open the camera scan screen:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+msgstr "Truy cập https://www.sparrowwallet.com/download/ và tải bản phát hành được hệ điều hành của bạn hỗ trợ.<br><br> Mở Sparrow Wallet, vào menu 'File' và chọn 'New Wallet'. Nhập một tên (ví dụ test) rồi nhấp 'Create Wallet'.<br><br> Nhấp 'Airgapped Hardware Wallet' (1) và nhấp nút 'Scan' ở mục SeedSigner (2) để mở màn hình quét bằng camera:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "On SeedSigner go to the seed just created and click 'Export Xpub':<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+msgstr "Trên SeedSigner, vào seed vừa tạo và nhấp 'Export Xpub':<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Follow these menu entries in SeedSigner:<br>"
+msgstr "Đi theo các mục menu sau trong SeedSigner:<br>"
+
+#: docs/dice_verification.md
+msgid "Export Xpub --> Single Sig --> Native Segwit --> Sparrow<br>"
+msgstr "Export Xpub → Single Sig → Native Segwit → Sparrow<br>"
+
+#: docs/dice_verification.md
+msgid "Click 'Export Xpub' and SeedSigner will show an animated QR code to be scanned in Sparrow Wallet (where we are still in the wallet creation).<br> Scan the QR code SeedSigner is showing in Sparrow Wallet.<br><br> The wallet has now been created in Sparrow. Click 'Apply' button to finalize. The wallet's settings screen now looks like this:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+msgstr "Nhấp 'Export Xpub' và SeedSigner sẽ hiển thị một mã QR động để quét trong Sparrow Wallet (nơi chúng ta vẫn đang tạo ví).<br> Quét mã QR mà SeedSigner đang hiển thị bằng Sparrow Wallet.<br><br> Ví giờ đã được tạo trong Sparrow. Nhấp nút 'Apply' để hoàn tất. Màn hình cài đặt của ví giờ trông như sau:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "We will later use this to verify: (1) fingerprint, (2) zpub (click this button to switch between xpub and zpub!) and (3) addresses on the 'Addresses' tab. <br><br><br>"
+msgstr "Sau này chúng ta sẽ dùng màn hình này để xác minh: (1) dấu vân tay, (2) zpub (nhấp nút này để chuyển giữa xpub và zpub!) và (3) các địa chỉ trên tab 'Addresses'. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Ian Coleman BIP39 website"
+msgstr "Xác minh bằng trang web BIP39 của Ian Coleman"
+
+#: docs/dice_verification.md
+msgid "Go to https://iancoleman.io/bip39 and check 'Show entropy details' (1):<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+msgstr "Truy cập https://iancoleman.io/bip39 và đánh dấu 'Show entropy details' (1):<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Verification of (1) fingerprint, (2) zpub and (3) generated addresses"
+msgstr "Xác minh (1) dấu vân tay, (2) zpub và (3) các địa chỉ được tạo"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint is not shown in the Ian Coleman tool (so cannot be verified here) <br><br> **Zpub:**<br> Scroll down to the 'Derivation Path' section, click on the 'BIP84' tab (1) and find the zpub in (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Dấu vân tay:**<br> Công cụ của Ian Coleman không hiển thị dấu vân tay (nên không thể xác minh ở đây) <br><br> **Zpub:**<br> Cuộn xuống phần 'Derivation Path', nhấp tab 'BIP84' (1) và tìm zpub ở (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> So sánh với zpub trong Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner and Sparrow wallet. <br><br> **Addresses:**<br> Scroll down to the 'Derived Addresses' section and compare the receive addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+msgstr "Zpub giống với zpub hiển thị trong SeedSigner và ví Sparrow. <br><br> **Địa chỉ:**<br> Cuộn xuống phần 'Derived Addresses' và so sánh các địa chỉ nhận với các địa chỉ được tạo trong Sparrow (tab 'Addresses' của ví): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change 'External / Internal' to 1 (1): <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+msgstr "Kiểm tra rằng tất cả địa chỉ nhận đều khớp.<br><br> Để xác minh các địa chỉ thối lại (change), đổi 'External / Internal' thành 1 (1): <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> So sánh các địa chỉ thối lại với các địa chỉ được tạo trong Sparrow (tab 'Addresses' của ví): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the change addresses all match. <br><br><br>"
+msgstr "Kiểm tra rằng tất cả địa chỉ thối lại đều khớp. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Seed Tool website"
+msgstr "Xác minh bằng trang web Seed Tool"
+
+#: docs/dice_verification.md
+msgid "Go to https://bitcoiner.guide/seed/ and click on 'Seed Generation Input' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+msgstr "Truy cập https://bitcoiner.guide/seed/ và nhấp 'Seed Generation Input' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Then click on the 'Show the Entropy Section' tab (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+msgstr "Sau đó nhấp tab 'Show the Entropy Section' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Enter the 99 dice numbers in (1), in (2) change back to 'Hex', check that (3) is still '24 Words' and the calculated seed words are shown in (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+msgstr "Nhập 99 số xúc xắc vào (1), ở (2) đổi lại thành 'Hex', kiểm tra rằng (3) vẫn là '24 Words'; các từ khóa tính được hiển thị ở (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Seed words shown are the same as in SeedSigner and the Ian Coleman web tool seen before. <br><br>"
+msgstr "Các từ khóa hiển thị giống với các từ đã thấy trước đó trong SeedSigner và công cụ web của Ian Coleman. <br><br>"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint can be seen here (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Scroll down to the 'Derived Addresses' section (1), click on it, make sure that '84' is selected for 'Purpose' (2) and check the zpub at (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Dấu vân tay:**<br> Có thể xem dấu vân tay ở đây (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Cuộn xuống phần 'Derived Addresses' (1), nhấp vào đó, bảo đảm đã chọn '84' cho 'Purpose' (2) và kiểm tra zpub ở (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> So sánh với zpub trong Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner, Sparrow and Ian Coleman tool. <br><br> **Addresses:**<br> Scroll down a little bit where the receive addresses are shown and compare to the ones generated in Sparrow ('Addresses' tab of the wallet):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+msgstr "Zpub giống với zpub hiển thị trong SeedSigner, Sparrow và công cụ của Ian Coleman. <br><br> **Địa chỉ:**<br> Cuộn xuống một chút đến chỗ hiển thị các địa chỉ nhận và so sánh với các địa chỉ được tạo trong Sparrow (tab 'Addresses' của ví):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change the 'Receive/Change' dropdown box to '1 (Change)' (1): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+msgstr "Kiểm tra rằng tất cả địa chỉ nhận đều khớp.<br><br> Để xác minh các địa chỉ thối lại (change), đổi hộp thả xuống 'Receive/Change' thành '1 (Change)' (1): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> So sánh các địa chỉ thối lại với các địa chỉ được tạo trong Sparrow (tab 'Addresses' của ví): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "50 Dice Rolls / 12 Seed Words Example"
+msgstr "Ví dụ 50 lần tung xúc xắc / 12 từ khóa"
+
+#: docs/dice_verification.md
+msgid "SeedSigner supports the creation of mnemonic seeds both with 12 or 24 seed words corresponding to 50 or 99 dice rolls. Below are some example result values for using 50 dice rolls only.<br><br> All the steps shown can be executed the same way, just select the '12 words (50 rolls)' option in SeedSigner and change the 'Mnemonic Length' dropdown boxes in both web tools to '12 Words'.<br><br>"
+msgstr "SeedSigner hỗ trợ tạo seed mnemonic với 12 hoặc 24 từ khóa, tương ứng với 50 hoặc 99 lần tung xúc xắc. Dưới đây là một số giá trị kết quả ví dụ khi chỉ dùng 50 lần tung xúc xắc.<br><br> Tất cả các bước đã nêu có thể thực hiện theo cùng cách, chỉ cần chọn tùy chọn '12 words (50 rolls)' trong SeedSigner và đổi hộp thả xuống 'Mnemonic Length' trong cả hai công cụ web thành '12 Words'.<br><br>"
+
+#: docs/dice_verification.md
+msgid "50 dice roll results as an example for a 12-word seed:<br>"
+msgstr "50 kết quả tung xúc xắc làm ví dụ cho một seed 12 từ:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 12 seed words are:<br>"
+msgstr "12 từ khóa tương ứng là:<br>"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
+
+#: docs/dice_verification.md
+msgid "Fingerprint:<br>"
+msgstr "Dấu vân tay:<br>"
+
+#: docs/dice_verification.md
+msgid "8d9cced8"
+msgstr "8d9cced8"
+
+#: docs/dice_verification.md
+msgid "Zpub:<br>"
+msgstr "Zpub:<br>"
+
+#: docs/dice_verification.md
+msgid "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+msgstr "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+
+#: docs/dice_verification.md
+msgid "Addresses:<br> Receive:<br>"
+msgstr "Địa chỉ:<br> Nhận (receive):<br>"
+
+#: docs/dice_verification.md
+msgid "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+msgstr "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+
+#: docs/dice_verification.md
+msgid "Change:<br>"
+msgstr "Thối lại (change):<br>"
+
+#: docs/dice_verification.md
+msgid "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+msgstr "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+
+#: docs/dice_verification.md
+msgid "What did we achieve now?<br>"
+msgstr "Giờ chúng ta đã đạt được gì?<br>"
+
+#: docs/dice_verification.md
+msgid "We created a dice-based seed in SeedSigner and set up a wallet using this seed in Sparrow wallet (as this is what a seed is used for).<br><br> We double-checked in two different web tools implementing different methods for seed creation that what SeedSigner generates perfectly matches up with what the other tools calculate based on the same dice entropy used.<br>"
+msgstr "Chúng ta đã tạo một seed từ xúc xắc trong SeedSigner và thiết lập một ví dùng seed này trong ví Sparrow (vì đó là công dụng của seed).<br><br> Chúng ta đã kiểm tra lại trên hai công cụ web khác nhau, dùng các phương pháp tạo seed khác nhau, rằng những gì SeedSigner tạo ra khớp hoàn toàn với những gì các công cụ kia tính được từ cùng entropy xúc xắc đã dùng.<br>"
+
+#: docs/dice_verification.md
+msgid "So congratulations if the fingerprints, zpubs and addresses all match up in your example so you can be much more confident that nothing is wrong with your generated seed."
+msgstr "Vậy xin chúc mừng nếu các dấu vân tay, zpub và địa chỉ đều khớp trong ví dụ của bạn: bạn có thể tin tưởng hơn nhiều rằng seed đã tạo không có gì sai."
+
+#: docs/dice_verification.md
+msgid "Command Line Tool"
+msgstr "Công cụ dòng lệnh"
+
+#: docs/dice_verification.md
+msgid "_(for more advanced/python-savvy users)_"
+msgstr "_(dành cho người dùng nâng cao/thành thạo python)_"
+
+#: docs/dice_verification.md
+msgid "Run the exact same SeedSigner mnemonic generation code from the command line to quickly test and externally verify the results."
+msgstr "Chạy đúng cùng mã tạo mnemonic của SeedSigner từ dòng lệnh để nhanh chóng kiểm thử và xác minh kết quả từ bên ngoài."
+
+#: docs/dice_verification.md
+msgid "Create a python virtualenv (out of the scope of this doc) and install dependencies:"
+msgstr "Tạo một virtualenv python (ngoài phạm vi của tài liệu này) và cài các gói phụ thuộc:"
+
+#: docs/dice_verification.md
+msgid "Then run the utility script with `-h` to view the usage instructions:"
+msgstr "Sau đó chạy script tiện ích với `-h` để xem hướng dẫn sử dụng:"
+
+#: docs/dice_verification.md
+msgid "How to get the same results in iancoleman.io"
+msgstr "Cách nhận được cùng kết quả trên iancoleman.io"
+
+#: docs/dice_verification.md
+msgid "Always specify your expected length in the \"Mnemonic Length\" droplist (defaults to \"Use Raw Entropy (3 words per 32 bits)\")."
+msgstr "Luôn chỉ định độ dài mong muốn trong danh sách thả xuống \"Mnemonic Length\" (mặc định là \"Use Raw Entropy (3 words per 32 bits)\")."
+
+#: docs/dice_verification.md
+msgid "Dice Rolls: Do NOT use the \"Dice [1-6]\" option; select \"Base 10 [0-9]\" or \"Hex [0-9A-F]\""
+msgstr "Tung xúc xắc: KHÔNG dùng tùy chọn \"Dice [1-6]\"; chọn \"Base 10 [0-9]\" hoặc \"Hex [0-9A-F]\""
+
+#: docs/dice_verification.md
+msgid "Zero-indexed dice rolls: Select \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Tung xúc xắc đánh số từ 0: Chọn \"Base 6 [0-5]\", \"Base 10 [0-9]\" hoặc \"Hex [0-9A-F]\""
+
+#: docs/dice_verification.md
+msgid "Coin Flips: Select \"Binary [0-1]\", \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Tung đồng xu: Chọn \"Binary [0-1]\", \"Base 6 [0-5]\", \"Base 10 [0-9]\" hoặc \"Hex [0-9A-F]\""
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
 msgstr "Hỗ trợ cụm từ seed Electrum"
 
+#: docs/electrum.md
+msgid "SeedSigner supports loading of [Electrum's SegWit seed phrases](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system). This is considered an Advanced feature that is disabled by default."
+msgstr "SeedSigner hỗ trợ tải [cụm từ khóa SegWit của Electrum](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system). Đây được coi là tính năng Nâng cao và mặc định bị tắt."
+
+#: docs/electrum.md
+msgid "Some SeedSigner functionality is deliberately disabled when using an Electrum mnemonic:"
+msgstr "Một số chức năng của SeedSigner bị cố ý tắt khi dùng mnemonic Electrum:"
+
+#: docs/electrum.md
+msgid "Not applicable for Electrum seed types"
+msgstr "Không áp dụng cho các loại seed Electrum"
+
+#: docs/electrum.md
+msgid "SeedQR backups"
+msgstr "Sao lưu SeedQR"
+
+#: docs/electrum.md
+msgid "Since Electrum seeds are not supported by other SeedQR implementations, it would be dangerous to use SeedQR as a backup tool for Electrum seeds and is thus disabled"
+msgstr "Vì các bản triển khai SeedQR khác không hỗ trợ seed Electrum, việc dùng SeedQR làm công cụ sao lưu cho seed Electrum sẽ nguy hiểm, nên tính năng này bị tắt"
+
+#: docs/electrum.md
+msgid "Custom derivations"
+msgstr "Dẫn xuất tùy chỉnh"
+
+#: docs/electrum.md
+msgid "Hard-coded derivation path and script types in SeedSigner to match Electrum wallet software. These are m/0h for single sig and m/1h for multisig"
+msgstr "Đường dẫn dẫn xuất và loại script được gán cứng trong SeedSigner để khớp với phần mềm ví Electrum. Đó là m/0h cho chữ ký đơn và m/1h cho đa chữ ký"
+
+#: docs/electrum.md
+msgid "User-chosen custom derivations are thus not supported for Electrum seeds"
+msgstr "Vì vậy, seed Electrum không hỗ trợ các dẫn xuất tùy chỉnh do người dùng chọn"
+
 #: docs/feature_roadmap.md
 msgid "Feature Roadmap"
 msgstr "Tính năng dự kiến"
+
+#: docs/feature_roadmap.md
+msgid "**Historical document.** This roadmap predates the smartcard fork and describes the original SeedSigner v0.5.0 preview milestones. It is kept for reference only and is no longer maintained."
+msgstr "**Tài liệu lịch sử.** Lộ trình này có trước bản fork thẻ thông minh và mô tả các cột mốc xem trước của SeedSigner v0.5.0 ban đầu. Nó chỉ được giữ lại để tham khảo và không còn được cập nhật."
+
+#: docs/feature_roadmap.md
+msgid "For what the software actually does today, see the [documentation index](./README.md) and the [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md). For current development focus, see the repository's issues and releases."
+msgstr "Để biết phần mềm hiện nay thực sự làm được gì, xem [mục lục tài liệu](./README.md) và [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md). Để biết trọng tâm phát triển hiện tại, xem các issue và bản phát hành của kho."
+
+#: docs/feature_roadmap.md
+msgid "Original v0.5.0 plan (archived)"
+msgstr "Kế hoạch v0.5.0 ban đầu (đã lưu trữ)"
+
+#: docs/feature_roadmap.md
+msgid "Current focus: v0.5.0 preview releases."
+msgstr "Trọng tâm hiện tại: các bản phát hành xem trước v0.5.0."
+
+#: docs/feature_roadmap.md
+msgid "*Note: It may or may not make sense to do minor bugfix preview releases along the way (e.g. 1.0 -> 1.1).*"
+msgstr "*Lưu ý: Việc phát hành các bản xem trước sửa lỗi nhỏ trong quá trình này có thể hợp lý hoặc không (ví dụ 1.0 -> 1.1).*"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 1.x"
+msgstr "Bản phát hành trước v0.5.0 1.x"
+
+#: docs/feature_roadmap.md
+msgid "Scan SeedQR/CompactSeedQR"
+msgstr "Quét SeedQR/CompactSeedQR"
+
+#: docs/feature_roadmap.md
+msgid "Add/Edit passphrase"
+msgstr "Thêm/Sửa câu mật khẩu"
+
+#: docs/feature_roadmap.md
+msgid "View seed words with configurable warnings"
+msgstr "Xem các từ khóa với cảnh báo cấu hình được"
+
+#: docs/feature_roadmap.md
+msgid "Export xpub with configurable warnings and flow determined by Settings"
+msgstr "Xuất xpub với cảnh báo cấu hình được và luồng do Cài đặt quyết định"
+
+#: docs/feature_roadmap.md
+msgid "Scan PSBT"
+msgstr "Quét PSBT"
+
+#: docs/feature_roadmap.md
+msgid "Full PSBT review screens"
+msgstr "Đầy đủ các màn hình xem lại PSBT"
+
+#: docs/feature_roadmap.md
+msgid "\"Full Spend\" (no change) warning"
+msgstr "Cảnh báo \"Full Spend\" (chi toàn bộ, không có tiền thối lại)"
+
+#: docs/feature_roadmap.md
+msgid "Fully verify PSBT change addresses"
+msgstr "Xác minh đầy đủ các địa chỉ thối lại trong PSBT"
+
+#: docs/feature_roadmap.md
+msgid "Send signed PSBT via QR"
+msgstr "Gửi PSBT đã ký qua QR"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness UP/DOWN"
+msgstr "Giảm/tăng độ sáng hiển thị QR bằng UP/DOWN"
+
+#: docs/feature_roadmap.md
+msgid "Subset of configurable Settings; persistent Settings storage"
+msgstr "Một phần các Cài đặt cấu hình được; lưu trữ Cài đặt bền vững"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR integration proof-of-concept"
+msgstr "Bản thử nghiệm khái niệm tích hợp SettingsQR"
+
+#: docs/feature_roadmap.md
+msgid "Screens will be functional but not necessarily in their final presentation state (icons, text, positioning, etc.)."
+msgstr "Các màn hình sẽ hoạt động được nhưng chưa chắc ở dạng trình bày cuối cùng (biểu tượng, văn bản, vị trí, v.v.)."
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 2.x"
+msgstr "Bản phát hành trước v0.5.0 2.x"
+
+#: docs/feature_roadmap.md
+msgid "Existing screen refinement (visual presentation, text, etc.)"
+msgstr "Tinh chỉnh các màn hình hiện có (trình bày trực quan, văn bản, v.v.)"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via image entropy"
+msgstr "Tạo seed mới từ entropy hình ảnh"
+
+#: docs/feature_roadmap.md
+msgid "Manual mnemonic seed word entry"
+msgstr "Nhập thủ công các từ của seed mnemonic"
+
+#: docs/feature_roadmap.md
+msgid "12th/24th word calculation"
+msgstr "Tính từ thứ 12/24"
+
+#: docs/feature_roadmap.md
+msgid "SeedQR/CompactSeedQR manual transcription UI with configurable UI style (dots vs grid)"
+msgstr "UI chép tay SeedQR/CompactSeedQR với kiểu UI cấu hình được (chấm hoặc lưới)"
+
+#: docs/feature_roadmap.md
+msgid "Single sig address scan and verification"
+msgstr "Quét và xác minh địa chỉ chữ ký đơn"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR standalone UI refinement"
+msgstr "Tinh chỉnh UI độc lập của SettingsQR"
+
+#: docs/feature_roadmap.md
+msgid "Fix broken tests"
+msgstr "Sửa các bài kiểm thử bị hỏng"
+
+#: docs/feature_roadmap.md
+msgid "All GUI Components support scrollable Screens"
+msgstr "Mọi Thành phần GUI hỗ trợ Màn hình cuộn được"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 3.x"
+msgstr "Bản phát hành trước v0.5.0 3.x"
+
+#: docs/feature_roadmap.md
+msgid "Settings: I/O Test"
+msgstr "Cài đặt: Kiểm tra I/O"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via dice rolls"
+msgstr "Tạo seed mới bằng cách tung xúc xắc"
+
+#: docs/feature_roadmap.md
+msgid "Custom derivation paths in xpub export flow"
+msgstr "Đường dẫn dẫn xuất tùy chỉnh trong luồng xuất xpub"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness, framerate, density(?) controls in transparent overlay"
+msgstr "Điều khiển độ sáng, tốc độ khung hình, mật độ(?) hiển thị QR trong lớp phủ trong suốt"
+
+#: docs/feature_roadmap.md
+msgid "HRF partner logo on startup"
+msgstr "Logo đối tác HRF khi khởi động"
+
+#: docs/feature_roadmap.md
+msgid "Improve test suite coverage"
+msgstr "Cải thiện độ bao phủ của bộ kiểm thử"
+
+#: docs/feature_roadmap.md
+msgid "Further existing screen refinement"
+msgstr "Tinh chỉnh thêm các màn hình hiện có"
+
+#: docs/feature_roadmap.md
+msgid "\"Final\" bugfixes"
+msgstr "Các bản sửa lỗi \"cuối cùng\""
+
+#: docs/feature_roadmap.md
+msgid "Initial v0.5.0 Release"
+msgstr "Bản phát hành v0.5.0 đầu tiên"
+
+#: docs/feature_roadmap.md
+msgid "All of the above!"
+msgstr "Tất cả những điều trên!"
+
+#: docs/feature_roadmap.md
+msgid "Beyond v0.5.0"
+msgstr "Sau v0.5.0"
+
+#: docs/feature_roadmap.md
+msgid "These features will not be included in the initial v0.5.0 release and will have varying degrees of priority for subsequent releases (or possibly not at all)."
+msgstr "Các tính năng này sẽ không có trong bản phát hành v0.5.0 đầu tiên và sẽ có mức ưu tiên khác nhau cho các bản phát hành sau (hoặc có thể không bao giờ có)."
+
+#: docs/feature_roadmap.md
+msgid "Multisig wallet descriptor QR scan(?) and address verification(?)"
+msgstr "Quét QR descriptor ví đa chữ ký(?) và xác minh địa chỉ(?)"
+
+#: docs/feature_roadmap.md
+msgid "Sign taproot transactions"
+msgstr "Ký giao dịch taproot"
+
+#: docs/feature_roadmap.md
+msgid "Multi-language support (Transifex free for open source projects)"
+msgstr "Hỗ trợ nhiều ngôn ngữ (Transifex miễn phí cho các dự án mã nguồn mở)"
+
+#: docs/feature_roadmap.md
+msgid "Multisig: sign PSBT with multiple keys at once"
+msgstr "Đa chữ ký: ký PSBT bằng nhiều khóa cùng lúc"
+
+#: docs/feature_roadmap.md
+msgid "Custom OS, possibly with swappable SD card PSBT and multisig wallet descriptor storage"
+msgstr "OS tùy biến, có thể kèm lưu trữ PSBT và descriptor ví đa chữ ký trên thẻ SD tháo lắp được"
+
+#: docs/feature_roadmap.md
+msgid "Decoy game mode at launch (Snake, Tetris, Sudoku...?)"
+msgstr "Chế độ trò chơi ngụy trang khi khởi chạy (Snake, Tetris, Sudoku...?)"
+
+#: docs/feature_roadmap.md
+msgid "BIP-39 wordlists in additional languages"
+msgstr "Danh sách từ BIP-39 bằng các ngôn ngữ khác"
+
+#: docs/feature_roadmap.md
+msgid "Address message signing"
+msgstr "Ký thông điệp bằng địa chỉ"
+
+#: docs/feature_roadmap.md
+msgid "UI color scheme customization"
+msgstr "Tùy chỉnh bảng màu UI"
+
+#: docs/feature_roadmap.md
+msgid "Specify missing entropy for 12th/24th word calculation"
+msgstr "Chỉ định phần entropy còn thiếu khi tính từ thứ 12/24"
+
+#: docs/feature_roadmap.md
+msgid "v0.6 and Beyond...?"
+msgstr "v0.6 và xa hơn...?"
+
+#: docs/feature_roadmap.md
+msgid "Alternate hardware profile / touchscreen"
+msgstr "Cấu hình phần cứng thay thế / màn hình cảm ứng"
+
+#: docs/feature_roadmap.md
+msgid "PGP signer"
+msgstr "Trình ký PGP"
+
+#: docs/feature_roadmap.md
+msgid "Liquid?"
+msgstr "Liquid?"
+
+#: docs/gpg_tools.md
+msgid "For environments without `gpg2`, a standalone console script is available at `tools/bip85_pgp.py`. It prompts for a mnemonic, derives a BIP85-based key, optionally adds a trio of subkeys of a chosen type, can add extra subkey sets, and prints the public or private key in ASCII-armored form."
+msgstr "Với các môi trường không có `gpg2`, có sẵn một script dòng lệnh độc lập tại `tools/bip85_pgp.py`. Script này yêu cầu nhập mnemonic, dẫn xuất một khóa dựa trên BIP85, tùy chọn thêm bộ ba khóa con thuộc loại đã chọn, có thể thêm các bộ khóa con khác, và in khóa công khai hoặc khóa riêng ở dạng ASCII-armor."
+
+#: docs/gpg_tools.md
+msgid "Within the **File Operations** submenu the **Sign** option offers two workflows. Selecting **File** prompts for a file on the microSD card and a private key from the local GPG keyring; a detached signature (`.sig`) is saved alongside the original file."
+msgstr "Trong menu con **File Operations**, tùy chọn **Sign** có hai quy trình. Khi chọn **File**, thiết bị yêu cầu một tệp trên thẻ microSD và một khóa riêng từ keyring GPG cục bộ; chữ ký tách rời (`.sig`) được lưu bên cạnh tệp gốc."
+
+#: docs/gpg_tools.md
+msgid "The **Encrypt** and **Decrypt** options invoke the native ``gpg`` binary rather than the pure-Python ``pgpy`` library so large files are processed quickly.  Encryption can optionally sign the file before writing the ASCII-armored result, and decryption automatically verifies any embedded signature."
+msgstr "Các tùy chọn **Encrypt** và **Decrypt** gọi chương trình ``gpg`` gốc thay vì thư viện ``pgpy`` thuần Python, nên các tệp lớn được xử lý nhanh. Khi mã hóa, có thể tùy chọn ký tệp trước khi ghi kết quả ở dạng ASCII-armor; khi giải mã, mọi chữ ký nhúng đều được tự động xác minh."
+
+#: docs/gpg_tools.md
+msgid "Choosing **Manifest** creates a `sha256.txt` file listing each file's SHA256 hash and signs it in one step, saving both `sha256.txt` and `sha256.txt.sig` to the same microSD folder. The manifest uses the same format as the `sha256sum` utility so it can be verified with the existing **Verify Signature** workflow. When the `sha256sum` utility isn't available (such as on Windows), SeedSigner calculates the hashes internally for both manifest creation and verification so the workflow still works."
+msgstr "Chọn **Manifest** sẽ tạo một tệp `sha256.txt` liệt kê mã băm SHA256 của từng tệp và ký nó trong cùng một bước, lưu cả `sha256.txt` và `sha256.txt.sig` vào cùng thư mục trên microSD. Bản kê dùng cùng định dạng với tiện ích `sha256sum` nên có thể xác minh bằng quy trình **Verify Signature** hiện có. Khi không có tiện ích `sha256sum` (chẳng hạn trên Windows), SeedSigner tự tính các mã băm cho cả việc tạo lẫn xác minh bản kê, nên quy trình vẫn hoạt động."
+
+#: docs/gpg_tools.md
+msgid "The **Verify Signature** option lists files in the working folder, pairs each selected file with its detached signature (`.sig` or `.asc`) when present, and runs `gpg --verify`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly. Beyond cryptographic validity, SeedSigner checks *who* signed: filenames are matched against a per-project whitelist of trusted signers (`src/seedsigner/models/gpg_trusted_projects.py`), and the result screen shows the project name plus the full fingerprint(s) of every valid signer. A signature from a key not associated with the file's project (or an untracked key for a known project) raises a blocking warning that must be acknowledged before the success screen; files from untracked projects are shown neutrally. See [GPG Trusted Signers by Project](./gpg_trusted_signers.md) for the full list of tracked projects, their signers, and evidence links."
+msgstr "Tùy chọn **Verify Signature** liệt kê các tệp trong thư mục làm việc, ghép mỗi tệp đã chọn với chữ ký tách rời của nó (`.sig` hoặc `.asc`) nếu có, rồi chạy `gpg --verify`. Các tệp clearsign (ví dụ `signatures.txt` của COLDCARD) được xác minh trực tiếp. Ngoài tính hợp lệ về mật mã, SeedSigner còn kiểm tra *ai* đã ký: tên tệp được đối chiếu với danh sách cho phép gồm những người ký được tin cậy của từng dự án (`src/seedsigner/models/gpg_trusted_projects.py`), và màn hình kết quả hiển thị tên dự án cùng (các) dấu vân tay đầy đủ của mọi người ký hợp lệ. Chữ ký từ một khóa không gắn với dự án của tệp (hoặc một khóa không được theo dõi đối với một dự án đã biết) sẽ kích hoạt cảnh báo chặn, phải được xác nhận trước khi đến màn hình thành công; các tệp từ dự án không được theo dõi được hiển thị trung lập. Xem [Người ký GPG được tin cậy theo dự án](./gpg_trusted_signers.md) để có danh sách đầy đủ các dự án được theo dõi, người ký của chúng và liên kết bằng chứng."
+
+#: docs/gpg_tools.md
+msgid "Additional menu options can export existing GPG keys. Public keys are written to the microSD card in ASCII armor, while private keys are first exported and then symmetrically encrypted with a user-provided passphrase before being saved."
+msgstr "Các tùy chọn menu khác có thể xuất những khóa GPG hiện có. Khóa công khai được ghi vào thẻ microSD ở dạng ASCII-armor, còn khóa riêng thì trước tiên được xuất, sau đó được mã hóa đối xứng bằng câu mật khẩu do người dùng cung cấp trước khi lưu."
+
+#: docs/gpg_tools.md
+msgid "The **Advanced** submenu offers more key management through **Subkey Operations** and **User ID Operations**. A dedicated **BIP85 Metadata** menu lets you save or load BIP85 derivation data as JSON (via file, animated QR, or Seedkeeper) and rebuild a key when the original seed is available. The metadata includes the SeedSigner version that created the key, and saving to microSD writes one file per derived key, named `BIP85_<first 4>_<last 4>.json` after the primary key's shortened fingerprint (so multiple keys from the same seed are all preserved). When BIP85 data is loaded, SeedSigner automatically selects the derivation scheme matching the firmware version that created the key (`bip85_version`), so keys from earlier releases (such as B9–B12) are rebuilt/verified correctly; this is stored per-key and overrides the global manual version for that key. **Add Subkeys** attaches three new subkeys—encryption, authentication, and signing—to an existing primary key, with the user selecting the key type (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1, or Ed25519). If the primary key was derived via BIP85, these additional subkeys are deterministically derived via BIP85 and continue from the last subkey index. SeedSigner automatically selects the matching seed from BIP85 metadata and verifies that the seed and index match the existing key before derivation, warning if the required seed is not loaded. Other options can revoke or delete existing subkeys, change their expiration, or export up to three selected subkey secrets (one signing, one encryption, one authentication) as a passphrase-protected armored file, animated QR, or directly onto a smartcard. Deleting is rarely necessary—revoking a subkey is almost always preferred. For BIP85-derived keys, only the most recently indexed subkey can be deleted to preserve deterministic derivation."
+msgstr "Menu con **Advanced** cung cấp thêm chức năng quản lý khóa qua **Subkey Operations** và **User ID Operations**. Menu riêng **BIP85 Metadata** cho phép bạn lưu hoặc tải dữ liệu dẫn xuất BIP85 dưới dạng JSON (qua tệp, QR động hoặc Seedkeeper) và dựng lại khóa khi có seed gốc. Siêu dữ liệu bao gồm phiên bản SeedSigner đã tạo khóa; khi lưu vào microSD, mỗi khóa dẫn xuất được ghi thành một tệp, đặt tên `BIP85_<first 4>_<last 4>.json` theo dấu vân tay rút gọn của khóa chính (nhờ đó nhiều khóa từ cùng một seed đều được giữ lại). Khi tải dữ liệu BIP85, SeedSigner tự động chọn sơ đồ dẫn xuất khớp với phiên bản firmware đã tạo khóa (`bip85_version`), nên các khóa từ những bản phát hành trước (như B9–B12) được dựng lại/xác minh đúng; giá trị này được lưu theo từng khóa và ghi đè phiên bản thủ công chung cho khóa đó. **Add Subkeys** gắn ba khóa con mới — mã hóa, xác thực và ký — vào một khóa chính hiện có, với loại khóa do người dùng chọn (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1 hoặc Ed25519). Nếu khóa chính được dẫn xuất qua BIP85, các khóa con bổ sung này cũng được dẫn xuất tất định qua BIP85 và tiếp nối từ chỉ số khóa con cuối cùng. SeedSigner tự động chọn seed tương ứng từ siêu dữ liệu BIP85 và xác minh rằng seed và chỉ số khớp với khóa hiện có trước khi dẫn xuất, đồng thời cảnh báo nếu seed cần thiết chưa được tải. Các tùy chọn khác có thể thu hồi hoặc xóa khóa con hiện có, thay đổi ngày hết hạn của chúng, hoặc xuất tối đa ba bí mật khóa con đã chọn (một để ký, một để mã hóa, một để xác thực) thành tệp armor được bảo vệ bằng câu mật khẩu, QR động, hoặc trực tiếp vào thẻ thông minh. Hiếm khi cần xóa — hầu như lúc nào cũng nên thu hồi khóa con thay vì xóa. Với các khóa dẫn xuất từ BIP85, chỉ có thể xóa khóa con có chỉ số gần nhất, để giữ tính tất định của việc dẫn xuất."
+
+#: docs/gpg_tools.md
+msgid "For SeedSignerOS, everything is stateless. If running on desktop or some other normal system, you will be interacting with your system GPG2 install..."
+msgstr "Với SeedSignerOS, mọi thứ đều không lưu trạng thái. Nếu chạy trên máy tính hoặc một hệ thống thông thường khác, bạn sẽ tương tác với bản cài GPG2 của hệ thống..."
+
+#: docs/gpg_tools.md
+msgid "During import, SeedSigner prompts for the key type, user name, email address, and expiration date. The expiration defaults to **the end of 2029 for RSA 2048 keys and the end of 2035 for all other key types**. (Noting that NIST guidelines have RSA2048 deprecated in 2030 and non-quantum safe keys, including ECC keys, being discontinued for government applications after 2035)"
+msgstr "Khi nhập, SeedSigner yêu cầu loại khóa, tên người dùng, địa chỉ email và ngày hết hạn. Ngày hết hạn mặc định là **cuối năm 2029 với khóa RSA 2048 và cuối năm 2035 với mọi loại khóa khác**. (Lưu ý rằng theo hướng dẫn của NIST, RSA2048 bị coi là lỗi thời từ năm 2030, còn các khóa không an toàn trước máy tính lượng tử, gồm cả khóa ECC, sẽ ngừng được dùng cho các ứng dụng của chính phủ sau năm 2035)"
+
+#: docs/gpg_tools.md
+msgid "Note: The key derivation with BIP85 is deterministic, meaning the key and fingerprint will always be the same, but metadata like the username, email address and expiration date can be changed. (And are not saved on-device, but can be exported to a Smartcard, etc)"
+msgstr "Lưu ý: Việc dẫn xuất khóa bằng BIP85 là tất định, nghĩa là khóa và dấu vân tay sẽ luôn giống nhau, nhưng siêu dữ liệu như tên người dùng, địa chỉ email và ngày hết hạn có thể thay đổi. (Và chúng không được lưu trên thiết bị, nhưng có thể xuất ra thẻ thông minh, v.v.)"
+
+#: docs/gpg_tools.md
+msgid "Existing GPG keys can also be exported. After selecting a key, SeedSigner offers to save the ASCII-armored public key either to the microSD card or directly to a connected Seedkeeper smartcard. On Seedkeeper, the key is saved as ASCII-armored text so it can be copied and pasted easily."
+msgstr "Các khóa GPG hiện có cũng có thể được xuất. Sau khi chọn một khóa, SeedSigner cho phép lưu khóa công khai dạng ASCII-armor vào thẻ microSD hoặc trực tiếp vào thẻ thông minh Seedkeeper đang kết nối. Trên Seedkeeper, khóa được lưu dưới dạng văn bản ASCII-armor để dễ sao chép và dán."
+
+#: docs/gpg_tools.md
+msgid "SmartPGP Applet Installation"
+msgstr "Cài applet SmartPGP"
 
 #: docs/gpg_trusted_signers.md
 msgid "GPG Trusted Signers by Project"
 msgstr "Người ký GPG đáng tin cậy theo dự án"
 
+#: docs/gpg_trusted_signers.md
+msgid "The **GPG Tools → File Operations → Verify Signature** workflow cryptographically verifies a file's signature, then checks *who* signed it. A valid signature from the wrong project (e.g. an Electrum builder key \"signing\" a Bitcoin Core release) is still dangerous, so SeedSigner maps filenames to projects and fingerprints to expected signers via `src/seedsigner/models/gpg_trusted_projects.py`."
+msgstr "Quy trình **GPG Tools → File Operations → Verify Signature** xác minh chữ ký của tệp bằng mật mã, rồi kiểm tra *ai* đã ký. Một chữ ký hợp lệ nhưng từ sai dự án (ví dụ khóa của người build Electrum \"ký\" một bản phát hành Bitcoin Core) vẫn nguy hiểm, nên SeedSigner ánh xạ tên tệp với dự án và dấu vân tay với những người ký mong đợi qua `src/seedsigner/models/gpg_trusted_projects.py`."
+
+#: docs/gpg_trusted_signers.md
+msgid "**How the result is shown:**"
+msgstr "**Cách hiển thị kết quả:**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Situation"
+msgstr "Tình huống"
+
+#: docs/gpg_trusted_signers.md
+msgid "Result"
+msgstr "Kết quả"
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project **and** at least one signer is trusted for that project"
+msgstr "Tệp khớp với một dự án đã biết **và** ít nhất một người ký được tin cậy cho dự án đó"
+
+#: docs/gpg_trusted_signers.md
+msgid "Success screen showing the project name and full 40-character fingerprint(s) of the valid signer(s). Multi-signature files pass if *any* signer is in the project's set."
+msgstr "Màn hình thành công hiển thị tên dự án và (các) dấu vân tay đầy đủ 40 ký tự của (những) người ký hợp lệ. Tệp có nhiều chữ ký được chấp nhận nếu *bất kỳ* người ký nào nằm trong tập hợp của dự án."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project but the signer belongs to a different tracked project"
+msgstr "Tệp khớp với một dự án đã biết nhưng người ký thuộc về một dự án được theo dõi khác"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning naming both projects; you must acknowledge (\"I Understand\") before the success screen."
+msgstr "Cảnh báo chặn nêu tên cả hai dự án; bạn phải xác nhận (\"I Understand\") trước khi đến màn hình thành công."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project and the signer is not tracked at all"
+msgstr "Tệp khớp với một dự án đã biết và người ký hoàn toàn không được theo dõi"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning for an unknown key; same acknowledgment flow."
+msgstr "Cảnh báo chặn về khóa không xác định; cùng quy trình xác nhận."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filename matches no tracked project (or is ambiguous, e.g. a bare `SHA256SUMS` that can't be attributed to one project)"
+msgstr "Tên tệp không khớp với dự án được theo dõi nào (hoặc không rõ ràng, ví dụ chỉ là `SHA256SUMS` nên không thể quy về một dự án)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Neutral success screen with fingerprints only — no trust judgment is made."
+msgstr "Màn hình thành công trung lập, chỉ có dấu vân tay — không đưa ra đánh giá nào về độ tin cậy."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filenames are matched case-insensitively; one trailing detached-signature extension (`.sig` or `.asc`) is stripped before matching, so `foo.tar.gz.sig` matches the patterns for `foo.tar.gz`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly without a data-file pairing step."
+msgstr "Tên tệp được so khớp không phân biệt chữ hoa chữ thường; một phần mở rộng chữ ký tách rời ở cuối (`.sig` hoặc `.asc`) được bỏ đi trước khi so khớp, nên `foo.tar.gz.sig` khớp với các mẫu dành cho `foo.tar.gz`. Các tệp clearsign (ví dụ `signatures.txt` của COLDCARD) được xác minh trực tiếp mà không cần bước ghép với tệp dữ liệu."
+
+#: docs/gpg_trusted_signers.md
+msgid "**Keep this page and `src/seedsigner/models/gpg_trusted_projects.py` consistent whenever entries change.**"
+msgstr "**Giữ trang này và `src/seedsigner/models/gpg_trusted_projects.py` nhất quán mỗi khi các mục thay đổi.**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://seedsigner.org"
+msgstr "Trang web: https://seedsigner.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/SeedSigner/seedsigner/releases"
+msgstr "Bản phát hành: https://github.com/SeedSigner/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner-*` images (`.img`, `.zip`) with detached signatures; `SHA256SUMS` manifest."
+msgstr "Tệp phát hành: ảnh `seedsigner-*` (`.img`, `.zip`) với chữ ký tách rời; bản kê `SHA256SUMS`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Signer"
+msgstr "Người ký"
+
+#: docs/gpg_trusted_signers.md
+msgid "Bundled key"
+msgstr "Khóa kèm theo"
+
+#: docs/gpg_trusted_signers.md
+msgid "Keith Mukai"
+msgstr "Keith Mukai"
+
+#: docs/gpg_trusted_signers.md
+msgid "ShieldSigner"
+msgstr "ShieldSigner"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://cryptoguide.tips"
+msgstr "Trang web: https://cryptoguide.tips"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/3rdIteration/seedsigner/releases"
+msgstr "Bản phát hành: https://github.com/3rdIteration/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner_os.*-smartcard.img[.zip]` OS images, `seedsigner-luckfox-pico-*` files for Luckfox Pico devices, and a versioned `SHA256SUMS` manifest (e.g. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) with detached signatures."
+msgstr "Tệp phát hành: ảnh OS `seedsigner_os.*-smartcard.img[.zip]`, các tệp `seedsigner-luckfox-pico-*` cho thiết bị Luckfox Pico, và một bản kê `SHA256SUMS` có phiên bản (ví dụ `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) với chữ ký tách rời."
+
+#: docs/gpg_trusted_signers.md
+msgid "Steve Rothery (CryptoGuide)"
+msgstr "Steve Rothery (CryptoGuide)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: ShieldSigner is a fork of SeedSigner (see [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) and [docs/repositories.md](./repositories.md)). Its release artifacts reuse the upstream `seedsigner_os.` filename prefix, so the whitelist patterns are scoped to fork-specific names (`-smartcard.`, `-luckfox`, versioned `SHA256SUMS`). Where a name still matches both projects (the versioned manifest), attribution falls back to the signer's fingerprint."
+msgstr "Lưu ý: ShieldSigner là một bản fork của SeedSigner (xem [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) và [docs/repositories.md](./repositories.md)). Các tệp phát hành của nó dùng lại tiền tố tên tệp `seedsigner_os.` của thượng nguồn, nên các mẫu trong danh sách cho phép được giới hạn ở những tên riêng của bản fork (`-smartcard.`, `-luckfox`, `SHA256SUMS` có phiên bản). Khi một tên vẫn khớp với cả hai dự án (bản kê có phiên bản), việc quy thuộc dựa vào dấu vân tay của người ký."
+
+#: docs/gpg_trusted_signers.md
+msgid "Sparrow Wallet"
+msgstr "Sparrow Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://sparrowwallet.com"
+msgstr "Trang web: https://sparrowwallet.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/sparrowwallet/sparrow/releases"
+msgstr "Bản phát hành: https://github.com/sparrowwallet/sparrow/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `sparrow-*` installers with detached signatures; manifest file named `manifest`."
+msgstr "Tệp phát hành: các bộ cài `sparrow-*` với chữ ký tách rời; tệp kê có tên `manifest`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Craig Raw"
+msgstr "Craig Raw"
+
+#: docs/gpg_trusted_signers.md
+msgid "Liana Wallet"
+msgstr "Liana Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://liana.wiki"
+msgstr "Trang web: https://liana.wiki"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/wizardsardine/liana/releases"
+msgstr "Bản phát hành: https://github.com/wizardsardine/liana/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `liana-*` installers with detached signatures; checksums use the `shasums` naming convention."
+msgstr "Tệp phát hành: các bộ cài `liana-*` với chữ ký tách rời; mã kiểm tra dùng quy ước đặt tên `shasums`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Edouard Paris"
+msgstr "Edouard Paris"
+
+#: docs/gpg_trusted_signers.md
+msgid "Krux Firmware"
+msgstr "Krux Firmware"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://kruxfirmware.com"
+msgstr "Trang web: https://kruxfirmware.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/selfcustody/krux/releases"
+msgstr "Bản phát hành: https://github.com/selfcustody/krux/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `krux-*` firmware files with a `.sig` sidecar."
+msgstr "Tệp phát hành: các tệp firmware `krux-*` kèm một tệp `.sig` đi cùng."
+
+#: docs/gpg_trusted_signers.md
+msgid "qlrd"
+msgstr "qlrd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the published `.sig` files are **not OpenPGP signatures** (they are a small non-PGP binary blob, consistent across releases), so GPG verification of Krux firmware reports \"no valid OpenPGP data\" regardless of imported keys. The qlrd key is retained for reference; it also expired on 2026-05-14."
+msgstr "Hạn chế đã biết: các tệp `.sig` được công bố **không phải là chữ ký OpenPGP** (chúng là một khối nhị phân nhỏ không phải PGP, nhất quán qua các bản phát hành), nên việc xác minh firmware Krux bằng GPG sẽ báo \"no valid OpenPGP data\" bất kể đã nhập khóa nào. Khóa của qlrd được giữ lại để tham khảo; nó cũng đã hết hạn vào ngày 2026-05-14."
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Desktop"
+msgstr "Specter Desktop"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://specterdesktop.com"
+msgstr "Trang web: https://specterdesktop.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/cryptoadvance/specter-desktop/releases (moved from the old `keepkey` org)"
+msgstr "Bản phát hành: https://github.com/cryptoadvance/specter-desktop/releases (đã chuyển từ tổ chức `keepkey` cũ)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `specter-*` / `specterd-*` installers, `cryptoadvance_specter*` firmware, and a bare `SHA256SUMS` manifest (ambiguous with Bitcoin Core's — disambiguated by the signer's fingerprint)."
+msgstr "Tệp phát hành: các bộ cài `specter-*` / `specterd-*`, firmware `cryptoadvance_specter*`, và một bản kê chỉ có tên `SHA256SUMS` (dễ nhầm với bản kê của Bitcoin Core — được phân biệt bằng dấu vân tay của người ký)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Stepan Snigirev (previous signer)"
+msgstr "Stepan Snigirev (người ký trước đây)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Signer 2026"
+msgstr "Specter Signer 2026"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: Stepan Snigirev's last signed release (v2.1.0-pre1, June 2024) predates the current two-year recency guideline; the key is retained deliberately so older releases remain verifiable. The Specter Signer 2026 key was fetched from a public keyserver and its fingerprint verified against the project's release announcements."
+msgstr "Lưu ý: Bản phát hành cuối cùng do Stepan Snigirev ký (v2.1.0-pre1, tháng 6/2024) có trước giới hạn hai năm gần đây theo hướng dẫn hiện hành; khóa được cố ý giữ lại để các bản phát hành cũ vẫn xác minh được. Khóa Specter Signer 2026 được lấy từ một máy chủ khóa công khai và dấu vân tay của nó đã được đối chiếu với các thông báo phát hành của dự án."
+
+#: docs/gpg_trusted_signers.md
+msgid "Electrum"
+msgstr "Electrum"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://electrum.org"
+msgstr "Trang web: https://electrum.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://download.electrum.org/ (per-version directories, each containing `.asc` signatures; no GitHub release objects)"
+msgstr "Bản phát hành: https://download.electrum.org/ (thư mục riêng cho từng phiên bản, mỗi thư mục chứa các chữ ký `.asc`; không có đối tượng release trên GitHub)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signatures. Releases are multi-signed by several builders; **any** of the keys below is trusted."
+msgstr "Tệp phát hành: các bộ cài `Electrum-*` / `electrum-*` với chữ ký tách rời. Các bản phát hành được nhiều người build cùng ký; **bất kỳ** khóa nào dưới đây đều được tin cậy."
+
+#: docs/gpg_trusted_signers.md
+msgid "Axel Gembe (SomberNight)"
+msgstr "Axel Gembe (SomberNight)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Thomas Voegtlin (ThomasV)"
+msgstr "Thomas Voegtlin (ThomasV)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy"
+msgstr "Emzy"
+
+#: docs/gpg_trusted_signers.md
+msgid "Felix B. (felixb_f321x)"
+msgstr "Felix B. (felixb_f321x)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian van Staa (svanstaa)"
+msgstr "Sebastian van Staa (svanstaa)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f321x and svanstaa keys were added from the key IDs observed in Electrum's published release signatures."
+msgstr "Emzy cũng ký các bản phát hành Bitcoin Core (được liệt kê ở cả hai dự án). Các khóa felixb_f321x và svanstaa được thêm từ những ID khóa quan sát được trong các chữ ký phát hành đã công bố của Electrum."
+
+#: docs/gpg_trusted_signers.md
+msgid "Bitcoin Core"
+msgstr "Bitcoin Core"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://bitcoincore.org"
+msgstr "Trang web: https://bitcoincore.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://bitcoincore.org/en/releases/ (mirrored at https://github.com/bitcoin/bitcoin/releases)"
+msgstr "Bản phát hành: https://bitcoincore.org/en/releases/ (có bản sao tại https://github.com/bitcoin/bitcoin/releases)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bitcoin-*` archives with detached signatures; bare `SHA256SUMS` manifest (ambiguous with Specter's — disambiguated by the signer's fingerprint)."
+msgstr "Tệp phát hành: các tệp nén `bitcoin-*` với chữ ký tách rời; bản kê chỉ có tên `SHA256SUMS` (dễ nhầm với bản kê của Specter — được phân biệt bằng dấu vân tay của người ký)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andrew \"Ava\" Chow (achow101)"
+msgstr "Andrew \"Ava\" Chow (achow101)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (CoinForensics)"
+msgstr "Michael Ford (CoinForensics)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
+msgstr "Michael Ford (fanquake) — khóa thứ hai, khác với khóa CoinForensics ở trên"
+
+#: docs/gpg_trusted_signers.md
+msgid "Dmitry Kalinkin (Dimitri)"
+msgstr "Dmitry Kalinkin (Dimitri)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Gloria Zhao"
+msgstr "Gloria Zhao"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matthew Zipkin"
+msgstr "Matthew Zipkin"
+
+#: docs/gpg_trusted_signers.md
+msgid "Oliver Gugger"
+msgstr "Oliver Gugger"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian Kung"
+msgstr "Sebastian Kung"
+
+#: docs/gpg_trusted_signers.md
+msgid "Will Clark"
+msgstr "Will Clark"
+
+#: docs/gpg_trusted_signers.md
+msgid "Wladimir J. van der Laan"
+msgstr "Wladimir J. van der Laan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matt Edwards (m3dwards)"
+msgstr "Matt Edwards (m3dwards)"
+
+#: docs/gpg_trusted_signers.md
+msgid "0xB10C"
+msgstr "0xB10C"
+
+#: docs/gpg_trusted_signers.md
+msgid "Hennadii Stepanov (hebasto)"
+msgstr "Hennadii Stepanov (hebasto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Ben Carman (benthecarman)"
+msgstr "Ben Carman (benthecarman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Marcel Fornasier (marleo)"
+msgstr "Marcel Fornasier (marleo)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sjors Provoost"
+msgstr "Sjors Provoost"
+
+#: docs/gpg_trusted_signers.md
+msgid "The fanquake, hebasto, benthecarman, marleo, and Sjors Provoost keys were added after auditing the v31.1 (July 2026) `SHA256SUMS` signatures: each key ID observed in that manifest was mapped to its primary fingerprint via a public keyserver. Note that several Bitcoin Core signers — including Sjors Provoost's key above (expired 2026-07-01, yet used for v31.1) and the Ava Chow key — have lapsed expirations; GPG still verifies signatures made with them cryptographically, so they remain trusted here."
+msgstr "Các khóa fanquake, hebasto, benthecarman, marleo và Sjors Provoost được thêm sau khi kiểm tra các chữ ký `SHA256SUMS` của v31.1 (tháng 7/2026): mỗi ID khóa quan sát được trong bản kê đó được ánh xạ tới dấu vân tay chính của nó qua một máy chủ khóa công khai. Lưu ý rằng một số người ký Bitcoin Core — gồm khóa của Sjors Provoost ở trên (hết hạn 2026-07-01, nhưng vẫn được dùng cho v31.1) và khóa của Ava Chow — đã quá hạn; GPG vẫn xác minh được về mặt mật mã các chữ ký tạo bằng chúng, nên chúng vẫn được tin cậy ở đây."
+
+#: docs/gpg_trusted_signers.md
+msgid "GnuPG"
+msgstr "GnuPG"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://gnupg.org"
+msgstr "Trang web: https://gnupg.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://www.gnupg.org/download/ (source at https://github.com/gpg/gnupg)"
+msgstr "Bản phát hành: https://www.gnupg.org/download/ (mã nguồn tại https://github.com/gpg/gnupg)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `gnupg-*` source archives with detached signatures, plus Gpg4Win's `gpg4win-*` Windows installers and source archives — since 2021 those are signed by the official GnuPG release keys (see https://www.gpg4win.org/package-integrity.html)."
+msgstr "Tệp phát hành: các tệp nén mã nguồn `gnupg-*` với chữ ký tách rời, cùng các bộ cài Windows và tệp nén mã nguồn `gpg4win-*` của Gpg4Win — từ năm 2021, chúng được ký bằng các khóa phát hành chính thức của GnuPG (xem https://www.gpg4win.org/package-integrity.html)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andre Heinecke (release signing key)"
+msgstr "Andre Heinecke (khóa ký bản phát hành)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Werner Koch (dist signing 2020)"
+msgstr "Werner Koch (ký bản phân phối 2020)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Niibe Yutaka (GnuPG release key)"
+msgstr "Niibe Yutaka (khóa phát hành GnuPG)"
+
+#: docs/gpg_trusted_signers.md
+msgid "All three keys (plus a fourth, \"GnuPG.com Release Signing Key 2021\", which is not listed because it has not signed any release in the tracked window) are bundled together in the single `GNUPG_ReleaseKeys.asc` file. Current releases (gnupg-2.4.x and later) are signed by Werner Koch and/or Niibe Yutaka; older 2.0–2.3 era releases used yet other keys that predate this list."
+msgstr "Cả ba khóa (cộng với khóa thứ tư, \"GnuPG.com Release Signing Key 2021\", không được liệt kê vì chưa ký bản phát hành nào trong khoảng thời gian theo dõi) được gộp chung trong một tệp duy nhất `GNUPG_ReleaseKeys.asc`. Các bản phát hành hiện tại (gnupg-2.4.x trở lên) do Werner Koch và/hoặc Niibe Yutaka ký; các bản phát hành cũ thời 2.0–2.3 dùng những khóa khác nữa, có trước danh sách này."
+
+#: docs/gpg_trusted_signers.md
+msgid "COLDCARD (Coinkite)"
+msgstr "COLDCARD (Coinkite)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://coldcard.com"
+msgstr "Trang web: https://coldcard.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware downloads: https://coldcard.com/downloads (source repo without GitHub releases: https://github.com/Coldcard/firmware); upgrade instructions at https://coldcard.com/docs/upgrade/"
+msgstr "Tải firmware: https://coldcard.com/downloads (kho mã nguồn không có bản phát hành trên GitHub: https://github.com/Coldcard/firmware); hướng dẫn nâng cấp tại https://coldcard.com/docs/upgrade/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `*-coldcard.dfu` firmware files. The release manifest `signatures.txt` (published in the source repo's `releases/` directory) is **clearsigned** (signature embedded in the file) and verified directly; its SHA-256 hashes cover the `.dfu` files."
+msgstr "Tệp phát hành: các tệp firmware `*-coldcard.dfu`. Bản kê phát hành `signatures.txt` (công bố trong thư mục `releases/` của kho mã nguồn) được **clearsign** (chữ ký nhúng trong tệp) và được xác minh trực tiếp; các mã băm SHA-256 của nó bao gồm các tệp `.dfu`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Peter D. Gray"
+msgstr "Peter D. Gray"
+
+#: docs/gpg_trusted_signers.md
+msgid "Trezor Suite (SatoshiLabs)"
+msgstr "Trezor Suite (SatoshiLabs)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://trezor.io"
+msgstr "Trang web: https://trezor.io"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/trezor/trezor-suite/releases"
+msgstr "Bản phát hành: https://github.com/trezor/trezor-suite/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `trezor-suite-*` installers with detached signatures. Only the desktop app is tracked — SatoshiLabs does not publish GPG signatures for device firmware, which is verified through other means (see https://wiki.trezor.io)."
+msgstr "Tệp phát hành: các bộ cài `trezor-suite-*` với chữ ký tách rời. Chỉ ứng dụng máy tính được theo dõi — SatoshiLabs không công bố chữ ký GPG cho firmware thiết bị, vốn được xác minh bằng cách khác (xem https://wiki.trezor.io)."
+
+#: docs/gpg_trusted_signers.md
+msgid "SatoshiLabs 2021 Signing Key"
+msgstr "SatoshiLabs 2021 Signing Key"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/Foundation-Devices/passport-firmware/releases (redirect target of the old `Foundation-Devices/Passport` repo)"
+msgstr "Bản phát hành: https://github.com/Foundation-Devices/passport-firmware/releases (đích chuyển hướng của kho `Foundation-Devices/Passport` cũ)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `passport-fw-*` firmware files with detached signatures."
+msgstr "Tệp phát hành: các tệp firmware `passport-fw-*` với chữ ký tách rời."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ken Carpenter"
+msgstr "Ken Carpenter"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: the latest published release (v1.1.0, August 2022) predates the two-year recency window and was signed with Ken Carpenter's older \"GitHub\" key (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), which is not bundled. No newer releases have been published in the tracked window, so no action was taken."
+msgstr "Lưu ý: bản phát hành được công bố mới nhất (v1.1.0, tháng 8/2022) có trước khoảng thời gian hai năm gần đây và được ký bằng khóa \"GitHub\" cũ hơn của Ken Carpenter (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), khóa này không được kèm theo. Không có bản phát hành mới hơn nào được công bố trong khoảng thời gian theo dõi, nên không cần xử lý gì."
+
+#: docs/gpg_trusted_signers.md
+msgid "BIP39 Tool (Ian Coleman)"
+msgstr "Công cụ BIP39 (Ian Coleman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://iancoleman.io/bip39/"
+msgstr "Trang web: https://iancoleman.io/bip39/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/iancoleman/bip39-standalone/releases"
+msgstr "Bản phát hành: https://github.com/iancoleman/bip39-standalone/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bip39-standalone*` archives with detached signatures."
+msgstr "Tệp phát hành: các tệp nén `bip39-standalone*` với chữ ký tách rời."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ian Coleman"
+msgstr "Ian Coleman"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the currently published signatures are made with an older key (key ID `8DA6044ECA5B2250`) that does not match the bundled public key, so verification of recent releases reports \"Signing key not found\" until the matching key is imported manually."
+msgstr "Hạn chế đã biết: các chữ ký hiện được công bố được tạo bằng một khóa cũ hơn (ID khóa `8DA6044ECA5B2250`) không khớp với khóa công khai kèm theo, nên việc xác minh các bản phát hành gần đây sẽ báo \"Signing key not found\" cho đến khi khóa tương ứng được nhập thủ công."
+
+#: docs/gpg_trusted_signers.md
+msgid "BitBox02 (Shift Crypto)"
+msgstr "BitBox02 (Shift Crypto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://shiftcrypto.ch"
+msgstr "Trang web: https://shiftcrypto.ch"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; app releases at https://github.com/shiftcrypto/bitbox02-app"
+msgstr "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; các bản phát hành ứng dụng tại https://github.com/shiftcrypto/bitbox02-app"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `firmware-bitbox*`, `bitbox02-*` files, and `assertion*` reproducibility-build assertion files. Shift Crypto does not publish conventional GitHub release signatures for the firmware; integrity is established through reproducible builds — the `assertion` files record that independent rebuilds produced byte-identical output. Verify the assertions' signature with the key below and confirm the recorded hashes match the downloaded artifacts."
+msgstr "Tệp phát hành: các tệp `firmware-bitbox*`, `bitbox02-*` và các tệp chứng thực build tái lập `assertion*`. Shift Crypto không công bố chữ ký bản phát hành GitHub thông thường cho firmware; tính toàn vẹn được bảo đảm qua các bản build tái lập được — các tệp `assertion` ghi nhận rằng những lần build lại độc lập đã cho ra kết quả giống hệt từng byte. Hãy xác minh chữ ký của các tệp chứng thực bằng khóa bên dưới và xác nhận rằng các mã băm đã ghi khớp với những tệp đã tải về."
+
+#: docs/gpg_trusted_signers.md
+msgid "ShiftCrypto Security"
+msgstr "ShiftCrypto Security"
+
+#: docs/gpg_trusted_signers.md
+msgid "Not tracked"
+msgstr "Không được theo dõi"
+
+#: docs/gpg_trusted_signers.md
+msgid "Files whose names match no project above (including Tails, which was previously bundled but removed because its public key is stale — it lacks the EdDSA subkey used by current signatures) are verified cryptographically and shown neutrally: SeedSigner reports the valid signer's fingerprint(s) without making a trust judgment."
+msgstr "Các tệp có tên không khớp với dự án nào ở trên (gồm cả Tails, trước đây có kèm theo nhưng đã bị gỡ vì khóa công khai của nó đã cũ — thiếu khóa con EdDSA mà các chữ ký hiện tại sử dụng) được xác minh bằng mật mã và hiển thị trung lập: SeedSigner báo (các) dấu vân tay của người ký hợp lệ mà không đưa ra đánh giá về độ tin cậy."
+
 #: docs/hardware.md
 msgid "Hardware Shopping and Assembly"
 msgstr "Mua và lắp ráp phần cứng"
+
+#: docs/hardware.md
+msgid "This page covers choosing, buying and assembling the hardware for a SeedSigner. For the software side, start with the [Quick starts](./README.md#quick-starts)."
+msgstr "Trang này trình bày cách chọn, mua và lắp ráp phần cứng cho SeedSigner. Về phần mềm, hãy bắt đầu với [Hướng dẫn nhanh](./README.md#quick-starts)."
+
+#: docs/hardware.md
+msgid "Choose a platform"
+msgstr "Chọn nền tảng"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi** (any model with a 40-pin GPIO header) — the classic build. Use a Waveshare 1.3\" 240x240 LCD HAT or the SeedSigner Plus Hat."
+msgstr "**Raspberry Pi** (bất kỳ mẫu nào có đầu cắm GPIO 40 chân) — bản lắp cổ điển. Dùng Waveshare 1.3\" 240x240 LCD HAT hoặc SeedSigner Plus Hat."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico** — three routes:"
+msgstr "**Luckfox Pico** — ba hướng:"
+
+#: docs/hardware.md
+msgid "**Pico Mini / Pro-Max + adaptor board** — the adaptor presents a standard Raspberry Pi-style 40-pin header, so it works with existing Waveshare display hats. Design files: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+msgstr "**Pico Mini / Pro-Max + bo chuyển đổi** — bo chuyển đổi cung cấp đầu cắm 40 chân tiêu chuẩn kiểu Raspberry Pi, nên dùng được với các hat màn hình Waveshare hiện có. Tệp thiết kế: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico (all-in-one)** — a single board for the Luckfox Pico Mini with the 2.8\" display, buttons and SEC1210 smartcard interface. [Board design files](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+msgstr "**SeedSigner-Plus Smartcard Pico (tất cả trong một)** — một bo duy nhất cho Luckfox Pico Mini với màn hình 2.8\", các nút và giao tiếp thẻ thông minh SEC1210. [Tệp thiết kế bo](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Pi**."
+msgstr "**Luckfox Pico Pi**."
+
+#: docs/hardware.md
+msgid "**Libre Computer La Frite** AML-S805X-AC (USB camera)."
+msgstr "**Libre Computer La Frite** AML-S805X-AC (camera USB)."
+
+#: docs/hardware.md
+msgid "Shopping list"
+msgstr "Danh sách mua sắm"
+
+#: docs/hardware.md
+msgid "See the [Shopping List](./shopping_list.md) for the full component list, including the parts available from the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Xem [Danh sách mua sắm](./shopping_list.md) để có danh sách linh kiện đầy đủ, gồm cả những phần có bán tại [cửa hàng Crypto Guide](https://cryptoguide.tips/shop/)."
+
+#: docs/hardware.md
+msgid "At a minimum you need:"
+msgstr "Tối thiểu bạn cần:"
+
+#: docs/hardware.md
+msgid "A main board (Raspberry Pi / Luckfox Pico / La Frite)"
+msgstr "Một bo mạch chính (Raspberry Pi / Luckfox Pico / La Frite)"
+
+#: docs/hardware.md
+msgid "A compatible camera"
+msgstr "Một camera tương thích"
+
+#: docs/hardware.md
+msgid "A supported display (or the all-in-one SeedSigner-Plus Smartcard Pico)"
+msgstr "Một màn hình được hỗ trợ (hoặc SeedSigner-Plus Smartcard Pico tất cả trong một)"
+
+#: docs/hardware.md
+msgid "A microSD card"
+msgstr "Một thẻ microSD"
+
+#: docs/hardware.md
+msgid "For smartcard features: a smartcard reader (e.g. the SEC1210 hat) and JavaCards"
+msgstr "Với các tính năng thẻ thông minh: một đầu đọc thẻ thông minh (ví dụ hat SEC1210) và các thẻ JavaCard"
+
+#: docs/hardware.md
+msgid "Boards, cameras and displays"
+msgstr "Bo mạch, camera và màn hình"
+
+#: docs/hardware.md
+msgid "Main boards and cameras: [Shopping List → Main Board and Camera](./shopping_list.md#main-board-and-camera)"
+msgstr "Bo mạch chính và camera: [Danh sách mua sắm → Bo mạch chính và camera](./shopping_list.md#main-board-and-camera)"
+
+#: docs/hardware.md
+msgid "Displays: [Shopping List → Display](./shopping_list.md#display) and the display table in [Hardware platform support](./hardware_platform_support.md)"
+msgstr "Màn hình: [Danh sách mua sắm → Màn hình](./shopping_list.md#display) và bảng màn hình trong [Hỗ trợ nền tảng phần cứng](./hardware_platform_support.md)"
+
+#: docs/hardware.md
+msgid "Pin mappings and profiles: [IO config](./io_config.md)"
+msgstr "Ánh xạ chân và profile: [Cấu hình IO](./io_config.md)"
+
+#: docs/hardware.md
+msgid "Smartcard hardware"
+msgstr "Phần cứng thẻ thông minh"
+
+#: docs/hardware.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers and wiring"
+msgstr "[Tích hợp và cài đặt thẻ thông minh](./smartcard_support_installation.md) — đầu đọc và đấu dây"
+
+#: docs/hardware.md
+msgid "[Electronics designs](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — smartcard hats and the all-in-one Luckfox board"
+msgstr "[Thiết kế điện tử](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — các hat thẻ thông minh và bo Luckfox tất cả trong một"
+
+#: docs/hardware.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what to flash onto a card"
+msgstr "[Các applet JavaCard kèm theo](./javacard_applets.md) — cần cài gì lên thẻ"
+
+#: docs/hardware.md
+msgid "Cases and assembly"
+msgstr "Vỏ và lắp ráp"
+
+#: docs/hardware.md
+msgid "Free 3D-printable cases live in the [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) folder:"
+msgstr "Các mẫu vỏ in 3D miễn phí nằm trong thư mục [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures):"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill and more"
+msgstr "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill và nhiều mẫu khác"
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Mini/Max adaptor boards** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+msgstr "**Bo chuyển đổi Luckfox Pico Mini/Max** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (the camera is held with 2x M2 6–8 mm screws; the body and faceplate depend on the mounting method and board revision)"
+msgstr "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (camera được giữ bằng 2 vít M2 dài 6–8 mm; thân vỏ và mặt trước tùy thuộc vào cách gắn và phiên bản bo)"
+
+#: docs/hardware.md
+msgid "Ready-made cases and kits are also sold at the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Vỏ làm sẵn và bộ kit cũng được bán tại [cửa hàng Crypto Guide](https://cryptoguide.tips/shop/)."
+
+#: docs/hardware.md
+msgid "Related hardware docs"
+msgstr "Tài liệu phần cứng liên quan"
+
+#: docs/hardware.md
+msgid "[Battery](./battery.md) — battery monitoring hardware"
+msgstr "[Pin](./battery.md) — phần cứng theo dõi pin"
+
+#: docs/hardware.md
+msgid "[Legacy hardware](./legacy_hardware.md) — older Raspberry Pi revisions"
+msgstr "[Phần cứng cũ](./legacy_hardware.md) — các phiên bản Raspberry Pi cũ hơn"
 
 #: docs/hardware_platform_support.md
 msgid "Hardware Platform Support"
 msgstr "Các nền tảng phần cứng được hỗ trợ"
 
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports multiple hardware platforms via runtime profile detection and per-platform IO mappings."
+msgstr "SeedSigner hỗ trợ nhiều nền tảng phần cứng nhờ phát hiện profile khi chạy và ánh xạ IO riêng cho từng nền tảng."
+
+#: docs/hardware_platform_support.md
+msgid "For a consolidated per-profile mapping table and GPIO40 header reference, see `docs/io_config.md`."
+msgstr "Để xem bảng ánh xạ tổng hợp theo từng profile và tham khảo đầu cắm GPIO40, xem `docs/io_config.md`."
+
+#: docs/hardware_platform_support.md
+msgid "Where platform support is defined"
+msgstr "Nơi định nghĩa hỗ trợ nền tảng"
+
+#: docs/hardware_platform_support.md
+msgid "Source of truth for supported models, detection regex patterns, and IO pin maps."
+msgstr "Nguồn chuẩn cho các mẫu được hỗ trợ, mẫu regex để phát hiện và sơ đồ chân IO."
+
+#: docs/hardware_platform_support.md
+msgid "Loads platform definitions and resolves runtime profile to hardware profile."
+msgstr "Tải các định nghĩa nền tảng và phân giải profile khi chạy thành profile phần cứng."
+
+#: docs/hardware_platform_support.md
+msgid "Detects runtime profile from `/proc/device-tree/model`."
+msgstr "Phát hiện profile khi chạy từ `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Applies platform defaults for hardware profile, display config, and camera rotation."
+msgstr "Áp dụng các giá trị mặc định của nền tảng cho profile phần cứng, cấu hình màn hình và góc xoay camera."
+
+#: docs/hardware_platform_support.md
+msgid "How detection works"
+msgstr "Cách hoạt động của việc phát hiện"
+
+#: docs/hardware_platform_support.md
+msgid "Device model string is read from `/proc/device-tree/model`."
+msgstr "Chuỗi tên mẫu thiết bị được đọc từ `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Regex patterns in `io_config.json` are matched to select a `runtime_profile`."
+msgstr "Các mẫu regex trong `io_config.json` được so khớp để chọn một `runtime_profile`."
+
+#: docs/hardware_platform_support.md
+msgid "Runtime profile is mapped to a hardware profile (`shortname`, e.g. `RPI_40`)."
+msgstr "Profile khi chạy được ánh xạ sang một profile phần cứng (`shortname`, ví dụ `RPI_40`)."
+
+#: docs/hardware_platform_support.md
+msgid "Hardware profile pin mappings are used by hardware modules (display, buttons, camera)."
+msgstr "Các ánh xạ chân của profile phần cứng được các mô-đun phần cứng (màn hình, nút, camera) sử dụng."
+
+#: docs/hardware_platform_support.md
+msgid "Supported platform profiles"
+msgstr "Các profile nền tảng được hỗ trợ"
+
+#: docs/hardware_platform_support.md
+msgid "Current profiles in `io_config.json`:"
+msgstr "Các profile hiện có trong `io_config.json`:"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_40` (Raspberry Pi 40-pin variants, includes Zero/Zero W/Zero 2 W and newer Pis)"
+msgstr "`RPI_40` (các biến thể Raspberry Pi 40 chân, gồm Zero/Zero W/Zero 2 W và các Pi mới hơn)"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_26` (legacy Raspberry Pi 26-pin variants)"
+msgstr "`RPI_26` (các biến thể Raspberry Pi 26 chân cũ)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_22` (Luckfox Pico 22-pin)"
+msgstr "`FOX_22` (Luckfox Pico 22 chân)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_40` (Luckfox Pico 40-pin)"
+msgstr "`FOX_40` (Luckfox Pico 40 chân)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_PI` (Luckfox Pico Pi)"
+msgstr "`FOX_PI` (Luckfox Pico Pi)"
+
+#: docs/hardware_platform_support.md
+msgid "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB camera)"
+msgstr "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, camera USB)"
+
+#: docs/hardware_platform_support.md
+msgid "Supported displays"
+msgstr "Các màn hình được hỗ trợ"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports several SPI display modules. The active display driver is selected via **Settings → Hardware → Display type** (or via a SettingsQR)."
+msgstr "SeedSigner hỗ trợ một số mô-đun màn hình SPI. Trình điều khiển màn hình đang dùng được chọn qua **Settings → Hardware → Display type** (hoặc qua SettingsQR)."
+
+#: docs/hardware_platform_support.md docs/shopping_list.md
+msgid "Display"
+msgstr "Màn hình"
+
+#: docs/hardware_platform_support.md
+msgid "Config value"
+msgstr "Giá trị cấu hình"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+#: docs/hardware_platform_support.md docs/io_config.md
+msgid "Driver"
+msgstr "Trình điều khiển"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.3\" LCD HAT (ST7789)"
+msgstr "Waveshare 1.3\" LCD HAT (ST7789)"
+
+#: docs/hardware_platform_support.md
+msgid "Default; original SeedSigner display"
+msgstr "Mặc định; màn hình SeedSigner ban đầu"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240 (e.g. 2.0\" IPS)"
+msgstr "ST7789 320×240 (ví dụ IPS 2.0\")"
+
+#: docs/hardware_platform_support.md
+msgid "Natively portrait; 90° rotation applied"
+msgstr "Vốn là màn hình dọc; được áp dụng xoay 90°"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.44\" LCD HAT (ST7735S)"
+msgstr "Waveshare 1.44\" LCD HAT (ST7735S)"
+
+#: docs/hardware_platform_support.md
+msgid "UI renders at 240×240 and downscales"
+msgstr "UI được dựng ở 240×240 rồi thu nhỏ"
+
+#: docs/hardware_platform_support.md
+msgid "ILI9341 320×240"
+msgstr "ILI9341 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "Beta support"
+msgstr "Hỗ trợ beta"
+
+#: docs/hardware_platform_support.md
+msgid "The Waveshare 1.3\" and 1.44\" LCD HATs share the same GPIO40 header pinout and use the same `RPI_40` hardware profile — only the display driver setting differs. See `docs/io_config.md` for wiring details."
+msgstr "Waveshare 1.3\" và 1.44\" LCD HAT có cùng sơ đồ chân đầu cắm GPIO40 và dùng cùng profile phần cứng `RPI_40` — chỉ khác nhau ở cài đặt trình điều khiển màn hình. Xem `docs/io_config.md` để biết chi tiết đấu dây."
+
+#: docs/hardware_platform_support.md
+msgid "Display switching shortcut (very-long-press)"
+msgstr "Lối tắt chuyển màn hình (nhấn giữ rất lâu)"
+
+#: docs/hardware_platform_support.md
+msgid "While on the **home screen**, holding the joystick in one direction for **5 seconds or more** will switch the display driver without navigating to Settings. This is useful when the current display setting doesn't match the physical hardware (e.g. after swapping HATs) and the screen is unreadable."
+msgstr "Khi đang ở **màn hình chính**, giữ cần điều khiển theo một hướng trong **5 giây trở lên** sẽ chuyển trình điều khiển màn hình mà không cần vào Settings. Điều này hữu ích khi cài đặt màn hình hiện tại không khớp với phần cứng thật (ví dụ sau khi đổi HAT) và không đọc được màn hình."
+
+#: docs/hardware_platform_support.md
+msgid "Joystick direction"
+msgstr "Hướng cần điều khiển"
+
+#: docs/hardware_platform_support.md
+msgid "Switches to"
+msgstr "Chuyển sang"
+
+#: docs/hardware_platform_support.md
+msgid "**Up** (hold 5 s)"
+msgstr "**Lên** (giữ 5 giây)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 240×240"
+msgstr "ST7789 240×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Right** (hold 5 s)"
+msgstr "**Phải** (giữ 5 giây)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240"
+msgstr "ST7789 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Down** (hold 5 s)"
+msgstr "**Xuống** (giữ 5 giây)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7735 128×128"
+msgstr "ST7735 128×128"
+
+#: docs/hardware_platform_support.md
+msgid "The setting is persisted if **Persistent Settings** is enabled. After switching, the home screen re-renders automatically with the new display dimensions."
+msgstr "Cài đặt này được lưu lại nếu **Persistent Settings** được bật. Sau khi chuyển, màn hình chính tự động được dựng lại với kích thước màn hình mới."
+
+#: docs/hardware_platform_support.md
+msgid "Button GPIO mapping format"
+msgstr "Định dạng ánh xạ GPIO của nút"
+
+#: docs/hardware_platform_support.md
+msgid "Button mappings live under each model's `buttons` object."
+msgstr "Ánh xạ nút nằm trong đối tượng `buttons` của từng mẫu."
+
+#: docs/hardware_platform_support.md
+msgid "Accepted entry formats:"
+msgstr "Các định dạng mục được chấp nhận:"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip1\", 25]`"
+msgstr "Ví dụ: `[\"/dev/gpiochip1\", 25]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+msgstr "Ví dụ: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`[line]` (platforms using global line numbering with periphery)"
+msgstr "`[line]` (các nền tảng dùng cách đánh số line toàn cục với periphery)"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[58]`"
+msgstr "Ví dụ: `[58]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[6, \"pull_up\"]`"
+msgstr "Ví dụ: `[6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`bias` is optional. When present as the last string element (e.g. `[chip, line, \"pull_up\"]` or `[line, \"pull_up\"]`), it is passed to `periphery.GPIO(..., bias=<value>)`. When absent, input GPIO is opened without an explicit bias."
+msgstr "`bias` là tùy chọn. Khi có mặt dưới dạng phần tử chuỗi cuối cùng (ví dụ `[chip, line, \"pull_up\"]` hoặc `[line, \"pull_up\"]`), nó được truyền cho `periphery.GPIO(..., bias=<value>)`. Khi không có, GPIO đầu vào được mở mà không chỉ định bias."
+
+#: docs/hardware_platform_support.md
+msgid "For Raspberry Pi profiles (`RPI_40`, `RPI_26`), button entries are configured with inline `\"pull_up\"` bias to match active-low button reads."
+msgstr "Với các profile Raspberry Pi (`RPI_40`, `RPI_26`), các mục nút được cấu hình kèm bias `\"pull_up\"` để phù hợp với việc đọc nút kích hoạt mức thấp."
+
+#: docs/hardware_platform_support.md
+msgid "IO mapping summary by profile"
+msgstr "Tóm tắt ánh xạ IO theo profile"
+
+#: docs/hardware_platform_support.md
+msgid "This is a quick reference summary of the mappings currently defined in `src/seedsigner/hardware/io_config.json`."
+msgstr "Đây là bản tóm tắt tra cứu nhanh các ánh xạ hiện được định nghĩa trong `src/seedsigner/hardware/io_config.json`."
+
+#: docs/hardware_platform_support.md
+msgid "Display:"
+msgstr "Màn hình:"
+
+#: docs/hardware_platform_support.md
+msgid "SPI: `bus 0`, `device 0`"
+msgstr "SPI: `bus 0`, `device 0`"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`):"
+msgstr "Các nút (tất cả với `\"pull_up\"`):"
+
+#: docs/hardware_platform_support.md
+msgid "Camera:"
+msgstr "Camera:"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `480x480`"
+msgstr "Độ phân giải: `480x480`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `4`"
+msgstr "Tốc độ khung hình: `4`"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video12`"
+msgstr "Thiết bị: `/dev/video12`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `GREY`"
+msgstr "Định dạng pixel: `GREY`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `6`"
+msgstr "Tốc độ khung hình: `6`"
+
+#: docs/hardware_platform_support.md
+msgid "Display (explicit gpiochip + line selectors; 7J1 header, Waveshare-compatible physical pin positions):"
+msgstr "Màn hình (chỉ định rõ gpiochip + line; đầu cắm 7J1, vị trí chân vật lý tương thích Waveshare):"
+
+#: docs/hardware_platform_support.md
+msgid "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+msgstr "`dc`: `[\"/dev/gpiochip1\", 79]` (chân 22, sysfs 480, GPIOX_0)"
+
+#: docs/hardware_platform_support.md
+msgid "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+msgstr "`rst`: `[\"/dev/gpiochip1\", 20]` (chân 13, sysfs 421, GPIOH_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+msgstr "`bl`: `[\"/dev/gpiochip1\", 25]` (chân 18, sysfs 426, GPIOH_9)"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`; explicit gpiochip + line mappings):"
+msgstr "Các nút (tất cả với `\"pull_up\"`; ánh xạ chỉ định rõ gpiochip + line):"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+msgstr "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (chân 31, sysfs 503, GPIOAO_2)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+msgstr "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (chân 35, sysfs 487, GPIOX_7)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+msgstr "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (chân 29, sysfs 477, GPIODV_27)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+msgstr "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (chân 37, sysfs 485, GPIOX_5)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+msgstr "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (chân 33, sysfs 486, GPIOX_6)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+msgstr "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (chân 40, sysfs 484, GPIOX_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+msgstr "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (chân 38, sysfs 483, GPIOX_3)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+msgstr "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (chân 36, sysfs 482, GPIOX_2)"
+
+#: docs/hardware_platform_support.md
+msgid "Camera (USB):"
+msgstr "Camera (USB):"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video1`"
+msgstr "Thiết bị: `/dev/video1`"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `1280x720`"
+msgstr "Độ phân giải: `1280x720`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `YUYV`"
+msgstr "Định dạng pixel: `YUYV`"
+
 #: docs/io_config.md
 msgid "IO Config Reference"
 msgstr "Tham khảo cấu hình IO"
 
+#: docs/io_config.md
+msgid "This document summarizes the hardware mappings in `src/seedsigner/hardware/io_config.json` and how to add new profiles."
+msgstr "Tài liệu này tóm tắt các ánh xạ phần cứng trong `src/seedsigner/hardware/io_config.json` và cách thêm profile mới."
+
+#: docs/io_config.md
+msgid "GPIO40 Header (Raspberry Pi style physical pinout)"
+msgstr "Đầu cắm GPIO40 (sơ đồ chân vật lý kiểu Raspberry Pi)"
+
+#: docs/io_config.md
+msgid "The table below uses standard 40-pin physical numbering and highlights:"
+msgstr "Bảng dưới đây dùng cách đánh số vật lý 40 chân tiêu chuẩn và làm nổi bật:"
+
+#: docs/io_config.md
+msgid "Waveshare 1.3\" LCD HAT signals (`DC`, `RST`, `BL`, keys)"
+msgstr "Các tín hiệu của Waveshare 1.3\" LCD HAT (`DC`, `RST`, `BL`, các phím)"
+
+#: docs/io_config.md
+msgid "UART (`UART-TX`, `UART-RX`; e.g., SEC1210 smart card reader)"
+msgstr "UART (`UART-TX`, `UART-RX`; ví dụ đầu đọc thẻ thông minh SEC1210)"
+
+#: docs/io_config.md
+msgid "I2C (`I2C-SDA`, `I2C-SCL`; e.g., NFC reader, battery monitor, or touchscreen interface)"
+msgstr "I2C (`I2C-SDA`, `I2C-SCL`; ví dụ đầu đọc NFC, bộ theo dõi pin hoặc giao tiếp màn hình cảm ứng)"
+
+#: docs/io_config.md
+msgid "Power / Ground"
+msgstr "Nguồn / Đất (GND)"
+
+#: docs/io_config.md
+msgid "Left Pin"
+msgstr "Chân trái"
+
+#: docs/io_config.md
+msgid "Left Signal"
+msgstr "Tín hiệu trái"
+
+#: docs/io_config.md
+msgid "Right Signal"
+msgstr "Tín hiệu phải"
+
+#: docs/io_config.md
+msgid "Right Pin"
+msgstr "Chân phải"
+
+#: docs/io_config.md
+msgid "GPIO2 / SDA1 (`I2C-SDA`)"
+msgstr "GPIO2 / SDA1 (`I2C-SDA`)"
+
+#: docs/io_config.md
+msgid "GPIO3 / SCL1 (`I2C-SCL`)"
+msgstr "GPIO3 / SCL1 (`I2C-SCL`)"
+
+#: docs/io_config.md
+msgid "GND"
+msgstr "GND"
+
+#: docs/io_config.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/io_config.md
+msgid "GPIO14 / TXD0 (`UART-TX`)"
+msgstr "GPIO14 / TXD0 (`UART-TX`)"
+
+#: docs/io_config.md
+msgid "GPIO15 / RXD0 (`UART-RX`)"
+msgstr "GPIO15 / RXD0 (`UART-RX`)"
+
+#: docs/io_config.md
+msgid "GPIO17"
+msgstr "GPIO17"
+
+#: docs/io_config.md
+msgid "GPIO18"
+msgstr "GPIO18"
+
+#: docs/io_config.md
+msgid "GPIO27 (`LCD-RST`)"
+msgstr "GPIO27 (`LCD-RST`)"
+
+#: docs/io_config.md
+msgid "GPIO22"
+msgstr "GPIO22"
+
+#: docs/io_config.md
+msgid "GPIO23"
+msgstr "GPIO23"
+
+#: docs/io_config.md
+msgid "GPIO24 (`LCD-BL`)"
+msgstr "GPIO24 (`LCD-BL`)"
+
+#: docs/io_config.md
+msgid "GPIO10 / MOSI (`LCD-MOSI`)"
+msgstr "GPIO10 / MOSI (`LCD-MOSI`)"
+
+#: docs/io_config.md
+msgid "GPIO9 / MISO"
+msgstr "GPIO9 / MISO"
+
+#: docs/io_config.md
+msgid "GPIO25 (`LCD-DC`)"
+msgstr "GPIO25 (`LCD-DC`)"
+
+#: docs/io_config.md
+msgid "GPIO11 / SCLK (`LCD-SCLK`)"
+msgstr "GPIO11 / SCLK (`LCD-SCLK`)"
+
+#: docs/io_config.md
+msgid "GPIO8 / CE0 (`LCD-CS`)"
+msgstr "GPIO8 / CE0 (`LCD-CS`)"
+
+#: docs/io_config.md
+msgid "GPIO7 / CE1"
+msgstr "GPIO7 / CE1"
+
+#: docs/io_config.md
+msgid "GPIO0 / ID_SD (`I2C0-SDA`)"
+msgstr "GPIO0 / ID_SD (`I2C0-SDA`)"
+
+#: docs/io_config.md
+msgid "GPIO1 / ID_SC (`I2C0-SCL`)"
+msgstr "GPIO1 / ID_SC (`I2C0-SCL`)"
+
+#: docs/io_config.md
+msgid "GPIO5 (`KEY_LEFT`)"
+msgstr "GPIO5 (`KEY_LEFT`)"
+
+#: docs/io_config.md
+msgid "GPIO6 (`KEY_UP`)"
+msgstr "GPIO6 (`KEY_UP`)"
+
+#: docs/io_config.md
+msgid "GPIO12"
+msgstr "GPIO12"
+
+#: docs/io_config.md
+msgid "GPIO13 (`KEY_PRESS`)"
+msgstr "GPIO13 (`KEY_PRESS`)"
+
+#: docs/io_config.md
+msgid "GPIO19 (`KEY_DOWN`)"
+msgstr "GPIO19 (`KEY_DOWN`)"
+
+#: docs/io_config.md
+msgid "GPIO16 (`KEY3`)"
+msgstr "GPIO16 (`KEY3`)"
+
+#: docs/io_config.md
+msgid "GPIO26 (`KEY_RIGHT`)"
+msgstr "GPIO26 (`KEY_RIGHT`)"
+
+#: docs/io_config.md
+msgid "GPIO20 (`KEY2`)"
+msgstr "GPIO20 (`KEY2`)"
+
+#: docs/io_config.md
+msgid "GPIO21 (`KEY1`)"
+msgstr "GPIO21 (`KEY1`)"
+
+#: docs/io_config.md
+msgid "Waveshare SPI display pin notes"
+msgstr "Ghi chú về chân màn hình SPI Waveshare"
+
+#: docs/io_config.md
+msgid "The Waveshare 1.3\" LCD HAT (ST7789, 240×240) and 1.44\" LCD HAT (ST7735S, 128×128) share the same GPIO40 header pinout:"
+msgstr "Waveshare 1.3\" LCD HAT (ST7789, 240×240) và 1.44\" LCD HAT (ST7735S, 128×128) có cùng sơ đồ chân đầu cắm GPIO40:"
+
+#: docs/io_config.md
+msgid "`SPI0_MOSI`: pin `19` (`GPIO10`)"
+msgstr "`SPI0_MOSI`: chân `19` (`GPIO10`)"
+
+#: docs/io_config.md
+msgid "`SPI0_SCLK`: pin `23` (`GPIO11`)"
+msgstr "`SPI0_SCLK`: chân `23` (`GPIO11`)"
+
+#: docs/io_config.md
+msgid "`CS` / `LCD-CS` (`SPI0_CE0`): pin `24` (`GPIO8`)"
+msgstr "`CS` / `LCD-CS` (`SPI0_CE0`): chân `24` (`GPIO8`)"
+
+#: docs/io_config.md
+msgid "`DC`: pin `22` (`GPIO25`)"
+msgstr "`DC`: chân `22` (`GPIO25`)"
+
+#: docs/io_config.md
+msgid "`RST`: pin `13` (`GPIO27`)"
+msgstr "`RST`: chân `13` (`GPIO27`)"
+
+#: docs/io_config.md
+msgid "`BL`: pin `18` (`GPIO24`)"
+msgstr "`BL`: chân `18` (`GPIO24`)"
+
+#: docs/io_config.md
+msgid "Power: pin `1` (`3V3`)"
+msgstr "Nguồn: chân `1` (`3V3`)"
+
+#: docs/io_config.md
+msgid "Ground: e.g. pin `6` (`GND`)"
+msgstr "Đất: ví dụ chân `6` (`GND`)"
+
+#: docs/io_config.md
+msgid "Both HATs use the same `RPI_40` hardware profile — the only difference is the display driver setting:"
+msgstr "Cả hai HAT dùng cùng profile phần cứng `RPI_40` — khác biệt duy nhất là cài đặt trình điều khiển màn hình:"
+
+#: docs/io_config.md
+msgid "HAT"
+msgstr "HAT"
+
+#: docs/io_config.md
+msgid "Display setting"
+msgstr "Cài đặt màn hình"
+
+#: docs/io_config.md
+msgid "1.3\" LCD HAT (240×240)"
+msgstr "1.3\" LCD HAT (240×240)"
+
+#: docs/io_config.md
+msgid "`st7789_240x240` (default)"
+msgstr "`st7789_240x240` (mặc định)"
+
+#: docs/io_config.md
+msgid "1.44\" LCD HAT (128×128)"
+msgstr "1.44\" LCD HAT (128×128)"
+
+#: docs/io_config.md
+msgid "To use the 1.44\" HAT, change the **Display type** setting to `st7735 128x128` (or use a SettingsQR with `disp_conf=st7735_128x128`)."
+msgstr "Để dùng HAT 1.44\", đổi cài đặt **Display type** thành `st7735 128x128` (hoặc dùng SettingsQR với `disp_conf=st7735_128x128`)."
+
+#: docs/io_config.md
+msgid "CS and the three wiring options"
+msgstr "CS và ba tùy chọn đấu dây"
+
+#: docs/io_config.md
+msgid "When `\"cs\"` is **not** set to `\"disabled\"`, the kernel manages the CE GPIO (e.g. CE0/GPIO8 for `spi_device: 0`) as a pure output — it drives the pin low before each transfer and high afterwards.  What matters for the display is the **LCD CS pin state**, which is determined by whichever path you choose:"
+msgstr "Khi `\"cs\"` **không** được đặt thành `\"disabled\"`, kernel quản lý GPIO CE (ví dụ CE0/GPIO8 với `spi_device: 0`) như một đầu ra thuần túy — nó kéo chân xuống mức thấp trước mỗi lần truyền và lên mức cao sau đó. Điều quan trọng với màn hình là **trạng thái chân CS của LCD**, do cách đấu mà bạn chọn quyết định:"
+
+#: docs/io_config.md
+msgid "LCD CS wiring"
+msgstr "Đấu dây CS của LCD"
+
+#: docs/io_config.md
+msgid "CE wiring"
+msgstr "Đấu dây CE"
+
+#: docs/io_config.md
+msgid "Display works?"
+msgstr "Màn hình hoạt động?"
+
+#: docs/io_config.md
+msgid "Tied to GND"
+msgstr "Nối với GND"
+
+#: docs/io_config.md
+msgid "Not connected to LCD"
+msgstr "Không nối với LCD"
+
+#: docs/io_config.md
+msgid "✅ Yes"
+msgstr "✅ Có"
+
+#: docs/io_config.md
+msgid "LCD always selected; CE is irrelevant. Use `\"cs\": \"disabled\"`."
+msgstr "LCD luôn được chọn; CE không còn ý nghĩa. Dùng `\"cs\": \"disabled\"`."
+
+#: docs/io_config.md
+msgid "Connected to LCD CS"
+msgstr "Nối với CS của LCD"
+
+#: docs/io_config.md
+msgid "⚠️ Risky"
+msgstr "⚠️ Rủi ro"
+
+#: docs/io_config.md
+msgid "GND and CE fight when CE goes high. Do not do this."
+msgstr "GND và CE xung đột khi CE lên mức cao. Đừng làm vậy."
+
+#: docs/io_config.md
+msgid "Wired to CE0"
+msgstr "Nối với CE0"
+
+#: docs/io_config.md
+msgid "CE0 connected to LCD CS"
+msgstr "CE0 nối với CS của LCD"
+
+#: docs/io_config.md
+msgid "Standard HAT wiring; default config."
+msgstr "Đấu dây HAT tiêu chuẩn; cấu hình mặc định."
+
+#: docs/io_config.md
+msgid "Floating"
+msgstr "Thả nổi"
+
+#: docs/io_config.md
+msgid "CE0 not wired to LCD"
+msgstr "CE0 không nối với LCD"
+
+#: docs/io_config.md
+msgid "❌ No"
+msgstr "❌ Không"
+
+#: docs/io_config.md
+msgid "**Silent failure** — SPI transfers succeed in software but LCD ignores all bytes."
+msgstr "**Lỗi âm thầm** — việc truyền SPI thành công trong phần mềm nhưng LCD bỏ qua mọi byte."
+
+#: docs/io_config.md
+msgid "**Key insight:** if the LCD CS pin is **permanently tied to GND**, the LCD is always selected and will receive every SPI byte regardless of whether the SBC's CE pin is connected.  The CE pin becomes irrelevant.  In this case the `spidev` device (e.g. `/dev/spidev0.0`) still works, but you should add `\"cs\": \"disabled\"` to make the configuration explicit and to prevent the kernel from driving the CE GPIO unnecessarily."
+msgstr "**Điểm mấu chốt:** nếu chân CS của LCD được **nối cố định với GND**, LCD luôn được chọn và sẽ nhận mọi byte SPI bất kể chân CE của SBC có được nối hay không. Chân CE không còn ý nghĩa. Trong trường hợp này, thiết bị `spidev` (ví dụ `/dev/spidev0.0`) vẫn hoạt động, nhưng bạn nên thêm `\"cs\": \"disabled\"` để cấu hình được rõ ràng và để ngăn kernel điều khiển GPIO CE một cách không cần thiết."
+
+#: docs/io_config.md
+msgid "**Silent failure:** if LCD CS is **floating** (not tied to GND and not wired to CE), every `SPI.transfer()` call succeeds in software — no exception, no `errno` — but the LCD ignores every byte.  The display stays blank with no error.  The driver logs a `WARNING` at startup when kernel-managed CS is active to alert you to this risk."
+msgstr "**Lỗi âm thầm:** nếu CS của LCD bị **thả nổi** (không nối với GND và cũng không nối với CE), mọi lệnh gọi `SPI.transfer()` đều thành công trong phần mềm — không có ngoại lệ, không có `errno` — nhưng LCD bỏ qua mọi byte. Màn hình vẫn trống mà không báo lỗi. Trình điều khiển ghi một `WARNING` khi khởi động nếu CS do kernel quản lý đang hoạt động, để cảnh báo bạn về rủi ro này."
+
+#: docs/io_config.md
+msgid "CS tied to ground (no GPIO chip-select)"
+msgstr "CS nối đất (không có chip-select qua GPIO)"
+
+#: docs/io_config.md
+msgid "If there are no other devices on the SPI bus, the simplest and most robust wiring is to tie the LCD CS pin directly to GND.  Leave the SBC CE pin unconnected (or simply don't wire it to the LCD).  Then add `\"cs\": \"disabled\"` to the `display` section of the profile:"
+msgstr "Nếu không có thiết bị nào khác trên bus SPI, cách đấu dây đơn giản và chắc chắn nhất là nối trực tiếp chân CS của LCD với GND. Để chân CE của SBC không kết nối (hoặc đơn giản là không nối nó với LCD). Sau đó thêm `\"cs\": \"disabled\"` vào phần `display` của profile:"
+
+#: docs/io_config.md
+msgid "When `\"cs\": \"disabled\"` is present the driver opens the SPI device with the `SPI_NO_CS` kernel flag (`0x40`), which prevents the kernel from asserting or de-asserting any CE GPIO.  The display is always selected via the hardwired ground connection, and the RST line handles the hardware reset during initialisation."
+msgstr "Khi có `\"cs\": \"disabled\"`, trình điều khiển mở thiết bị SPI với cờ kernel `SPI_NO_CS` (`0x40`), ngăn kernel kích hoạt hoặc nhả bất kỳ GPIO CE nào. Màn hình luôn được chọn qua kết nối đất cố định, còn đường RST đảm nhiệm việc đặt lại phần cứng trong lúc khởi tạo."
+
+#: docs/io_config.md
+msgid "If the display is blank and you are using kernel-managed CS, check:"
+msgstr "Nếu màn hình trống và bạn đang dùng CS do kernel quản lý, hãy kiểm tra:"
+
+#: docs/io_config.md
+msgid "The CE pin is physically connected to the LCD CS pin, **or** LCD CS is tied to GND."
+msgstr "Chân CE được nối vật lý với chân CS của LCD, **hoặc** CS của LCD được nối với GND."
+
+#: docs/io_config.md
+msgid "The correct `spi_device` index matches the CE pin used (e.g. `0` → CE0/GPIO8, `1` → CE1/GPIO7 on a Raspberry Pi)."
+msgstr "Chỉ số `spi_device` đúng, khớp với chân CE đang dùng (ví dụ `0` → CE0/GPIO8, `1` → CE1/GPIO7 trên Raspberry Pi)."
+
+#: docs/io_config.md
+msgid "If there is only one device on the bus, prefer `\"cs\": \"disabled\"` + LCD CS to GND."
+msgstr "Nếu chỉ có một thiết bị trên bus, nên dùng `\"cs\": \"disabled\"` + nối CS của LCD với GND."
+
+#: docs/io_config.md
+msgid "Hardware profile mapping summary"
+msgstr "Tóm tắt ánh xạ các profile phần cứng"
+
+#: docs/io_config.md
+msgid "Values shown are exactly how mappings are stored in `io_config.json`."
+msgstr "Các giá trị hiển thị đúng như cách ánh xạ được lưu trong `io_config.json`."
+
+#: docs/io_config.md
+msgid "Profile"
+msgstr "Profile"
+
+#: docs/io_config.md
+msgid "Runtime profile"
+msgstr "Profile khi chạy"
+
+#: docs/io_config.md
+msgid "Display (`dc/rst/bl`)"
+msgstr "Màn hình (`dc/rst/bl`)"
+
+#: docs/io_config.md
+msgid "Buttons"
+msgstr "Các nút"
+
+#: docs/io_config.md
+msgid "**Note:** Raspberry Pi profiles use explicit `/dev/gpiochip0` selectors for display and button pins and do not include a `pixelformat` camera setting. PiCamera uses its own capture format (always RGB) and the OpenCV fallback handles pixel format conversion internally, so a V4L2-style `pixelformat` field is not applicable. The `pixelformat` setting is only used by Luckfox and other V4L2-based camera backends."
+msgstr "**Lưu ý:** Các profile Raspberry Pi chỉ định rõ `/dev/gpiochip0` cho các chân màn hình và nút, và không có cài đặt camera `pixelformat`. PiCamera dùng định dạng chụp riêng (luôn là RGB) và phương án dự phòng OpenCV tự xử lý việc chuyển đổi định dạng pixel, nên trường `pixelformat` kiểu V4L2 không áp dụng. Cài đặt `pixelformat` chỉ được dùng bởi Luckfox và các backend camera khác dựa trên V4L2."
+
+#: docs/io_config.md
+msgid "**Luckfox Pico note:** GPIO pins on Luckfox Pico boards often require additional configuration beyond what is possible in python-periphery or standard Linux GPIO tools. See the [Luckfox startup workflow — GPIO button configuration](https://github.com/3rdIteration/seedsigner-luckfox-pico/blob/master/docs/LUCKFOX_STARTUP_WORKFLOW.md#gpio-button-configuration) documentation for details."
+msgstr "**Lưu ý về Luckfox Pico:** Các chân GPIO trên bo Luckfox Pico thường cần cấu hình thêm, vượt quá những gì python-periphery hoặc các công cụ GPIO tiêu chuẩn của Linux làm được. Xem tài liệu [Quy trình khởi động Luckfox — cấu hình nút GPIO](https://github.com/3rdIteration/seedsigner-luckfox-pico/blob/master/docs/LUCKFOX_STARTUP_WORKFLOW.md#gpio-button-configuration) để biết chi tiết."
+
+#: docs/io_config.md
+msgid "Supported pin selector formats"
+msgstr "Các định dạng chọn chân được hỗ trợ"
+
+#: docs/io_config.md
+msgid "`buttons` currently accepts all of the following:"
+msgstr "`buttons` hiện chấp nhận tất cả các dạng sau:"
+
+#: docs/io_config.md
+msgid "`\"disabled\"` — the button will not be initialized and will never register as pressed"
+msgstr "`\"disabled\"` — nút sẽ không được khởi tạo và không bao giờ được ghi nhận là đã nhấn"
+
+#: docs/io_config.md
+msgid "`display` selectors are consumed directly by `periphery.GPIO(...)` and therefore can be either chip/line or a global line selector."
+msgstr "Các bộ chọn của `display` được `periphery.GPIO(...)` dùng trực tiếp, nên có thể là chip/line hoặc bộ chọn line toàn cục."
+
+#: docs/io_config.md
+msgid "How to add a new hardware profile"
+msgstr "Cách thêm một profile phần cứng mới"
+
+#: docs/io_config.md
+msgid "Add a new model entry to `src/seedsigner/hardware/io_config.json`:"
+msgstr "Thêm một mục mẫu mới vào `src/seedsigner/hardware/io_config.json`:"
+
+#: docs/io_config.md
+msgid "Use a unique `runtime_profile` and `shortname`."
+msgstr "Dùng `runtime_profile` và `shortname` không trùng lặp."
+
+#: docs/io_config.md
+msgid "Ensure regexes are specific enough to avoid matching unrelated boards."
+msgstr "Bảo đảm các regex đủ cụ thể để không khớp với những bo không liên quan."
+
+#: docs/io_config.md
+msgid "Prefer adding pull-up bias on button inputs where hardware is active-low."
+msgstr "Nên thêm bias pull-up cho các đầu vào nút khi phần cứng kích hoạt mức thấp."
+
+#: docs/io_config.md
+msgid "Add/update tests in:"
+msgstr "Thêm/cập nhật các bài kiểm thử trong:"
+
+#: docs/io_config.md
+msgid "`tests/test_luckfox_camera_backend.py` (if runtime profile affects camera handling)"
+msgstr "`tests/test_luckfox_camera_backend.py` (nếu profile khi chạy ảnh hưởng đến việc xử lý camera)"
+
+#: docs/io_config.md
+msgid "Validate locally:"
+msgstr "Kiểm tra trên máy cục bộ:"
+
 #: docs/javacard_applets.md
 msgid "Bundled JavaCard Applets"
 msgstr "Các applet JavaCard kèm theo"
+
+#: docs/javacard_applets.md
+msgid "This fork ships a set of pre-built JavaCard applets and can build more from source. This page explains **what each applet is and does**, and **which one to install**."
+msgstr "Bản fork này đi kèm một bộ applet JavaCard dựng sẵn và có thể build thêm từ mã nguồn. Trang này giải thích **mỗi applet là gì và làm gì**, và **nên cài cái nào**."
+
+#: docs/javacard_applets.md
+msgid "If you are looking at the **Install Applet** list on the device and wondering which file to pick, jump to [Which applet should I install?](#which-applet-should-i-install)."
+msgstr "Nếu bạn đang xem danh sách **Install Applet** trên thiết bị và phân vân nên chọn tệp nào, hãy chuyển đến [Tôi nên cài applet nào?](#which-applet-should-i-install)."
+
+#: docs/javacard_applets.md
+msgid "**Official Satochip documentation:** for the vendor's own guides to the Satochip, SeedKeeper and Satodime ecosystems, see the [Satochip quick-start documentation](https://satochip.io/quick-start/). This page covers how the applets are used *from SeedSigner*."
+msgstr "**Tài liệu chính thức của Satochip:** để xem hướng dẫn của chính nhà cung cấp về các hệ sinh thái Satochip, SeedKeeper và Satodime, xem [tài liệu bắt đầu nhanh của Satochip](https://satochip.io/quick-start/). Trang này trình bày cách dùng các applet *từ SeedSigner*."
+
+#: docs/javacard_applets.md
+msgid "Where the applets come from"
+msgstr "Nguồn gốc của các applet"
+
+#: docs/javacard_applets.md
+msgid "The files live in the repository's [`javacard-cap/`](https://github.com/3rdIteration/seedsigner/tree/dev/javacard-cap) directory and are copied onto the SeedSigner OS image. On the device they appear under **Tools → Smartcard Tools → DIY Tools → Install Applet** and can be flashed straight to a blank JavaCard."
+msgstr "Các tệp nằm trong thư mục [`javacard-cap/`](https://github.com/3rdIteration/seedsigner/tree/dev/javacard-cap) của kho và được chép vào ảnh SeedSigner OS. Trên thiết bị, chúng xuất hiện trong **Tools → Smartcard Tools → DIY Tools → Install Applet** và có thể được cài thẳng lên một JavaCard trắng."
+
+#: docs/javacard_applets.md
+msgid "`javacard-cap/javacard-cap.sha256` pins each file by SHA-256. A test (`tests/test_javacard_cap_manifest.py`) verifies the manifest on every ordinary test run, so a corrupted or substituted CAP is caught before it can be flashed."
+msgstr "`javacard-cap/javacard-cap.sha256` chốt từng tệp bằng SHA-256. Một bài kiểm thử (`tests/test_javacard_cap_manifest.py`) xác minh bản kê này trong mỗi lần chạy kiểm thử thông thường, nên một CAP bị hỏng hoặc bị tráo sẽ bị phát hiện trước khi có thể được cài."
+
+#: docs/javacard_applets.md
+msgid "The applets"
+msgstr "Các applet"
+
+#: docs/javacard_applets.md
+msgid "CAP file"
+msgstr "Tệp CAP"
+
+#: docs/javacard_applets.md
+msgid "Applet"
+msgstr "Applet"
+
+#: docs/javacard_applets.md
+msgid "What it is for"
+msgstr "Công dụng"
+
+#: docs/javacard_applets.md
+msgid "Menu"
+msgstr "Menu"
+
+#: docs/javacard_applets.md
+msgid "PIN-protected storage for BIP-39 seeds, passphrases, multisig descriptors, generic secrets and GPG/BIP85 data"
+msgstr "Lưu trữ được bảo vệ bằng PIN cho seed BIP-39, câu mật khẩu, descriptor đa chữ ký, bí mật chung và dữ liệu GPG/BIP85"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → SeedKeeper Functions"
+msgstr "Tools → Smartcard Tools → SeedKeeper Functions"
+
+#: docs/javacard_applets.md
+msgid "**SeedKeeper + NDEF**"
+msgstr "**SeedKeeper + NDEF**"
+
+#: docs/javacard_applets.md
+msgid "The same SeedKeeper applet **plus** a small companion NDEF applet, so the card can answer NFC tag reads and carry a \"tap to open\" record for the Seedkeeper phone app"
+msgstr "Cùng applet SeedKeeper **cộng thêm** một applet NDEF nhỏ đi kèm, để thẻ có thể trả lời lượt đọc thẻ NFC và mang bản ghi \"chạm để mở\" cho ứng dụng Seedkeeper trên điện thoại"
+
+#: docs/javacard_applets.md
+msgid "A seed-bearing signing card: store a seed, export xpubs, verify/sign PSBTs and messages on-card, 2FA"
+msgstr "Thẻ ký có chứa seed: lưu một seed, xuất xpub, xác minh/ký PSBT và thông điệp trên thẻ, 2FA"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → Satochip Functions"
+msgstr "Tools → Smartcard Tools → Satochip Functions"
+
+#: docs/javacard_applets.md
+msgid "A *bearer* card: pre-generated key slots you can seal/unseal and spend, with no PIN"
+msgstr "Thẻ *vô danh* (bearer): các khe khóa tạo sẵn mà bạn có thể niêm phong/mở niêm phong và chi tiêu, không có PIN"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → Satodime Functions"
+msgstr "Tools → Smartcard Tools → Satodime Functions"
+
+#: docs/javacard_applets.md
+msgid "Status Keycard applet: store a seed, export xpubs, sign PSBTs; PIN/PUK management and optional duress PIN"
+msgstr "Applet Status Keycard: lưu một seed, xuất xpub, ký PSBT; quản lý PIN/PUK và PIN cưỡng ép tùy chọn"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → KeyCard Functions"
+msgstr "Tools → Smartcard Tools → KeyCard Functions"
+
+#: docs/javacard_applets.md
+msgid "**Specter-DIY** MemoryCard"
+msgstr "**Specter-DIY** MemoryCard"
+
+#: docs/javacard_applets.md
+msgid "A simple secure-element store for one BIP-39 mnemonic, with a card PIN"
+msgstr "Kho lưu trữ đơn giản trong phần tử bảo mật cho một mnemonic BIP-39, có PIN thẻ"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → Specter-DIY Functions"
+msgstr "Tools → Smartcard Tools → Specter-DIY Functions"
+
+#: docs/javacard_applets.md
+msgid "**SmartPGP** (RSA-2048)"
+msgstr "**SmartPGP** (RSA-2048)"
+
+#: docs/javacard_applets.md
+msgid "Open-source OpenPGP smart card applet ([github-af/SmartPGP](https://github.com/github-af/SmartPGP)); installed with a random serial; used by the GPG Tools' SmartGPG flows"
+msgstr "Applet thẻ thông minh OpenPGP mã nguồn mở ([github-af/SmartPGP](https://github.com/github-af/SmartPGP)); được cài với số sê-ri ngẫu nhiên; dùng trong các luồng SmartGPG của GPG Tools"
+
+#: docs/javacard_applets.md
+msgid "GPG Tools → SmartGPG"
+msgstr "GPG Tools → SmartGPG"
+
+#: docs/javacard_applets.md
+msgid "**SmartPGP** (RSA-4096)"
+msgstr "**SmartPGP** (RSA-4096)"
+
+#: docs/javacard_applets.md
+msgid "As above, built for RSA-4096 keys"
+msgstr "Như trên, được build cho khóa RSA-4096"
+
+#: docs/javacard_applets.md
+msgid "**VivoKey OTP**"
+msgstr "**VivoKey OTP**"
+
+#: docs/javacard_applets.md
+msgid "YubiKey-compatible TOTP authenticator — turns the card into a hardware one-time-password token you can use anywhere a YubiKey OTP/TOTP is accepted (see [VivoKey/OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator))"
+msgstr "Trình xác thực TOTP tương thích YubiKey — biến thẻ thành token phần cứng tạo mật khẩu một lần, dùng được ở mọi nơi chấp nhận YubiKey OTP/TOTP (xem [VivoKey/OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator))"
+
+#: docs/javacard_applets.md
+msgid "— (install only)"
+msgstr "— (chỉ cài đặt)"
+
+#: docs/javacard_applets.md
+msgid "A **legacy SeedKeeper v0.1** CAP also exists, but only as a hardware-test fixture under [`tests/javacard-cap-legacy/`](https://github.com/3rdIteration/seedsigner/blob/dev/tests/javacard-cap-legacy/README.md). It is deliberately **not** offered in the on-device installer. See [SeedKeeper v0.1](#seedkeeper-v01-legacy) below."
+msgstr "Cũng có một CAP **SeedKeeper v0.1 cũ**, nhưng chỉ dùng làm mẫu kiểm thử phần cứng trong [`tests/javacard-cap-legacy/`](https://github.com/3rdIteration/seedsigner/blob/dev/tests/javacard-cap-legacy/README.md). Nó cố ý **không** được đưa vào trình cài đặt trên thiết bị. Xem [SeedKeeper v0.1](#seedkeeper-v01-legacy) bên dưới."
+
+#: docs/javacard_applets.md
+msgid "Which applet should I install?"
+msgstr "Tôi nên cài applet nào?"
+
+#: docs/javacard_applets.md
+msgid "The device's menu is the quickest guide. Your choices depend on what you want to do:"
+msgstr "Menu của thiết bị là chỉ dẫn nhanh nhất. Lựa chọn tùy thuộc vào điều bạn muốn làm:"
+
+#: docs/javacard_applets.md
+msgid "I want to store seeds / passphrases / descriptors on a card — SeedKeeper"
+msgstr "Tôi muốn lưu seed / câu mật khẩu / descriptor trên thẻ — SeedKeeper"
+
+#: docs/javacard_applets.md
+msgid "Install **`SeedKeeper-0.2-official.cap`**."
+msgstr "Cài **`SeedKeeper-0.2-official.cap`**."
+
+#: docs/javacard_applets.md
+msgid "`SeedKeeper-0.2-official.cap` contains the standard `536565644B6565706572` package only."
+msgstr "`SeedKeeper-0.2-official.cap` chỉ chứa gói `536565644B6565706572` tiêu chuẩn."
+
+#: docs/javacard_applets.md
+msgid "`SeedKeeper-Ndef-v0.2-0.1.cap` contains the **same** SeedKeeper applet **plus** a companion NDEF applet (`...01`). It is otherwise identical and stores secrets the same way."
+msgstr "`SeedKeeper-Ndef-v0.2-0.1.cap` chứa **cùng** applet SeedKeeper **cộng thêm** một applet NDEF đi kèm (`...01`). Ngoài ra nó giống hệt và lưu bí mật theo cùng cách."
+
+#: docs/javacard_applets.md
+msgid "Pick the **NDEF** build only if you want the card to behave as an NFC tag. In practice that means: tapping the card on an Android phone can pop up the Seedkeeper mobile app (the card carries an \"Android App Launch\" NDEF record for `org.satochip.seedkeeper`), or you want to read/write arbitrary NDEF payloads from SeedSigner's **Configure NDEF** menu. If you never tap the card on a phone and only use it with SeedSigner, the plain build is enough."
+msgstr "Chỉ chọn bản **NDEF** nếu bạn muốn thẻ hoạt động như một thẻ NFC. Trên thực tế, điều đó có nghĩa là: chạm thẻ vào điện thoại Android có thể mở ứng dụng di động Seedkeeper (thẻ mang bản ghi NDEF \"Android App Launch\" cho `org.satochip.seedkeeper`), hoặc bạn muốn đọc/ghi các payload NDEF tùy ý từ menu **Configure NDEF** của SeedSigner. Nếu bạn không bao giờ chạm thẻ vào điện thoại và chỉ dùng nó với SeedSigner, bản thường là đủ."
+
+#: docs/javacard_applets.md
+msgid "Both builds are fully usable by SeedSigner. The on-device **Configure NDEF** and **Use Seedkeeper App Link** options in the SeedKeeper card settings only do something useful on the NDEF build."
+msgstr "SeedSigner dùng được đầy đủ cả hai bản. Các tùy chọn **Configure NDEF** và **Use Seedkeeper App Link** trên thiết bị, trong phần cài đặt thẻ SeedKeeper, chỉ có tác dụng trên bản NDEF."
+
+#: docs/javacard_applets.md
+msgid "**DIY shortcut:** in the Install Applet list, choose **8 KB** storage unless you have a reason not to. It is the default and is enough for a handful of seeds, passphrases and descriptors."
+msgstr "**Lối tắt DIY:** trong danh sách Install Applet, chọn dung lượng lưu trữ **8 KB** trừ khi bạn có lý do để chọn khác. Đó là mặc định và đủ cho một số ít seed, câu mật khẩu và descriptor."
+
+#: docs/javacard_applets.md
+msgid "I want a card that signs transactions itself — Satochip"
+msgstr "Tôi muốn một thẻ tự ký giao dịch — Satochip"
+
+#: docs/javacard_applets.md
+msgid "Install **`SatoChip-0.12-official.cap`**. This is a full signing card. You can import a seed, export xpubs for a watch-only wallet, and have the card verify and sign PSBTs (and messages) directly. See [Satochip](./satochip.md)."
+msgstr "Cài **`SatoChip-0.12-official.cap`**. Đây là một thẻ ký hoàn chỉnh. Bạn có thể nhập seed, xuất xpub cho ví chỉ xem, và để thẻ trực tiếp xác minh và ký PSBT (cũng như thông điệp). Xem [Satochip](./satochip.md)."
+
+#: docs/javacard_applets.md
+msgid "I want a bearer card — Satodime"
+msgstr "Tôi muốn một thẻ vô danh (bearer) — Satodime"
+
+#: docs/javacard_applets.md
+msgid "Install **`SatoDime-0.1.2-official.cap`**. A Satodime has key slots whose private keys the card generated and never reveals until you *unseal* a slot. It has **no PIN**. See [Satodime](./satodime.md)."
+msgstr "Cài **`SatoDime-0.1.2-official.cap`**. Satodime có các khe khóa với khóa riêng do chính thẻ tạo ra và không bao giờ tiết lộ cho đến khi bạn *mở niêm phong* khe đó. Nó **không có PIN**. Xem [Satodime](./satodime.md)."
+
+#: docs/javacard_applets.md
+msgid "I want to use a Status Keycard — Keycard"
+msgstr "Tôi muốn dùng Status Keycard — Keycard"
+
+#: docs/javacard_applets.md
+msgid "Install **`Keycard_v3.2.cap`**, then enable **KeyCard support** in Settings → Advanced. See [Keycard](./keycard.md)."
+msgstr "Cài **`Keycard_v3.2.cap`**, rồi bật **KeyCard support** trong Settings → Advanced. Xem [Keycard](./keycard.md)."
+
+#: docs/javacard_applets.md
+msgid "I want a simple mnemonic card — Specter-DIY"
+msgstr "Tôi muốn một thẻ mnemonic đơn giản — Specter-DIY"
+
+#: docs/javacard_applets.md
+msgid "Install **`SpecterDIY.cap`**, then enable **Specter-DIY support** in Settings → Advanced. See [Specter-DIY](./specter_diy.md)."
+msgstr "Cài **`SpecterDIY.cap`**, rồi bật **Specter-DIY support** trong Settings → Advanced. Xem [Specter-DIY](./specter_diy.md)."
+
+#: docs/javacard_applets.md
+msgid "I want an OpenPGP card — SmartPGP"
+msgstr "Tôi muốn một thẻ OpenPGP — SmartPGP"
+
+#: docs/javacard_applets.md
+msgid "Install **`SmartPGP-RSA2048.cap`** or **`SmartPGP-RSA4096.cap`**. [SmartPGP](https://github.com/github-af/SmartPGP) is an open-source OpenPGP smart card applet for JavaCard. It implements the OpenPGP card specification, so you can use the card for GPG key storage, encryption, signing and authentication with any OpenPGP-compatible software, and it supports RSA as well as elliptic-curve (ECC) keys — the two bundled CAPs differ only in the key sizes they are built for."
+msgstr "Cài **`SmartPGP-RSA2048.cap`** hoặc **`SmartPGP-RSA4096.cap`**. [SmartPGP](https://github.com/github-af/SmartPGP) là applet thẻ thông minh OpenPGP mã nguồn mở cho JavaCard. Nó triển khai đặc tả thẻ OpenPGP, nên bạn có thể dùng thẻ để lưu khóa GPG, mã hóa, ký và xác thực với mọi phần mềm tương thích OpenPGP, và nó hỗ trợ cả khóa RSA lẫn khóa đường cong elliptic (ECC) — hai CAP kèm theo chỉ khác nhau ở kích thước khóa mà chúng được build cho."
+
+#: docs/javacard_applets.md
+msgid "SeedSigner generates a random 4-byte serial and embeds it in the AID during installation, matching the [flexsecure applet procedure](https://github.com/DangerousThings/flexsecure-applets/blob/master/docs/applets/1-pgp.md). See [GPG Tools](./gpg_tools.md), including the **SmartGPG** menu for on-card key generation and PIN management."
+msgstr "SeedSigner tạo một số sê-ri ngẫu nhiên 4 byte và nhúng nó vào AID trong lúc cài, theo đúng [quy trình cài applet của flexsecure](https://github.com/DangerousThings/flexsecure-applets/blob/master/docs/applets/1-pgp.md). Xem [GPG Tools](./gpg_tools.md), gồm cả menu **SmartGPG** để tạo khóa trên thẻ và quản lý PIN."
+
+#: docs/javacard_applets.md
+msgid "I want YubiKey-compatible TOTP — VivoKey OTP"
+msgstr "Tôi muốn TOTP tương thích YubiKey — VivoKey OTP"
+
+#: docs/javacard_applets.md
+msgid "Install **`Vivokey-OTP.cap`**. The [VivoKey OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator) applet makes the JavaCard behave like a YubiKey for one-time passwords, so the same card you keep seeds on can also act as a hardware authenticator. SeedSigner installs and uninstalls it like any other applet; the TOTP secrets are managed with VivoKey tooling, not from SeedSigner's menus."
+msgstr "Cài **`Vivokey-OTP.cap`**. Applet [VivoKey OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator) khiến JavaCard hoạt động như một YubiKey cho mật khẩu một lần, nên chính thẻ bạn dùng để lưu seed cũng có thể làm trình xác thực phần cứng. SeedSigner cài và gỡ nó như mọi applet khác; các bí mật TOTP được quản lý bằng công cụ của VivoKey, không phải từ menu của SeedSigner."
+
+#: docs/javacard_applets.md
+msgid "Installing an applet"
+msgstr "Cài một applet"
+
+#: docs/javacard_applets.md
+msgid "Smartcard Tools menu"
+msgstr "Menu Smartcard Tools"
 
 #: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
@@ -499,6 +3677,70 @@ msgstr "Vào **Tools → Smartcard Tools → DIY Tools**."
 #: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Choose **Install Applet**."
 msgstr "Chọn **Install Applet**."
+
+#: docs/javacard_applets.md
+msgid "Select the `.cap` file. Files from the repository come first, followed by any `.cap` files in `javacard-cap/` on the MicroSD card (labelled **Internal** / **MicroSD** so you can tell them apart)."
+msgstr "Chọn tệp `.cap`. Các tệp từ kho được liệt kê trước, sau đó là mọi tệp `.cap` trong `javacard-cap/` trên thẻ MicroSD (được gắn nhãn **Internal** / **MicroSD** để bạn phân biệt)."
+
+#: docs/javacard_applets.md
+msgid "For **SeedKeeper**, choose a storage size:"
+msgstr "Với **SeedKeeper**, chọn dung lượng lưu trữ:"
+
+#: docs/javacard_applets.md
+msgid "Button"
+msgstr "Nút"
+
+#: docs/javacard_applets.md
+msgid "Install parameter"
+msgstr "Tham số cài đặt"
+
+#: docs/javacard_applets.md
+msgid "For **SmartPGP**, SeedSigner generates a random serial number automatically."
+msgstr "Với **SmartPGP**, SeedSigner tự động tạo một số sê-ri ngẫu nhiên."
+
+#: docs/javacard_applets.md
+msgid "Wait for the success screen."
+msgstr "Chờ màn hình thành công."
+
+#: docs/javacard_applets.md
+msgid "DIY Tools menu"
+msgstr "Menu DIY Tools"
+
+#: docs/javacard_applets.md
+msgid "Requirements"
+msgstr "Yêu cầu"
+
+#: docs/javacard_applets.md
+msgid "A blank (or previously wiped) JavaCard. The J3H145 cards sold for Satochip/SeedKeeper use are typical."
+msgstr "Một JavaCard trắng (hoặc đã được xóa trước đó). Các thẻ J3H145 bán để dùng với Satochip/SeedKeeper là loại điển hình."
+
+#: docs/javacard_applets.md
+msgid "A smart card reader. On a contactless/NFC reader, applet *installation* can be less reliable than on a contact reader; if an install fails, try a USB contact reader."
+msgstr "Một đầu đọc thẻ thông minh. Trên đầu đọc không tiếp xúc/NFC, việc *cài* applet có thể kém ổn định hơn so với đầu đọc tiếp xúc; nếu cài không được, hãy thử đầu đọc USB tiếp xúc."
+
+#: docs/javacard_applets.md
+msgid "Installation uses the bundled `pygp` module — you do **not** need `gp.jar` or a separate GlobalPlatform install."
+msgstr "Việc cài đặt dùng mô-đun `pygp` kèm theo — bạn **không** cần `gp.jar` hay một bản cài GlobalPlatform riêng."
+
+#: docs/javacard_applets.md
+msgid "Uninstalling"
+msgstr "Gỡ cài đặt"
+
+#: docs/javacard_applets.md
+msgid "**DIY Tools → Uninstall Applet** lists the applets currently on the card, using friendly names (SeedKeeper, Satochip, Satodime, Keycard, SmartPGP, SpecterDIY, …). Uninstalling erases the applet's data and cannot be undone."
+msgstr "**DIY Tools → Uninstall Applet** liệt kê các applet hiện có trên thẻ bằng tên dễ hiểu (SeedKeeper, Satochip, Satodime, Keycard, SmartPGP, SpecterDIY, …). Gỡ cài đặt sẽ xóa dữ liệu của applet và không thể hoàn tác."
+
+#: docs/javacard_applets.md
+msgid "Card Keys menu"
+msgstr "Menu Card Keys"
+
+#: docs/javacard_applets.md
+msgid "Build applets from source (optional)"
+msgstr "Build applet từ mã nguồn (tùy chọn)"
+
+#: docs/javacard_applets.md
+msgid "**DIY Tools → Build Applets** compiles the Satochip/SeedKeeper/Satodime applets from source and writes the resulting `.cap` files into `javacard-cap/` on the MicroSD card, where **Install Applet** can then flash them."
+msgstr "**DIY Tools → Build Applets** biên dịch các applet Satochip/SeedKeeper/Satodime từ mã nguồn và ghi các tệp `.cap` thu được vào `javacard-cap/` trên thẻ MicroSD, sau đó **Install Applet** có thể cài chúng."
 
 #: docs/legacy_hardware.md
 msgid "Legacy Hardware Modifications"
@@ -1158,10 +4400,6 @@ msgstr "Hướng dẫn nhanh 07 — Sao lưu SLIP-39"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 chia seed thành nhiều phần; cần một số phần tối thiểu (ngưỡng) để dựng lại. Hướng dẫn này tạo bản sao lưu 2 trên 3 và lưu các phần trên thẻ SeedKeeper."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 **mặc định bị tắt**. Trước hết hãy bật **SLIP39 seeds** trong **Settings → Advanced**. Bật **Extendable SLIP39 shares** nếu bạn định mở rộng bản sao lưu sau này."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

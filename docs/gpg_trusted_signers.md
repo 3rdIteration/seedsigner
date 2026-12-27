@@ -162,9 +162,9 @@ All three keys (plus a fourth, "GnuPG.com Release Signing Key 2021", which is no
 |--------|-------------|-------------|
 | SatoshiLabs 2021 Signing Key | `EB483B26 B078A4AA 1B6F425E E21B6950 A2ECB65C` | `gpg_keys/SatoshiLabs_2021_Signing_Key.asc` |
 
-## Casa Passport (Foundation Devices)
+## Passport (Foundation Devices)
 
-- Website: https://casacurrency.com
+- Website: https://foundationdevices.com
 - Releases: https://github.com/Foundation-Devices/passport-firmware/releases (redirect target of the old `Foundation-Devices/Passport` repo)
 - Artifacts: `passport-fw-*` firmware files with detached signatures.
 

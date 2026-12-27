@@ -2,7 +2,7 @@
 
 SeedSigner supports loading of [Electrum's SegWit seed phrases](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system). This is considered an Advanced feature that is disabled by default.
 
-To load an Electrum SegWit seed phrase, first enable Electrum seed support in Settings -> Advanced -> Electrum seed support. After this option is enabled, the user will now be able to enter an Electrum seed phrase by selecting "Enter Electrum seed" in the Load Seed screen.
+To load an Electrum SegWit seed phrase, first enable Electrum seed support with **Settings → Advanced → Electrum seeds**. After this option is enabled, the user will now be able to enter an Electrum seed phrase by selecting "Enter Electrum seed" in the Load Seed screen.
 
 Some SeedSigner functionality is deliberately disabled when using an Electrum mnemonic:
 

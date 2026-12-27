@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: derleme ve geliştirme](./os/luckfox/README.md) — [secu
 msgid "Battery calibration (UPS HAT)"
 msgstr "Pil kalibrasyonu (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner, [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm) ile ek bir ayar gerektirmeden çalışır. Birlikte gelen 1000mAh pil yaklaşık 4 saat çalışma süresi sağlar."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "Pil göstergesi, `0x43` adresinde I2C üzerinden bağlı bir INA219 pil ölçer kullanan her donanımla da çalışır."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "Pil eğrileri ve kalibrasyon"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "Kalibrasyon, deşarj testini **Tools → Battery Calibration** üzerinden çalıştırır ve cihaz boşalırken her dakika bir gerilim örneği kaydeder. Bu kayıt, %5'lik adımlarla gerilimi yüzdeye çeviren bir eğriye dönüştürülür ve microSD karta `custom_battery_discharge_curve.json` adıyla yazılır (MicroSD dizinine)."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "Pil göstergesi varsayılan olarak standart bir 3,7V LiPo hücre kullanıldığını kabul eder."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "SeedSigner açılışta, varsa özel eğriyi yükler; yoksa yerleşik varsayılan eğriye döner."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "BIP85 alt tohumları"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki), bir üst tohumdan deterministik olarak **türetilmiş tohumlar** (child seed) üretir. Aynı üst tohum ve aynı indeks her zaman aynı türetilmiş tohumu verir; böylece tek bir tohum ifadesini yedekleyip ondan istediğiniz kadar alt cüzdan türetebilirsiniz."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "SeedSigner'ın BIP85 desteği, türetilmiş bir tohum üretmenizi, onu yüklemenizi ve bellekteki diğer tohumlar gibi kullanmanızı sağlar. (BIP85, ayrı belgeleri olan [GPG anahtarları](./gpg_tools.md) için de kullanılır.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "Türetilmiş tohum üretme"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "**Ana** tohumu yükleyin."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "Tohumun **Seed Options** ekranında **BIP-85 child seed** seçeneğini seçin."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "Alt tohumun kelime sayısını seçin: **12**, **18** veya **24 kelime**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "**İndeksi** seçin (0, 1, 2, …). Farklı indeksler farklı türetilmiş tohumlar verir."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner tohumu türetir ve gösterir. Onu herhangi bir tohum gibi doğrulayabilir veya elle aktarabilir ya da imzalamada kullanmak üzere tamamlayıp belleğe alabilirsiniz."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds**, **Settings → Advanced** içinde etkin olmalıdır (varsayılan olarak etkindir)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "Türetilmiş tohumu kullanma"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "Tamamlanmış bir türetilmiş tohum normal bir tohum gibi davranır:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (kelimeler, SeedQR veya SeedKeeper'a)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "İmzalamak için PSBT tarama."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "Türetme deterministik olduğundan her türetilmiş tohumu ayrı ayrı yedeklemeniz **gerekmez**; üst tohumu yedeklemek ve indeksi kaydetmek yeterlidir. BIP85'in amacı da riski de budur: üst tohuma sahip olan herkes tüm türetilmiş tohumları türetebilir."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "Parola üretecinde BIP85"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "[Parola üreteci](./password_generator.md), desteklediği parola türlerinde, yüklü bir tohumdan deterministik olarak parola türetmek için entropi kaynağı olarak **BIP85** kullanabilir."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "Sürüm geçmişi"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "SeedSigner'ın BIP85'ten türetilen **GPG** anahtarlarının türetme şeması sürümler arasında değişmiştir; bkz. [BIP85 GPG sürüm geçmişi](./bip85_gpg_version_history.md). Düz BIP85 türetilmiş tohumları standart BIP85 yolunu kullanır."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,39 +511,1004 @@ msgstr "İlgili sayfalar"
 msgid "BIP85 GPG Version History"
 msgstr "BIP85 GPG sürüm geçmişi"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner, deterministik GPG anahtarı türetme için [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) kullanır. Belirtim ve mevcut donanım olgunlaştıkça türetme şeması birkaç sürümden geçerek gelişmiştir."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "Genel bakış"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "Sürüm"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "Dönem"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "Etiketler"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "Temel değişiklik"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31 Ağu – 14 Eyl 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(yalnızca geliştirme, sürüm yok)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "İlk uygulama; tüm anahtarlar 828365 uygulama numarasını kullanır"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15 Eyl 2025 – 8 Mar 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "Her eğri için ayrı BIP85 uygulaması"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9 Mar 2026 – Haz 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "`key_type` kodlarıyla birleştirilmiş 828365 uygulaması"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "Haz 2026+"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "RSA (828365) ve ECC (828366) uygulamaları ayrıldı"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "Belirtimdeki RSA yolu (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "Sürüm sürüm ayrıntılı açıklama"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (geliştirme — yayımlanmadı)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "Çalışan ilk uygulama. Her eğri aynı BIP85 uygulama numarasını ve basit bir `[param, index]` yolunu kullanıyordu."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**Uygulama**: tüm anahtar türleri için `828365'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**Yol biçimi**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Param**: RSA için `{key_bits}` (ör. 2048), Curve25519 için `259`, ECDSA eğrileri için `256`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**Eğriler**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**Etiketler**: Yok — yalnızca geliştirme. Uyumlu upstream [bipsea](https://github.com/3rdIteration/bipsea) test vektörleri bu sürüm için hiç üretilmedi."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (B4 ile B8 arasındaki etiketli sürümler)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "Her eğri kendi BIP85 uygulama numarasını aldı. ECC 256 bit ile sınırlandırıldı."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**Uygulamalar**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "Eğri"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "Uygulama"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**Yol biçimi**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**Anahtar türü kodları**: Kullanılmıyor — eğri, uygulama numarasında kodlanmıştı"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**Eğriler**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**Etiketler**: `SS0.8.6+Satochip+Earthdiver-B4` ile `SeSi-0.8.6+ShSi-B8` arası"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (etiketli sürümler B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "Tüm eğriler, `key_type` ayırt edicisiyle tek bir uygulama numarası altında birleştirildi. P-384, P-521, Brainpool P-384 ve Brainpool P-512 eklendi."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**Yol biçimi**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**Anahtar türü kodları**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "Kod"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**Eğriler**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**Etiketler**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**Yalnızca ECC anahtarları için geriye dönük uyumsuz değişiklik.** RSA anahtar türetme v2 ile aynıdır."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "RSA ve ECC'yi ayrı uygulamalara böler ve ECC `key_type` kodlarını, en az kullanılan eğri (Brainpool) 0 kodunu alacak şekilde yeniden eşler; bu da geçiş zorluğunu azaltır."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "Aile"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (v2'den beri değişmedi)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (yeni)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**Yol biçimi**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**ECC anahtar türü kodları** (yeniden eşlendi):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**RSA anahtar türü kodu**: 0 (v2'den beri değişmedi)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**Eğriler**: v2 ile aynı"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**BIP85 belirtimindeki RSA türetme yolunu geri getirir** (`m/83696968'/828365'/{bits}'/{index}'`; yeniden B8 şemasıyla uyumlu). v2/v3'te getirilen ve artık gereksiz kalan `0'` RSA `key_type` ayırt edicisi kaldırılmıştır. **ECC türetmesi v3'ten beri değişmemiştir.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**Uygulamalar**: v3'ten beri değişmedi (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**ECC anahtar türü kodları**: v3'ten beri değişmedi (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**RSA anahtar türü kodu**: yoldan kaldırıldı"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**RSA uyarısı:** B9–B12 donanım yazılımı, RSA GPG anahtarlarını fazladan bir `0'` ayırt edicisiyle türetiyordu. Bu anahtarlar artık v4 varsayılan yoluyla yeniden türetilemez. B9–B12 donanım yazılımının kaydettiği BIP85 meta verilerinden geri yüklerken cihaz, kaydedilen `ss_version` değerine göre eşleşen v2/v3 şemasını otomatik olarak seçer (aşağıdaki meta veriden otomatik seçim notlarına bakın)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "Meta veriden otomatik seçim"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "BIP85 meta verileri içe aktarıldığında veya yüklendiğinde SeedSigner, her anahtarın türetme şemasını `ss_version` alanından (anahtarı oluşturan donanım yazılımı) belirler ve bellekteki girdide `bip85_version` olarak saklar. Yeniden oluşturma, doğrulama ve alt anahtar ekleme işlemleri bundan sonra genel `SETTING__BIP85_GPG_VERSION` ayarı yerine anahtara özgü bu şemayı kullanır; böylece eski anahtarlar daha yeni donanım yazılımında da doğru geri yüklenir. Eşleme şöyledir:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (en son)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "Elle yapılan `SETTING__BIP85_GPG_VERSION` ayarı, yepyeni anahtarların üretimini belirlemeye devam eder ve meta veride `ss_version` bulunmadığında varsayılandır."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "Özet tablo"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "Notlar"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 hiç yayımlanmadı** — etiketli hiçbir sürüm veya herkese açık derleme onu içermez. Uyumlu bipsea test vektörleri v1'den itibaren üretilmiştir."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**Upstream SeedSigner (v0.8.7)** hiçbir GPG desteği **içermez**. Yukarıda açıklanan tüm sürümler [3rdIteration](https://github.com/3rdIteration/SeedSigner) çatalındadır."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "Ayrıca bakın"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — GPG özelliğinin kullanıcı belgeleri"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — bağımsız CLI aracı"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[bipsea test vektörleri](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "SeedSigner OS imajlarını derleme"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner, **SeedSigner OS** adlı minimal, bu amaca özel bir Linux imajı üzerinde çalışır. [Buildroot](https://buildroot.org) ile derlenir ve standart bir Raspberry Pi OS imajından yaklaşık on kat küçüktür. Sistemin tamamı açılışta RAM'e yüklenir; bu nedenle açılış ekranı göründüğünde microSD kart çıkarılabilir."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "OS ayrı bir depoda bulunur; buraya [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git alt modülü olarak eklenmiş ve her sürüm için sabitlenmiştir (bkz. [Depolar ve sürümler](./repositories.md))."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "İki derleme hattı"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "Donanım ailesi"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "Araç zinciri"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "Başvuru"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Ana hat Buildroot (`opt/buildroot` alt modülü)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[OS deposu: `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "Rockchip Luckfox Pico üretici SDK'sı, SeedSigner eklenmiş hâlde"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[OS deposu: `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "OS deposunun kökündeki bir yönlendirici betik doğru hattı seçer:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "Hızlı başlangıç (Docker, yeniden üretilebilir derleme)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "Gereksinimler: Docker (Desktop veya Engine) ve `git`. Windows'ta WSL2 önerilir."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "Bir derleme yaklaşık 25 dakika ile 2,5 saat arasında sürer ve 20–30 GB boş disk alanı gerektirir. Tamamlanan imaj, SHA256 özetiyle birlikte `images/` dizinine yazılır. Bu özet, aynı etiket ve kart için yayımlanan sürüm imajıyla eşleşmelidir; yeniden üretilebilir derlemeler bu şekilde doğrulanır."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Kart yapılandırmaları"
+
+#: docs/building.md
+msgid "Board"
+msgstr "Kart"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "İmaj adı"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "Derleme seçeneği"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "Derleme çeşitleri"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — akıllı kart özellikleri için gereken NFC okuyucu yığınını, JavaCard kripto araçlarını ve DIY araçlarını ekler. Hangisini seçeceğinizden emin değilseniz bu önerilir."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — ağ özelliklerini (SSH, git, curl, WiFi), yazılabilir bir rootfs'i ve uygulamanın kaynaktan çalıştırılabilmesi için MicroSD üzerinden kaynak geçersiz kılmayı ekler. Çok daha az güvenlidir — gerçek parayla asla kullanmayın."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — güçlendirilmiş, ağdan yalıtılmış üretim imajı (ağ, HDMI ve seri konsol yok; Luckfox'ta salt okunur rootfs)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "Tüm matris (dev ve non-dev, akıllı kartlı ve akıllı kartsız, platforma özgü çekirdek yapılandırması) OS deposundaki [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) belgesinde açıklanır."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Docker olmadan derleme / özelleştirme"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Docker olmadan derleme](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[Buildroot'u özelleştirme](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[SeedSigner OS yapısı](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "Geliştirme"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[SeedSigner OS geliştirme iş akışı](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — etkileşimli Docker kapsayıcısı (`--no-op`) ve dev imajlarına SSH/WiFi erişimi"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Raspberry Pi OS derleme talimatları](./raspberry_pi_os_build_instructions.md) — uygulamayı standart bir Raspberry Pi OS kurulumunda çalıştırma"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[Masaüstü simülasyonu](./desktop_simulation.md) — SeedSigner'ı normal bir PC'de çalıştırma"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[Geliştirici ipuçları](./developer_tips.md) ve [kod yapısı](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "CI derlemeleri"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "Bu depodaki `build-buildroot.yml` ve `build-luckfox.yml`, imajları derlemek için OS deposunun yeniden kullanılabilir iş akışlarını başlatır. Her pull request için otomatik olarak bir geliştirme imajı derlenir ve PR kontrollerinden indirilebilir."
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "Kod yapısı"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner kabaca Model-View-Controller yaklaşımını izler. Tipik bir web uygulamasında (ör. Flask) olduğu gibi, `View`'lar tek tek web URL'leri gibi gerektiğinde çağrılabilir. Görüntüleme ve kullanıcıyla etkileşim tamamlandıktan sonra `View`, kullanıcının nereye yönlendirileceğine karar verir; bu, bir web uygulamasının `response.redirect(URL)` döndürmesine benzer."
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "Böylece `Controller` oldukça sade kalır. Örneğin, gerçekte bir URL/HTTP yönlendirme yaklaşımı kullanmadığımız için bakımı yapılacak URL–`View` eşlemeleri yoktur ve bir web uygulamasındaki `urls.py` dosyasına gerek kalmaz."
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "`View`'ların kullanıcı etkileşimini ele alması gerekir; bu nedenle kullanıcı girdisini bekleme, veri toplama ve ardından UI bileşenlerini buna göre güncelleme arasında dönen `while True` döngüleri vardır. Bir web uygulamasında bu tür bir döngü bulmazsınız, çünkü bu tür etkileşimli kullanıcı girdisi tarayıcıda HTML/CSS/JS düzeyinde ele alınır."
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`'ler: Kalıcı ayarları, bellekteki tohumları, geçerli cüzdan bilgilerini vb. saklar."
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: Genel durumu yönetir ve global kaynaklara erişimi denetler."
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`'lar: Her ekranın uygulaması. Görüntülenecek ilgili verileri hazırlar. UI'yi fiilen çizecek görüntüleme nesnelerini de oluşturmalıdır."
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: Yeniden kullanılabilir, biçimlendirilmiş UI çizicileri."
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: Üst gezinme çubuğu, düğmeler, düğme listeleri ve metin alanları gibi, `templates` tarafından kullanılan temel UI öğeleri."
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "Tipik bir web sunucusunda `View`, verileri bir HTML şablonuna (ör. Jinja) gönderir; şablon da sayfayı `<input>`, `<button>`, `<img>` vb. HTML öğeleriyle dinamik olarak doldurur. Bu, bizim `gui.screens` modülümüzün gerektiğinde çeşitli `gui.components` öğelerini bir araya getirerek bir UI çizici oluşturmasına benzer."
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller`, herhangi bir `View` tarafından gerektiğinde erişilip güncellenebilen global bir singleton'dır."
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "Çökme ayıklama (ileri düzey)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "Bu talimatlar, kullanıcıların sorun gidermeye yardımcı olmak için çökme istisnası ve traceback kayıtlarını geliştiricilere iletmesine yardımcı olur."
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet ve Mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "Mümkün olduğunda çökmeyi testnet'te yeniden oluşturun. Böylece kendinizle veya Bitcoin işlemlerinizle ilgili özel bilgileri yanlışlıkla açığa çıkarmaktan ya da para kaybetmekten kaçınırsınız."
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "Ağa bağlı SeedSigner"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "Geliştirme ve test için çökme kayıtlarını görmek üzere SSH ile ağ erişimi öneririz. İnternet erişimi için USB aktarımı kurmak üzere [bu](usb_relay.md) talimatları izleyin. Raspberry Pi Zero W'de WiFi'ye de bağlanabilirsiniz."
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "Ağdan yalıtılmış hata ayıklama kurulumu"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Mainnet kullanımında cihazınızı bir ağa bağlamayın. Bunun yerine bir HDMI ekran (internetsiz) ve bir USB klavye bağlayın. Bunun için bir HDMI adaptörü ve bir micro USB–USB-A adaptörü gerekir. SeedSigner'ı açmadan önce ikisini de takın. SeedSigner'daki `pi` kullanıcısının parolası: `raspberry`."
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "Hata ayıklama adımları"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "`pi` olarak oturum açtıktan sonra (HDMI veya SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "**debug** ayarını etkinleştirin. Bu çatal, ayarları eski `settings.ini` dosyasında değil `settings.json` dosyasında saklar."
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "SeedSigner OS'ta dosya yazılabilir veri dizinindedir; ör. `/mnt/microsd/settings.json` (Pi tarzı derlemeler) veya `/mnt/sdcard/settings.json` (Luckfox). Geliştirme amaçlı bir kaynak kopyasında ise kaynak dizinindeki `settings.json` dosyasıdır."
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "`\"debug\": \"E\"` değerini ayarlayın:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "Bunu bir SettingsQR ile de değiştirebilirsiniz. Bir kopyasını kaydedin ve ardından uygulamayı yeniden başlatın."
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "SeedSigner systemd sürecini durdurun:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "Python uygulamasını kaynak dizininden elle başlatın:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "SeedSigner artık hata ayıklama kaydıyla çalışıyor olmalıdır. Ekrana ve klavyeye bağlı tutun, çökmeyi yeniden oluşturun; traceback HDMI ekranda gösterilir (ve kayıtlara yazılır)."
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "Çatalda ek tanılama için Settings → Hardware altında **Test hardening** ve **Memory info** ekranları da bulunur."
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "Masaüstü simülasyon modu"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner, geliştirme ve test için standart bir PC'de çalışabilir. Bu mod bilgisayarınızın ekranını ve kamerasını kullanır ve gerçek tohumların veya özel anahtarların kullanımı için **tasarlanmamıştır**."
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "Kurulum"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Python gereksinimlerini yükleyin:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "Uygulamayı çalıştırın:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "Başlangıçta bir uyarı ekranı, masaüstü modunun yalnızca test için olduğunu hatırlatır."
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "Windows'ta QR tarama (pyzbar)"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "QR tarama için yerel ZBar kütüphanesini sarmalayan [pyzbar](https://pypi.org/project/pyzbar/) gerekir. `requirements.txt`, [pyzbar çatalımızı](https://github.com/seedsigner/pyzbar) sabitler (commit `c3c2378`); bu çatalın `decode()` işlevi, SeedQR gibi ikili QR biçimlerinde kullanılan `binary=` anahtar sözcük argümanını destekler."
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "Linux'ta yerel kütüphaneyi de yüklersiniz (`sudo apt install libzbar0`). Windows'ta buna karşılık gelen bir paket yöneticisi adımı yoktur: çatal yalnızca kaynak kod içerir, bu nedenle gereksinimleri yükledikten sonra ZBar DLL'lerini kendiniz sağlamalısınız. Resmî PyPI `pyzbar` wheel paketi bunları içerir; iki DLL'yi oradan, yüklü çatalın paket dizinine kopyalayın:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "Çatalın `zbar_library.py` dosyası, 64 bit Windows'ta `libzbar-64.dll` dosyasını (ve bağımlılığı olan `libiconv.dll` dosyasını) paket dizininden yükler. Bunlar yoksa pyzbar'ı içe aktarma `FileNotFoundError: Could not find module 'libiconv.dll'` hatasıyla başarısız olur ve QR tarama çalışma zamanında devre dışı kalır (`DecodeQR.is_qr_scanner_available()` False döndürür)."
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "Aynı iki DLL her Python sürümüyle çalışır; pyzbar'ı yeni bir ortama yeniden yüklerseniz bunları tekrar kopyalayın."
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "Kontroller"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "Waveshare HAT'in fiziksel düğmeleri klavyenize eşlenmiştir:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "Donanım düğmesi"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "Klavye tuşu"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "Yukarı"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "Yukarı ok"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "Aşağı"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "Aşağı ok"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "Sol"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "Sol ok"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "Sağ"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "Sağ ok"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "Orta"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "Tuş 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "Tuş 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "Tuş 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "Simüle edilen ekranın altında tıklanabilir bir dizi ekran düğmesi de görüntülenir. Bu düğmelere tıklamak ilgili tuşlara basmakla aynıdır."
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "Kamera seçimi"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "Masaüstü modu, işletim sisteminizin tanıdığı herhangi bir kamerayı kullanabilir. Etkin cihaz **Settings → Hardware** menüsünden seçilebilir; bu menü, algılanan kameraları adlarıyla bir açılır listede sunar."
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "Ekran, 240×240 veya 320×240 boyutunu simüle edebilir. İstediğiniz boyutu **Settings → Hardware → Display type** üzerinden seçin."
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "Geliştirme cihazı kurulumu"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "v0.6.0'dan beri resmî sürümler özel [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/) sistemimizi kullanır. Bununla birlikte, hızlı geliştirme döngüleri isteyen proje katkıcıları güncel herhangi bir standart Raspberry Pi OS imajını kullanabilir. Bu kılavuz `raspios_arm64 2025-12-04` ile test edilmiştir."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "Kurulum artık Python'u elle derlemeyi veya belirli bir eski OS imajını gerektirmez."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "Kurulum süreci, gerekli kütüphaneleri ve kodu indirmek için Pi'de internet bağlantısı gerektirir.<br>Pi'nizde dahili Wi-Fi yoksa iki seçeneğiniz vardır:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "Bu adımları dahili Wi-Fi'si olan ayrı bir Raspberry Pi'de uygulayın, tamamlandığında SD kartı hedef Pi'ye takın."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "VEYA bilgisayarınızın internet bağlantısını USB üzerinden aktararak Pi'yi doğrudan yapılandırın. Talimatlar için [buraya](usb_relay.md) bakın."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "Pi'nin dahili Wi-Fi'sini yalnızca yerel bir geliştirme ortamı kuruyorsanız kullanın; gerçek para veya ikili imaj oluşturma için asla kullanmayın."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "Aşağıdaki adımlar için Raspberry Pi'ye bir klavye ve monitör bağlamanız ya da SSH ile bağlanmanız gerekir."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "OS imajını yazma"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "[Raspberry Pi Imager](https://www.raspberrypi.com/software/) ile güncel bir Raspberry Pi OS (veya Raspberry Pi OS Lite) imajını bir microSD karta (4 GB veya daha büyük) yazın. 32 bit ve 64 bit imajların ikisi de çalışır, ancak Pi Zero, Pi1 veya Pi2 gibi eski cihazlar 32 bit Raspberry Pi OS imajı gerektirir."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "Pi'yi yapılandırma"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Raspberry Pi'nin System Configuration aracını başlatın:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "Şunları ayarlayın:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: etkinleştirin"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: etkinleştirin (isteğe bağlı, yalnızca I2C tabanlı ekranlar için gerekir)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "Seri port üzerinden oturum açma kabuğunu devre dışı bırakın"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "Seri port donanımını etkin bırakın"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "System Configuration aracından çıkarken sorulduğunda yeniden başlatın ve ardından devam edin."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "Sistem bağımlılıklarını yükleme"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "SeedSigner'ı klonlama"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Python bağımlılıklarını yükleme"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "İzin hatalarıyla karşılaşırsanız `pip3 install --break-system-packages` kullanın veya bir sanal ortam içine yükleyin:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "SeedSigner'ı çalıştırma"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Raspberry Pi OS 12 üzerinde Libre Computer La Frite (AML-S805X-AC)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "La Frite'ta Raspberry Pi OS 12 (Bookworm) çalıştırırken SPI0 CS0, `spi-nor` tarafından sahiplenilmiş olabilir ve varsayılan olarak `/dev/spidev0.0` şeklinde sunulmayabilir."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "Ön koşullar"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "Pin 24 (CS0) için La Frite SPI overlay'lerini etkinleştirme"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "Birleştirmeden sonra yeniden başlatın."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "`spi0.0` aygıtını `spidev` sürücüsüne kalıcı olarak bağlama"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "`/etc/systemd/system/spi0-spidev.service` dosyasını oluşturun:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "Etkinleştirin:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "Doğrulayın:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "Ardından çalıştırın:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "USB web kamerası desteği"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "Web kamerası bağımlılıklarını yükleyin:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "Kameranın algılandığını doğrulayın:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "La Frite'ta `/dev/video0` çoğunlukla Amlogic kod çözücüsüdür, USB web kamerası ise genellikle `/dev/video1` olur. `v4l2-ctl --list-devices` ile doğrulayın ve `io_config.json` içinde USB kameranın aygıt düğümünü kullanın."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "SeedSigner I/O testini çalıştırın ve kamera görüntüsü alındığını UI üzerinden doğrulayın:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "Geliştirici ipuçları"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "Test için hızlıca yeni bir tohum üretme"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "[https://iancoleman.io/bip39/](https://iancoleman.io/bip39/) üzerinden 12 veya 24 kelimelik yeni bir tohum üretin."
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "`embit` kütüphanesinin yüklü olduğu bir `python3` ortamına erişin (ör. kendi yerel makineniz, SeedSigner'a SSH bağlantısı vb.)."
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "Şunu yazarak bir `python3` REPL oturumu başlatın:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "Aşağıdaki kodu yapıştırın (tohum ifadesini yeni ürettiğiniz mnemonikle değiştirin):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "Yukarıdaki örnek tohum ifadesi için şunu görmelisiniz:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "Çıktıyı alıp bir [QR kodu üretecine](https://www.the-qrcode-generator.com/) yapıştırın."
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "SeedSigner'ın arayüzünde QR kodundan tohum içe aktarmayı başlatın. Yeni QR kodunu tarayın; işlem tamamdır!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "İleri düzey geliştirici notları"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "SD kartı yedekleme"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "Her boyuttaki SD kartı yedekleyip geri yükleyebilirsiniz, ancak süreç biraz verimsizdir. Kaynak SD kart ne kadar büyükse, kartın çoğu boş olsa bile yedek o kadar büyük olur ve oluşturulması o kadar uzun sürer (yeni bir SD karta geri yazılması daha da uzun sürer)."
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "Bir yedek imajını aynı veya daha büyük boyutta bir SD karta geri yükleyebilirsiniz. Tekrarlayan geliştirme işlerini, yedeklemesi ve geri yüklemesi daha kolay olan küçük bir kartta yapmanız önemle önerilir. İmaj kararlı hâle geldiğinde, gerekirse daha büyük bir karta yazın (yine de SeedSigner için büyük bir SD kart kullanmanın gerçek bir nedeni yoktur; 8GB'lık bir SD kart fazlasıyla yeterlidir)."
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "Yedek oluşturma adımları:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "SD kartı bir Mac/Linux makineye takın"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "SD kartınızın adını doğrulayın:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "Aygıt çoğu sistemde büyük olasılıkla `/dev/disk1` olacaktır."
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "`dd` ve `gzip` ile sıkıştırılmış bir yedek oluşturun. Klonlamayı hızlandırmak için SD karta, disk adının önüne `r` ekleyerek başvurduğumuza dikkat edin:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "Süreç yaklaşık 15 dakika sürer ve genellikle yaklaşık 1,1GB'lık bir imaj oluşturur."
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "Yedekten geri yükleme"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "Yedek imajınızdan geri yüklemek için Raspberry Pi Imager'ı kullanın. Yalnızca orijinal SD kartla aynı veya daha büyük boyuttaki bir SD karta yazabileceğinizi unutmayın."
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "Zarla tohum üretimini doğrulama"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
@@ -472,17 +1518,993 @@ msgstr "Electrum tohum ifadesi desteği"
 msgid "Feature Roadmap"
 msgstr "Planlanan özellikler"
 
+#: docs/gpg_tools.md
+msgid "For environments without `gpg2`, a standalone console script is available at `tools/bip85_pgp.py`. It prompts for a mnemonic, derives a BIP85-based key, optionally adds a trio of subkeys of a chosen type, can add extra subkey sets, and prints the public or private key in ASCII-armored form."
+msgstr "`gpg2` bulunmayan ortamlar için `tools/bip85_pgp.py` konumunda bağımsız bir konsol betiği vardır. Betik mnemoniği sorar, BIP85 tabanlı bir anahtar türetir, isteğe bağlı olarak seçilen türde üç alt anahtar ekler, ek alt anahtar kümeleri ekleyebilir ve açık veya özel anahtarı ASCII zırhlı biçimde yazdırır."
+
+#: docs/gpg_tools.md
+msgid "Within the **File Operations** submenu the **Sign** option offers two workflows. Selecting **File** prompts for a file on the microSD card and a private key from the local GPG keyring; a detached signature (`.sig`) is saved alongside the original file."
+msgstr "**File Operations** alt menüsündeki **Sign** seçeneği iki iş akışı sunar. **File** seçildiğinde microSD karttaki bir dosya ve yerel GPG anahtarlığındaki bir özel anahtar sorulur; ayrık imza (`.sig`) özgün dosyanın yanına kaydedilir."
+
+#: docs/gpg_tools.md
+msgid "The **Encrypt** and **Decrypt** options invoke the native ``gpg`` binary rather than the pure-Python ``pgpy`` library so large files are processed quickly.  Encryption can optionally sign the file before writing the ASCII-armored result, and decryption automatically verifies any embedded signature."
+msgstr "**Encrypt** ve **Decrypt** seçenekleri, büyük dosyaların hızlı işlenmesi için tamamen Python ile yazılmış ``pgpy`` kütüphanesi yerine yerel ``gpg`` programını çağırır.  Şifreleme, ASCII zırhlı sonucu yazmadan önce dosyayı isteğe bağlı olarak imzalayabilir; şifre çözme ise gömülü imzaları otomatik olarak doğrular."
+
+#: docs/gpg_tools.md
+msgid "Choosing **Manifest** creates a `sha256.txt` file listing each file's SHA256 hash and signs it in one step, saving both `sha256.txt` and `sha256.txt.sig` to the same microSD folder. The manifest uses the same format as the `sha256sum` utility so it can be verified with the existing **Verify Signature** workflow. When the `sha256sum` utility isn't available (such as on Windows), SeedSigner calculates the hashes internally for both manifest creation and verification so the workflow still works."
+msgstr "**Manifest** seçildiğinde, her dosyanın SHA256 özetini listeleyen bir `sha256.txt` dosyası oluşturulur ve tek adımda imzalanır; hem `sha256.txt` hem `sha256.txt.sig` aynı microSD klasörüne kaydedilir. Manifest, `sha256sum` aracıyla aynı biçimi kullandığından mevcut **Verify Signature** iş akışıyla doğrulanabilir. `sha256sum` aracı bulunmadığında (ör. Windows'ta) SeedSigner, hem manifest oluşturma hem de doğrulama için özetleri dahili olarak hesaplar; böylece iş akışı yine çalışır."
+
+#: docs/gpg_tools.md
+msgid "The **Verify Signature** option lists files in the working folder, pairs each selected file with its detached signature (`.sig` or `.asc`) when present, and runs `gpg --verify`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly. Beyond cryptographic validity, SeedSigner checks *who* signed: filenames are matched against a per-project whitelist of trusted signers (`src/seedsigner/models/gpg_trusted_projects.py`), and the result screen shows the project name plus the full fingerprint(s) of every valid signer. A signature from a key not associated with the file's project (or an untracked key for a known project) raises a blocking warning that must be acknowledged before the success screen; files from untracked projects are shown neutrally. See [GPG Trusted Signers by Project](./gpg_trusted_signers.md) for the full list of tracked projects, their signers, and evidence links."
+msgstr "**Verify Signature** seçeneği çalışma klasöründeki dosyaları listeler, seçilen her dosyayı varsa ayrık imzasıyla (`.sig` veya `.asc`) eşleştirir ve `gpg --verify` çalıştırır. Açık metin imzalı (clearsigned) dosyalar (ör. COLDCARD'ın `signatures.txt` dosyası) doğrudan doğrulanır. SeedSigner, kriptografik geçerliliğin ötesinde *kimin* imzaladığını da kontrol eder: dosya adları, proje başına güvenilir imzalayanlar izin listesiyle (`src/seedsigner/models/gpg_trusted_projects.py`) eşleştirilir ve sonuç ekranında proje adı ile her geçerli imzalayanın tam parmak izi gösterilir. Dosyanın projesiyle ilişkili olmayan bir anahtardan (veya bilinen bir proje için izlenmeyen bir anahtardan) gelen imza, başarı ekranından önce onaylanması gereken engelleyici bir uyarı çıkarır; izlenmeyen projelerin dosyaları nötr biçimde gösterilir. İzlenen projelerin, imzalayanlarının ve kanıt bağlantılarının tam listesi için [Projelere göre güvenilir GPG imzalayanları](./gpg_trusted_signers.md) sayfasına bakın."
+
+#: docs/gpg_tools.md
+msgid "Additional menu options can export existing GPG keys. Public keys are written to the microSD card in ASCII armor, while private keys are first exported and then symmetrically encrypted with a user-provided passphrase before being saved."
+msgstr "Ek menü seçenekleri mevcut GPG anahtarlarını dışa aktarabilir. Açık anahtarlar microSD karta ASCII zırhlı olarak yazılır; özel anahtarlar ise önce dışa aktarılır, ardından kaydedilmeden önce kullanıcının verdiği bir parolayla simetrik olarak şifrelenir."
+
+#: docs/gpg_tools.md
+msgid "The **Advanced** submenu offers more key management through **Subkey Operations** and **User ID Operations**. A dedicated **BIP85 Metadata** menu lets you save or load BIP85 derivation data as JSON (via file, animated QR, or Seedkeeper) and rebuild a key when the original seed is available. The metadata includes the SeedSigner version that created the key, and saving to microSD writes one file per derived key, named `BIP85_<first 4>_<last 4>.json` after the primary key's shortened fingerprint (so multiple keys from the same seed are all preserved). When BIP85 data is loaded, SeedSigner automatically selects the derivation scheme matching the firmware version that created the key (`bip85_version`), so keys from earlier releases (such as B9–B12) are rebuilt/verified correctly; this is stored per-key and overrides the global manual version for that key. **Add Subkeys** attaches three new subkeys—encryption, authentication, and signing—to an existing primary key, with the user selecting the key type (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1, or Ed25519). If the primary key was derived via BIP85, these additional subkeys are deterministically derived via BIP85 and continue from the last subkey index. SeedSigner automatically selects the matching seed from BIP85 metadata and verifies that the seed and index match the existing key before derivation, warning if the required seed is not loaded. Other options can revoke or delete existing subkeys, change their expiration, or export up to three selected subkey secrets (one signing, one encryption, one authentication) as a passphrase-protected armored file, animated QR, or directly onto a smartcard. Deleting is rarely necessary—revoking a subkey is almost always preferred. For BIP85-derived keys, only the most recently indexed subkey can be deleted to preserve deterministic derivation."
+msgstr "**Advanced** alt menüsü, **Subkey Operations** ve **User ID Operations** üzerinden daha fazla anahtar yönetimi sunar. Özel **BIP85 Metadata** menüsü, BIP85 türetme verilerini JSON olarak (dosya, hareketli QR veya Seedkeeper ile) kaydetmenizi veya yüklemenizi ve orijinal tohum mevcutsa bir anahtarı yeniden oluşturmanızı sağlar. Meta veriler, anahtarı oluşturan SeedSigner sürümünü içerir; microSD'ye kaydetme, türetilen her anahtar için birincil anahtarın kısaltılmış parmak izine göre `BIP85_<first 4>_<last 4>.json` şeklinde adlandırılan ayrı bir dosya yazar (böylece aynı tohumdan gelen birden çok anahtarın tümü korunur). BIP85 verileri yüklendiğinde SeedSigner, anahtarı oluşturan donanım yazılımı sürümüyle eşleşen türetme şemasını (`bip85_version`) otomatik olarak seçer; böylece daha eski sürümlerden (ör. B9–B12) gelen anahtarlar doğru şekilde yeniden oluşturulur/doğrulanır. Bu değer anahtar başına saklanır ve o anahtar için genel elle ayarlanmış sürümü geçersiz kılar. **Add Subkeys**, mevcut bir birincil anahtara şifreleme, kimlik doğrulama ve imzalama olmak üzere üç yeni alt anahtar ekler; anahtar türünü (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1 veya Ed25519) kullanıcı seçer. Birincil anahtar BIP85 ile türetilmişse bu ek alt anahtarlar da BIP85 ile deterministik olarak türetilir ve son alt anahtar indeksinden devam eder. SeedSigner, BIP85 meta verilerinden eşleşen tohumu otomatik olarak seçer, türetmeden önce tohumun ve indeksin mevcut anahtarla eşleştiğini doğrular ve gereken tohum yüklü değilse uyarır. Diğer seçenekler mevcut alt anahtarları iptal edebilir veya silebilir, son kullanma tarihlerini değiştirebilir ya da seçilen en fazla üç alt anahtar sırrını (bir imzalama, bir şifreleme, bir kimlik doğrulama) parola korumalı zırhlı dosya, hareketli QR olarak veya doğrudan bir akıllı karta aktarabilir. Silmek nadiren gerekir; bir alt anahtarı iptal etmek neredeyse her zaman tercih edilir. BIP85'ten türetilen anahtarlarda deterministik türetmeyi korumak için yalnızca en son indekslenen alt anahtar silinebilir."
+
+#: docs/gpg_tools.md
+msgid "For SeedSignerOS, everything is stateless. If running on desktop or some other normal system, you will be interacting with your system GPG2 install..."
+msgstr "SeedSignerOS'ta her şey durumsuzdur (stateless). Masaüstünde veya başka bir normal sistemde çalıştırıyorsanız sisteminizin GPG2 kurulumuyla etkileşime girersiniz..."
+
+#: docs/gpg_tools.md
+msgid "During import, SeedSigner prompts for the key type, user name, email address, and expiration date. The expiration defaults to **the end of 2029 for RSA 2048 keys and the end of 2035 for all other key types**. (Noting that NIST guidelines have RSA2048 deprecated in 2030 and non-quantum safe keys, including ECC keys, being discontinued for government applications after 2035)"
+msgstr "İçe aktarma sırasında SeedSigner anahtar türünü, kullanıcı adını, e-posta adresini ve son kullanma tarihini sorar. Son kullanma tarihi varsayılan olarak **RSA 2048 anahtarları için 2029'un sonu, diğer tüm anahtar türleri için 2035'in sonudur**. (NIST yönergelerine göre RSA2048 2030'da kullanımdan kaldırılıyor; ECC anahtarları dahil kuantuma dayanıklı olmayan anahtarların kamu uygulamalarında kullanımı ise 2035'ten sonra sona eriyor)"
+
+#: docs/gpg_tools.md
+msgid "Note: The key derivation with BIP85 is deterministic, meaning the key and fingerprint will always be the same, but metadata like the username, email address and expiration date can be changed. (And are not saved on-device, but can be exported to a Smartcard, etc)"
+msgstr "Not: BIP85 ile anahtar türetme deterministiktir; yani anahtar ve parmak izi her zaman aynı olur, ancak kullanıcı adı, e-posta adresi ve son kullanma tarihi gibi meta veriler değiştirilebilir. (Bunlar cihazda saklanmaz, ancak bir akıllı karta vb. aktarılabilir)"
+
+#: docs/gpg_tools.md
+msgid "Existing GPG keys can also be exported. After selecting a key, SeedSigner offers to save the ASCII-armored public key either to the microSD card or directly to a connected Seedkeeper smartcard. On Seedkeeper, the key is saved as ASCII-armored text so it can be copied and pasted easily."
+msgstr "Mevcut GPG anahtarları da dışa aktarılabilir. Bir anahtar seçtikten sonra SeedSigner, ASCII zırhlı açık anahtarı microSD karta veya doğrudan bağlı bir Seedkeeper akıllı kartına kaydetmeyi önerir. Seedkeeper'da anahtar, kolayca kopyalanıp yapıştırılabilmesi için ASCII zırhlı metin olarak kaydedilir."
+
+#: docs/gpg_tools.md
+msgid "SmartPGP Applet Installation"
+msgstr "SmartPGP appletini yükleme"
+
 #: docs/gpg_trusted_signers.md
 msgid "GPG Trusted Signers by Project"
 msgstr "Projeye göre güvenilir GPG imzalayıcıları"
+
+#: docs/gpg_trusted_signers.md
+msgid "The **GPG Tools → File Operations → Verify Signature** workflow cryptographically verifies a file's signature, then checks *who* signed it. A valid signature from the wrong project (e.g. an Electrum builder key \"signing\" a Bitcoin Core release) is still dangerous, so SeedSigner maps filenames to projects and fingerprints to expected signers via `src/seedsigner/models/gpg_trusted_projects.py`."
+msgstr "**GPG Tools → File Operations → Verify Signature** iş akışı bir dosyanın imzasını kriptografik olarak doğrular, ardından dosyayı *kimin* imzaladığını kontrol eder. Yanlış projeden gelen geçerli bir imza (ör. bir Electrum derleyicisinin anahtarının bir Bitcoin Core sürümünü \"imzalaması\") yine de tehlikelidir; bu nedenle SeedSigner, `src/seedsigner/models/gpg_trusted_projects.py` aracılığıyla dosya adlarını projelere, parmak izlerini de beklenen imzalayanlara eşler."
+
+#: docs/gpg_trusted_signers.md
+msgid "**How the result is shown:**"
+msgstr "**Sonuç nasıl gösterilir:**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Situation"
+msgstr "Durum"
+
+#: docs/gpg_trusted_signers.md
+msgid "Result"
+msgstr "Sonuç"
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project **and** at least one signer is trusted for that project"
+msgstr "Dosya bilinen bir projeyle eşleşiyor **ve** en az bir imzalayan o proje için güvenilir"
+
+#: docs/gpg_trusted_signers.md
+msgid "Success screen showing the project name and full 40-character fingerprint(s) of the valid signer(s). Multi-signature files pass if *any* signer is in the project's set."
+msgstr "Proje adını ve geçerli imzalayanların 40 karakterlik tam parmak izlerini gösteren başarı ekranı. Çok imzalı dosyalar, imzalayanlardan *herhangi biri* projenin kümesindeyse geçer."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project but the signer belongs to a different tracked project"
+msgstr "Dosya bilinen bir projeyle eşleşiyor, ancak imzalayan izlenen başka bir projeye ait"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning naming both projects; you must acknowledge (\"I Understand\") before the success screen."
+msgstr "İki projenin adını da veren engelleyici uyarı; başarı ekranından önce onaylamanız (\"I Understand\") gerekir."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project and the signer is not tracked at all"
+msgstr "Dosya bilinen bir projeyle eşleşiyor, ancak imzalayan hiç izlenmiyor"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning for an unknown key; same acknowledgment flow."
+msgstr "Bilinmeyen anahtar için engelleyici uyarı; aynı onay akışı."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filename matches no tracked project (or is ambiguous, e.g. a bare `SHA256SUMS` that can't be attributed to one project)"
+msgstr "Dosya adı izlenen hiçbir projeyle eşleşmiyor (veya belirsiz; ör. tek bir projeye atfedilemeyen yalın bir `SHA256SUMS`)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Neutral success screen with fingerprints only — no trust judgment is made."
+msgstr "Yalnızca parmak izlerini gösteren nötr başarı ekranı — hiçbir güven değerlendirmesi yapılmaz."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filenames are matched case-insensitively; one trailing detached-signature extension (`.sig` or `.asc`) is stripped before matching, so `foo.tar.gz.sig` matches the patterns for `foo.tar.gz`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly without a data-file pairing step."
+msgstr "Dosya adları büyük/küçük harf ayrımı yapılmadan eşleştirilir; eşleştirmeden önce sondaki bir ayrık imza uzantısı (`.sig` veya `.asc`) çıkarılır, böylece `foo.tar.gz.sig`, `foo.tar.gz` için tanımlı desenlerle eşleşir. Açık metin imzalı (clearsigned) dosyalar (ör. COLDCARD'ın `signatures.txt` dosyası), veri dosyası eşleştirme adımı olmadan doğrudan doğrulanır."
+
+#: docs/gpg_trusted_signers.md
+msgid "**Keep this page and `src/seedsigner/models/gpg_trusted_projects.py` consistent whenever entries change.**"
+msgstr "**Girdiler değiştiğinde bu sayfayı ve `src/seedsigner/models/gpg_trusted_projects.py` dosyasını her zaman tutarlı tutun.**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://seedsigner.org"
+msgstr "Web sitesi: https://seedsigner.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/SeedSigner/seedsigner/releases"
+msgstr "Sürümler: https://github.com/SeedSigner/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner-*` images (`.img`, `.zip`) with detached signatures; `SHA256SUMS` manifest."
+msgstr "Yayımlanan dosyalar: ayrık imzalı `seedsigner-*` imajları (`.img`, `.zip`); `SHA256SUMS` manifesti."
+
+#: docs/gpg_trusted_signers.md
+msgid "Signer"
+msgstr "İmzalayan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Bundled key"
+msgstr "Birlikte gelen anahtar"
+
+#: docs/gpg_trusted_signers.md
+msgid "Keith Mukai"
+msgstr "Keith Mukai"
+
+#: docs/gpg_trusted_signers.md
+msgid "ShieldSigner"
+msgstr "ShieldSigner"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://cryptoguide.tips"
+msgstr "Web sitesi: https://cryptoguide.tips"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/3rdIteration/seedsigner/releases"
+msgstr "Sürümler: https://github.com/3rdIteration/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner_os.*-smartcard.img[.zip]` OS images, `seedsigner-luckfox-pico-*` files for Luckfox Pico devices, and a versioned `SHA256SUMS` manifest (e.g. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) with detached signatures."
+msgstr "Yayımlanan dosyalar: `seedsigner_os.*-smartcard.img[.zip]` OS imajları, Luckfox Pico cihazları için `seedsigner-luckfox-pico-*` dosyaları ve sürüm numaralı bir `SHA256SUMS` manifesti (ör. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`); ayrık imzalarıyla birlikte."
+
+#: docs/gpg_trusted_signers.md
+msgid "Steve Rothery (CryptoGuide)"
+msgstr "Steve Rothery (CryptoGuide)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: ShieldSigner is a fork of SeedSigner (see [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) and [docs/repositories.md](./repositories.md)). Its release artifacts reuse the upstream `seedsigner_os.` filename prefix, so the whitelist patterns are scoped to fork-specific names (`-smartcard.`, `-luckfox`, versioned `SHA256SUMS`). Where a name still matches both projects (the versioned manifest), attribution falls back to the signer's fingerprint."
+msgstr "Not: ShieldSigner, SeedSigner'ın bir çatalıdır (bkz. [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) ve [docs/repositories.md](./repositories.md)). Yayımladığı dosyalar upstream `seedsigner_os.` dosya adı önekini yeniden kullanır; bu nedenle izin listesi desenleri çatala özgü adlarla (`-smartcard.`, `-luckfox`, sürüm numaralı `SHA256SUMS`) sınırlandırılmıştır. Bir ad yine de iki projeyle de eşleşiyorsa (sürüm numaralı manifest), atıf için imzalayanın parmak izi esas alınır."
+
+#: docs/gpg_trusted_signers.md
+msgid "Sparrow Wallet"
+msgstr "Sparrow Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://sparrowwallet.com"
+msgstr "Web sitesi: https://sparrowwallet.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/sparrowwallet/sparrow/releases"
+msgstr "Sürümler: https://github.com/sparrowwallet/sparrow/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `sparrow-*` installers with detached signatures; manifest file named `manifest`."
+msgstr "Yayımlanan dosyalar: ayrık imzalı `sparrow-*` yükleyicileri; `manifest` adlı manifest dosyası."
+
+#: docs/gpg_trusted_signers.md
+msgid "Craig Raw"
+msgstr "Craig Raw"
+
+#: docs/gpg_trusted_signers.md
+msgid "Liana Wallet"
+msgstr "Liana Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://liana.wiki"
+msgstr "Web sitesi: https://liana.wiki"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/wizardsardine/liana/releases"
+msgstr "Sürümler: https://github.com/wizardsardine/liana/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `liana-*` installers with detached signatures; checksums use the `shasums` naming convention."
+msgstr "Yayımlanan dosyalar: ayrık imzalı `liana-*` yükleyicileri; sağlama toplamları `shasums` adlandırma kuralını kullanır."
+
+#: docs/gpg_trusted_signers.md
+msgid "Edouard Paris"
+msgstr "Edouard Paris"
+
+#: docs/gpg_trusted_signers.md
+msgid "Krux Firmware"
+msgstr "Krux donanım yazılımı"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://kruxfirmware.com"
+msgstr "Web sitesi: https://kruxfirmware.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/selfcustody/krux/releases"
+msgstr "Sürümler: https://github.com/selfcustody/krux/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `krux-*` firmware files with a `.sig` sidecar."
+msgstr "Yayımlanan dosyalar: yanında `.sig` dosyasıyla gelen `krux-*` donanım yazılımı dosyaları."
+
+#: docs/gpg_trusted_signers.md
+msgid "qlrd"
+msgstr "qlrd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the published `.sig` files are **not OpenPGP signatures** (they are a small non-PGP binary blob, consistent across releases), so GPG verification of Krux firmware reports \"no valid OpenPGP data\" regardless of imported keys. The qlrd key is retained for reference; it also expired on 2026-05-14."
+msgstr "Bilinen sınırlama: yayımlanan `.sig` dosyaları **OpenPGP imzası değildir** (sürümler arasında tutarlı, PGP olmayan küçük bir ikili veridir); bu nedenle Krux donanım yazılımının GPG ile doğrulanması, içe aktarılan anahtarlardan bağımsız olarak \"no valid OpenPGP data\" bildirir. qlrd anahtarı başvuru amacıyla tutulmaktadır; ayrıca süresi 2026-05-14 tarihinde dolmuştur."
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Desktop"
+msgstr "Specter Desktop"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://specterdesktop.com"
+msgstr "Web sitesi: https://specterdesktop.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/cryptoadvance/specter-desktop/releases (moved from the old `keepkey` org)"
+msgstr "Sürümler: https://github.com/cryptoadvance/specter-desktop/releases (eski `keepkey` organizasyonundan taşındı)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `specter-*` / `specterd-*` installers, `cryptoadvance_specter*` firmware, and a bare `SHA256SUMS` manifest (ambiguous with Bitcoin Core's — disambiguated by the signer's fingerprint)."
+msgstr "Yayımlanan dosyalar: `specter-*` / `specterd-*` yükleyicileri, `cryptoadvance_specter*` donanım yazılımı ve yalın bir `SHA256SUMS` manifesti (Bitcoin Core'unkiyle karışabilir — ayrım, imzalayanın parmak iziyle yapılır)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Stepan Snigirev (previous signer)"
+msgstr "Stepan Snigirev (önceki imzalayan)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Signer 2026"
+msgstr "Specter Signer 2026"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: Stepan Snigirev's last signed release (v2.1.0-pre1, June 2024) predates the current two-year recency guideline; the key is retained deliberately so older releases remain verifiable. The Specter Signer 2026 key was fetched from a public keyserver and its fingerprint verified against the project's release announcements."
+msgstr "Not: Stepan Snigirev'in son imzalı sürümü (v2.1.0-pre1, Haziran 2024), geçerli iki yıllık güncellik ölçütünden eskidir; anahtar, eski sürümlerin doğrulanabilir kalması için bilinçli olarak tutulmaktadır. Specter Signer 2026 anahtarı herkese açık bir anahtar sunucusundan alınmış ve parmak izi projenin sürüm duyurularıyla doğrulanmıştır."
+
+#: docs/gpg_trusted_signers.md
+msgid "Electrum"
+msgstr "Electrum"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://electrum.org"
+msgstr "Web sitesi: https://electrum.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://download.electrum.org/ (per-version directories, each containing `.asc` signatures; no GitHub release objects)"
+msgstr "Sürümler: https://download.electrum.org/ (her biri `.asc` imzalarını içeren, sürüme özel dizinler; GitHub release nesnesi yok)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signatures. Releases are multi-signed by several builders; **any** of the keys below is trusted."
+msgstr "Yayımlanan dosyalar: ayrık imzalı `Electrum-*` / `electrum-*` yükleyicileri. Sürümler birkaç derleyici tarafından çoklu imzalanır; aşağıdaki anahtarların **herhangi biri** güvenilirdir."
+
+#: docs/gpg_trusted_signers.md
+msgid "Axel Gembe (SomberNight)"
+msgstr "Axel Gembe (SomberNight)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Thomas Voegtlin (ThomasV)"
+msgstr "Thomas Voegtlin (ThomasV)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy"
+msgstr "Emzy"
+
+#: docs/gpg_trusted_signers.md
+msgid "Felix B. (felixb_f321x)"
+msgstr "Felix B. (felixb_f321x)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian van Staa (svanstaa)"
+msgstr "Sebastian van Staa (svanstaa)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f321x and svanstaa keys were added from the key IDs observed in Electrum's published release signatures."
+msgstr "Emzy, Bitcoin Core sürümlerini de imzalar (iki proje altında da listelenmiştir). felixb_f321x ve svanstaa anahtarları, Electrum'un yayımlanan sürüm imzalarında görülen anahtar kimliklerinden eklenmiştir."
+
+#: docs/gpg_trusted_signers.md
+msgid "Bitcoin Core"
+msgstr "Bitcoin Core"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://bitcoincore.org"
+msgstr "Web sitesi: https://bitcoincore.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://bitcoincore.org/en/releases/ (mirrored at https://github.com/bitcoin/bitcoin/releases)"
+msgstr "Sürümler: https://bitcoincore.org/en/releases/ (yansısı: https://github.com/bitcoin/bitcoin/releases)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bitcoin-*` archives with detached signatures; bare `SHA256SUMS` manifest (ambiguous with Specter's — disambiguated by the signer's fingerprint)."
+msgstr "Yayımlanan dosyalar: ayrık imzalı `bitcoin-*` arşivleri; yalın `SHA256SUMS` manifesti (Specter'ınkiyle karışabilir — ayrım, imzalayanın parmak iziyle yapılır)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andrew \"Ava\" Chow (achow101)"
+msgstr "Andrew \"Ava\" Chow (achow101)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (CoinForensics)"
+msgstr "Michael Ford (CoinForensics)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
+msgstr "Michael Ford (fanquake) — ikinci anahtar, yukarıdaki CoinForensics anahtarından farklıdır"
+
+#: docs/gpg_trusted_signers.md
+msgid "Dmitry Kalinkin (Dimitri)"
+msgstr "Dmitry Kalinkin (Dimitri)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Gloria Zhao"
+msgstr "Gloria Zhao"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matthew Zipkin"
+msgstr "Matthew Zipkin"
+
+#: docs/gpg_trusted_signers.md
+msgid "Oliver Gugger"
+msgstr "Oliver Gugger"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian Kung"
+msgstr "Sebastian Kung"
+
+#: docs/gpg_trusted_signers.md
+msgid "Will Clark"
+msgstr "Will Clark"
+
+#: docs/gpg_trusted_signers.md
+msgid "Wladimir J. van der Laan"
+msgstr "Wladimir J. van der Laan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matt Edwards (m3dwards)"
+msgstr "Matt Edwards (m3dwards)"
+
+#: docs/gpg_trusted_signers.md
+msgid "0xB10C"
+msgstr "0xB10C"
+
+#: docs/gpg_trusted_signers.md
+msgid "Hennadii Stepanov (hebasto)"
+msgstr "Hennadii Stepanov (hebasto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Ben Carman (benthecarman)"
+msgstr "Ben Carman (benthecarman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Marcel Fornasier (marleo)"
+msgstr "Marcel Fornasier (marleo)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sjors Provoost"
+msgstr "Sjors Provoost"
+
+#: docs/gpg_trusted_signers.md
+msgid "The fanquake, hebasto, benthecarman, marleo, and Sjors Provoost keys were added after auditing the v31.1 (July 2026) `SHA256SUMS` signatures: each key ID observed in that manifest was mapped to its primary fingerprint via a public keyserver. Note that several Bitcoin Core signers — including Sjors Provoost's key above (expired 2026-07-01, yet used for v31.1) and the Ava Chow key — have lapsed expirations; GPG still verifies signatures made with them cryptographically, so they remain trusted here."
+msgstr "fanquake, hebasto, benthecarman, marleo ve Sjors Provoost anahtarları, v31.1 (Temmuz 2026) `SHA256SUMS` imzaları denetlendikten sonra eklenmiştir: o manifestte görülen her anahtar kimliği, herkese açık bir anahtar sunucusu aracılığıyla birincil parmak izine eşlenmiştir. Sjors Provoost'un yukarıdaki anahtarı (süresi 2026-07-01'de doldu, yine de v31.1 için kullanıldı) ve Ava Chow anahtarı dahil, birkaç Bitcoin Core imzalayanının anahtarının süresinin dolduğunu unutmayın; GPG bunlarla yapılan imzaları kriptografik olarak yine doğrular, bu nedenle burada güvenilir kalırlar."
+
+#: docs/gpg_trusted_signers.md
+msgid "GnuPG"
+msgstr "GnuPG"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://gnupg.org"
+msgstr "Web sitesi: https://gnupg.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://www.gnupg.org/download/ (source at https://github.com/gpg/gnupg)"
+msgstr "Sürümler: https://www.gnupg.org/download/ (kaynak: https://github.com/gpg/gnupg)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `gnupg-*` source archives with detached signatures, plus Gpg4Win's `gpg4win-*` Windows installers and source archives — since 2021 those are signed by the official GnuPG release keys (see https://www.gpg4win.org/package-integrity.html)."
+msgstr "Yayımlanan dosyalar: ayrık imzalı `gnupg-*` kaynak arşivleri ile Gpg4Win'in `gpg4win-*` Windows yükleyicileri ve kaynak arşivleri — 2021'den beri bunlar resmî GnuPG sürüm anahtarlarıyla imzalanır (bkz. https://www.gpg4win.org/package-integrity.html)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andre Heinecke (release signing key)"
+msgstr "Andre Heinecke (sürüm imzalama anahtarı)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Werner Koch (dist signing 2020)"
+msgstr "Werner Koch (dağıtım imzalama 2020)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Niibe Yutaka (GnuPG release key)"
+msgstr "Niibe Yutaka (GnuPG sürüm anahtarı)"
+
+#: docs/gpg_trusted_signers.md
+msgid "All three keys (plus a fourth, \"GnuPG.com Release Signing Key 2021\", which is not listed because it has not signed any release in the tracked window) are bundled together in the single `GNUPG_ReleaseKeys.asc` file. Current releases (gnupg-2.4.x and later) are signed by Werner Koch and/or Niibe Yutaka; older 2.0–2.3 era releases used yet other keys that predate this list."
+msgstr "Üç anahtarın tümü (ve izlenen dönemde hiçbir sürümü imzalamadığı için listelenmeyen dördüncü bir anahtar, \"GnuPG.com Release Signing Key 2021\") tek bir `GNUPG_ReleaseKeys.asc` dosyasında birlikte gelir. Güncel sürümler (gnupg-2.4.x ve sonrası) Werner Koch ve/veya Niibe Yutaka tarafından imzalanır; 2.0–2.3 döneminin eski sürümleri ise bu listeden öncesine ait başka anahtarlar kullanmıştır."
+
+#: docs/gpg_trusted_signers.md
+msgid "COLDCARD (Coinkite)"
+msgstr "COLDCARD (Coinkite)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://coldcard.com"
+msgstr "Web sitesi: https://coldcard.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware downloads: https://coldcard.com/downloads (source repo without GitHub releases: https://github.com/Coldcard/firmware); upgrade instructions at https://coldcard.com/docs/upgrade/"
+msgstr "Donanım yazılımı indirmeleri: https://coldcard.com/downloads (GitHub release'i olmayan kaynak deposu: https://github.com/Coldcard/firmware); yükseltme talimatları: https://coldcard.com/docs/upgrade/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `*-coldcard.dfu` firmware files. The release manifest `signatures.txt` (published in the source repo's `releases/` directory) is **clearsigned** (signature embedded in the file) and verified directly; its SHA-256 hashes cover the `.dfu` files."
+msgstr "Yayımlanan dosyalar: `*-coldcard.dfu` donanım yazılımı dosyaları. Sürüm manifesti `signatures.txt` (kaynak deposunun `releases/` dizininde yayımlanır) **açık metin imzalıdır (clearsigned)** (imza dosyanın içine gömülüdür) ve doğrudan doğrulanır; içindeki SHA-256 özetleri `.dfu` dosyalarını kapsar."
+
+#: docs/gpg_trusted_signers.md
+msgid "Peter D. Gray"
+msgstr "Peter D. Gray"
+
+#: docs/gpg_trusted_signers.md
+msgid "Trezor Suite (SatoshiLabs)"
+msgstr "Trezor Suite (SatoshiLabs)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://trezor.io"
+msgstr "Web sitesi: https://trezor.io"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/trezor/trezor-suite/releases"
+msgstr "Sürümler: https://github.com/trezor/trezor-suite/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `trezor-suite-*` installers with detached signatures. Only the desktop app is tracked — SatoshiLabs does not publish GPG signatures for device firmware, which is verified through other means (see https://wiki.trezor.io)."
+msgstr "Yayımlanan dosyalar: ayrık imzalı `trezor-suite-*` yükleyicileri. Yalnızca masaüstü uygulaması izlenir — SatoshiLabs, cihaz donanım yazılımı için GPG imzası yayımlamaz; donanım yazılımı başka yollarla doğrulanır (bkz. https://wiki.trezor.io)."
+
+#: docs/gpg_trusted_signers.md
+msgid "SatoshiLabs 2021 Signing Key"
+msgstr "SatoshiLabs 2021 imzalama anahtarı"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/Foundation-Devices/passport-firmware/releases (redirect target of the old `Foundation-Devices/Passport` repo)"
+msgstr "Sürümler: https://github.com/Foundation-Devices/passport-firmware/releases (eski `Foundation-Devices/Passport` deposunun yönlendirme hedefi)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `passport-fw-*` firmware files with detached signatures."
+msgstr "Yayımlanan dosyalar: ayrık imzalı `passport-fw-*` donanım yazılımı dosyaları."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ken Carpenter"
+msgstr "Ken Carpenter"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: the latest published release (v1.1.0, August 2022) predates the two-year recency window and was signed with Ken Carpenter's older \"GitHub\" key (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), which is not bundled. No newer releases have been published in the tracked window, so no action was taken."
+msgstr "Not: yayımlanan en son sürüm (v1.1.0, Ağustos 2022) iki yıllık güncellik döneminden eskidir ve Ken Carpenter'ın daha eski \"GitHub\" anahtarıyla (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`) imzalanmıştır; bu anahtar birlikte gelmez. İzlenen dönemde daha yeni bir sürüm yayımlanmadığından herhangi bir işlem yapılmamıştır."
+
+#: docs/gpg_trusted_signers.md
+msgid "BIP39 Tool (Ian Coleman)"
+msgstr "BIP39 aracı (Ian Coleman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://iancoleman.io/bip39/"
+msgstr "Web sitesi: https://iancoleman.io/bip39/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/iancoleman/bip39-standalone/releases"
+msgstr "Sürümler: https://github.com/iancoleman/bip39-standalone/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bip39-standalone*` archives with detached signatures."
+msgstr "Yayımlanan dosyalar: ayrık imzalı `bip39-standalone*` arşivleri."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ian Coleman"
+msgstr "Ian Coleman"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the currently published signatures are made with an older key (key ID `8DA6044ECA5B2250`) that does not match the bundled public key, so verification of recent releases reports \"Signing key not found\" until the matching key is imported manually."
+msgstr "Bilinen sınırlama: şu anda yayımlanan imzalar, birlikte gelen açık anahtarla eşleşmeyen daha eski bir anahtarla (anahtar kimliği `8DA6044ECA5B2250`) yapılmıştır; bu nedenle son sürümlerin doğrulanması, eşleşen anahtar elle içe aktarılana kadar \"Signing key not found\" bildirir."
+
+#: docs/gpg_trusted_signers.md
+msgid "BitBox02 (Shift Crypto)"
+msgstr "BitBox02 (Shift Crypto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://shiftcrypto.ch"
+msgstr "Web sitesi: https://shiftcrypto.ch"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; app releases at https://github.com/shiftcrypto/bitbox02-app"
+msgstr "Donanım yazılımı: https://github.com/shiftcrypto/firmware-bitbox02; uygulama sürümleri: https://github.com/shiftcrypto/bitbox02-app"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `firmware-bitbox*`, `bitbox02-*` files, and `assertion*` reproducibility-build assertion files. Shift Crypto does not publish conventional GitHub release signatures for the firmware; integrity is established through reproducible builds — the `assertion` files record that independent rebuilds produced byte-identical output. Verify the assertions' signature with the key below and confirm the recorded hashes match the downloaded artifacts."
+msgstr "Yayımlanan dosyalar: `firmware-bitbox*`, `bitbox02-*` dosyaları ve `assertion*` yeniden üretilebilir derleme beyan (assertion) dosyaları. Shift Crypto, donanım yazılımı için alışılmış GitHub sürüm imzaları yayımlamaz; bütünlük, yeniden üretilebilir derlemelerle sağlanır — `assertion` dosyaları, bağımsız yeniden derlemelerin bayt düzeyinde aynı çıktıyı ürettiğini kaydeder. Beyanların imzasını aşağıdaki anahtarla doğrulayın ve kayıtlı özetlerin indirilen dosyalarla eşleştiğini teyit edin."
+
+#: docs/gpg_trusted_signers.md
+msgid "ShiftCrypto Security"
+msgstr "ShiftCrypto Security"
+
+#: docs/gpg_trusted_signers.md
+msgid "Not tracked"
+msgstr "İzlenmeyenler"
+
+#: docs/gpg_trusted_signers.md
+msgid "Files whose names match no project above (including Tails, which was previously bundled but removed because its public key is stale — it lacks the EdDSA subkey used by current signatures) are verified cryptographically and shown neutrally: SeedSigner reports the valid signer's fingerprint(s) without making a trust judgment."
+msgstr "Adı yukarıdaki hiçbir projeyle eşleşmeyen dosyalar (daha önce birlikte gelen, ancak açık anahtarı eskidiği, yani güncel imzaların kullandığı EdDSA alt anahtarını içermediği için kaldırılan Tails dahil) kriptografik olarak doğrulanır ve nötr biçimde gösterilir: SeedSigner, bir güven değerlendirmesi yapmadan geçerli imzalayanın parmak izini bildirir."
 
 #: docs/hardware.md
 msgid "Hardware Shopping and Assembly"
 msgstr "Donanım alışverişi ve montajı"
 
+#: docs/hardware.md
+msgid "This page covers choosing, buying and assembling the hardware for a SeedSigner. For the software side, start with the [Quick starts](./README.md#quick-starts)."
+msgstr "Bu sayfa, SeedSigner donanımının seçilmesini, satın alınmasını ve montajını kapsar. Yazılım tarafı için [Hızlı başlangıçlar](./README.md#quick-starts) ile başlayın."
+
+#: docs/hardware.md
+msgid "Choose a platform"
+msgstr "Platform seçme"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi** (any model with a 40-pin GPIO header) — the classic build. Use a Waveshare 1.3\" 240x240 LCD HAT or the SeedSigner Plus Hat."
+msgstr "**Raspberry Pi** (40 pinli GPIO başlığı olan herhangi bir model) — klasik yapı. Waveshare 1.3\" 240x240 LCD HAT veya SeedSigner Plus Hat kullanın."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico** — three routes:"
+msgstr "**Luckfox Pico** — üç yol:"
+
+#: docs/hardware.md
+msgid "**Pico Mini / Pro-Max + adaptor board** — the adaptor presents a standard Raspberry Pi-style 40-pin header, so it works with existing Waveshare display hats. Design files: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+msgstr "**Pico Mini / Pro-Max + adaptör kartı** — adaptör, standart Raspberry Pi tarzı 40 pinli bir başlık sunar; böylece mevcut Waveshare ekran HAT'leriyle çalışır. Tasarım dosyaları: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico (all-in-one)** — a single board for the Luckfox Pico Mini with the 2.8\" display, buttons and SEC1210 smartcard interface. [Board design files](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+msgstr "**SeedSigner-Plus Smartcard Pico (hepsi bir arada)** — Luckfox Pico Mini için 2.8\" ekran, düğmeler ve SEC1210 akıllı kart arabirimi içeren tek bir kart. [Kart tasarım dosyaları](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Pi**."
+msgstr "**Luckfox Pico Pi**."
+
+#: docs/hardware.md
+msgid "**Libre Computer La Frite** AML-S805X-AC (USB camera)."
+msgstr "**Libre Computer La Frite** AML-S805X-AC (USB kamera)."
+
+#: docs/hardware.md
+msgid "Shopping list"
+msgstr "Alışveriş listesi"
+
+#: docs/hardware.md
+msgid "See the [Shopping List](./shopping_list.md) for the full component list, including the parts available from the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "[Crypto Guide mağazasında](https://cryptoguide.tips/shop/) bulunan parçalar dahil tam bileşen listesi için [alışveriş listesine](./shopping_list.md) bakın."
+
+#: docs/hardware.md
+msgid "At a minimum you need:"
+msgstr "En azından şunlar gerekir:"
+
+#: docs/hardware.md
+msgid "A main board (Raspberry Pi / Luckfox Pico / La Frite)"
+msgstr "Bir ana kart (Raspberry Pi / Luckfox Pico / La Frite)"
+
+#: docs/hardware.md
+msgid "A compatible camera"
+msgstr "Uyumlu bir kamera"
+
+#: docs/hardware.md
+msgid "A supported display (or the all-in-one SeedSigner-Plus Smartcard Pico)"
+msgstr "Desteklenen bir ekran (veya hepsi bir arada SeedSigner-Plus Smartcard Pico)"
+
+#: docs/hardware.md
+msgid "A microSD card"
+msgstr "Bir microSD kart"
+
+#: docs/hardware.md
+msgid "For smartcard features: a smartcard reader (e.g. the SEC1210 hat) and JavaCards"
+msgstr "Akıllı kart özellikleri için: bir akıllı kart okuyucu (ör. SEC1210 HAT) ve JavaCard'lar"
+
+#: docs/hardware.md
+msgid "Boards, cameras and displays"
+msgstr "Kartlar, kameralar ve ekranlar"
+
+#: docs/hardware.md
+msgid "Main boards and cameras: [Shopping List → Main Board and Camera](./shopping_list.md#main-board-and-camera)"
+msgstr "Ana kartlar ve kameralar: [Alışveriş listesi → Ana kart ve kamera](./shopping_list.md#main-board-and-camera)"
+
+#: docs/hardware.md
+msgid "Displays: [Shopping List → Display](./shopping_list.md#display) and the display table in [Hardware platform support](./hardware_platform_support.md)"
+msgstr "Ekranlar: [Alışveriş listesi → Ekran](./shopping_list.md#display) ve [Donanım platformu desteği](./hardware_platform_support.md) sayfasındaki ekran tablosu"
+
+#: docs/hardware.md
+msgid "Pin mappings and profiles: [IO config](./io_config.md)"
+msgstr "Pin eşlemeleri ve profiller: [IO yapılandırması](./io_config.md)"
+
+#: docs/hardware.md
+msgid "Smartcard hardware"
+msgstr "Akıllı kart donanımı"
+
+#: docs/hardware.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers and wiring"
+msgstr "[Akıllı kart entegrasyonu ve kurulumu](./smartcard_support_installation.md) — okuyucular ve kablolama"
+
+#: docs/hardware.md
+msgid "[Electronics designs](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — smartcard hats and the all-in-one Luckfox board"
+msgstr "[Elektronik tasarımları](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — akıllı kart HAT'leri ve hepsi bir arada Luckfox kartı"
+
+#: docs/hardware.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what to flash onto a card"
+msgstr "[Birlikte gelen JavaCard appletleri](./javacard_applets.md) — bir karta ne yükleneceği"
+
+#: docs/hardware.md
+msgid "Cases and assembly"
+msgstr "Kasalar ve montaj"
+
+#: docs/hardware.md
+msgid "Free 3D-printable cases live in the [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) folder:"
+msgstr "3D yazıcıyla basılabilen ücretsiz kasalar [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) klasöründedir:"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill and more"
+msgstr "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill ve daha fazlası"
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Mini/Max adaptor boards** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+msgstr "**Luckfox Pico Mini/Max adaptör kartları** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (the camera is held with 2x M2 6–8 mm screws; the body and faceplate depend on the mounting method and board revision)"
+msgstr "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (kamera 2 adet M2 6–8 mm vidayla tutturulur; gövde ve ön panel, montaj yöntemine ve kart revizyonuna bağlıdır)"
+
+#: docs/hardware.md
+msgid "Ready-made cases and kits are also sold at the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Hazır kasalar ve kitler de [Crypto Guide mağazasında](https://cryptoguide.tips/shop/) satılır."
+
+#: docs/hardware.md
+msgid "Related hardware docs"
+msgstr "İlgili donanım belgeleri"
+
+#: docs/hardware.md
+msgid "[Battery](./battery.md) — battery monitoring hardware"
+msgstr "[Pil](./battery.md) — pil izleme donanımı"
+
+#: docs/hardware.md
+msgid "[Legacy hardware](./legacy_hardware.md) — older Raspberry Pi revisions"
+msgstr "[Eski donanım](./legacy_hardware.md) — daha eski Raspberry Pi revizyonları"
+
 #: docs/hardware_platform_support.md
 msgid "Hardware Platform Support"
 msgstr "Desteklenen donanım platformları"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports multiple hardware platforms via runtime profile detection and per-platform IO mappings."
+msgstr "SeedSigner, çalışma zamanında profil algılama ve platforma özel IO eşlemeleri sayesinde birden çok donanım platformunu destekler."
+
+#: docs/hardware_platform_support.md
+msgid "For a consolidated per-profile mapping table and GPIO40 header reference, see `docs/io_config.md`."
+msgstr "Profil bazında birleştirilmiş eşleme tablosu ve GPIO40 başlığı başvurusu için `docs/io_config.md` belgesine bakın."
+
+#: docs/hardware_platform_support.md
+msgid "Where platform support is defined"
+msgstr "Platform desteği nerede tanımlanır"
+
+#: docs/hardware_platform_support.md
+msgid "Source of truth for supported models, detection regex patterns, and IO pin maps."
+msgstr "Desteklenen modeller, algılama regex desenleri ve IO pin eşlemeleri için doğruluk kaynağı."
+
+#: docs/hardware_platform_support.md
+msgid "Loads platform definitions and resolves runtime profile to hardware profile."
+msgstr "Platform tanımlarını yükler ve çalışma zamanı profilini donanım profiline çözümler."
+
+#: docs/hardware_platform_support.md
+msgid "Detects runtime profile from `/proc/device-tree/model`."
+msgstr "Çalışma zamanı profilini `/proc/device-tree/model` dosyasından algılar."
+
+#: docs/hardware_platform_support.md
+msgid "Applies platform defaults for hardware profile, display config, and camera rotation."
+msgstr "Donanım profili, ekran yapılandırması ve kamera döndürmesi için platform varsayılanlarını uygular."
+
+#: docs/hardware_platform_support.md
+msgid "How detection works"
+msgstr "Algılama nasıl çalışır"
+
+#: docs/hardware_platform_support.md
+msgid "Device model string is read from `/proc/device-tree/model`."
+msgstr "Cihaz modeli dizesi `/proc/device-tree/model` dosyasından okunur."
+
+#: docs/hardware_platform_support.md
+msgid "Regex patterns in `io_config.json` are matched to select a `runtime_profile`."
+msgstr "Bir `runtime_profile` seçmek için `io_config.json` içindeki regex desenleri eşleştirilir."
+
+#: docs/hardware_platform_support.md
+msgid "Runtime profile is mapped to a hardware profile (`shortname`, e.g. `RPI_40`)."
+msgstr "Çalışma zamanı profili bir donanım profiline (`shortname`, ör. `RPI_40`) eşlenir."
+
+#: docs/hardware_platform_support.md
+msgid "Hardware profile pin mappings are used by hardware modules (display, buttons, camera)."
+msgstr "Donanım profilinin pin eşlemeleri donanım modülleri (ekran, düğmeler, kamera) tarafından kullanılır."
+
+#: docs/hardware_platform_support.md
+msgid "Supported platform profiles"
+msgstr "Desteklenen platform profilleri"
+
+#: docs/hardware_platform_support.md
+msgid "Current profiles in `io_config.json`:"
+msgstr "`io_config.json` içindeki güncel profiller:"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_40` (Raspberry Pi 40-pin variants, includes Zero/Zero W/Zero 2 W and newer Pis)"
+msgstr "`RPI_40` (Raspberry Pi 40 pinli çeşitler; Zero/Zero W/Zero 2 W ve daha yeni Pi'ler dahil)"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_26` (legacy Raspberry Pi 26-pin variants)"
+msgstr "`RPI_26` (eski Raspberry Pi 26 pinli çeşitler)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_22` (Luckfox Pico 22-pin)"
+msgstr "`FOX_22` (Luckfox Pico 22 pinli)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_40` (Luckfox Pico 40-pin)"
+msgstr "`FOX_40` (Luckfox Pico 40 pinli)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_PI` (Luckfox Pico Pi)"
+msgstr "`FOX_PI` (Luckfox Pico Pi)"
+
+#: docs/hardware_platform_support.md
+msgid "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB camera)"
+msgstr "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB kamera)"
+
+#: docs/hardware_platform_support.md
+msgid "Supported displays"
+msgstr "Desteklenen ekranlar"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports several SPI display modules. The active display driver is selected via **Settings → Hardware → Display type** (or via a SettingsQR)."
+msgstr "SeedSigner birkaç SPI ekran modülünü destekler. Etkin ekran sürücüsü **Settings → Hardware → Display type** üzerinden (veya bir SettingsQR ile) seçilir."
+
+#: docs/hardware_platform_support.md docs/shopping_list.md
+msgid "Display"
+msgstr "Ekran"
+
+#: docs/hardware_platform_support.md
+msgid "Config value"
+msgstr "Yapılandırma değeri"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+#: docs/hardware_platform_support.md docs/io_config.md
+msgid "Driver"
+msgstr "Sürücü"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.3\" LCD HAT (ST7789)"
+msgstr "Waveshare 1.3\" LCD HAT (ST7789)"
+
+#: docs/hardware_platform_support.md
+msgid "Default; original SeedSigner display"
+msgstr "Varsayılan; orijinal SeedSigner ekranı"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240 (e.g. 2.0\" IPS)"
+msgstr "ST7789 320×240 (ör. 2.0\" IPS)"
+
+#: docs/hardware_platform_support.md
+msgid "Natively portrait; 90° rotation applied"
+msgstr "Doğal olarak dikey; 90° döndürme uygulanır"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.44\" LCD HAT (ST7735S)"
+msgstr "Waveshare 1.44\" LCD HAT (ST7735S)"
+
+#: docs/hardware_platform_support.md
+msgid "UI renders at 240×240 and downscales"
+msgstr "UI 240×240 olarak çizilir ve küçültülür"
+
+#: docs/hardware_platform_support.md
+msgid "ILI9341 320×240"
+msgstr "ILI9341 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "Beta support"
+msgstr "Beta desteği"
+
+#: docs/hardware_platform_support.md
+msgid "The Waveshare 1.3\" and 1.44\" LCD HATs share the same GPIO40 header pinout and use the same `RPI_40` hardware profile — only the display driver setting differs. See `docs/io_config.md` for wiring details."
+msgstr "Waveshare 1.3\" ve 1.44\" LCD HAT'ler aynı GPIO40 başlık pin düzenini paylaşır ve aynı `RPI_40` donanım profilini kullanır; yalnızca ekran sürücüsü ayarı farklıdır. Kablolama ayrıntıları için `docs/io_config.md` belgesine bakın."
+
+#: docs/hardware_platform_support.md
+msgid "Display switching shortcut (very-long-press)"
+msgstr "Ekran değiştirme kısayolu (çok uzun basma)"
+
+#: docs/hardware_platform_support.md
+msgid "While on the **home screen**, holding the joystick in one direction for **5 seconds or more** will switch the display driver without navigating to Settings. This is useful when the current display setting doesn't match the physical hardware (e.g. after swapping HATs) and the screen is unreadable."
+msgstr "**Ana ekrandayken** joystick'i bir yönde **5 saniye veya daha uzun** basılı tutmak, Settings'e gitmeden ekran sürücüsünü değiştirir. Bu, geçerli ekran ayarı fiziksel donanımla eşleşmediğinde (ör. HAT değiştirdikten sonra) ve ekran okunamadığında işe yarar."
+
+#: docs/hardware_platform_support.md
+msgid "Joystick direction"
+msgstr "Joystick yönü"
+
+#: docs/hardware_platform_support.md
+msgid "Switches to"
+msgstr "Geçilen ekran"
+
+#: docs/hardware_platform_support.md
+msgid "**Up** (hold 5 s)"
+msgstr "**Yukarı** (5 sn basılı tutun)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 240×240"
+msgstr "ST7789 240×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Right** (hold 5 s)"
+msgstr "**Sağ** (5 sn basılı tutun)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240"
+msgstr "ST7789 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Down** (hold 5 s)"
+msgstr "**Aşağı** (5 sn basılı tutun)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7735 128×128"
+msgstr "ST7735 128×128"
+
+#: docs/hardware_platform_support.md
+msgid "The setting is persisted if **Persistent Settings** is enabled. After switching, the home screen re-renders automatically with the new display dimensions."
+msgstr "**Persistent Settings** etkinse ayar kalıcı olarak saklanır. Geçişten sonra ana ekran, yeni ekran boyutlarıyla otomatik olarak yeniden çizilir."
+
+#: docs/hardware_platform_support.md
+msgid "Button GPIO mapping format"
+msgstr "Düğme GPIO eşleme biçimi"
+
+#: docs/hardware_platform_support.md
+msgid "Button mappings live under each model's `buttons` object."
+msgstr "Düğme eşlemeleri her modelin `buttons` nesnesi altında bulunur."
+
+#: docs/hardware_platform_support.md
+msgid "Accepted entry formats:"
+msgstr "Kabul edilen girdi biçimleri:"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip1\", 25]`"
+msgstr "Örnek: `[\"/dev/gpiochip1\", 25]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+msgstr "Örnek: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`[line]` (platforms using global line numbering with periphery)"
+msgstr "`[line]` (periphery ile global hat numaralandırması kullanan platformlar)"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[58]`"
+msgstr "Örnek: `[58]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[6, \"pull_up\"]`"
+msgstr "Örnek: `[6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`bias` is optional. When present as the last string element (e.g. `[chip, line, \"pull_up\"]` or `[line, \"pull_up\"]`), it is passed to `periphery.GPIO(..., bias=<value>)`. When absent, input GPIO is opened without an explicit bias."
+msgstr "`bias` isteğe bağlıdır. Son dize öğesi olarak bulunduğunda (ör. `[chip, line, \"pull_up\"]` veya `[line, \"pull_up\"]`) `periphery.GPIO(..., bias=<value>)` işlevine iletilir. Bulunmadığında giriş GPIO'su açık bir bias belirtilmeden açılır."
+
+#: docs/hardware_platform_support.md
+msgid "For Raspberry Pi profiles (`RPI_40`, `RPI_26`), button entries are configured with inline `\"pull_up\"` bias to match active-low button reads."
+msgstr "Raspberry Pi profillerinde (`RPI_40`, `RPI_26`) düğme girdileri, aktif-düşük düğme okumalarıyla uyumlu olması için satır içi `\"pull_up\"` bias ile yapılandırılmıştır."
+
+#: docs/hardware_platform_support.md
+msgid "IO mapping summary by profile"
+msgstr "Profile göre IO eşleme özeti"
+
+#: docs/hardware_platform_support.md
+msgid "This is a quick reference summary of the mappings currently defined in `src/seedsigner/hardware/io_config.json`."
+msgstr "Bu, şu anda `src/seedsigner/hardware/io_config.json` içinde tanımlı eşlemelerin hızlı başvuru özetidir."
+
+#: docs/hardware_platform_support.md
+msgid "Display:"
+msgstr "Ekran:"
+
+#: docs/hardware_platform_support.md
+msgid "SPI: `bus 0`, `device 0`"
+msgstr "SPI: `bus 0`, `device 0`"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`):"
+msgstr "Düğmeler (hepsi `\"pull_up\"` ile):"
+
+#: docs/hardware_platform_support.md
+msgid "Camera:"
+msgstr "Kamera:"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `480x480`"
+msgstr "Çözünürlük: `480x480`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `4`"
+msgstr "Kare hızı: `4`"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video12`"
+msgstr "Aygıt: `/dev/video12`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `GREY`"
+msgstr "Piksel biçimi: `GREY`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `6`"
+msgstr "Kare hızı: `6`"
+
+#: docs/hardware_platform_support.md
+msgid "Display (explicit gpiochip + line selectors; 7J1 header, Waveshare-compatible physical pin positions):"
+msgstr "Ekran (açık gpiochip + hat seçicileri; 7J1 başlığı, Waveshare uyumlu fiziksel pin konumları):"
+
+#: docs/hardware_platform_support.md
+msgid "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+msgstr "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+
+#: docs/hardware_platform_support.md
+msgid "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+msgstr "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+msgstr "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`; explicit gpiochip + line mappings):"
+msgstr "Düğmeler (hepsi `\"pull_up\"` ile; açık gpiochip + hat eşlemeleri):"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+msgstr "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+msgstr "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+msgstr "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+msgstr "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+msgstr "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+msgstr "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+msgstr "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+msgstr "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+
+#: docs/hardware_platform_support.md
+msgid "Camera (USB):"
+msgstr "Kamera (USB):"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video1`"
+msgstr "Aygıt: `/dev/video1`"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `1280x720`"
+msgstr "Çözünürlük: `1280x720`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `YUYV`"
+msgstr "Piksel biçimi: `YUYV`"
 
 #: docs/io_config.md
 msgid "IO Config Reference"
@@ -1158,10 +3180,6 @@ msgstr "Hızlı başlangıç 07 — SLIP-39 yedeği"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 bir tohumu paylara böler; yeniden oluşturmak için en az belirli sayıda pay (eşik) gerekir. Bu kılavuz 3'te 2'lik bir yedek oluşturur ve payları SeedKeeper kartlarında saklar."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 **varsayılan olarak kapalıdır**. Önce **Settings → Advanced** içinde **SLIP39 seeds** seçeneğini etkinleştirin. Yedeği sonradan genişletmeyi planlıyorsanız **Extendable SLIP39 shares** seçeneğini de etkinleştirin."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

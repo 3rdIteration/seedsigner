@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: no\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: bygging og utvikling](./os/luckfox/README.md) — inklude
 msgid "Battery calibration (UPS HAT)"
 msgstr "Batterikalibrering (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner fungerer rett ut av esken med [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). Standardbatteriet på 1000 mAh gir omtrent 4 timers driftstid."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "Batterimåleren fungerer også med all maskinvare som bruker en INA219-batterimåler koblet til over I2C på adressen `0x43`."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "Batterikurver og kalibrering"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "Kalibreringen kjører utladingstesten fra **Tools → Battery Calibration** og logger en spenningsmåling hvert minutt mens enheten lades ut. Loggen konverteres til en kurve fra spenning til prosent i trinn på 5 % og skrives til microSD-kortet som `custom_battery_discharge_curve.json` (i MicroSD-katalogen)."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "Som standard antar batterimåleren en vanlig LiPo-celle på 3,7 V."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "Ved oppstart laster SeedSigner inn den tilpassede kurven hvis den finnes; ellers brukes den innebygde standardkurven."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "BIP85-barneseed"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) utleder deterministisk **avledede seeder** fra et overordnet seed. Samme overordnede seed og indeks gir alltid samme avledede seed, så du kan sikkerhetskopiere én seedfrase og utlede så mange underordnede lommebøker du vil fra den."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "Med BIP85-støtten i SeedSigner kan du generere et avledet seed, laste det inn og bruke det som et hvilket som helst annet seed i minnet. (BIP85 brukes også til [GPG-nøkler](./gpg_tools.md), som har sin egen dokumentasjon.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "Generere et avledet seed"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "Last inn **hovedseedet**."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "På seedets skjerm **Seed Options** velger du **BIP-85 child seed**."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "Velg antall ord for barneseedet: **12**, **18** eller **24 ord**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "Velg **indeksen** (0, 1, 2, …). Ulike indekser gir ulike avledede seeder."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner utleder det avledede seedet og viser det. Du kan verifisere det eller skrive det av som et hvilket som helst seed, eller fullføre det til minnet for å bruke det til signering."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds** må være aktivert i **Settings → Advanced** (aktivert som standard)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "Bruke et avledet seed"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "Et fullført avledet seed oppfører seg som et vanlig seed:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (ord, SeedQR eller til en SeedKeeper)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "Skanne en PSBT for å signere den."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "Fordi utledningen er deterministisk, trenger du **ikke** å sikkerhetskopiere hvert avledede seed — det er nok å sikkerhetskopiere det overordnede seedet og notere indeksen. Det er hele poenget med BIP85, og også risikoen: Alle som har det overordnede seedet, kan utlede alle de avledede."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 i passordgeneratoren"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "[Passordgeneratoren](./password_generator.md) kan bruke **BIP85** som entropikilde for å utlede et passord deterministisk fra et innlastet seed, for de passordtypene som støtter det."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "Versjonshistorikk"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "Utledningsskjemaet for SeedSigners BIP85-utledede **GPG**-nøkler har endret seg mellom utgivelser; se [versjonshistorikk for BIP85 GPG](./bip85_gpg_version_history.md). Vanlige avledede BIP85-seeder bruker standard BIP85-sti."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,39 +511,1004 @@ msgstr "Relatert"
 msgid "BIP85 GPG Version History"
 msgstr "Versjonshistorikk for BIP85 GPG"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner implementerer [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministisk utledning av GPG-nøkler. Utledningsskjemaet har utviklet seg gjennom flere versjoner etter hvert som spesifikasjonen og tilgjengelig maskinvare har modnet."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "Oversikt"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "Versjon"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "Periode"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "Tagger"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "Viktigste endring"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31. aug. – 14. sep. 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(kun utvikling, ingen utgivelse)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "Første implementasjon; alle nøkler bruker app 828365"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15. sep. 2025 – 8. mars 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "Egen BIP85-app per kurve"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9. mars 2026 – juni 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "Felles app 828365 med `key_type`-koder"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "Juni 2026+"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "Delt i egne apper for RSA (828365) og ECC (828366)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "RSA-sti etter spesifikasjonen (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "Detaljert beskrivelse per versjon"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (utvikling — ikke utgitt)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "Første fungerende implementasjon. Alle kurver brukte samme BIP85-appnummer og en enkel `[param, index]`-sti."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**App**: `828365'` for alle nøkkeltyper"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**Stiformat**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Param**: `{key_bits}` for RSA (f.eks. 2048), `259` for Curve25519, `256` for ECDSA-kurver"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**Kurver**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**Tagger**: Ingen — kun utvikling. De kompatible oppstrøms testvektorene fra [bipsea](https://github.com/3rdIteration/bipsea) ble aldri generert for denne versjonen."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (taggede utgivelser B4 til og med B8)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "Hver kurve fikk sitt eget BIP85-appnummer. ECC var begrenset til 256 bit."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**Apper**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "Kurve"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "App"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**Stiformat**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**Nøkkeltypekoder**: Ikke brukt — kurven var kodet i appnummeret"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**Kurver**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**Tagger**: `SS0.8.6+Satochip+Earthdiver-B4` til og med `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (taggede utgivelser B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "Samlet alle kurver under ett appnummer med en `key_type`-diskriminator. La til P-384, P-521, Brainpool P-384, Brainpool P-512."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**Stiformat**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**Nøkkeltypekoder**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "Kode"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**Kurver**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**Tagger**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**Inkompatibel endring kun for ECC-nøkler.** Utledningen av RSA-nøkler er identisk med v2."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "Deler RSA og ECC i egne apper og omfordeler ECC-kodene for `key_type` slik at den minst brukte kurven (Brainpool) får kode 0, noe som gjør overgangen enklere."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "Familie"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (uendret fra v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (ny)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**Stiformat**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**Nøkkeltypekoder for ECC** (omfordelt):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**Nøkkeltypekode for RSA**: 0 (uendret fra v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**Kurver**: Samme som v2"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**Gjenoppretter RSA-utledningsstien fra BIP85-spesifikasjonen** (`m/83696968'/828365'/{bits}'/{index}'`, igjen i tråd med B8-skjemaet). Den gjenværende RSA-diskriminatoren `0'` for `key_type`, som ble innført i v2/v3, er fjernet. **ECC-utledningen er uendret fra v3.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**Apper**: uendret fra v3 (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**Nøkkeltypekoder for ECC**: uendret fra v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**Nøkkeltypekode for RSA**: fjernet fra stien"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**RSA-advarsel:** Fastvare B9–B12 utledet RSA-GPG-nøkler med den ekstra diskriminatoren `0'`. Disse nøklene kan ikke lenger utledes på nytt med standardstien i v4. Når du gjenoppretter fra BIP85-metadata lagret av fastvare B9–B12, velger enheten automatisk det tilsvarende v2/v3-skjemaet ut fra den lagrede `ss_version` (se merknadene om automatisk valg fra metadata nedenfor)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "Automatisk valg fra metadata"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "Når BIP85-metadata importeres eller lastes inn, finner SeedSigner utledningsskjemaet for hver nøkkel fra feltet `ss_version` (fastvaren som opprettet nøkkelen) og lagrer det som `bip85_version` i oppføringen i minnet. Gjenoppbygging, verifisering og tillegg av undernøkler bruker deretter dette skjemaet per nøkkel i stedet for den globale innstillingen `SETTING__BIP85_GPG_VERSION`, slik at gamle nøkler gjenopprettes riktig også med nyere fastvare. Tilordningen er:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (nyeste)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "Den manuelle innstillingen `SETTING__BIP85_GPG_VERSION` styrer fortsatt generering av helt nye nøkler og er standard når metadataene ikke inneholder `ss_version`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "Sammendragstabell"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "Merknader"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 ble aldri utgitt** — ingen tagget utgivelse eller offentlig build inneholder den. De kompatible bipsea-testvektorene ble generert fra og med v1."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**Oppstrøms SeedSigner (v0.8.7)** har **ingen** GPG-støtte. Alle versjonene beskrevet ovenfor finnes i [3rdIteration](https://github.com/3rdIteration/SeedSigner)-forken."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "Se også"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — brukerdokumentasjon for GPG-funksjonene"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — frittstående CLI-verktøy"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[bipsea-testvektorer](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "Bygge SeedSigner OS-bilder"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner kjører på et minimalt, spesialbygd Linux-bilde kalt **SeedSigner OS**. Det bygges med [Buildroot](https://buildroot.org) og er en størrelsesorden mindre enn et vanlig Raspberry Pi OS-bilde — hele systemet lastes inn i RAM ved oppstart, så microSD-kortet kan tas ut når velkomstskjermen vises."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "OS-et ligger i et eget repo, som er tatt inn her som git-submodulen [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) og låst per utgivelse (se [Repoer og utgivelser](./repositories.md))."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "To byggeløp"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "Maskinvarefamilie"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "Verktøykjede"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "Referanse"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Buildroot mainline (submodulen `opt/buildroot`)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[OS-repoet: `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "Rockchips leverandør-SDK for Luckfox Pico, med SeedSigner lagt inn"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[OS-repoet: `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "Et fordelingsskript i rotkatalogen til OS-repoet velger riktig byggeløp:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "Hurtigstart (Docker, reproduserbar build)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "Forutsetninger: Docker (Desktop eller Engine) og `git`. På Windows anbefales WSL2."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "En build tar omtrent 25 minutter til 2,5 timer og krever 20–30 GB ledig diskplass. Det ferdige bildet skrives til `images/` sammen med SHA256-hashen — denne hashen skal stemme med det publiserte utgivelsesbildet for samme tagg og kort, og det er slik reproduserbare builds verifiseres."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Kortkonfigurasjoner"
+
+#: docs/building.md
+msgid "Board"
+msgstr "Kort"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "Bildenavn"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "Byggevalg"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "Byggevarianter"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — legger til NFC-leserstakken, kryptoverktøy for JavaCard og DIY-verktøyene som trengs for smartkortfunksjonene. Anbefales hvis du er usikker på hvilken du skal velge."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — legger til nettverk (SSH, git, curl, WiFi), et skrivbart rootfs og mulighet til å overstyre kildekoden fra MicroSD, slik at appen kan kjøres fra kildekode. Mye mindre sikker — bruk den aldri med ekte midler."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — herdet, luftgapet produksjonsbilde (uten nettverk, HDMI eller seriell konsoll; skrivebeskyttet rootfs på Luckfox)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "Hele matrisen — dev mot non-dev, smartkort mot ikke-smartkort og kjernekonfigurasjon per plattform — er dokumentert i OS-repoets [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Bygge uten Docker / tilpasning"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Bygge uten Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[Tilpasse Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[Strukturen i SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "Utvikling"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[Utviklingsflyt for SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interaktiv Docker-container (`--no-op`) og SSH-/WiFi-tilgang til dev-bilder"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Byggeinstruksjoner for Raspberry Pi OS](./raspberry_pi_os_build_instructions.md) — kjøre appen på en vanlig Raspberry Pi OS-installasjon"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[Skrivebordssimulering](./desktop_simulation.md) — kjør SeedSigner på en vanlig PC"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[Utviklertips](./developer_tips.md) og [kodestruktur](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "CI-builds"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "`build-buildroot.yml` og `build-luckfox.yml` i dette repoet starter OS-repoets gjenbrukbare workflows for å bygge bilder. Hver pull request får automatisk bygget et utviklingsbilde, som kan lastes ned fra PR-sjekkene."
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "Kodestruktur"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner følger i grove trekk en Model-View-Controller-tilnærming. Som i en typisk webapp (f.eks. Flask) kan `View`-ene kalles ved behov, på samme måte som enkelte nettadresser. Når visningen og samspillet med brukeren er ferdig, bestemmer `View`-en hvor brukeren skal sendes videre, tilsvarende en webapp som returnerer `response.redirect(URL)`."
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "`Controller` blir dermed ganske nedstrippet. For eksempel trengs ikke en webapps `urls.py`, siden det ikke finnes noen tilordninger fra URL til `View` å vedlikeholde når vi ikke faktisk bruker URL-/HTTP-ruting."
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "`View`-ene må håndtere brukersamspill, så de har `while True`-løkker som veksler mellom å vente på brukerinndata, samle data og oppdatere UI-komponentene deretter. En slik løkke finner du ikke i en webapp, fordi denne typen interaktive inndata håndteres i nettleseren på HTML-/CSS-/JS-nivå."
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`-er: Lagrer de varige innstillingene, seedene i minnet, informasjon om gjeldende lommebok osv."
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: Forvalter den samlede tilstanden og styrer tilgangen til globale ressurser."
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`-er: Implementasjonen av hver skjerm. Klargjør relevante data for visning. Må også instansiere visningsobjektene som faktisk tegner brukergrensesnittet."
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: Gjenbrukbare, formaterte UI-tegnere."
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: Grunnleggende enkeltstående UI-elementer som brukes av `templates`, for eksempel toppnavigasjon, knapper, knappelister og tekstvisninger."
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "I en typisk webserversammenheng ville `View`-en sende data til en HTML-mal (f.eks. Jinja), som så fyller siden dynamisk med HTML-elementer som `<input>`, `<button>`, `<img>` osv. Dette tilsvarer at våre `gui.screens` setter sammen en UI-tegner av ulike `gui.components` etter behov."
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller` er en global singleton som enhver `View` kan få tilgang til og oppdatere ved behov."
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "Feilsøke et krasj (avanserte brukere)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "Denne veiledningen hjelper brukere med å gi utviklerne logger med unntak og traceback fra krasj, slik at feilsøkingen blir enklere."
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet kontra mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "Gjenskap krasjet på testnet når det er mulig. Da unngår du å avsløre privat informasjon om deg selv eller Bitcoin-transaksjonene dine ved et uhell, eller å miste midler."
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "SeedSigner tilkoblet nettverk"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "Til utvikling og testing anbefaler vi nettverkstilgang via SSH for å se krasjlogger. Følg [disse](usb_relay.md) instruksjonene for å sette opp en USB-relétilkobling for internettilgang. På en Raspberry Pi Zero W kan du også koble til WiFi."
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "Oppsett for luftgapet feilsøking"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Ved bruk på mainnet må du ikke koble enheten til et nettverk. Koble i stedet til en HDMI-skjerm (uten internett) og et USB-tastatur. Dette krever en HDMI-adapter og en adapter fra micro-USB til USB-A. Koble til begge før du slår på SeedSigner. Passordet for SeedSigner-brukeren `pi` er `raspberry`."
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "Feilsøkingstrinn"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "Når du er logget inn som `pi` (HDMI eller SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "Aktiver innstillingen **debug**. Denne forken lagrer innstillingene i `settings.json`, ikke i den gamle `settings.ini`."
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "På SeedSigner OS ligger filen i den skrivbare datakatalogen, f.eks. `/mnt/microsd/settings.json` (builds av Pi-typen) eller `/mnt/sdcard/settings.json` (Luckfox). I et utviklingsoppsett er det `settings.json` i kildekatalogen."
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "Sett `\"debug\": \"E\"`:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "Du kan også slå den på med en SettingsQR. Lagre en kopi og start deretter appen på nytt."
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "Stopp systemd-prosessen til SeedSigner:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "Start Python-appen manuelt fra kildekatalogen:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "SeedSigner skal nå kjøre med feilsøkingslogging. La den være koblet til skjermen og tastaturet og gjenskap krasjet, så vises tracebacken på HDMI-skjermen (og skrives til loggene)."
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "Forken har også skjermene **Test hardening** og **Memory info** under Settings → Hardware for ytterligere diagnostikk."
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "Skrivebordssimulering"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner kan kjøres på en vanlig PC for utvikling og testing. Denne modusen bruker datamaskinens skjerm og kamera og er **ikke** ment for håndtering av ekte seeder eller private nøkler."
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "Installasjon"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Installer Python-kravene:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "Kjør programmet:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "Ved oppstart minner en advarselsskjerm deg om at skrivebordsmodus bare er for testing."
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "QR-skanning (pyzbar) på Windows"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "QR-skanning krever [pyzbar](https://pypi.org/project/pyzbar/), som er et skall rundt det native ZBar-biblioteket. `requirements.txt` låser vår [pyzbar-fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), der `decode()` støtter nøkkelordargumentet `binary=` som brukes for binære QR-formater som SeedQR."
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "På Linux installerer du også det native biblioteket (`sudo apt install libzbar0`). På Windows finnes det ikke noe tilsvarende trinn med en pakkebehandler: Forken leveres bare som kildekode, så etter at kravene er installert, må du selv skaffe ZBar-DLL-ene. Den offisielle `pyzbar`-wheelen fra PyPI inneholder dem; kopier de to DLL-ene fra den til pakkekatalogen for den installerte forken:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "Forkens `zbar_library.py` laster inn `libzbar-64.dll` (og avhengigheten `libiconv.dll`) fra pakkekatalogen på 64-biters Windows. Uten dem mislykkes import av pyzbar med `FileNotFoundError: Could not find module 'libiconv.dll'`, og QR-skanning deaktiveres under kjøring (`DecodeQR.is_qr_scanner_available()` returnerer False)."
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "De samme to DLL-ene fungerer med alle Python-versjoner; kopier dem på nytt hvis du noen gang installerer pyzbar på nytt i et nytt miljø."
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "Kontroller"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "De fysiske knappene på Waveshare HAT-en er tilordnet tastaturet ditt:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "Maskinvareknapp"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "Tastaturtast"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "Opp"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "Pil opp"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "Ned"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "Pil ned"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "Venstre"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "Pil venstre"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "Høyre"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "Pil høyre"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "Midten"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "Tast 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "Tast 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "Tast 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "En rad med klikkbare skjermknapper vises også under den simulerte skjermen. Å klikke på disse knappene tilsvarer å trykke på de tilhørende tastene."
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "Kameravalg"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "Skrivebordsmodus kan bruke et hvilket som helst kamera som operativsystemet gjenkjenner. Den aktive enheten kan velges fra menyen **Settings → Hardware**, som viser en nedtrekksliste med navnene på kameraene som er funnet."
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "Skjermen kan simulere enten 240×240 eller 320×240. Velg ønsket størrelse fra **Settings → Hardware → Display type**."
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "Sette opp en utviklingsenhet"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "Siden v0.6.0 bruker offisielle utgivelser vårt tilpassede [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). Bidragsytere som ønsker raske utviklingssykluser, kan likevel bruke et hvilket som helst nyere standardbilde av Raspberry Pi OS. Denne guiden er testet med `raspios_arm64 2025-12-04`."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "Oppsettet krever ikke lenger manuell kompilering av Python eller et bestemt gammelt OS-bilde."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "Installasjonen krever internettforbindelse på Pi-en for å laste ned nødvendige biblioteker og kode.<br>Hvis Pi-en ikke har innebygd Wi-Fi, har du to muligheter:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "Kjør disse trinnene på en annen Raspberry Pi med innebygd Wi-Fi, og flytt SD-kortet til Pi-en det skal brukes i når du er ferdig."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "ELLER konfigurer Pi-en direkte ved å gå via datamaskinens internettforbindelse over USB. Se instruksjonene [her](usb_relay.md)."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "Bruk Pi-ens innebygde Wi-Fi bare hvis du setter opp et lokalt utviklingsmiljø, aldri for ekte midler eller for å lage binære bilder."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "For de neste trinnene må du enten koble tastatur og skjerm til Raspberry Pi-en eller logge inn på den med SSH."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "Skriv OS-bildet"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "Bruk [Raspberry Pi Imager](https://www.raspberrypi.com/software/) til å skrive et nyere bilde av Raspberry Pi OS (eller Raspberry Pi OS Lite) til et microSD-kort (4 GB eller større). Både 32-biters og 64-biters bilde fungerer, men eldre enheter som Pi Zero, Pi1 eller Pi2 krever et 32-biters Raspberry Pi OS-bilde."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "Konfigurer Pi-en"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Start Raspberry Pi-ens verktøy for systemkonfigurasjon:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "Angi følgende:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: aktiver"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: aktiver (valgfritt, bare nødvendig for I2C-baserte skjermer)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "Deaktiver innloggingsskallet over serieporten"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "Behold serieportmaskinvaren aktivert"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "Når du avslutter verktøyet for systemkonfigurasjon, starter du på nytt når du blir bedt om det, og fortsetter deretter."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "Installer systemavhengigheter"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "Klon SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Installer Python-avhengigheter"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "Hvis du får tillatelsesfeil, bruker du `pip3 install --break-system-packages` eller installerer i et virtuelt miljø:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "Kjør SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Libre Computer La Frite (AML-S805X-AC) på Raspberry Pi OS 12"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "Når La Frite kjører Raspberry Pi OS 12 (Bookworm), kan SPI0 CS0 være opptatt av `spi-nor` og som standard ikke være tilgjengelig som `/dev/spidev0.0`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "Forutsetninger"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "Aktiver La Frites SPI-overlays for pinne 24 (CS0)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "Start på nytt etter merge."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "Bind `spi0.0` permanent til `spidev`"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "Opprett `/etc/systemd/system/spi0-spidev.service`:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "Aktiver den:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "Verifiser:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "Kjør deretter:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "Støtte for USB-webkamera"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "Installer avhengigheter for webkamera:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "Verifiser at kameraet blir funnet:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "På La Frite er `/dev/video0` ofte Amlogic-dekoderen, og USB-webkameraet er vanligvis `/dev/video1`. Bekreft med `v4l2-ctl --list-devices` og bruk USB-kameraets node i `io_config.json`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "Kjør SeedSigners I/O-test og verifiser kameraopptak fra brukergrensesnittet:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "Utviklertips"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "Generer raskt et nytt seed å teste med"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "Generer et nytt seed på 12 eller 24 ord via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "Åpne et `python3`-miljø der biblioteket `embit` er installert (f.eks. din egen maskin, SSH til SeedSigner osv.)."
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "Start en `python3`-REPL-økt ved å skrive:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "Lim inn følgende kode (bytt ut seedfrasen med den nygenererte mnemonicen din):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "For eksempelseedfrasen ovenfor skal du se:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "Ta utdataene og lim dem inn i en [QR-kodegenerator](https://www.the-qrcode-generator.com/)."
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "Start SeedSigners brukergrensesnitt for å importere et seed fra en QR-kode. Skann den nye QR-koden, så er du klar!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "Merknader for avanserte utviklere"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "Sikkerhetskopier et SD-kort"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "Du kan sikkerhetskopiere og gjenopprette SD-kort av alle størrelser, men prosessen er litt ineffektiv. Jo større kildekortet er, desto større blir sikkerhetskopien og desto lengre tid tar den å lage (og enda lengre å skrive tilbake til et nytt SD-kort), selv om det meste av kortet er tomt."
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "Du kan gjenopprette et sikkerhetskopibilde til et SD-kort av samme eller større størrelse. Det anbefales sterkt å gjøre gjentatt utviklingsarbeid på et mindre kort som er enklere å sikkerhetskopiere og gjenopprette. Når bildet er stabilt, kan du skrive det til et større kort om nødvendig (når det er sagt, er det egentlig ingen grunn til å bruke et stort SD-kort til SeedSigner. Et SD-kort på 8 GB er mer enn stort nok)."
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "Slik lager du en sikkerhetskopi:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "Sett SD-kortet i en Mac-/Linux-maskin"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "Verifiser navnet på SD-kortet:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "Enheten er mest sannsynlig `/dev/disk1` på de fleste systemer."
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "Lag en komprimert sikkerhetskopi med `dd` og `gzip`. Merk at vi viser til SD-kortet med en `r` foran disknavnet for å gjøre kloningen raskere:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "Prosessen tar omtrent 15 minutter og gir vanligvis et bilde på rundt 1,1 GB."
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "Gjenopprette fra sikkerhetskopi"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "Bruk Raspberry Pi Imager for å gjenopprette fra sikkerhetskopibildet. Husk at du bare kan skrive det til et SD-kort som er like stort som eller større enn det opprinnelige."
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "Kontrollere seedgenerering med terninger"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
@@ -472,9 +1518,401 @@ msgstr "Støtte for Electrum-seedfraser"
 msgid "Feature Roadmap"
 msgstr "Planlagte funksjoner"
 
+#: docs/gpg_tools.md
+msgid "For environments without `gpg2`, a standalone console script is available at `tools/bip85_pgp.py`. It prompts for a mnemonic, derives a BIP85-based key, optionally adds a trio of subkeys of a chosen type, can add extra subkey sets, and prints the public or private key in ASCII-armored form."
+msgstr "For miljøer uten `gpg2` finnes et frittstående konsollskript i `tools/bip85_pgp.py`. Det ber om en mnemonic, utleder en BIP85-basert nøkkel, legger valgfritt til tre undernøkler av en valgt type, kan legge til flere sett med undernøkler og skriver ut den offentlige eller private nøkkelen i ASCII-armored form."
+
+#: docs/gpg_tools.md
+msgid "Within the **File Operations** submenu the **Sign** option offers two workflows. Selecting **File** prompts for a file on the microSD card and a private key from the local GPG keyring; a detached signature (`.sig`) is saved alongside the original file."
+msgstr "I undermenyen **File Operations** gir valget **Sign** to arbeidsflyter. Velger du **File**, blir du bedt om en fil på microSD-kortet og en privat nøkkel fra den lokale GPG-nøkkelringen; en frakoblet signatur (`.sig`) lagres ved siden av den opprinnelige filen."
+
+#: docs/gpg_tools.md
+msgid "The **Encrypt** and **Decrypt** options invoke the native ``gpg`` binary rather than the pure-Python ``pgpy`` library so large files are processed quickly.  Encryption can optionally sign the file before writing the ASCII-armored result, and decryption automatically verifies any embedded signature."
+msgstr "Valgene **Encrypt** og **Decrypt** bruker det native ``gpg``-programmet i stedet for det rene Python-biblioteket ``pgpy``, slik at store filer behandles raskt.  Ved kryptering kan filen valgfritt signeres før det ASCII-armored resultatet skrives, og ved dekryptering verifiseres en eventuell innebygd signatur automatisk."
+
+#: docs/gpg_tools.md
+msgid "Choosing **Manifest** creates a `sha256.txt` file listing each file's SHA256 hash and signs it in one step, saving both `sha256.txt` and `sha256.txt.sig` to the same microSD folder. The manifest uses the same format as the `sha256sum` utility so it can be verified with the existing **Verify Signature** workflow. When the `sha256sum` utility isn't available (such as on Windows), SeedSigner calculates the hashes internally for both manifest creation and verification so the workflow still works."
+msgstr "Velger du **Manifest**, opprettes en `sha256.txt`-fil med SHA256-hashen til hver fil, og den signeres i samme trinn; både `sha256.txt` og `sha256.txt.sig` lagres i samme mappe på microSD-kortet. Manifestet bruker samme format som verktøyet `sha256sum`, så det kan verifiseres med den eksisterende arbeidsflyten **Verify Signature**. Når verktøyet `sha256sum` ikke er tilgjengelig (for eksempel på Windows), beregner SeedSigner hashene internt både når manifestet opprettes og når det verifiseres, så arbeidsflyten fungerer likevel."
+
+#: docs/gpg_tools.md
+msgid "The **Verify Signature** option lists files in the working folder, pairs each selected file with its detached signature (`.sig` or `.asc`) when present, and runs `gpg --verify`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly. Beyond cryptographic validity, SeedSigner checks *who* signed: filenames are matched against a per-project whitelist of trusted signers (`src/seedsigner/models/gpg_trusted_projects.py`), and the result screen shows the project name plus the full fingerprint(s) of every valid signer. A signature from a key not associated with the file's project (or an untracked key for a known project) raises a blocking warning that must be acknowledged before the success screen; files from untracked projects are shown neutrally. See [GPG Trusted Signers by Project](./gpg_trusted_signers.md) for the full list of tracked projects, their signers, and evidence links."
+msgstr "Valget **Verify Signature** viser filene i arbeidsmappen, kobler hver valgt fil med den frakoblede signaturen (`.sig` eller `.asc`) når den finnes, og kjører `gpg --verify`. Klarsignerte filer (f.eks. COLDCARDs `signatures.txt`) verifiseres direkte. I tillegg til kryptografisk gyldighet kontrollerer SeedSigner *hvem* som har signert: Filnavnene sammenlignes med en hviteliste over klarerte signerere per prosjekt (`src/seedsigner/models/gpg_trusted_projects.py`), og resultatskjermen viser prosjektnavnet og de fullstendige fingeravtrykkene til alle gyldige signerere. En signatur fra en nøkkel som ikke er knyttet til filens prosjekt (eller en ukjent nøkkel for et kjent prosjekt), utløser en blokkerende advarsel som må bekreftes før suksesskjermen vises; filer fra prosjekter som ikke spores, vises nøytralt. Se [Klarerte GPG-signerere per prosjekt](./gpg_trusted_signers.md) for hele listen over sporede prosjekter, signererne deres og lenker til dokumentasjon."
+
+#: docs/gpg_tools.md
+msgid "Additional menu options can export existing GPG keys. Public keys are written to the microSD card in ASCII armor, while private keys are first exported and then symmetrically encrypted with a user-provided passphrase before being saved."
+msgstr "Flere menyvalg kan eksportere eksisterende GPG-nøkler. Offentlige nøkler skrives til microSD-kortet i ASCII-armor, mens private nøkler først eksporteres og deretter krypteres symmetrisk med en passordfrase fra brukeren før de lagres."
+
+#: docs/gpg_tools.md
+msgid "The **Advanced** submenu offers more key management through **Subkey Operations** and **User ID Operations**. A dedicated **BIP85 Metadata** menu lets you save or load BIP85 derivation data as JSON (via file, animated QR, or Seedkeeper) and rebuild a key when the original seed is available. The metadata includes the SeedSigner version that created the key, and saving to microSD writes one file per derived key, named `BIP85_<first 4>_<last 4>.json` after the primary key's shortened fingerprint (so multiple keys from the same seed are all preserved). When BIP85 data is loaded, SeedSigner automatically selects the derivation scheme matching the firmware version that created the key (`bip85_version`), so keys from earlier releases (such as B9–B12) are rebuilt/verified correctly; this is stored per-key and overrides the global manual version for that key. **Add Subkeys** attaches three new subkeys—encryption, authentication, and signing—to an existing primary key, with the user selecting the key type (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1, or Ed25519). If the primary key was derived via BIP85, these additional subkeys are deterministically derived via BIP85 and continue from the last subkey index. SeedSigner automatically selects the matching seed from BIP85 metadata and verifies that the seed and index match the existing key before derivation, warning if the required seed is not loaded. Other options can revoke or delete existing subkeys, change their expiration, or export up to three selected subkey secrets (one signing, one encryption, one authentication) as a passphrase-protected armored file, animated QR, or directly onto a smartcard. Deleting is rarely necessary—revoking a subkey is almost always preferred. For BIP85-derived keys, only the most recently indexed subkey can be deleted to preserve deterministic derivation."
+msgstr "Undermenyen **Advanced** gir mer nøkkelhåndtering gjennom **Subkey Operations** og **User ID Operations**. En egen **BIP85 Metadata**-meny lar deg lagre eller laste inn BIP85-utledningsdata som JSON (via fil, animert QR eller Seedkeeper) og gjenoppbygge en nøkkel når det opprinnelige seedet er tilgjengelig. Metadataene inneholder SeedSigner-versjonen som opprettet nøkkelen, og lagring til microSD skriver én fil per utledet nøkkel, med navnet `BIP85_<first 4>_<last 4>.json` etter primærnøkkelens forkortede fingeravtrykk (slik at flere nøkler fra samme seed alle blir bevart). Når BIP85-data lastes inn, velger SeedSigner automatisk utledningsskjemaet som svarer til fastvareversjonen som opprettet nøkkelen (`bip85_version`), slik at nøkler fra tidligere utgivelser (som B9–B12) gjenoppbygges/verifiseres riktig; dette lagres per nøkkel og overstyrer den globale manuelle versjonen for den nøkkelen. **Add Subkeys** knytter tre nye undernøkler — kryptering, autentisering og signering — til en eksisterende primærnøkkel, og brukeren velger nøkkeltypen (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1 eller Ed25519). Hvis primærnøkkelen ble utledet via BIP85, utledes også disse ekstra undernøklene deterministisk via BIP85 og fortsetter fra den siste undernøkkelindeksen. SeedSigner velger automatisk det tilhørende seedet ut fra BIP85-metadataene og verifiserer at seedet og indeksen stemmer med den eksisterende nøkkelen før utledningen, og advarer hvis det nødvendige seedet ikke er lastet inn. Andre valg kan tilbakekalle eller slette eksisterende undernøkler, endre utløpsdatoen deres eller eksportere opptil tre valgte hemmelige undernøkler (én for signering, én for kryptering, én for autentisering) som en armored fil beskyttet med passordfrase, som animert QR eller direkte til et smartkort. Sletting er sjelden nødvendig — å tilbakekalle en undernøkkel er nesten alltid å foretrekke. For BIP85-utledede nøkler kan bare undernøkkelen med den nyeste indeksen slettes, for å bevare den deterministiske utledningen."
+
+#: docs/gpg_tools.md
+msgid "For SeedSignerOS, everything is stateless. If running on desktop or some other normal system, you will be interacting with your system GPG2 install..."
+msgstr "I SeedSignerOS er alt tilstandsløst. Kjører du på en vanlig datamaskin eller et annet vanlig system, arbeider du med systemets egen GPG2-installasjon..."
+
+#: docs/gpg_tools.md
+msgid "During import, SeedSigner prompts for the key type, user name, email address, and expiration date. The expiration defaults to **the end of 2029 for RSA 2048 keys and the end of 2035 for all other key types**. (Noting that NIST guidelines have RSA2048 deprecated in 2030 and non-quantum safe keys, including ECC keys, being discontinued for government applications after 2035)"
+msgstr "Under importen ber SeedSigner om nøkkeltype, brukernavn, e-postadresse og utløpsdato. Standard utløpsdato er **slutten av 2029 for RSA 2048-nøkler og slutten av 2035 for alle andre nøkkeltyper**. (Merk at NISTs retningslinjer faser ut RSA2048 i 2030, og at nøkler som ikke er kvantesikre, inkludert ECC-nøkler, skal avvikles for offentlig bruk etter 2035)"
+
+#: docs/gpg_tools.md
+msgid "Note: The key derivation with BIP85 is deterministic, meaning the key and fingerprint will always be the same, but metadata like the username, email address and expiration date can be changed. (And are not saved on-device, but can be exported to a Smartcard, etc)"
+msgstr "Merk: Nøkkelutledningen med BIP85 er deterministisk, som betyr at nøkkelen og fingeravtrykket alltid vil være de samme, men metadata som brukernavn, e-postadresse og utløpsdato kan endres. (Disse lagres ikke på enheten, men kan eksporteres til et smartkort osv.)"
+
+#: docs/gpg_tools.md
+msgid "Existing GPG keys can also be exported. After selecting a key, SeedSigner offers to save the ASCII-armored public key either to the microSD card or directly to a connected Seedkeeper smartcard. On Seedkeeper, the key is saved as ASCII-armored text so it can be copied and pasted easily."
+msgstr "Eksisterende GPG-nøkler kan også eksporteres. Når du har valgt en nøkkel, tilbyr SeedSigner å lagre den offentlige nøkkelen i ASCII-armored form enten på microSD-kortet eller direkte på et tilkoblet Seedkeeper-smartkort. På Seedkeeper lagres nøkkelen som ASCII-armored tekst, så den er enkel å kopiere og lime inn."
+
+#: docs/gpg_tools.md
+msgid "SmartPGP Applet Installation"
+msgstr "Installasjon av SmartPGP-applet"
+
 #: docs/gpg_trusted_signers.md
 msgid "GPG Trusted Signers by Project"
 msgstr "Betrodde GPG-signatarer per prosjekt"
+
+#: docs/gpg_trusted_signers.md
+msgid "The **GPG Tools → File Operations → Verify Signature** workflow cryptographically verifies a file's signature, then checks *who* signed it. A valid signature from the wrong project (e.g. an Electrum builder key \"signing\" a Bitcoin Core release) is still dangerous, so SeedSigner maps filenames to projects and fingerprints to expected signers via `src/seedsigner/models/gpg_trusted_projects.py`."
+msgstr "Arbeidsflyten **GPG Tools → File Operations → Verify Signature** verifiserer en fils signatur kryptografisk og kontrollerer deretter *hvem* som har signert den. En gyldig signatur fra feil prosjekt (f.eks. at nøkkelen til en som bygger Electrum, «signerer» en Bitcoin Core-utgivelse) er fortsatt farlig, så SeedSigner kobler filnavn til prosjekter og fingeravtrykk til forventede signerere via `src/seedsigner/models/gpg_trusted_projects.py`."
+
+#: docs/gpg_trusted_signers.md
+msgid "**How the result is shown:**"
+msgstr "**Slik vises resultatet:**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Situation"
+msgstr "Situasjon"
+
+#: docs/gpg_trusted_signers.md
+msgid "Result"
+msgstr "Resultat"
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project **and** at least one signer is trusted for that project"
+msgstr "Filen hører til et kjent prosjekt, **og** minst én signerer er klarert for det prosjektet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Success screen showing the project name and full 40-character fingerprint(s) of the valid signer(s). Multi-signature files pass if *any* signer is in the project's set."
+msgstr "Suksesskjerm med prosjektnavnet og de fullstendige fingeravtrykkene på 40 tegn til de gyldige signererne. Filer med flere signaturer godkjennes hvis *en av* signererne er i prosjektets sett."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project but the signer belongs to a different tracked project"
+msgstr "Filen hører til et kjent prosjekt, men signereren tilhører et annet sporet prosjekt"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning naming both projects; you must acknowledge (\"I Understand\") before the success screen."
+msgstr "Blokkerende advarsel som nevner begge prosjektene; du må bekrefte («I Understand») før suksesskjermen vises."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project and the signer is not tracked at all"
+msgstr "Filen hører til et kjent prosjekt, og signereren spores ikke i det hele tatt"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning for an unknown key; same acknowledgment flow."
+msgstr "Blokkerende advarsel om en ukjent nøkkel; samme bekreftelsesflyt."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filename matches no tracked project (or is ambiguous, e.g. a bare `SHA256SUMS` that can't be attributed to one project)"
+msgstr "Filnavnet passer ikke til noe sporet prosjekt (eller er tvetydig, f.eks. en `SHA256SUMS` uten mer i navnet, som ikke kan knyttes til ett prosjekt)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Neutral success screen with fingerprints only — no trust judgment is made."
+msgstr "Nøytral suksesskjerm med bare fingeravtrykk — det gjøres ingen vurdering av tillit."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filenames are matched case-insensitively; one trailing detached-signature extension (`.sig` or `.asc`) is stripped before matching, so `foo.tar.gz.sig` matches the patterns for `foo.tar.gz`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly without a data-file pairing step."
+msgstr "Filnavn sammenlignes uten hensyn til store og små bokstaver; én avsluttende filendelse for frakoblet signatur (`.sig` eller `.asc`) fjernes før sammenligningen, så `foo.tar.gz.sig` passer til mønstrene for `foo.tar.gz`. Klarsignerte filer (f.eks. COLDCARDs `signatures.txt`) verifiseres direkte, uten å kobles til en datafil."
+
+#: docs/gpg_trusted_signers.md
+msgid "**Keep this page and `src/seedsigner/models/gpg_trusted_projects.py` consistent whenever entries change.**"
+msgstr "**Hold denne siden og `src/seedsigner/models/gpg_trusted_projects.py` konsistente når oppføringer endres.**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://seedsigner.org"
+msgstr "Nettsted: https://seedsigner.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/SeedSigner/seedsigner/releases"
+msgstr "Utgivelser: https://github.com/SeedSigner/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner-*` images (`.img`, `.zip`) with detached signatures; `SHA256SUMS` manifest."
+msgstr "Artefakter: `seedsigner-*`-bilder (`.img`, `.zip`) med frakoblede signaturer; `SHA256SUMS`-manifest."
+
+#: docs/gpg_trusted_signers.md
+msgid "Signer"
+msgstr "Signerer"
+
+#: docs/gpg_trusted_signers.md
+msgid "Bundled key"
+msgstr "Medfølgende nøkkel"
+
+#: docs/gpg_trusted_signers.md
+msgid "Keith Mukai"
+msgstr "Keith Mukai"
+
+#: docs/gpg_trusted_signers.md
+msgid "ShieldSigner"
+msgstr "ShieldSigner"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://cryptoguide.tips"
+msgstr "Nettsted: https://cryptoguide.tips"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/3rdIteration/seedsigner/releases"
+msgstr "Utgivelser: https://github.com/3rdIteration/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner_os.*-smartcard.img[.zip]` OS images, `seedsigner-luckfox-pico-*` files for Luckfox Pico devices, and a versioned `SHA256SUMS` manifest (e.g. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) with detached signatures."
+msgstr "Artefakter: OS-bilder `seedsigner_os.*-smartcard.img[.zip]`, filer `seedsigner-luckfox-pico-*` for Luckfox Pico-enheter og et versjonert `SHA256SUMS`-manifest (f.eks. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) med frakoblede signaturer."
+
+#: docs/gpg_trusted_signers.md
+msgid "Steve Rothery (CryptoGuide)"
+msgstr "Steve Rothery (CryptoGuide)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: ShieldSigner is a fork of SeedSigner (see [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) and [docs/repositories.md](./repositories.md)). Its release artifacts reuse the upstream `seedsigner_os.` filename prefix, so the whitelist patterns are scoped to fork-specific names (`-smartcard.`, `-luckfox`, versioned `SHA256SUMS`). Where a name still matches both projects (the versioned manifest), attribution falls back to the signer's fingerprint."
+msgstr "Merk: ShieldSigner er en fork av SeedSigner (se [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) og [docs/repositories.md](./repositories.md)). Utgivelsesartefaktene bruker samme filnavnprefiks `seedsigner_os.` som oppstrøms, så mønstrene i hvitelisten er begrenset til navn som er spesifikke for forken (`-smartcard.`, `-luckfox`, versjonert `SHA256SUMS`). Der et navn fortsatt passer til begge prosjektene (det versjonerte manifestet), avgjøres tilhørigheten av signererens fingeravtrykk."
+
+#: docs/gpg_trusted_signers.md
+msgid "Sparrow Wallet"
+msgstr "Sparrow Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://sparrowwallet.com"
+msgstr "Nettsted: https://sparrowwallet.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/sparrowwallet/sparrow/releases"
+msgstr "Utgivelser: https://github.com/sparrowwallet/sparrow/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `sparrow-*` installers with detached signatures; manifest file named `manifest`."
+msgstr "Artefakter: `sparrow-*`-installasjonsfiler med frakoblede signaturer; manifestfil med navnet `manifest`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Craig Raw"
+msgstr "Craig Raw"
+
+#: docs/gpg_trusted_signers.md
+msgid "Liana Wallet"
+msgstr "Liana Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://liana.wiki"
+msgstr "Nettsted: https://liana.wiki"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/wizardsardine/liana/releases"
+msgstr "Utgivelser: https://github.com/wizardsardine/liana/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `liana-*` installers with detached signatures; checksums use the `shasums` naming convention."
+msgstr "Artefakter: `liana-*`-installasjonsfiler med frakoblede signaturer; kontrollsummene følger navnekonvensjonen `shasums`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Edouard Paris"
+msgstr "Edouard Paris"
+
+#: docs/gpg_trusted_signers.md
+msgid "Krux Firmware"
+msgstr "Krux-fastvare"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://kruxfirmware.com"
+msgstr "Nettsted: https://kruxfirmware.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/selfcustody/krux/releases"
+msgstr "Utgivelser: https://github.com/selfcustody/krux/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `krux-*` firmware files with a `.sig` sidecar."
+msgstr "Artefakter: `krux-*`-fastvarefiler med en tilhørende `.sig`-fil."
+
+#: docs/gpg_trusted_signers.md
+msgid "qlrd"
+msgstr "qlrd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the published `.sig` files are **not OpenPGP signatures** (they are a small non-PGP binary blob, consistent across releases), so GPG verification of Krux firmware reports \"no valid OpenPGP data\" regardless of imported keys. The qlrd key is retained for reference; it also expired on 2026-05-14."
+msgstr "Kjent begrensning: De publiserte `.sig`-filene er **ikke OpenPGP-signaturer** (de er en liten binær blob som ikke er PGP, konsekvent på tvers av utgivelser), så GPG-verifisering av Krux-fastvare melder «no valid OpenPGP data» uansett hvilke nøkler som er importert. qlrd-nøkkelen er beholdt som referanse; den utløp også 2026-05-14."
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Desktop"
+msgstr "Specter Desktop"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://specterdesktop.com"
+msgstr "Nettsted: https://specterdesktop.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/cryptoadvance/specter-desktop/releases (moved from the old `keepkey` org)"
+msgstr "Utgivelser: https://github.com/cryptoadvance/specter-desktop/releases (flyttet fra den gamle `keepkey`-organisasjonen)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `specter-*` / `specterd-*` installers, `cryptoadvance_specter*` firmware, and a bare `SHA256SUMS` manifest (ambiguous with Bitcoin Core's — disambiguated by the signer's fingerprint)."
+msgstr "Artefakter: `specter-*`- / `specterd-*`-installasjonsfiler, `cryptoadvance_specter*`-fastvare og et `SHA256SUMS`-manifest uten mer i navnet (kan forveksles med Bitcoin Cores — avgjøres av signererens fingeravtrykk)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Stepan Snigirev (previous signer)"
+msgstr "Stepan Snigirev (tidligere signerer)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Signer 2026"
+msgstr "Specter Signer 2026"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: Stepan Snigirev's last signed release (v2.1.0-pre1, June 2024) predates the current two-year recency guideline; the key is retained deliberately so older releases remain verifiable. The Specter Signer 2026 key was fetched from a public keyserver and its fingerprint verified against the project's release announcements."
+msgstr "Merk: Stepan Snigirevs siste signerte utgivelse (v2.1.0-pre1, juni 2024) er eldre enn dagens retningslinje om maksimalt to år; nøkkelen er bevisst beholdt slik at eldre utgivelser fortsatt kan verifiseres. Nøkkelen Specter Signer 2026 ble hentet fra en offentlig nøkkelserver, og fingeravtrykket ble verifisert mot prosjektets utgivelseskunngjøringer."
+
+#: docs/gpg_trusted_signers.md
+msgid "Electrum"
+msgstr "Electrum"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://electrum.org"
+msgstr "Nettsted: https://electrum.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://download.electrum.org/ (per-version directories, each containing `.asc` signatures; no GitHub release objects)"
+msgstr "Utgivelser: https://download.electrum.org/ (én katalog per versjon, hver med `.asc`-signaturer; ingen GitHub-utgivelsesobjekter)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signatures. Releases are multi-signed by several builders; **any** of the keys below is trusted."
+msgstr "Artefakter: `Electrum-*`- / `electrum-*`-installasjonsfiler med frakoblede signaturer. Utgivelsene signeres av flere av dem som bygger dem; **enhver** av nøklene nedenfor er klarert."
+
+#: docs/gpg_trusted_signers.md
+msgid "Axel Gembe (SomberNight)"
+msgstr "Axel Gembe (SomberNight)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Thomas Voegtlin (ThomasV)"
+msgstr "Thomas Voegtlin (ThomasV)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy"
+msgstr "Emzy"
+
+#: docs/gpg_trusted_signers.md
+msgid "Felix B. (felixb_f321x)"
+msgstr "Felix B. (felixb_f321x)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian van Staa (svanstaa)"
+msgstr "Sebastian van Staa (svanstaa)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f321x and svanstaa keys were added from the key IDs observed in Electrum's published release signatures."
+msgstr "Emzy signerer også Bitcoin Core-utgivelser (oppført under begge prosjektene). Nøklene til felixb_f321x og svanstaa ble lagt til ut fra nøkkel-ID-ene som ble observert i Electrums publiserte utgivelsessignaturer."
+
+#: docs/gpg_trusted_signers.md
+msgid "Bitcoin Core"
+msgstr "Bitcoin Core"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://bitcoincore.org"
+msgstr "Nettsted: https://bitcoincore.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://bitcoincore.org/en/releases/ (mirrored at https://github.com/bitcoin/bitcoin/releases)"
+msgstr "Utgivelser: https://bitcoincore.org/en/releases/ (speilet på https://github.com/bitcoin/bitcoin/releases)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bitcoin-*` archives with detached signatures; bare `SHA256SUMS` manifest (ambiguous with Specter's — disambiguated by the signer's fingerprint)."
+msgstr "Artefakter: `bitcoin-*`-arkiver med frakoblede signaturer; `SHA256SUMS`-manifest uten mer i navnet (kan forveksles med Specters — avgjøres av signererens fingeravtrykk)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andrew \"Ava\" Chow (achow101)"
+msgstr "Andrew \"Ava\" Chow (achow101)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (CoinForensics)"
+msgstr "Michael Ford (CoinForensics)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
+msgstr "Michael Ford (fanquake) — andre nøkkel, forskjellig fra CoinForensics-nøkkelen ovenfor"
+
+#: docs/gpg_trusted_signers.md
+msgid "Dmitry Kalinkin (Dimitri)"
+msgstr "Dmitry Kalinkin (Dimitri)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Gloria Zhao"
+msgstr "Gloria Zhao"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matthew Zipkin"
+msgstr "Matthew Zipkin"
+
+#: docs/gpg_trusted_signers.md
+msgid "Oliver Gugger"
+msgstr "Oliver Gugger"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian Kung"
+msgstr "Sebastian Kung"
+
+#: docs/gpg_trusted_signers.md
+msgid "Will Clark"
+msgstr "Will Clark"
+
+#: docs/gpg_trusted_signers.md
+msgid "Wladimir J. van der Laan"
+msgstr "Wladimir J. van der Laan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matt Edwards (m3dwards)"
+msgstr "Matt Edwards (m3dwards)"
+
+#: docs/gpg_trusted_signers.md
+msgid "0xB10C"
+msgstr "0xB10C"
+
+#: docs/gpg_trusted_signers.md
+msgid "Hennadii Stepanov (hebasto)"
+msgstr "Hennadii Stepanov (hebasto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Ben Carman (benthecarman)"
+msgstr "Ben Carman (benthecarman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Marcel Fornasier (marleo)"
+msgstr "Marcel Fornasier (marleo)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sjors Provoost"
+msgstr "Sjors Provoost"
+
+#: docs/gpg_trusted_signers.md
+msgid "The fanquake, hebasto, benthecarman, marleo, and Sjors Provoost keys were added after auditing the v31.1 (July 2026) `SHA256SUMS` signatures: each key ID observed in that manifest was mapped to its primary fingerprint via a public keyserver. Note that several Bitcoin Core signers — including Sjors Provoost's key above (expired 2026-07-01, yet used for v31.1) and the Ava Chow key — have lapsed expirations; GPG still verifies signatures made with them cryptographically, so they remain trusted here."
+msgstr "Nøklene til fanquake, hebasto, benthecarman, marleo og Sjors Provoost ble lagt til etter en gjennomgang av `SHA256SUMS`-signaturene for v31.1 (juli 2026): Hver nøkkel-ID som ble observert i manifestet, ble koblet til sitt primære fingeravtrykk via en offentlig nøkkelserver. Merk at flere Bitcoin Core-signerere — inkludert Sjors Provoosts nøkkel ovenfor (utløpt 2026-07-01, men likevel brukt for v31.1) og Ava Chow-nøkkelen — har passert utløpsdatoen; GPG verifiserer fortsatt signaturer laget med dem kryptografisk, så de forblir klarert her."
+
+#: docs/gpg_trusted_signers.md
+msgid "GnuPG"
+msgstr "GnuPG"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://gnupg.org"
+msgstr "Nettsted: https://gnupg.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://www.gnupg.org/download/ (source at https://github.com/gpg/gnupg)"
+msgstr "Utgivelser: https://www.gnupg.org/download/ (kildekode på https://github.com/gpg/gnupg)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `gnupg-*` source archives with detached signatures, plus Gpg4Win's `gpg4win-*` Windows installers and source archives — since 2021 those are signed by the official GnuPG release keys (see https://www.gpg4win.org/package-integrity.html)."
+msgstr "Artefakter: `gnupg-*`-kildearkiver med frakoblede signaturer, pluss Gpg4Wins `gpg4win-*`-installasjonsfiler for Windows og kildearkiver — siden 2021 er disse signert med de offisielle GnuPG-utgivelsesnøklene (se https://www.gpg4win.org/package-integrity.html)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andre Heinecke (release signing key)"
+msgstr "Andre Heinecke (nøkkel for utgivelsessignering)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Werner Koch (dist signing 2020)"
+msgstr "Werner Koch (dist-signering 2020)"
 
 #: docs/hardware.md
 msgid "Hardware Shopping and Assembly"
@@ -1158,10 +2596,6 @@ msgstr "Hurtigguide 07 — SLIP-39-sikkerhetskopi"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 deler et seed i deler; et minste antall (terskelen) trengs for å gjenskape det. Denne guiden lager en 2-av-3-sikkerhetskopi og lagrer delene på SeedKeeper-kort."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 er **deaktivert som standard**. Aktiver først **SLIP39 seeds** i **Settings → Advanced**. Aktiver **Extendable SLIP39 shares** hvis du vil utvide sikkerhetskopien senere."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

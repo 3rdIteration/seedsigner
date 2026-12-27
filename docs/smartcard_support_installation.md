@@ -2,7 +2,7 @@
 ## Background
 Smart Cards are specifically designed to securely store digital data. Javacards are a type of Smart Cards that implement open standards development tools, making them ideal for DIY.
 
-SeedKeeper is a open source seed storage product from Satochip which can be used to securely store multiple BIP39 seeds & passphrases. (And other types of secrets, but these aren't relevant to SeedSigner) In addition to providing the nessesary functionality, along with security features like secure-channel to protect the data exchange from eavesdropping, etc, the SeedKeeper also has standalone software available for users who may need to securely retrieve their data without access to a SeedSigner... 
+SeedKeeper is an open source seed storage product from Satochip which can be used to securely store multiple BIP39 seeds & passphrases. (And other types of secrets, but these aren't relevant to SeedSigner) In addition to providing the necessary functionality, along with security features like secure-channel to protect the data exchange from eavesdropping, etc, the SeedKeeper also has standalone software available for users who may need to securely retrieve their data without access to a SeedSigner... 
 
 This guide focuses on DIY SeedKeeper cards (which are the best for testing) but this will also work with retail SeedKeeper cards for those who prefer that simplicity...
 
@@ -25,7 +25,7 @@ You can also simply buy a SmartCard2Click board and connect it to the Raspberry 
 On a Luckfox Pico Mini, the [SeedSigner-Plus Smartcard Pico](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero) combines the display, buttons and the SEC1210 smartcard interface on a single board, so it replaces both the display hat and a separate smartcard hat.
 
 ### USB Smart Card Readers 
-Any USB smart card reader that is compatible with will work, either hard-wired (Contact) or NFC (Contactless).
+Any USB smart card reader that is compatible with PC/SC will work, either hard-wired (Contact) or NFC (Contactless).
 
 ![](img/smartcard_usb_readers.png)
 
@@ -46,7 +46,7 @@ You can see examples of how each in the image below, with wire colours being con
 
 ## Software Installation
 ### Flashing Pre-Built Image
-You can simply download any of the releases from this repository and flash them to a MicroSD card with Balina Etcher.
+You can simply download any of the releases from this repository and flash them to a MicroSD card with Balena Etcher.
 
 ### Manual Build
 Alternatively, if you want to do a manual build...
@@ -121,7 +121,7 @@ keys. Note the applet only accepts a duress PIN during initialisation — it
 cannot be added or changed later. If skipped, the applet defaults the duress
 PIN to the first half of the (randomly generated, unrecorded) PUK.
 
-### LibNFC + IFDNFC (Optional: Needed for PN352 connected via GPIO Pins)
+### LibNFC + IFDNFC (Optional: Needed for PN532 connected via GPIO Pins)
 
 **Install LibNFC**
 
@@ -146,7 +146,7 @@ PIN to the first half of the (randomly generated, unrecorded) PUK.
     sudo make install
 
 **Note Concerning IfdNFC**
-You may get a message like `Insufficient buffer` you run `idfnfc-activate`, or a message like `ifdnfc inactive` but it is actually working. (Even on x86 platforms when it doesn't work with other tools like pcsc_scan) 
+You may get a message like `Insufficient buffer` when you run `ifdnfc-activate`, or a message like `ifdnfc inactive` but it is actually working. (Even on x86 platforms when it doesn't work with other tools like pcsc_scan) 
 
 **Add Configuration Files** 
 Create the folder 
@@ -170,12 +170,12 @@ Create the file `/etc/reader.conf.d/libifdnfc` and add the following (`sudo nano
 
 **Activating IFD-NFC**
 
-You will notice that there is a menu option to `Start PN532(PN532)` under the tools->SeedKeeper menu. Basically IFDNFC only needs to be run once on each boot, after which you may also need to restart the SeedSigner app. (But not the device)
+IFDNFC is started by SeedSigner when the PN532 interface is selected in **Settings → Hardware → Smartcard Interfaces**. If you start it by hand with `ifdnfc-activate`, it only needs to be run once on each boot, after which you may also need to restart the SeedSigner app. (But not the device)
 
-Applet management operations (Installing, uninstalling, etc) often terminate the `idfnfc` process after completing, so if you can no longer do SeedKeeper operations like change PIN, load or save secrets, immediatly after flashing the applet, then this is likely why. (Just re-run the `ifdnfc-activate` process I mention above, restart the app and it should work fine)
+Applet management operations (Installing, uninstalling, etc) often terminate the `ifdnfc` process after completing, so if you can no longer do SeedKeeper operations like change PIN, load or save secrets, immediately after flashing the applet, then this is likely why. (Just re-run the `ifdnfc-activate` process I mention above, restart the app and it should work fine)
 
-> The current menus no longer contain a **Start PN532** item: SeedSigner restarts the
-> PN532 stack itself after applet-management operations.
+> SeedSigner restarts the PN532 stack itself after applet-management operations it runs, so
+> this mainly concerns applets flashed with other tools.
 
 ### Python Bindings for LibNFC (Optional: Useful for Debugging the PN532 NFC)
 
@@ -197,7 +197,7 @@ Download, install and build
 
     sudo apt install uhubctl
 
-### Javacard Managment Tools (Optional: Needed to flash SeedKeeper to Javacards)
+### Javacard Management Tools (Optional: Needed to flash SeedKeeper to Javacards)
 
 You just need to install openjdk-8-jdk and Apache Ant
 
@@ -205,7 +205,7 @@ Follow the guide here: https://github.com/3rdIteration/Satochip-DIY
 
 _Applet management (install/uninstall) uses the bundled `pygp` module and does not need `gp.jar`. Building applets from source expects a `Satochip-DIY` checkout at `/mnt/diy/Satochip-DIY` (SeedSigner OS), `/home/pi/Satochip-DIY` (development boards), or `~/Satochip-DIY`, built as per the guide in that repository._
 
-> See [Bundled JavaCard Applets](./javacard_applets.md) for the full list of applets, what each does, and which to install._
+> See [Bundled JavaCard Applets](./javacard_applets.md) for the full list of applets, what each does, and which to install.
 
 ### Javacard Build Environment (Optional: Needed to build SeedKeeper from Source)
 
@@ -246,9 +246,9 @@ ignored and a missing/malformed file builds every applet with its defaults:
 
 It's possible to obtain very cheap USB "Sim Readers" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build on using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) 
 
-These types of devices will *not* be automatically detected or usable on modern Systems (Windows will give you an explicit error that the PL2302 USB-to-Serial converter is not supported) but can be made to work on Linux and/or Raspberry Pi through using OpenCT and configuring it to work as a Phoenix type reader.
+These types of devices will *not* be automatically detected or usable on modern Systems (Windows will give you an explicit error that the PL2303 USB-to-Serial converter is not supported) but can be made to work on Linux and/or Raspberry Pi through using OpenCT and configuring it to work as a Phoenix type reader.
 
-_Note: The version of OpenST that can be installed via APT is buggy and will not work, it must be built from source..._
+_Note: The version of OpenCT that can be installed via APT is buggy and will not work, it must be built from source..._
 
 To Install and configure OpenCT
 
@@ -283,11 +283,11 @@ and add the following to the end of the file
 
 Once you have done this, you can boot the device with the USB SIM reader connected. 
 
-Once the device is started, go into `tools->seedkeeper>Start OpenCT(SIM)` and the USB reader should then work until the next restart.
+Once the device is started, select the Phoenix interface in **Settings → Hardware → Smartcard Interfaces**. SeedSigner then starts OpenCT and the USB reader should work.
 
 **Troubleshooting Connection Issues with OpenCT(Sim Readers)**
 
-It's possible that when you run `Start OpenCT(SIM)` that this command will fail and the device will go into a bugged state. During normal operation, the Red LED on the SIM reader will flash once or twice when you start OpenCT, but should then stay off unless you are performing operations on your SeedKeeper... If the red LED just flashes continiously after you have started OpenCT, disconnect the power, re-start the device and try again... (And if it keeps happening, try a different power supply)
+It's possible that starting OpenCT will fail and the device will go into a bugged state. During normal operation, the Red LED on the SIM reader will flash once or twice when you start OpenCT, but should then stay off unless you are performing operations on your SeedKeeper... If the red LED just flashes continuously after you have started OpenCT, disconnect the power, re-start the device and try again... (And if it keeps happening, try a different power supply)
 
 _Adapted from https://timesinker.blogspot.com/2016/04/using-cheap-sim-card-readers.html_
 

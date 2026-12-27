@@ -4,7 +4,8 @@ SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it
 guide creates a 2-of-3 backup and stores shares on SeedKeeper cards.
 
 > SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced
-> first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later.
+> first. **Extendable SLIP39 shares** is already enabled; leave it on if you may want to
+> regenerate the shares later.
 
 ## Part 1 — Create the shares
 

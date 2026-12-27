@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: ساخت و توسعه](./os/luckfox/README.md) — شا�
 msgid "Battery calibration (UPS HAT)"
 msgstr "کالیبره کردن باتری (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner بدون هیچ تنظیم اضافه‌ای با [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm) کار می‌کند. باتری 1000mAh همراه آن حدود 4 ساعت کارکرد فراهم می‌کند."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "نشانگر باتری با هر سخت‌افزاری که از سنجنده باتری INA219 متصل از طریق I2C در آدرس `0x43` استفاده کند نیز کار می‌کند."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "منحنی‌های باتری و کالیبراسیون"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "کالیبراسیون، آزمون تخلیه را از **Tools → Battery Calibration** اجرا می‌کند و در حین تخلیه دستگاه، هر دقیقه یک نمونه ولتاژ ثبت می‌کند. این گزارش به یک منحنی ولتاژ به درصد با گام‌های 5% تبدیل و با نام `custom_battery_discharge_curve.json` روی کارت microSD (در پوشه MicroSD) نوشته می‌شود."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "نشانگر باتری به‌طور پیش‌فرض یک سلول استاندارد LiPo با ولتاژ 3.7V را فرض می‌گیرد."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "هنگام بوت، SeedSigner منحنی سفارشی را در صورت وجود بارگذاری می‌کند؛ در غیر این صورت از منحنی پیش‌فرض داخلی استفاده می‌کند."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "عبارت‌های بازیابی فرزند BIP85"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) به‌صورت قطعی **عبارت‌های بازیابی فرزند** را از یک عبارت بازیابی والد تولید می‌کند. عبارت والد و شاخص یکسان همیشه همان فرزند را تولید می‌کنند؛ بنابراین می‌توانید از یک عبارت بازیابی پشتیبان بگیرید و هر تعداد کیف پول فرزند که بخواهید از آن تولید کنید."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "پشتیبانی BIP85 در SeedSigner به شما امکان می‌دهد یک عبارت بازیابی فرزند تولید کنید، آن را بارگذاری کنید و مانند هر عبارت بازیابی دیگری که در حافظه است از آن استفاده کنید. (BIP85 برای [کلیدهای GPG](./gpg_tools.md) هم استفاده می‌شود که مستندات جداگانه‌ای دارند.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "تولید عبارت بازیابی فرزند"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "عبارت بازیابی **والد** را بارگذاری کنید."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "در صفحه **Seed Options** مربوط به عبارت بازیابی، **BIP-85 child seed** را انتخاب کنید."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "تعداد کلمه‌های فرزند را انتخاب کنید: **12**، **18** یا **24 کلمه**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "**شاخص** را انتخاب کنید (0، 1، 2، …). شاخص‌های متفاوت فرزندهای متفاوتی می‌دهند."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner فرزند را تولید می‌کند و نمایش می‌دهد. می‌توانید آن را مانند هر عبارت بازیابی دیگری تأیید یا رونویسی کنید، یا آن را در حافظه نهایی کنید تا برای امضا استفاده شود."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds** باید در **Settings → Advanced** فعال باشد (به‌طور پیش‌فرض فعال است)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "استفاده از عبارت بازیابی فرزند"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "عبارت بازیابی فرزندِ نهایی‌شده مانند یک عبارت بازیابی معمولی رفتار می‌کند:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (کلمات، SeedQR یا روی SeedKeeper)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "اسکن PSBT برای امضای آن."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "چون تولید قطعی است، **لازم نیست** از هر عبارت بازیابی فرزند پشتیبان بگیرید؛ پشتیبان‌گیری از عبارت والد و یادداشت کردن شاخص کافی است. هدف BIP85 همین است و خطر آن هم همین: هر کسی که عبارت بازیابی والد را داشته باشد می‌تواند همه فرزندها را تولید کند."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 در تولیدکننده رمز عبور"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "[تولیدکننده رمز عبور](./password_generator.md) می‌تواند از **BIP85** به‌عنوان منبع آنتروپی استفاده کند تا برای انواع رمز عبوری که پشتیبانی می‌کند، رمز عبور را به‌صورت قطعی از یک عبارت بازیابی بارگذاری‌شده تولید کند."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "تاریخچه نسخه‌ها"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "طرح تولید کلیدهای **GPG** مبتنی بر BIP85 در SeedSigner در نسخه‌های مختلف تغییر کرده است؛ [تاریخچه نسخه‌های BIP85 GPG](./bip85_gpg_version_history.md) را ببینید. عبارت‌های بازیابی فرزند معمولی BIP85 از مسیر استاندارد BIP85 استفاده می‌کنند."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,15 +511,487 @@ msgstr "مطالب مرتبط"
 msgid "BIP85 GPG Version History"
 msgstr "تاریخچه نسخه‌های BIP85 GPG"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner برای تولید قطعی کلیدهای GPG از [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) استفاده می‌کند. با بلوغ مشخصات و سخت‌افزار موجود، طرح تولید کلید چند نسخه را پشت سر گذاشته است."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "نمای کلی"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "نسخه"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "دوره"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "تگ‌ها"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "تغییر کلیدی"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31 اوت – 14 سپتامبر 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(فقط توسعه، بدون انتشار)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "پیاده‌سازی اولیه؛ همه کلیدها از برنامه 828365 استفاده می‌کنند"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15 سپتامبر 2025 – 8 مارس 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "برنامه BIP85 جداگانه برای هر منحنی"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9 مارس 2026 – ژوئن 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "برنامه یکپارچه 828365 با کدهای `key_type`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "از ژوئن 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "تفکیک برنامه‌های RSA (828365) و ECC (828366)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "مسیر RSA مطابق مشخصات (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "شرح دقیق هر نسخه"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (توسعه — منتشرنشده)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "نخستین پیاده‌سازی کارآمد. همه منحنی‌ها از یک شماره برنامه BIP85 و یک مسیر ساده `[param, index]` استفاده می‌کردند."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**برنامه**: `828365'` برای همه انواع کلید"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**قالب مسیر**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**پارامتر**: `{key_bits}` برای RSA (مثلاً 2048)، `259` برای Curve25519، `256` برای منحنی‌های ECDSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**منحنی‌ها**: RSA 2048/3072/4096، Curve25519، secp256k1، NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**تگ‌ها**: ندارد — فقط توسعه. بردارهای آزمون سازگار [bipsea](https://github.com/3rdIteration/bipsea) بالادستی هرگز برای این نسخه تولید نشدند."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (نسخه‌های تگ‌شده B4 تا B8)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "هر منحنی شماره برنامه BIP85 خود را گرفت. ECC به 256 بیت محدود شد."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**برنامه‌ها**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "منحنی"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "برنامه"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**قالب مسیر**: `m/83696968'/{app}'/256'/{index}'` (ECC)؛ `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**کدهای نوع کلید**: استفاده نمی‌شد — منحنی در شماره برنامه کدگذاری شده بود"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**منحنی‌ها**: RSA، Curve25519، secp256k1، NIST P-256، Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**تگ‌ها**: از `SS0.8.6+Satochip+Earthdiver-B4` تا `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (نسخه‌های تگ‌شده B9 و B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "همه منحنی‌ها زیر یک شماره برنامه واحد با تمایزدهنده `key_type` یکپارچه شدند. P-384، P-521، Brainpool P-384 و Brainpool P-512 اضافه شدند."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**قالب مسیر**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**کدهای نوع کلید**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "کد"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**منحنی‌ها**: RSA، Curve25519، secp256k1، NIST (P-256/P-384/P-521)، Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**تگ‌ها**: `SeSi-0.8.6+ShSi-B9`، `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**تغییر ناسازگار فقط برای کلیدهای ECC.** تولید کلید RSA با v2 یکسان است."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "RSA و ECC را در برنامه‌های جداگانه قرار می‌دهد و کدهای `key_type` مربوط به ECC را بازنگاشت می‌کند تا کم‌کاربردترین منحنی (Brainpool) کد 0 را بگیرد و مهاجرت آسان‌تر شود."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "خانواده"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (بدون تغییر نسبت به v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (جدید)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**قالب مسیر**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**کدهای نوع کلید ECC** (بازنگاشت‌شده):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**کد نوع کلید RSA**: 0 (بدون تغییر نسبت به v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**منحنی‌ها**: مانند v2"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**مسیر تولید RSA مطابق مشخصات BIP85 را بازمی‌گرداند** (`m/83696968'/828365'/{bits}'/{index}'`، دوباره همسو با طرح B8). تمایزدهنده باقی‌مانده `0'` برای `key_type` در RSA که در v2/v3 اضافه شده بود حذف شده است. **تولید کلید ECC نسبت به v3 تغییری نکرده است.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**برنامه‌ها**: بدون تغییر نسبت به v3 (`828365'` برای RSA، `828366'` برای ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**کدهای نوع کلید ECC**: بدون تغییر نسبت به v3 (1=C25519، 2=secp256k1، 3=NIST، 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**کد نوع کلید RSA**: از مسیر حذف شد"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**هشدار RSA:** میان‌افزارهای B9–B12 کلیدهای RSA GPG را با تمایزدهنده اضافی `0'` تولید می‌کردند. این کلیدها دیگر با مسیر پیش‌فرض v4 قابل تولید مجدد نیستند. هنگام بازیابی از فراداده BIP85 که با میان‌افزار B9–B12 ذخیره شده، دستگاه طرح متناظر v2/v3 را به‌طور خودکار از روی `ss_version` ذخیره‌شده انتخاب می‌کند (توضیحات انتخاب خودکار از فراداده را در زیر ببینید)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "انتخاب خودکار از فراداده"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "هنگامی که فراداده BIP85 وارد یا بارگذاری می‌شود، SeedSigner طرح تولید هر کلید را از فیلد `ss_version` (میان‌افزاری که کلید را ساخته است) تعیین می‌کند و آن را به‌صورت `bip85_version` در مورد موجود در حافظه ذخیره می‌کند. سپس بازسازی / تأیید / افزودن زیرکلید به‌جای تنظیم سراسری `SETTING__BIP85_GPG_VERSION` از همان طرح مخصوص کلید استفاده می‌کند؛ بنابراین کلیدهای قدیمی حتی در میان‌افزارهای جدیدتر هم درست بازیابی می‌شوند. نگاشت به این صورت است:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (جدیدترین)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "تنظیم دستی `SETTING__BIP85_GPG_VERSION` همچنان تولید کلیدهای کاملاً جدید را تعیین می‌کند و وقتی فراداده `ss_version` نداشته باشد، مقدار پیش‌فرض است."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "جدول خلاصه"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "توضیح"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 هرگز منتشر نشد** — هیچ نسخه تگ‌شده یا ساخت عمومی شامل آن نیست. بردارهای آزمون سازگار bipsea از v1 به بعد تولید شده‌اند."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**SeedSigner بالادستی (v0.8.7)** **هیچ** پشتیبانی از GPG ندارد. همه نسخه‌های توضیح‌داده‌شده در بالا مربوط به فورک [3rdIteration](https://github.com/3rdIteration/SeedSigner) هستند."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "همچنین ببینید"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — مستندات کاربری قابلیت‌های GPG"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — ابزار مستقل خط فرمان"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[بردارهای آزمون bipsea](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "ساخت ایمیج‌های SeedSigner OS"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner روی یک ایمیج Linux کمینه و اختصاصی به نام **SeedSigner OS** اجرا می‌شود. این ایمیج با [Buildroot](https://buildroot.org) ساخته می‌شود و یک مرتبه بزرگی کوچک‌تر از ایمیج معمول Raspberry Pi OS است؛ کل سیستم هنگام بوت در RAM بارگذاری می‌شود، بنابراین پس از ظاهر شدن صفحه آغازین می‌توان کارت microSD را خارج کرد."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "سیستم‌عامل در مخزنی جداگانه قرار دارد که به‌صورت زیرماژول git به نام [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) در اینجا گنجانده و برای هر نسخه تثبیت شده است ([مخزن‌ها و انتشارها](./repositories.md) را ببینید)."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "دو روند ساخت"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "خانواده سخت‌افزار"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "زنجیره ابزار"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "مرجع"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Buildroot اصلی (زیرماژول `opt/buildroot`)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[`docs/building.md` در مخزن OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "SDK سازنده Rockchip برای Luckfox Pico، با SeedSigner تزریق‌شده در آن"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[`docs/luckfox/README.md` در مخزن OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "یک اسکریپت توزیع‌کننده در ریشه مخزن OS، کار را به روند مناسب هدایت می‌کند:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "شروع سریع (Docker، ساخت تکرارپذیر)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "پیش‌نیازها: Docker (Desktop یا Engine) و `git`. در Windows استفاده از WSL2 توصیه می‌شود."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "ساخت تقریباً 25 دقیقه تا 2.5 ساعت طول می‌کشد و به 20–30 گیگابایت فضای خالی دیسک نیاز دارد. ایمیج نهایی همراه با هش SHA256 آن در `images/` نوشته می‌شود. این هش باید با ایمیج منتشرشده برای همان تگ و همان برد یکی باشد؛ تأیید ساخت‌های تکرارپذیر به همین روش انجام می‌شود."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "پیکربندی بردها"
+
+#: docs/building.md
+msgid "Board"
+msgstr "برد"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "نام ایمیج"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "گزینه ساخت"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "گونه‌های ساخت"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — پشته کارت‌خوان NFC، ابزارهای رمزنگاری JavaCard و ابزارهای DIY مورد نیاز قابلیت‌های کارت هوشمند را اضافه می‌کند. اگر مطمئن نیستید کدام را انتخاب کنید، این گزینه توصیه می‌شود."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — شبکه (SSH، git، curl، WiFi)، rootfs قابل نوشتن و امکان جایگزینی کد منبع از MicroSD را اضافه می‌کند تا بتوان برنامه را از کد منبع اجرا کرد. امنیت آن بسیار کمتر است؛ هرگز از آن با دارایی واقعی استفاده نکنید."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**غیر Dev** — ایمیج تولیدی مقاوم‌سازی‌شده و ایزوله (بدون شبکه، HDMI یا کنسول سریال؛ rootfs فقط‌خواندنی روی Luckfox)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "ماتریس کامل (dev در برابر غیر dev، کارت هوشمند در برابر بدون کارت هوشمند، و پیکربندی کرنل هر پلتفرم) در [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) در مخزن OS مستند شده است."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "ساخت بدون Docker / سفارشی‌سازی"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[ساخت بدون Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[سفارشی‌سازی Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[ساختار SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "توسعه"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[روند کار توسعه SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — کانتینر تعاملی Docker (`--no-op`) و دسترسی SSH/WiFi به ایمیج‌های dev"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[دستورالعمل ساخت برای Raspberry Pi OS](./raspberry_pi_os_build_instructions.md) — اجرای برنامه روی نصب استاندارد Raspberry Pi OS"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[شبیه‌سازی دسکتاپ](./desktop_simulation.md) — اجرای SeedSigner روی رایانه معمولی"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[نکته‌های توسعه‌دهندگان](./developer_tips.md) و [ساختار کد](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "ساخت‌های CI"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "`build-buildroot.yml` و `build-luckfox.yml` در این مخزن، workflowهای قابل استفاده مجدد مخزن OS را برای ساخت ایمیج‌ها فراخوانی می‌کنند. برای هر pull request یک ایمیج توسعه به‌طور خودکار ساخته می‌شود که از بخش checks همان PR قابل دانلود است."
 
 #: docs/code_structure.md
 msgid "Code Structure"
@@ -463,6 +1016,14 @@ msgstr "نکته‌هایی برای توسعه‌دهندگان"
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "تأیید تولید عبارت بازیابی با تاس"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
@@ -1158,10 +1719,6 @@ msgstr "راهنمای سریع 07 — پشتیبان SLIP-39"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 عبارت بازیابی را به چند سهم تقسیم می‌کند و برای بازسازی به حداقل تعدادی از آن‌ها (آستانه) نیاز است. این راهنما پشتیبان 2 از 3 می‌سازد و سهم‌ها را روی کارت‌های SeedKeeper ذخیره می‌کند."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 **به‌طور پیش‌فرض غیرفعال است**. ابتدا **SLIP39 seeds** را در **Settings → Advanced** فعال کنید. اگر قصد دارید بعداً پشتیبان را گسترش دهید، **Extendable SLIP39 shares** را هم فعال کنید."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

@@ -36,7 +36,7 @@ A blank SeedKeeper has no PIN. The first SeedKeeper operation shows a
 This is the PIN the card will require from then on. Keep it safe: there is no PIN
 recovery.
 
-If you set **Cache Smartcard Pin** (Settings → General), SeedSigner remembers the PIN
+If you set **Cache Smartcard Pin** (in Settings), SeedSigner remembers the PIN
 for the current session so you are not asked on every operation. The setting is off by
 default and the cached PIN is cleared when the device restarts or the card changes.
 

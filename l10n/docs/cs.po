@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: cs\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: sestavení a vývoj](./os/luckfox/README.md) — včetně
 msgid "Battery calibration (UPS HAT)"
 msgstr "Kalibrace baterie (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner funguje bez dalších úprav s modulem [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). Dodávaná baterie 1000 mAh vydrží zhruba 4 hodiny provozu."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "Ukazatel baterie funguje i s jakýmkoli hardwarem, který používá měřič baterie INA219 připojený přes I2C na adrese `0x43`."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "Vybíjecí křivky a kalibrace baterie"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "Kalibrace spustí vybíjecí test z nabídky **Tools → Battery Calibration** a během vybíjení zařízení zaznamenává každou minutu vzorek napětí. Záznam se pak převede na křivku napětí a procent s krokem 5 % a zapíše se na kartu microSD jako `custom_battery_discharge_curve.json` (do adresáře MicroSD)."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "Ve výchozím stavu ukazatel baterie předpokládá standardní článek LiPo 3,7 V."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "Při startu SeedSigner načte vlastní křivku, pokud existuje; jinak použije vestavěnou výchozí křivku."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "Podřízené seedy BIP85"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministicky odvozuje **odvozené seedy** z nadřazeného seedu. Stejný nadřazený seed a index dají vždy stejný odvozený seed, takže můžete zálohovat jedinou seed frázi a odvodit z ní libovolný počet podřízených peněženek."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "Podpora BIP85 v SeedSigneru umožňuje vygenerovat odvozený seed, nahrát ho a používat jako kterýkoli jiný seed v paměti. (BIP85 se používá i pro [klíče GPG](./gpg_tools.md), které mají vlastní dokumentaci.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "Vygenerování odvozeného seedu"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "Nahrajte **hlavní** seed."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "Na obrazovce seedu **Seed Options** zvolte **BIP-85 child seed**."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "Zvolte počet slov podřízeného seedu: **12**, **18** nebo **24 slov**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "Zvolte **index** (0, 1, 2, …). Různé indexy dají různé odvozené seedy."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner odvodí seed a zobrazí ho. Můžete ho ověřit nebo přepsat jako každý jiný seed, nebo ho dokončit do paměti a používat k podepisování."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds** musí být zapnuté v **Settings → Advanced** (ve výchozím stavu je)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "Použití odvozeného seedu"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "Dokončený odvozený seed se chová jako běžný seed:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (slova, SeedQR nebo uložení na SeedKeeper)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "Naskenovat PSBT a podepsat ho."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "Protože je odvození deterministické, **nemusíte** zálohovat každý odvozený seed zvlášť — stačí zálohovat nadřazený seed a poznamenat si index. To je smysl BIP85 a zároveň jeho riziko: kdokoli s nadřazeným seedem dokáže odvodit všechny odvozené seedy."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 v generátoru hesel"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "[Generátor hesel](./password_generator.md) umí použít **BIP85** jako zdroj entropie a deterministicky odvodit heslo z nahraného seedu, a to u typů hesel, které to podporují."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "Historie verzí"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "U klíčů **GPG** odvozených přes BIP85 se schéma odvození v SeedSigneru mezi vydáními měnilo; viz [Historie verzí BIP85 GPG](./bip85_gpg_version_history.md). Prosté odvozené seedy BIP85 používají standardní cestu BIP85."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,39 +511,1004 @@ msgstr "Související"
 msgid "BIP85 GPG Version History"
 msgstr "Historie verzí BIP85 GPG"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner používá [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) k deterministickému odvození klíčů GPG. Schéma odvození prošlo několika verzemi, jak dozrávala specifikace i dostupný hardware."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "Přehled"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "Verze"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "Období"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "Tagy"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "Hlavní změna"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "od 31. srpna do 14. září 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(pouze vývoj, bez vydání)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "První implementace; všechny klíče používají aplikaci 828365"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "od 15. září 2025 do 8. března 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "Samostatná aplikace BIP85 pro každou křivku"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "od 9. března do června 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "Jednotná aplikace 828365 s kódy `key_type`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "od června 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "Rozdělení na aplikace RSA (828365) a ECC (828366)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "Cesta RSA podle specifikace (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "Podrobný popis jednotlivých verzí"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (vývojová — nevydaná)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "První funkční implementace. Všechny křivky používaly stejné číslo aplikace BIP85 a jednoduchou cestu `[param, index]`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**Aplikace**: `828365'` pro všechny typy klíčů"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**Formát cesty**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Param**: `{key_bits}` pro RSA (např. 2048), `259` pro Curve25519, `256` pro křivky ECDSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**Křivky**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**Tagy**: žádné — pouze vývojová verze. Kompatibilní testovací vektory projektu [bipsea](https://github.com/3rdIteration/bipsea) pro tuto verzi nikdy nevznikly."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (vydání s tagy B4 až B8)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "Každá křivka dostala vlastní číslo aplikace BIP85. ECC bylo omezeno na 256 bitů."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**Aplikace**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "Křivka"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "Aplikace"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**Formát cesty**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**Kódy typů klíčů**: nepoužívaly se — křivku určovalo číslo aplikace"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**Křivky**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**Tagy**: `SS0.8.6+Satochip+Earthdiver-B4` až `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (vydání s tagy B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "Všechny křivky sjednoceny pod jedno číslo aplikace s rozlišovačem `key_type`. Přibyly P-384, P-521, Brainpool P-384 a Brainpool P-512."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**Formát cesty**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**Kódy typů klíčů**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "Kód"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**Křivky**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**Tagy**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**Nekompatibilní změna pouze pro klíče ECC.** Odvození klíčů RSA je shodné s v2."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "Rozděluje RSA a ECC do samostatných aplikací a přečíslovává kódy `key_type` pro ECC tak, aby kód 0 připadl nejméně používané křivce (Brainpool), což usnadňuje přechod."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "Rodina"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (beze změny oproti v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (nové)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**Formát cesty**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**Kódy typů klíčů ECC** (přečíslované):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**Kód typu klíče RSA**: 0 (beze změny oproti v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**Křivky**: stejné jako ve v2"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**Obnovuje cestu odvození RSA podle specifikace BIP85** (`m/83696968'/828365'/{bits}'/{index}'`, opět v souladu se schématem B8). Zbylý rozlišovač `key_type` s hodnotou `0'` pro RSA, zavedený ve v2/v3, je odstraněn. **Odvození ECC se oproti v3 nemění.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**Aplikace**: beze změny oproti v3 (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**Kódy typů klíčů ECC**: beze změny oproti v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**Kód typu klíče RSA**: z cesty odstraněn"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**Varování k RSA:** firmware B9–B12 odvozoval klíče RSA GPG s dodatečným rozlišovačem `0'`. Tyto klíče už nelze znovu odvodit pomocí výchozí cesty v4. Při obnově z metadat BIP85 uložených firmwarem B9–B12 zařízení automaticky vybere odpovídající schéma v2/v3 podle uloženého pole `ss_version` (viz níže poznámky k automatickému výběru podle metadat)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "Automatický výběr podle metadat"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "Při importu nebo nahrání metadat BIP85 určí SeedSigner schéma odvození každého klíče z pole `ss_version` (firmware, který klíč vytvořil) a uloží ho jako `bip85_version` k položce v paměti. Obnova, ověření i přidání podklíčů pak používají toto schéma daného klíče místo globálního nastavení `SETTING__BIP85_GPG_VERSION`, takže se staré klíče správně obnoví i na novějším firmwaru. Přiřazení je následující:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (nejnovější)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "Ruční nastavení `SETTING__BIP85_GPG_VERSION` se nadále používá při generování zcela nových klíčů a jako výchozí hodnota, když metadata neobsahují `ss_version`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "Souhrnná tabulka"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "Poznámky"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 nebyla nikdy vydána** — neobsahuje ji žádné vydání s tagem ani veřejné sestavení. Kompatibilní testovací vektory bipsea se generovaly až od v1."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**Původní SeedSigner (v0.8.7)** **neobsahuje** žádnou podporu GPG. Všechny výše popsané verze jsou ve forku [3rdIteration](https://github.com/3rdIteration/SeedSigner)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "Viz také"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — uživatelská dokumentace funkcí GPG"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — samostatný nástroj pro příkazovou řádku"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[testovací vektory bipsea](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "Sestavení obrazů SeedSigner OS"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner běží na minimálním, účelově sestaveném linuxovém obrazu s názvem **SeedSigner OS**. Sestavuje se pomocí [Buildrootu](https://buildroot.org) a je řádově menší než běžný obraz Raspberry Pi OS — celý systém se při startu nahraje do RAM, takže jakmile se objeví úvodní obrazovka, lze kartu microSD vyjmout."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "OS je v samostatném repozitáři, který je sem zahrnut jako git submodul [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) a připnut ke každému vydání (viz [Repozitáře a vydání](./repositories.md))."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "Dva postupy sestavení"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "Rodina hardwaru"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "Toolchain"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "Podrobnosti"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Hlavní větev Buildrootu (submodul `opt/buildroot`)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[`docs/building.md` v repozitáři OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "SDK výrobce Rockchip pro Luckfox Pico s vloženým SeedSignerem"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[`docs/luckfox/README.md` v repozitáři OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "Spouštěcí skript v kořeni repozitáře OS vybere správný postup:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "Rychlý start (Docker, reprodukovatelné sestavení)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "Požadavky: Docker (Desktop nebo Engine) a `git`. Na Windows se doporučuje WSL2."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "Sestavení trvá přibližně 25 minut až 2,5 hodiny a potřebuje 20–30 GB volného místa na disku. Hotový obraz se zapíše do `images/` spolu se svým hashem SHA256 — ten by se měl shodovat s hashem zveřejněného obrazu pro stejný tag a desku; právě tak se ověřují reprodukovatelná sestavení."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Konfigurace desek"
+
+#: docs/building.md
+msgid "Board"
+msgstr "Deska"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "Název obrazu"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "Volba sestavení"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "Varianty sestavení"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — přidává podporu čteček NFC, kryptografické nástroje JavaCard a nástroje pro DIY karty, které funkce čipových karet vyžadují. Doporučeno, pokud si nejste jisti, kterou zvolit."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — přidává síť (SSH, git, curl, WiFi), zapisovatelný rootfs a možnost nahradit zdrojový kód z MicroSD, takže aplikaci lze spouštět ze zdrojového kódu. Mnohem méně bezpečná — nikdy ji nepoužívejte se skutečnými prostředky."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — zabezpečený produkční obraz oddělený od sítě (bez sítě, HDMI a sériové konzole; na Luckfoxu rootfs jen pro čtení)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "Úplný přehled kombinací — dev a non-dev, s podporou čipových karet a bez ní i konfigurace jádra pro jednotlivé platformy — je popsán v [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) v repozitáři OS."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Sestavení bez Dockeru a úpravy"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Sestavení bez Dockeru](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[Úpravy Buildrootu](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[Struktura SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "Vývoj"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[Vývojový postup pro SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interaktivní kontejner Docker (`--no-op`) a přístup k obrazům dev přes SSH/WiFi"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Návod k sestavení pro Raspberry Pi OS](./raspberry_pi_os_build_instructions.md) — spuštění aplikace na běžné instalaci Raspberry Pi OS"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[Simulace na počítači](./desktop_simulation.md) — spuštění SeedSigneru na běžném PC"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[Tipy pro vývojáře](./developer_tips.md) a [struktura kódu](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "Sestavení v CI"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "`build-buildroot.yml` a `build-luckfox.yml` v tomto repozitáři spouštějí opakovaně použitelné workflow repozitáře OS, které sestavují obrazy. Pro každý pull request se automaticky sestaví vývojový obraz, který lze stáhnout z kontrol daného PR."
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "Struktura kódu"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner se zhruba drží přístupu Model-View-Controller. Podobně jako v typické webové aplikaci (např. Flask) lze jednotlivá `View` volat podle potřeby jako samostatné webové adresy URL. Po dokončení zobrazení a interakce s uživatelem pak `View` rozhodne, kam uživatele poslat dál, obdobně jako když webová aplikace vrátí `response.redirect(URL)`."
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "`Controller` je díky tomu poměrně jednoduchý. Není například potřeba `urls.py` jako ve webové aplikaci, protože není třeba udržovat žádné mapování z URL na `View`, když ve skutečnosti směrování URL/HTTP nepoužíváme."
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "Jednotlivá `View` musí obsluhovat interakci s uživatelem, proto obsahují smyčky `while True`, v nichž se střídá čekání na vstup uživatele, sběr dat a následná aktualizace prvků UI. Ve webové aplikaci byste takový cyklus nenašli, protože interaktivní vstup tam zpracovává prohlížeč na úrovni HTML/CSS/JS."
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`: ukládá trvalá nastavení, seedy v paměti, informace o aktuální peněžence atd."
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: spravuje celkový stav a řídí přístup ke globálním prostředkům."
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`: implementace jednotlivých obrazovek. Připravuje potřebná data k zobrazení. Musí také vytvořit instance zobrazovacích objektů, které UI skutečně vykreslí."
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: opakovaně použitelné formátované vykreslovače UI."
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: základní jednotlivé prvky UI, které používají `templates`, například horní navigace, tlačítka, seznamy tlačítek a zobrazení textu."
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "V typickém prostředí webového serveru by `View` poslalo data do šablony HTML (např. Jinja), která by stránku dynamicky naplnila prvky HTML, jako jsou `<input>`, `<button>`, `<img>` atd. Obdobně naše `gui.screens` sestavují vykreslovač UI skládáním různých `gui.components` podle potřeby."
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller` je globální singleton, ke kterému může přistupovat a který může podle potřeby aktualizovat jakékoli `View`."
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "Ladění pádu aplikace (pro pokročilé)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "Tento návod pomáhá uživatelům předat vývojářům záznamy výjimek a tracebacků při pádu, aby se závada snáze hledala."
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet a mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "Kdykoli je to možné, vyvolejte pád znovu na testnetu. Předejdete tak neúmyslnému prozrazení soukromých informací o sobě a svých bitcoinových transakcích i ztrátě prostředků."
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "SeedSigner připojený k síti"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "Pro vývoj a testování doporučujeme k prohlížení záznamů o pádu síťový přístup přes SSH. Podle [tohoto návodu](usb_relay.md) nastavte sdílení internetu přes USB. Na Raspberry Pi Zero W se můžete připojit i k WiFi."
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "Ladění bez připojení k síti"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Při použití na mainnetu zařízení k síti nepřipojujte. Místo toho připojte displej HDMI (bez internetu) a klávesnici USB. Potřebujete k tomu adaptér HDMI a adaptér z micro USB na USB-A. Obojí připojte před zapnutím SeedSigneru. Heslo uživatele `pi` na SeedSigneru je `raspberry`."
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "Postup ladění"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "Po přihlášení jako `pi` (HDMI nebo SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "Zapněte nastavení **debug**. Tento fork ukládá nastavení do `settings.json`, nikoli do starého `settings.ini`."
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "Na SeedSigner OS je soubor v zapisovatelném datovém adresáři, např. `/mnt/microsd/settings.json` (sestavení typu Pi) nebo `/mnt/sdcard/settings.json` (Luckfox). Ve vývojové kopii repozitáře je to `settings.json` v adresáři se zdrojovým kódem."
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "Nastavte `\"debug\": \"E\"`:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "Můžete ho přepnout i pomocí SettingsQR. Uložte si kopii a pak aplikaci restartujte."
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "Zastavte proces SeedSigneru v systemd:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "Spusťte aplikaci v Pythonu ručně z adresáře se zdrojovým kódem:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "SeedSigner by teď měl běžet s ladicím záznamem. Nechte připojený displej a klávesnici, vyvolejte pád znovu a traceback se zobrazí na displeji HDMI (a zapíše se do záznamů)."
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "Fork má pro další diagnostiku v části Settings → Hardware také obrazovky **Test hardening** a **Memory info**."
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "Režim simulace na počítači"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner lze pro vývoj a testování spustit na běžném PC. Tento režim používá displej a kameru vašeho počítače a **není** určen k práci se skutečnými seedy ani soukromými klíči."
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "Instalace"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Nainstalujte požadavky pro Python:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "Spusťte aplikaci:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "Při spuštění vám úvodní obrazovka s varováním připomene, že režim na počítači slouží jen k testování."
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "Skenování QR (pyzbar) na Windows"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "Skenování QR vyžaduje [pyzbar](https://pypi.org/project/pyzbar/), který obaluje nativní knihovnu ZBar. `requirements.txt` připíná náš [fork pyzbar](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), jehož `decode()` podporuje pojmenovaný argument `binary=` používaný pro binární formáty QR, jako je SeedQR."
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "Na Linuxu nainstalujte také nativní knihovnu (`sudo apt install libzbar0`). Na Windows obdobný krok se správcem balíčků neexistuje: fork obsahuje jen zdrojový kód, takže po instalaci požadavků musíte knihovny DLL ZBaru dodat sami. Oficiální wheel `pyzbar` z PyPI je obsahuje; obě knihovny DLL z něj zkopírujte do adresáře balíčku nainstalovaného forku:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "Soubor `zbar_library.py` ve forku načítá na 64bitových Windows `libzbar-64.dll` (a její závislost `libiconv.dll`) z adresáře balíčku. Bez nich import pyzbar selže s chybou `FileNotFoundError: Could not find module 'libiconv.dll'` a skenování QR se za běhu vypne (`DecodeQR.is_qr_scanner_available()` vrací False)."
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "Stejné dvě knihovny DLL fungují pro libovolnou verzi Pythonu; pokud pyzbar někdy přeinstalujete do nového prostředí, zkopírujte je znovu."
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "Ovládání"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "Fyzická tlačítka modulu Waveshare HAT jsou přiřazena klávesám na klávesnici:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "Hardwarové tlačítko"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "Klávesa"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "Nahoru"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "Šipka nahoru"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "Dolů"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "Šipka dolů"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "Vlevo"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "Šipka vlevo"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "Vpravo"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "Šipka vpravo"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "Střed"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "Tlačítko 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "Tlačítko 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "Tlačítko 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "Pod simulovanou obrazovkou se zobrazuje také řada tlačítek, na která lze kliknout. Kliknutí na ně odpovídá stisku příslušných kláves."
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "Výběr kamery"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "Režim na počítači může používat libovolnou kameru, kterou rozpozná váš operační systém. Aktivní zařízení lze vybrat v nabídce **Settings → Hardware**, která nabízí rozbalovací seznam nalezených kamer podle názvu."
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "Displej může simulovat obrazovku 240×240 nebo 320×240. Požadovanou velikost zvolte v **Settings → Hardware → Display type**."
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "Příprava vývojového zařízení"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "Od verze v0.6.0 používají oficiální vydání náš vlastní [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). Přispěvatelé projektu, kteří chtějí rychlé vývojové cykly, však mohou použít libovolný novější standardní obraz Raspberry Pi OS. Tento návod byl vyzkoušen s `raspios_arm64 2025-12-04`."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "Nastavení už nevyžaduje ruční kompilaci Pythonu ani konkrétní starý obraz OS."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "Instalace vyžaduje na Pi připojení k internetu, aby se stáhly potřebné knihovny a kód.<br>Pokud vaše Pi nemá vestavěnou Wi-Fi, máte dvě možnosti:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "Provést tyto kroky na jiném Raspberry Pi s vestavěnou Wi-Fi a po dokončení přesunout kartu SD do cílového Pi."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "NEBO nastavit Pi přímo přes internetové připojení vašeho počítače sdílené přes USB. Návod najdete [zde](usb_relay.md)."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "Vestavěnou Wi-Fi na Pi používejte jen při nastavování místního vývojového prostředí, nikdy pro skutečné prostředky ani pro tvorbu binárních obrazů."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "Pro následující kroky musíte k Raspberry Pi buď připojit klávesnici a monitor, nebo se k němu přihlásit přes SSH."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "Zapsání obrazu OS"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "Pomocí [Raspberry Pi Imageru](https://www.raspberrypi.com/software/) zapište novější obraz Raspberry Pi OS (nebo Raspberry Pi OS Lite) na kartu microSD (4 GB nebo větší). Fungovat bude 32bitový i 64bitový obraz, ale starší zařízení jako Pi Zero, Pi1 nebo Pi2 vyžadují 32bitový obraz Raspberry Pi OS."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "Nastavení Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Spusťte nástroj Raspberry Pi pro konfiguraci systému:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "Nastavte následující:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: povolit"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: povolit (volitelné, potřebné jen pro displeje na I2C)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "Zakažte přihlašovací shell přes sériový port"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "Hardware sériového portu ponechte povolený"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "Po ukončení nástroje pro konfiguraci systému potvrďte nabídnutý restart a pak pokračujte."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "Instalace systémových závislostí"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "Naklonování SeedSigneru"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Instalace závislostí Pythonu"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "Pokud narazíte na chyby oprávnění, použijte `pip3 install --break-system-packages` nebo instalujte do virtuálního prostředí:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "Spuštění SeedSigneru"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Libre Computer La Frite (AML-S805X-AC) s Raspberry Pi OS 12"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "Při běhu Raspberry Pi OS 12 (Bookworm) na La Frite může být SPI0 CS0 obsazen ovladačem `spi-nor` a ve výchozím stavu nemusí být dostupný jako `/dev/spidev0.0`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "Požadavky"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "Povolte overlaye SPI pro La Frite pro pin 24 (CS0)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "Po sloučení restartujte."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "Trvale svažte `spi0.0` s `spidev`"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "Vytvořte `/etc/systemd/system/spi0-spidev.service`:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "Povolte ji:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "Ověřte:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "Pak spusťte:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "Podpora webkamery USB"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "Nainstalujte závislosti pro webkameru:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "Ověřte, že byla kamera nalezena:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "Na La Frite je `/dev/video0` často dekodér Amlogic a webkamera USB bývá `/dev/video1`. Ověřte to pomocí `v4l2-ctl --list-devices` a v `io_config.json` použijte uzel kamery USB."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "Spusťte I/O test SeedSigneru a ověřte v UI snímání kamerou:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "Tipy pro vývojáře"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "Rychlé vygenerování nového seedu na testování"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "Vygenerujte nový seed o 12 nebo 24 slovech na [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "Otevřete prostředí `python3`, ve kterém je nainstalovaná knihovna `embit` (např. na vlastním počítači, přes SSH v SeedSigneru atd.)."
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "Spusťte REPL `python3` zadáním:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "Vložte následující kód (seed frázi nahraďte svou nově vygenerovanou mnemonikou):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "Pro výše uvedenou ukázkovou seed frázi byste měli vidět:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "Výstup vložte do [generátoru QR kódů](https://www.the-qrcode-generator.com/)."
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "Spusťte UI SeedSigneru a importujte seed z QR kódu. Naskenujte nový QR kód a je hotovo!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "Poznámky pro pokročilé vývojáře"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "Záloha karty SD"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "Zálohovat a obnovit lze kartu SD libovolné velikosti, ale postup je trochu neefektivní. Čím větší je zdrojová karta SD, tím větší bude záloha a tím déle potrvá její vytvoření (a ještě déle zápis zpět na novou kartu SD), i když je většina karty prázdná."
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "Obraz zálohy lze obnovit na kartu SD stejné nebo větší velikosti. Pro opakovanou vývojovou práci důrazně doporučujeme menší kartu, která se snáze zálohuje a obnovuje. Až bude obraz stabilní, zapište ho v případě potřeby na větší kartu (velká karta SD ovšem pro SeedSigner opravdu nemá důvod. Karta SD o velikosti 8 GB je víc než dost velká)."
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "Postup vytvoření zálohy:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "Vložte kartu SD do počítače s macOS nebo Linuxem"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "Ověřte název své karty SD:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "Na většině systémů to bude nejspíš `/dev/disk1`."
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "Vytvořte komprimovanou zálohu pomocí `dd` a `gzip`. Všimněte si, že kartu SD uvádíme s písmenem `r` před názvem disku, aby se klonování zrychlilo:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "Postup by měl trvat asi 15 minut a obvykle vytvoří obraz o velikosti zhruba 1,1 GB."
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "Obnovení ze zálohy"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "K obnovení z obrazu zálohy použijte Raspberry Pi Imager. Pamatujte, že ho lze zapsat jen na kartu SD stejné nebo větší velikosti, než měla původní karta SD."
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "Ověření generování seedu kostkami"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
@@ -1158,10 +2204,6 @@ msgstr "Rychlý návod 07 — Záloha SLIP-39"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 rozdělí seed na podíly; k obnově je potřeba jejich minimální počet (práh). Tento návod vytvoří zálohu 2 ze 3 a uloží podíly na karty SeedKeeper."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 je **ve výchozím stavu vypnutý**. Nejdřív zapněte **SLIP39 seeds** v **Settings → Advanced**. Pokud chcete zálohu později rozšířit, zapněte i **Extendable SLIP39 shares**."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

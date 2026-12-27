@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: id\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: kompilasi & pengembangan](./os/luckfox/README.md) — ter
 msgid "Battery calibration (UPS HAT)"
 msgstr "Kalibrasi baterai (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner langsung berfungsi dengan [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). Baterai bawaannya yang berkapasitas 1000mAh memberi waktu pakai sekitar 4 jam."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "Pengukur baterai juga berfungsi dengan perangkat keras apa pun yang memakai pengukur baterai INA219 yang terhubung lewat I2C pada alamat `0x43`."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "Kurva dan kalibrasi baterai"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "Kalibrasi menjalankan uji pengosongan dari **Tools → Battery Calibration** dan mencatat satu sampel tegangan setiap menit selama baterai perangkat terkuras. Log itu diubah menjadi kurva tegangan ke persen dengan langkah 5%, lalu ditulis ke kartu microSD sebagai `custom_battery_discharge_curve.json` (di direktori MicroSD)."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "Secara bawaan, pengukur baterai mengasumsikan sel LiPo 3,7V standar."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "Saat boot, SeedSigner memuat kurva kustom bila ada; jika tidak, kurva bawaan yang dipakai."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "Seed turunan BIP85"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) menurunkan **seed turunan** secara deterministik dari sebuah seed induk. Seed induk dan indeks yang sama selalu menghasilkan turunan yang sama, sehingga Anda cukup mencadangkan satu frasa seed dan dapat menurunkan sebanyak mungkin dompet turunan darinya."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "Dukungan BIP85 di SeedSigner memungkinkan Anda membuat seed turunan, memuatnya, dan memakainya seperti seed lain di memori. (BIP85 juga dipakai untuk [kunci GPG](./gpg_tools.md), yang memiliki dokumentasi tersendiri.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "Membuat seed turunan"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "Muat seed **induk**."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "Di layar **Seed Options** milik seed tersebut, pilih **BIP-85 child seed**."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "Pilih jumlah kata seed turunan: **12**, **18**, atau **24 kata**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "Pilih **indeks** (0, 1, 2, …). Indeks yang berbeda memberi turunan yang berbeda."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner menurunkan seed turunan dan menampilkannya. Anda dapat memverifikasi/menyalinnya seperti seed lain, atau menyelesaikannya ke memori untuk dipakai menandatangani."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "**BIP-85 child seeds** harus aktif di **Settings → Advanced** (aktif secara bawaan)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "Memakai seed turunan"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "Seed turunan yang telah diselesaikan berperilaku seperti seed biasa:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (kata, SeedQR, atau ke SeedKeeper)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "Memindai PSBT untuk menandatanganinya."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "Karena derivasinya deterministik, Anda **tidak** perlu mencadangkan setiap seed turunan — mencadangkan seed induk dan mencatat indeksnya sudah cukup. Itulah tujuan BIP85, sekaligus risikonya: siapa pun yang memiliki seed induk dapat menurunkan semua turunannya."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 di Pembuat Kata Sandi"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "[Pembuat Kata Sandi](./password_generator.md) dapat memakai **BIP85** sebagai sumber entropi untuk menurunkan kata sandi secara deterministik dari seed yang termuat, untuk jenis kata sandi yang didukungnya."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "Riwayat versi"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "Skema derivasi kunci **GPG** turunan BIP85 di SeedSigner berubah dari rilis ke rilis; lihat [riwayat versi BIP85 GPG](./bip85_gpg_version_history.md). Seed turunan BIP85 biasa memakai path BIP85 standar."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,59 +511,2508 @@ msgstr "Terkait"
 msgid "BIP85 GPG Version History"
 msgstr "Riwayat versi BIP85 GPG"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner mengimplementasikan [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) untuk derivasi kunci GPG yang deterministik. Skema derivasinya berkembang melalui beberapa versi seiring matangnya spesifikasi dan perangkat keras yang tersedia."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "Versi"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "Periode"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "Tag"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "Perubahan utama"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31 Agu – 14 Sep 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(hanya pengembangan, tanpa rilis)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "Implementasi awal; semua kunci memakai aplikasi 828365"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15 Sep 2025 – 8 Mar 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "Aplikasi BIP85 terpisah untuk setiap kurva"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9 Mar 2026 – Jun 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "Aplikasi 828365 terpadu dengan kode `key_type`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "Jun 2026+"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "Memisahkan aplikasi RSA (828365) dan ECC (828366)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "Path RSA sesuai spesifikasi (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "Uraian rinci per versi"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (pengembangan — tidak dirilis)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "Implementasi pertama yang berfungsi. Setiap kurva memakai nomor aplikasi BIP85 yang sama dan path `[param, index]` yang sederhana."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**Aplikasi**: `828365'` untuk semua jenis kunci"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**Format path**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Param**: `{key_bits}` untuk RSA (mis. 2048), `259` untuk Curve25519, `256` untuk kurva ECDSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**Kurva**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**Tag**: Tidak ada — hanya untuk pengembangan. Vektor uji [bipsea](https://github.com/3rdIteration/bipsea) dari upstream yang kompatibel tidak pernah dibuat untuk versi ini."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (rilis bertag B4 hingga B8)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "Setiap kurva mendapat nomor aplikasi BIP85 sendiri. ECC dibatasi pada 256 bit."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**Aplikasi**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "Kurva"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "Aplikasi"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**Format path**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**Kode jenis kunci**: Tidak dipakai — kurva dikodekan dalam nomor aplikasi"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**Kurva**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**Tag**: `SS0.8.6+Satochip+Earthdiver-B4` hingga `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (rilis bertag B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "Menyatukan semua kurva di bawah satu nomor aplikasi dengan pembeda `key_type`. Menambahkan P-384, P-521, Brainpool P-384, Brainpool P-512."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**Format path**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**Kode jenis kunci**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "Kode"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**Kurva**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**Tag**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**Perubahan yang merusak kompatibilitas hanya untuk kunci ECC.** Derivasi kunci RSA identik dengan v2."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "Memisahkan RSA dan ECC ke aplikasi yang berbeda dan memetakan ulang kode `key_type` ECC sehingga kurva yang paling jarang dipakai (Brainpool) menempati kode 0, untuk mengurangi hambatan migrasi."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "Keluarga"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (tidak berubah dari v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (baru)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**Format path**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**Kode jenis kunci ECC** (dipetakan ulang):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**Kode jenis kunci RSA**: 0 (tidak berubah dari v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**Kurva**: Sama dengan v2"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**Mengembalikan path derivasi RSA sesuai spesifikasi BIP85** (`m/83696968'/828365'/{bits}'/{index}'`, kembali selaras dengan skema B8). Pembeda `key_type` RSA `0'` yang tersisa dari v2/v3 dihapus. **Derivasi ECC tidak berubah dari v3.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**Aplikasi**: tidak berubah dari v3 (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**Kode jenis kunci ECC**: tidak berubah dari v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**Kode jenis kunci RSA**: dihapus dari path"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**Peringatan RSA:** Firmware B9–B12 menurunkan kunci GPG RSA dengan pembeda tambahan `0'`. Kunci tersebut tidak lagi dapat diturunkan ulang dengan path bawaan v4. Saat memulihkan dari metadata BIP85 yang disimpan oleh firmware B9–B12, perangkat otomatis memilih skema v2/v3 yang sesuai dari `ss_version` yang tersimpan (lihat catatan pemilihan otomatis dari metadata di bawah)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "Pemilihan otomatis dari metadata"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "Saat metadata BIP85 diimpor atau dimuat, SeedSigner menentukan skema derivasi setiap kunci dari kolom `ss_version` (firmware yang membuat kunci itu) dan menyimpannya sebagai `bip85_version` pada entri di memori. Proses membangun ulang / memverifikasi / menambah subkunci kemudian memakai skema per kunci tersebut, bukan pengaturan global `SETTING__BIP85_GPG_VERSION`, sehingga kunci lama dipulihkan dengan benar bahkan pada firmware yang lebih baru. Pemetaannya:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (terbaru)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "Pengaturan manual `SETTING__BIP85_GPG_VERSION` tetap menentukan pembuatan kunci yang benar-benar baru, dan menjadi nilai bawaan bila metadata tidak menyediakan `ss_version`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "Tabel ringkasan"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "Catatan"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 tidak pernah dirilis** — tidak ada rilis bertag atau build publik yang memuatnya. Vektor uji bipsea yang kompatibel dibuat mulai dari v1."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**SeedSigner upstream (v0.8.7)** **tidak** memuat dukungan GPG apa pun. Semua versi yang dijelaskan di atas ada di fork [3rdIteration](https://github.com/3rdIteration/SeedSigner)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "Lihat juga"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — dokumentasi fitur GPG untuk pengguna"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — alat CLI mandiri"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[Vektor uji bipsea](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "Mengompilasi citra SeedSigner OS"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner berjalan di citra Linux minimal yang dibuat khusus, bernama **SeedSigner OS**. Citra ini dikompilasi dengan [Buildroot](https://buildroot.org) dan ukurannya satu orde besaran lebih kecil daripada citra Raspberry Pi OS standar — seluruh sistem dimuat ke RAM saat boot, sehingga kartu microSD dapat dilepas begitu layar pembuka muncul."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "OS-nya berada di repositori terpisah, yang disertakan di sini sebagai submodul git [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) dan ditetapkan untuk setiap rilis (lihat [Repositori dan rilis](./repositories.md))."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "Dua pipeline kompilasi"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "Keluarga perangkat keras"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "Toolchain"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "Referensi"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Buildroot mainline (submodul `opt/buildroot`)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[`docs/building.md` di repo OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "SDK vendor Rockchip untuk Luckfox Pico, dengan SeedSigner disisipkan"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[`docs/luckfox/README.md` di repo OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "Sebuah skrip pengarah di direktori akar repo OS meneruskan ke pipeline yang tepat:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "Mulai cepat (Docker, kompilasi yang dapat direproduksi)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "Prasyarat: Docker (Desktop atau Engine) dan `git`. Di Windows, WSL2 disarankan."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "Satu kompilasi memakan waktu kira-kira 25 menit hingga 2,5 jam dan membutuhkan 20–30 GB ruang disk kosong. Citra yang selesai ditulis ke `images/` beserta hash SHA256-nya — hash ini harus sama dengan citra rilis yang dipublikasikan untuk tag dan papan yang sama; begitulah kompilasi yang dapat direproduksi diverifikasi."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Konfigurasi papan"
+
+#: docs/building.md
+msgid "Board"
+msgstr "Papan"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "Nama citra"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "Opsi kompilasi"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "Varian kompilasi"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — menambahkan tumpukan pembaca NFC, alat kripto JavaCard, dan alat DIY yang diperlukan untuk fitur kartu pintar. Disarankan jika Anda ragu harus memilih yang mana."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — menambahkan jaringan (SSH, git, curl, WiFi), rootfs yang dapat ditulis, dan penggantian sumber lewat MicroSD agar aplikasi dapat dijalankan dari kode sumber. Jauh kurang aman — jangan pernah memakainya dengan dana sungguhan."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — citra produksi yang diperkuat dan terisolasi (tanpa jaringan, HDMI, atau konsol serial; rootfs hanya-baca di Luckfox)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "Matriks lengkapnya — dev atau non-dev, kartu pintar atau tanpa kartu pintar, dan konfigurasi kernel per platform — didokumentasikan di [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) pada repo OS."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Kompilasi tanpa Docker / penyesuaian"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Kompilasi tanpa Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[Menyesuaikan Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[Struktur SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "Pengembangan"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[Alur kerja pengembangan SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — kontainer Docker interaktif (`--no-op`), dan akses SSH/WiFi ke citra dev"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Petunjuk kompilasi Raspberry Pi OS](./raspberry_pi_os_build_instructions.md) — menjalankan aplikasi di instalasi Raspberry Pi OS standar"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[Simulasi desktop](./desktop_simulation.md) — menjalankan SeedSigner di PC biasa"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[Tips pengembang](./developer_tips.md) dan [struktur kode](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "Kompilasi CI"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "`build-buildroot.yml` dan `build-luckfox.yml` di repositori ini memicu workflow pakai ulang milik repo OS untuk mengompilasi citra. Setiap pull request otomatis mendapat citra pengembangan, yang dapat diunduh dari pemeriksaan PR."
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "Struktur kode"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner secara garis besar mengikuti pendekatan Model-View-Controller. Seperti pada aplikasi web umumnya (mis. Flask), setiap `View` dapat dipanggil sesuai kebutuhan layaknya URL web tersendiri. Setelah selesai menampilkan dan berinteraksi dengan pengguna, `View` lalu menentukan ke mana pengguna diarahkan berikutnya, serupa dengan aplikasi web yang mengembalikan `response.redirect(URL)`."
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "Dengan demikian `Controller` menjadi cukup ramping. Misalnya, `urls.py` seperti pada aplikasi web tidak diperlukan karena tidak ada pemetaan dari URL ke `View` yang harus dipelihara, sebab kita memang tidak memakai pendekatan perutean URL/HTTP."
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "Setiap `View` harus menangani interaksi pengguna, sehingga ada loop `while True` yang berputar antara menunggu masukan pengguna, mengumpulkan data, lalu memperbarui komponen UI yang sesuai. Siklus seperti ini tidak ditemukan di aplikasi web karena masukan interaktif semacam itu ditangani di browser pada tingkat HTML/CSS/JS."
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`: Menyimpan pengaturan persisten, seed di memori, informasi dompet saat ini, dan sebagainya."
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: Mengelola keadaan keseluruhan dan mengatur akses ke sumber daya global."
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`: Implementasi setiap layar. Menyiapkan data yang relevan untuk ditampilkan. Juga harus membuat objek tampilan yang benar-benar merender UI."
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: Perender UI terformat yang dapat dipakai ulang."
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: Elemen UI dasar satuan yang dipakai oleh `templates`, seperti navigasi atas, tombol, daftar tombol, dan tampilan teks."
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "Dalam konteks server web umumnya, `View` mengirim data ke templat HTML (mis. Jinja) yang kemudian mengisi halaman secara dinamis dengan elemen HTML seperti `<input>`, `<button>`, `<img>`, dan sebagainya. Ini serupa dengan `gui.screens` kita yang menyusun perender UI dengan merangkai berbagai `gui.components` sesuai kebutuhan."
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller` adalah singleton global yang dapat diakses dan diperbarui oleh `View` mana pun sesuai kebutuhan."
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "Menelusuri crash (pengguna mahir)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "Petunjuk ini membantu pengguna memberikan log exception dan traceback dari crash kepada pengembang untuk membantu pemecahan masalah."
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet vs Mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "Bila memungkinkan, ulangi crash tersebut di testnet. Ini menghindarkan Anda dari terungkapnya informasi pribadi tentang diri Anda atau transaksi Bitcoin Anda secara tidak sengaja, dan dari kehilangan dana."
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "SeedSigner yang terhubung ke jaringan"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "Untuk pengembangan dan pengujian, kami menyarankan akses jaringan lewat SSH untuk melihat log crash. Ikuti petunjuk [ini](usb_relay.md) untuk menyiapkan relai USB sebagai akses internet. Di Raspberry Pi Zero W Anda juga bisa terhubung ke WiFi."
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "Penyiapan debugging terisolasi"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Untuk pemakaian mainnet, jangan hubungkan perangkat Anda ke jaringan. Sebagai gantinya, hubungkan layar HDMI (tanpa internet) dan keyboard USB. Ini memerlukan adaptor HDMI dan adaptor micro USB ke USB-A. Pasang keduanya sebelum menyalakan SeedSigner. Kata sandi untuk pengguna `pi` di SeedSigner adalah `raspberry`."
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "Langkah debugging"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "Setelah masuk sebagai `pi` (HDMI atau SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "Aktifkan pengaturan **debug**. Fork ini menyimpan pengaturan di `settings.json`, bukan di `settings.ini` yang lama."
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "Di SeedSigner OS, berkas itu berada di direktori data yang dapat ditulis, mis. `/mnt/microsd/settings.json` (build bergaya Pi) atau `/mnt/sdcard/settings.json` (Luckfox). Pada checkout pengembangan, berkasnya adalah `settings.json` di direktori sumber."
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "Atur `\"debug\": \"E\"`:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "Anda juga bisa mengubahnya lewat SettingsQR. Simpan salinannya lalu mulai ulang aplikasi."
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "Hentikan proses systemd SeedSigner:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "Jalankan aplikasi Python secara manual dari direktori sumber:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "SeedSigner sekarang seharusnya berjalan dengan log debug. Biarkan tetap terhubung ke layar dan keyboard, ulangi crash-nya, dan traceback akan muncul di layar HDMI (serta ditulis ke log)."
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "Fork ini juga memiliki layar **Test hardening** dan **Memory info** di bawah Settings → Hardware untuk diagnostik tambahan."
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "Mode simulasi desktop"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner dapat berjalan di PC biasa untuk pengembangan dan pengujian. Mode ini memakai layar dan kamera komputer Anda dan **tidak** dimaksudkan untuk menangani seed atau kunci privat sungguhan."
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "Pemasangan"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Pasang dependensi Python:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "Jalankan aplikasi:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "Saat dimulai, layar pembuka berisi peringatan mengingatkan bahwa mode desktop hanya untuk pengujian."
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "Pemindaian QR (pyzbar) di Windows"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "Pemindaian QR memerlukan [pyzbar](https://pypi.org/project/pyzbar/), yang membungkus pustaka native ZBar. `requirements.txt` menetapkan [fork pyzbar](https://github.com/seedsigner/pyzbar) kami (commit `c3c2378`), yang `decode()`-nya mendukung argumen kata kunci `binary=` yang dipakai untuk format QR biner seperti SeedQR."
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "Di Linux Anda juga memasang pustaka native-nya (`sudo apt install libzbar0`). Di Windows tidak ada langkah pengelola paket yang setara: fork itu hanya menyediakan kode sumber, jadi setelah memasang dependensi Anda harus menyediakan sendiri DLL ZBar. Wheel `pyzbar` resmi di PyPI menyertakannya; salin kedua DLL dari sana ke direktori paket fork yang terpasang:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "`zbar_library.py` milik fork memuat `libzbar-64.dll` (dan dependensinya `libiconv.dll`) dari direktori paket di Windows 64-bit. Tanpa keduanya, impor pyzbar gagal dengan `FileNotFoundError: Could not find module 'libiconv.dll'`, dan pemindaian QR dinonaktifkan saat aplikasi berjalan (`DecodeQR.is_qr_scanner_available()` mengembalikan False)."
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "Kedua DLL yang sama berfungsi untuk semua versi Python; salin ulang bila Anda memasang ulang pyzbar ke lingkungan baru."
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "Kontrol"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "Tombol fisik Waveshare HAT dipetakan ke keyboard Anda:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "Tombol perangkat keras"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "Tombol keyboard"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "Atas"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "Panah Atas"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "Bawah"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "Panah Bawah"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "Kiri"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "Panah Kiri"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "Kanan"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "Panah Kanan"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "Tengah"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "Tombol 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "Tombol 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "Tombol 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "Sederet tombol layar yang dapat diklik juga ditampilkan di bawah layar simulasi. Mengeklik tombol ini sama dengan menekan tombol keyboard yang bersangkutan."
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "Pemilihan kamera"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "Mode desktop dapat memakai kamera apa pun yang dikenali sistem operasi Anda. Kamera aktif dapat dipilih dari menu **Settings → Hardware**, yang menampilkan daftar tarik-turun berisi nama kamera yang terdeteksi."
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "Tampilannya dapat menyimulasikan layar 240×240 atau 320×240. Pilih ukuran yang diinginkan dari **Settings → Hardware → Display type**."
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "Menyiapkan perangkat pengembangan"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "Sejak v0.6.0, rilis resmi memakai [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/) buatan kami sendiri. Namun, kontributor proyek yang menginginkan siklus pengembangan cepat dapat memakai citra Raspberry Pi OS standar terbaru apa pun. Panduan ini diuji dengan `raspios_arm64 2025-12-04`."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "Penyiapannya tidak lagi memerlukan kompilasi Python secara manual atau citra OS lama tertentu."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "Proses pemasangan memerlukan koneksi internet di Pi untuk mengunduh pustaka dan kode yang diperlukan.<br>Jika Pi Anda tidak memiliki Wi-Fi bawaan, ada dua pilihan:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "Jalankan langkah-langkah ini di Raspberry Pi lain yang memiliki Wi-Fi bawaan, lalu pindahkan kartu SD ke Pi tujuan setelah selesai."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "ATAU konfigurasikan Pi secara langsung dengan meneruskan koneksi internet komputer Anda lewat USB. Lihat petunjuknya [di sini](usb_relay.md)."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "Pakai Wi-Fi bawaan Pi hanya jika Anda menyiapkan lingkungan pengembangan lokal, jangan pernah untuk dana sungguhan atau pembuatan citra biner."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "Untuk langkah-langkah berikut, Anda perlu menghubungkan keyboard & monitor ke Raspberry Pi atau masuk ke dalamnya lewat SSH."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "Tulis citra OS"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "Gunakan [Raspberry Pi Imager](https://www.raspberrypi.com/software/) untuk menulis citra Raspberry Pi OS (atau Raspberry Pi OS Lite) terbaru ke kartu microSD (4 GB atau lebih). Citra 32-bit maupun 64-bit dapat dipakai, tetapi perangkat lama seperti Pi Zero, Pi1, atau Pi2 memerlukan citra Raspberry Pi OS 32-bit."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "Konfigurasikan Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Jalankan alat System Configuration di Raspberry Pi:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "Atur hal berikut:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: aktifkan"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: aktifkan (opsional, hanya diperlukan untuk layar berbasis I2C)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "Nonaktifkan shell login lewat port serial"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "Biarkan perangkat keras port serial tetap aktif"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "Saat keluar dari alat System Configuration, lakukan reboot ketika diminta, lalu lanjutkan."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "Pasang dependensi sistem"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "Klon SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Pasang dependensi Python"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "Jika muncul galat izin, gunakan `pip3 install --break-system-packages` atau pasang di dalam lingkungan virtual:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "Jalankan SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Libre Computer La Frite (AML-S805X-AC) di Raspberry Pi OS 12"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "Saat menjalankan Raspberry Pi OS 12 (Bookworm) di La Frite, SPI0 CS0 mungkin diklaim oleh `spi-nor` dan secara bawaan tidak tersedia sebagai `/dev/spidev0.0`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "Prasyarat"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "Aktifkan overlay SPI La Frite untuk pin 24 (CS0)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "Reboot setelah merge."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "Ikat `spi0.0` ke `spidev` secara permanen"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "Buat `/etc/systemd/system/spi0-spidev.service`:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "Aktifkan:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "Verifikasi:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "Lalu jalankan:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "Dukungan webcam USB"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "Pasang dependensi webcam:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "Pastikan kamera terdeteksi:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "Di La Frite, `/dev/video0` sering kali adalah dekoder Amlogic dan webcam USB biasanya `/dev/video1`. Pastikan dengan `v4l2-ctl --list-devices` dan gunakan node kamera USB tersebut di `io_config.json`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "Jalankan uji I/O SeedSigner dan pastikan pengambilan gambar kamera berfungsi dari UI:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "Kiat pengembang"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "Membuat seed baru dengan cepat untuk pengujian"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "Buat seed baru 12 atau 24 kata lewat [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "Akses lingkungan `python3` yang sudah memasang pustaka `embit` (mis. komputer lokal Anda sendiri, SSH ke SeedSigner, dll.)."
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "Mulai sesi REPL `python3` dengan mengetik:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "Tempelkan kode berikut (ganti frasa seed dengan mnemonik yang baru Anda buat):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "Untuk contoh frasa seed di atas, Anda akan melihat:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "Ambil keluarannya dan tempelkan ke [pembuat kode QR](https://www.the-qrcode-generator.com/)."
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "Buka UI SeedSigner untuk mengimpor seed dari kode QR. Pindai kode QR yang baru, dan Anda siap mulai!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "Catatan pengembang tingkat lanjut"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "Mencadangkan kartu SD"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "Anda dapat mencadangkan dan memulihkan kartu SD ukuran apa pun, tetapi prosesnya agak tidak efisien. Makin besar kartu SD sumbernya, makin besar pula cadangannya dan makin lama pembuatannya (dan lebih lama lagi untuk menuliskannya kembali ke kartu SD baru), sekalipun sebagian besar kartu itu kosong."
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "Anda dapat memulihkan citra cadangan ke kartu SD berukuran sama atau lebih besar. Sangat disarankan melakukan pekerjaan pengembangan berulang di kartu yang lebih kecil, yang lebih mudah dicadangkan dan dipulihkan. Setelah citranya stabil, barulah tulis ke kartu yang lebih besar bila perlu (meski begitu, sebenarnya tidak ada alasan memakai kartu SD besar untuk SeedSigner. Kartu SD 8GB sudah lebih dari cukup)."
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "Langkah membuat cadangan:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "Masukkan kartu SD ke mesin Mac/Linux"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "Pastikan nama kartu SD Anda:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "Di kebanyakan sistem, perangkatnya kemungkinan besar adalah `/dev/disk1`."
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "Buat cadangan terkompresi dengan `dd` dan `gzip`. Perhatikan bahwa kartu SD dirujuk dengan menambahkan `r` di depan nama disk untuk mempercepat proses kloning:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "Prosesnya memakan waktu sekitar 15 menit dan biasanya menghasilkan citra kira-kira 1,1GB."
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "Memulihkan dari cadangan"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "Untuk memulihkan dari citra cadangan, gunakan Raspberry Pi Imager. Ingat bahwa Anda hanya dapat menulisnya ke kartu SD yang ukurannya sama dengan atau lebih besar dari kartu SD asli."
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "Memverifikasi pembuatan seed dengan dadu"
+
+#: docs/dice_verification.md
+msgid "The intention of this documentation is to describe how to verify the seed generation code used in SeedSigner against other independent tools, to prove that they all generate the same results, despite them using different programming languages and code libraries.<br><br> As it is an important step to verify all software releases being used to ensure that the installation files downloaded have not been compromised, the same is true especially for the seed generation procedure which unknowingly might not work as expected due to bugs or even on purpose.<br><br> This guide describes how this can be achieved.<br><br> As usual: Don't Trust, Verify!<br> <br><br> **Note:**<br> **Do NOT use this with any seed you want to use later with real funds. This exercise is only for checking that the independent codebases get to the same end result!**<br> **However, if you do want to check your real seed phrases you should download the Ian Coleman and/or Bitcoiner.Guide tools onto an airgapped, ephemeral computer (e.g. using Tails-OS) and perform these tests on there. Destroy/abandon the Tails-OS afterwards.**<br> **Never input seed phrases that you intend to use to store real funds onto an internet-connected computer!!!** <br><br><br>"
+msgstr "Dokumentasi ini menjelaskan cara memverifikasi kode pembuatan seed di SeedSigner terhadap alat independen lain, untuk membuktikan bahwa semuanya memberi hasil yang sama meskipun memakai bahasa pemrograman dan pustaka kode yang berbeda.<br><br> Memverifikasi semua rilis perangkat lunak yang dipakai adalah langkah penting untuk memastikan berkas pemasangan yang diunduh tidak disusupi; hal yang sama terutama berlaku untuk prosedur pembuatan seed, yang tanpa disadari mungkin tidak bekerja sebagaimana mestinya karena bug atau bahkan karena disengaja.<br><br> Panduan ini menjelaskan cara melakukannya.<br><br> Seperti biasa: Jangan Percaya, Verifikasi!<br> <br><br> **Catatan:**<br> **JANGAN gunakan ini dengan seed apa pun yang nanti ingin Anda pakai dengan dana sungguhan. Latihan ini hanya untuk memeriksa bahwa basis kode yang independen sampai pada hasil akhir yang sama!**<br> **Namun, jika Anda memang ingin memeriksa frasa seed sungguhan, unduh alat Ian Coleman dan/atau Bitcoiner.Guide ke komputer sementara yang terisolasi (mis. memakai Tails-OS) dan lakukan pengujian ini di sana. Hancurkan/tinggalkan Tails-OS itu setelahnya.**<br> **Jangan pernah memasukkan frasa seed yang akan Anda pakai untuk menyimpan dana sungguhan ke komputer yang terhubung ke internet!!!** <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "99 Dice Rolls / 24 Seed Words Example"
+msgstr "Contoh 99 lemparan dadu / 24 kata seed"
+
+#: docs/dice_verification.md
+msgid "The following 99 dice roll results are used in the verification steps as an example for a 24-word seed:<br>"
+msgstr "Hasil 99 lemparan dadu berikut dipakai dalam langkah verifikasi sebagai contoh untuk seed 24 kata:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 24 seed words are:<br>"
+msgstr "24 kata seed yang sesuai adalah:<br>"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "(Scroll down near the end to see result values for a 50 dice rolls / 12 seed words example)"
+msgstr "(Gulir ke bawah hingga mendekati akhir untuk melihat nilai hasil contoh 50 lemparan dadu / 12 kata seed)"
+
+#: docs/dice_verification.md
+msgid "Creating seed via Dice rolls in SeedSigner (here v0.6.0)"
+msgstr "Membuat seed lewat lemparan dadu di SeedSigner (di sini v0.6.0)"
+
+#: docs/dice_verification.md
+msgid "First we create a new seed based on dice rolls in SeedSigner:<br><br> Power on your SeedSigner, go to the 'Tools' menu and select 'New Seed' (with the dice symbols):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+msgstr "Pertama, kita buat seed baru berdasarkan lemparan dadu di SeedSigner:<br><br> Nyalakan SeedSigner, buka menu 'Tools', lalu pilih 'New Seed' (dengan simbol dadu):<br> <img src=\"img/dicedoc/sesi_tools_dice_seed.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Select '24 words (99 rolls)' and on the next screen enter the dice numbers one after another:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+msgstr "Pilih '24 words (99 rolls)' dan di layar berikutnya masukkan angka dadu satu per satu:<br> <img src=\"img/dicedoc/sesi_dice_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Go on until the end (99 dice roll numbers):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+msgstr "Lanjutkan sampai selesai (99 angka lemparan dadu):<br> <img src=\"img/dicedoc/sesi_dice_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "After that the 24 seed words are shown (in 6 screens of 4 words each):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+msgstr "Setelah itu 24 kata seed ditampilkan (dalam 6 layar, masing-masing 4 kata):<br> <img src=\"img/dicedoc/sesi_seed_1.png\" width=\"600\"> <br>**.....**<br> <img src=\"img/dicedoc/sesi_seed_2.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "The fingerprint for this seed is:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Having now created a dice-based seed in the SeedSigner, we will go on to compare those details to what appears in the:"
+msgstr "Sidik jari untuk seed ini adalah:<br> <img src=\"img/dicedoc/sesi_finger_print.png\" width=\"600\"> <br><br><br> Setelah membuat seed berbasis dadu di SeedSigner, selanjutnya kita bandingkan rinciannya dengan yang tampil di:"
+
+#: docs/dice_verification.md
+msgid "Sparrow desktop wallet software"
+msgstr "Perangkat lunak dompet desktop Sparrow"
+
+#: docs/dice_verification.md
+msgid "Ian Coleman's Mnemonic Code Converter website"
+msgstr "Situs web Mnemonic Code Converter milik Ian Coleman"
+
+#: docs/dice_verification.md
+msgid "Seed Tool website"
+msgstr "Situs web Seed Tool"
+
+#: docs/dice_verification.md
+msgid "We will create a wallet to have the complete zpub and receive/change addresses to check against the two web pages.<br> SeedSigner currently supports BlueWallet, Nunchuk, Sparrow and Specter Desktop. Here we will use Sparrow wallet as an example.<br>"
+msgstr "Kita akan membuat dompet agar memiliki zpub lengkap serta alamat penerimaan/kembalian untuk diperiksa terhadap kedua halaman web.<br> SeedSigner saat ini mendukung BlueWallet, Nunchuk, Sparrow, dan Specter Desktop. Di sini kita memakai dompet Sparrow sebagai contoh.<br>"
+
+#: docs/dice_verification.md
+msgid "Keep the SeedSigner open and the newly created seed still loaded as we will need it in the next step. <br><br><br>"
+msgstr "Biarkan SeedSigner tetap menyala dengan seed yang baru dibuat masih termuat, karena akan dipakai di langkah berikutnya. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Create new wallet from seed in Sparrow Wallet to see xpub/zpub and addresses"
+msgstr "Membuat dompet baru dari seed di Sparrow Wallet untuk melihat xpub/zpub dan alamat"
+
+#: docs/dice_verification.md
+msgid "Go to https://www.sparrowwallet.com/download/ and download the release version supported by your operating system.<br><br> Open Sparrow Wallet, go to the 'File' menu and select 'New Wallet'. Enter a name (e.g. test), and click 'Create Wallet'.<br><br> Click 'Airgapped Hardware Wallet' (1) and click on the 'Scan' button in the SeedSigner entry (2) which will open the camera scan screen:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+msgstr "Buka https://www.sparrowwallet.com/download/ dan unduh versi rilis yang didukung sistem operasi Anda.<br><br> Buka Sparrow Wallet, masuk ke menu 'File', lalu pilih 'New Wallet'. Masukkan nama (mis. test), dan klik 'Create Wallet'.<br><br> Klik 'Airgapped Hardware Wallet' (1), lalu klik tombol 'Scan' pada entri SeedSigner (2), yang akan membuka layar pemindaian kamera:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "On SeedSigner go to the seed just created and click 'Export Xpub':<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+msgstr "Di SeedSigner, buka seed yang baru dibuat dan klik 'Export Xpub':<br> <img src=\"img/dicedoc/sesi_export_xpub_1.png\" width=\"600\">"
+
+#: docs/dice_verification.md
+msgid "Follow these menu entries in SeedSigner:<br>"
+msgstr "Ikuti entri menu berikut di SeedSigner:<br>"
+
+#: docs/dice_verification.md
+msgid "Export Xpub --> Single Sig --> Native Segwit --> Sparrow<br>"
+msgstr "Pilih Export Xpub --> Single Sig --> Native Segwit --> Sparrow<br>"
+
+#: docs/dice_verification.md
+msgid "Click 'Export Xpub' and SeedSigner will show an animated QR code to be scanned in Sparrow Wallet (where we are still in the wallet creation).<br> Scan the QR code SeedSigner is showing in Sparrow Wallet.<br><br> The wallet has now been created in Sparrow. Click 'Apply' button to finalize. The wallet's settings screen now looks like this:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+msgstr "Klik 'Export Xpub', dan SeedSigner akan menampilkan kode QR animasi untuk dipindai di Sparrow Wallet (yang masih berada di tahap pembuatan dompet).<br> Pindai kode QR yang ditampilkan SeedSigner di Sparrow Wallet.<br><br> Dompet kini telah dibuat di Sparrow. Klik tombol 'Apply' untuk menyelesaikannya. Layar pengaturan dompet sekarang terlihat seperti ini:<br> <kbd><img src=\"img/dicedoc/sparrow_wallet_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "We will later use this to verify: (1) fingerprint, (2) zpub (click this button to switch between xpub and zpub!) and (3) addresses on the 'Addresses' tab. <br><br><br>"
+msgstr "Nanti kita akan memakainya untuk memverifikasi: (1) sidik jari, (2) zpub (klik tombol ini untuk beralih antara xpub dan zpub!), dan (3) alamat di tab 'Addresses'. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Ian Coleman BIP39 website"
+msgstr "Memverifikasi dengan situs web BIP39 Ian Coleman"
+
+#: docs/dice_verification.md
+msgid "Go to https://iancoleman.io/bip39 and check 'Show entropy details' (1):<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+msgstr "Buka https://iancoleman.io/bip39 dan centang 'Show entropy details' (1):<br> <kbd><img src=\"img/dicedoc/coleman_entropy.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Verification of (1) fingerprint, (2) zpub and (3) generated addresses"
+msgstr "Verifikasi (1) sidik jari, (2) zpub, dan (3) alamat yang dihasilkan"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint is not shown in the Ian Coleman tool (so cannot be verified here) <br><br> **Zpub:**<br> Scroll down to the 'Derivation Path' section, click on the 'BIP84' tab (1) and find the zpub in (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Sidik jari:**<br> Sidik jari tidak ditampilkan di alat Ian Coleman (sehingga tidak dapat diverifikasi di sini) <br><br> **Zpub:**<br> Gulir ke bawah ke bagian 'Derivation Path', klik tab 'BIP84' (1), dan temukan zpub di (2): <kbd><img src=\"img/dicedoc/coleman_zpub.png\"></kbd><br><br> Bandingkan dengan zpub di Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner and Sparrow wallet. <br><br> **Addresses:**<br> Scroll down to the 'Derived Addresses' section and compare the receive addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+msgstr "Zpub sama dengan yang ditampilkan di SeedSigner dan dompet Sparrow. <br><br> **Alamat:**<br> Gulir ke bawah ke bagian 'Derived Addresses' dan bandingkan alamat penerimaan dengan yang dihasilkan di Sparrow (tab 'Addresses' pada dompet): <kbd><img src=\"img/dicedoc/coleman_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change 'External / Internal' to 1 (1): <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+msgstr "Periksa bahwa semua alamat penerimaan cocok.<br><br> Untuk memverifikasi alamat kembalian, ubah 'External / Internal' menjadi 1 (1): <kbd><img src=\"img/dicedoc/coleman_change_addresses_1.png\"></kbd><br><br> Bandingkan alamat kembalian dengan yang dihasilkan di Sparrow (tab 'Addresses' pada dompet): <kbd><img src=\"img/dicedoc/coleman_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the change addresses all match. <br><br><br>"
+msgstr "Periksa bahwa semua alamat kembalian cocok. <br><br><br>"
+
+#: docs/dice_verification.md
+msgid "Verifying with Seed Tool website"
+msgstr "Memverifikasi dengan situs web Seed Tool"
+
+#: docs/dice_verification.md
+msgid "Go to https://bitcoiner.guide/seed/ and click on 'Seed Generation Input' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+msgstr "Buka https://bitcoiner.guide/seed/ dan klik 'Seed Generation Input' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_1.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Then click on the 'Show the Entropy Section' tab (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+msgstr "Lalu klik tab 'Show the Entropy Section' (1):<br> <kbd><img src=\"img/dicedoc/seedtool_2.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Enter the 99 dice numbers in (1), in (2) change back to 'Hex', check that (3) is still '24 Words' and the calculated seed words are shown in (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+msgstr "Masukkan 99 angka dadu di (1), di (2) ubah kembali ke 'Hex', periksa bahwa (3) masih '24 Words', dan kata seed hasil perhitungan ditampilkan di (4):<br> <kbd><img src=\"img/dicedoc/seedtool_3.png\"></kbd>"
+
+#: docs/dice_verification.md
+msgid "Seed words shown are the same as in SeedSigner and the Ian Coleman web tool seen before. <br><br>"
+msgstr "Kata seed yang ditampilkan sama dengan yang ada di SeedSigner dan alat web Ian Coleman tadi. <br><br>"
+
+#: docs/dice_verification.md
+msgid "**Fingerprint:**<br> Fingerprint can be seen here (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Scroll down to the 'Derived Addresses' section (1), click on it, make sure that '84' is selected for 'Purpose' (2) and check the zpub at (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> Compare to zpub in Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+msgstr "**Sidik jari:**<br> Sidik jari dapat dilihat di sini (1): <br> <kbd><img src=\"img/dicedoc/seedtool_fingerprint.png\"></kbd><br><br> **Zpub:**<br> Gulir ke bawah ke bagian 'Derived Addresses' (1), klik bagian itu, pastikan '84' dipilih untuk 'Purpose' (2), dan periksa zpub di (3):<br> <kbd><img src=\"img/dicedoc/seedtool_zpub.png\"></kbd><br><br> Bandingkan dengan zpub di Sparrow:<br> <kbd><img src=\"img/dicedoc/sparrow_zpub.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Zpub is the same as shown in SeedSigner, Sparrow and Ian Coleman tool. <br><br> **Addresses:**<br> Scroll down a little bit where the receive addresses are shown and compare to the ones generated in Sparrow ('Addresses' tab of the wallet):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+msgstr "Zpub sama dengan yang ditampilkan di SeedSigner, Sparrow, dan alat Ian Coleman. <br><br> **Alamat:**<br> Gulir sedikit ke bawah ke tempat alamat penerimaan ditampilkan dan bandingkan dengan yang dihasilkan di Sparrow (tab 'Addresses' pada dompet):<br> <kbd><img src=\"img/dicedoc/seedtool_addresses.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "Check that the receive addresses all match.<br><br> To verify the change addresses, change the 'Receive/Change' dropdown box to '1 (Change)' (1): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> Compare the change addresses to the ones generated in Sparrow ('Addresses' tab of the wallet): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+msgstr "Periksa bahwa semua alamat penerimaan cocok.<br><br> Untuk memverifikasi alamat kembalian, ubah kotak tarik-turun 'Receive/Change' menjadi '1 (Change)' (1): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_1.png\"></kbd><br><br> Bandingkan alamat kembalian dengan yang dihasilkan di Sparrow (tab 'Addresses' pada dompet): <kbd><img src=\"img/dicedoc/seedtool_change_addresses_2.png\"></kbd> <br>"
+
+#: docs/dice_verification.md
+msgid "50 Dice Rolls / 12 Seed Words Example"
+msgstr "Contoh 50 lemparan dadu / 12 kata seed"
+
+#: docs/dice_verification.md
+msgid "SeedSigner supports the creation of mnemonic seeds both with 12 or 24 seed words corresponding to 50 or 99 dice rolls. Below are some example result values for using 50 dice rolls only.<br><br> All the steps shown can be executed the same way, just select the '12 words (50 rolls)' option in SeedSigner and change the 'Mnemonic Length' dropdown boxes in both web tools to '12 Words'.<br><br>"
+msgstr "SeedSigner mendukung pembuatan seed mnemonik dengan 12 atau 24 kata seed, yang masing-masing sesuai dengan 50 atau 99 lemparan dadu. Di bawah ini beberapa contoh nilai hasil yang hanya memakai 50 lemparan dadu.<br><br> Semua langkah yang ditunjukkan dapat dijalankan dengan cara yang sama; cukup pilih opsi '12 words (50 rolls)' di SeedSigner dan ubah kotak tarik-turun 'Mnemonic Length' di kedua alat web menjadi '12 Words'.<br><br>"
+
+#: docs/dice_verification.md
+msgid "50 dice roll results as an example for a 12-word seed:<br>"
+msgstr "Hasil 50 lemparan dadu sebagai contoh untuk seed 12 kata:<br>"
+
+#: docs/dice_verification.md
+msgid "The corresponding 12 seed words are:<br>"
+msgstr "12 kata seed yang sesuai adalah:<br>"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
+
+#: docs/dice_verification.md
+msgid "Fingerprint:<br>"
+msgstr "Sidik jari:<br>"
+
+#: docs/dice_verification.md
+msgid "8d9cced8"
+msgstr "8d9cced8"
+
+#: docs/dice_verification.md
+msgid "Zpub:<br>"
+msgstr "Zpub:<br>"
+
+#: docs/dice_verification.md
+msgid "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+msgstr "zpub6qf9ziL759pzyhKMWaPfNSiCETkoA6oq3fbCDvXqcURiMtPnkEg3nH93W5mrSkvGPoJC9xTYZheYDsYoiYc5AkSk9iY3DkCJHkFgHMdijW6"
+
+#: docs/dice_verification.md
+msgid "Addresses:<br> Receive:<br>"
+msgstr "Alamat:<br> Penerimaan:<br>"
+
+#: docs/dice_verification.md
+msgid "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+msgstr "bc1q00lln3r4mt4uwvg7mxv96xgpewauwmggkex2ff<br> bc1q0jj2cv965f3642mv4lgq5za80jtfpkd0jhjefr<br> bc1qpecssejm2678v0rknk9tsxd5fsshezfr0vr5m5<br> bc1qcsl37xn5rkfz8qhcfwq5u52acxecyyfz0kv4gh<br> bc1q8ehx53re0wck4m9tzek8mlnctp2ztm7jq94zm4<br> ...<br>"
+
+#: docs/dice_verification.md
+msgid "Change:<br>"
+msgstr "Kembalian:<br>"
+
+#: docs/dice_verification.md
+msgid "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+msgstr "bc1qz0ckhg3m349qpmweyn5v6r6tvx2wfw4nv8h75q<br> bc1qme5tu2t424ws3z69u445q0yw88vpc7fwygra4r<br> bc1qznuyuc087ky7fhv4nvlmll4p586ks4ggcyt36d<br> bc1qjcqxv22j0g00pehruwwh34sw5znu6vp3myaspy<br> bc1q6dpfl7czd22wt0max6p09vr6lvvpag7xw9u8lc<br> ..."
+
+#: docs/dice_verification.md
+msgid "What did we achieve now?<br>"
+msgstr "Apa yang telah kita capai sekarang?<br>"
+
+#: docs/dice_verification.md
+msgid "We created a dice-based seed in SeedSigner and set up a wallet using this seed in Sparrow wallet (as this is what a seed is used for).<br><br> We double-checked in two different web tools implementing different methods for seed creation that what SeedSigner generates perfectly matches up with what the other tools calculate based on the same dice entropy used.<br>"
+msgstr "Kita telah membuat seed berbasis dadu di SeedSigner dan menyiapkan dompet dengan seed ini di dompet Sparrow (karena untuk itulah seed dipakai).<br><br> Kita telah memeriksa ulang di dua alat web berbeda, yang mengimplementasikan metode pembuatan seed yang berbeda, bahwa yang dihasilkan SeedSigner cocok sempurna dengan perhitungan alat lain berdasarkan entropi dadu yang sama.<br>"
+
+#: docs/dice_verification.md
+msgid "So congratulations if the fingerprints, zpubs and addresses all match up in your example so you can be much more confident that nothing is wrong with your generated seed."
+msgstr "Jadi, selamat bila sidik jari, zpub, dan alamat semuanya cocok dalam contoh Anda; kini Anda bisa jauh lebih yakin bahwa tidak ada yang salah dengan seed yang Anda buat."
+
+#: docs/dice_verification.md
+msgid "Command Line Tool"
+msgstr "Alat baris perintah"
+
+#: docs/dice_verification.md
+msgid "_(for more advanced/python-savvy users)_"
+msgstr "_(untuk pengguna yang lebih mahir/menguasai python)_"
+
+#: docs/dice_verification.md
+msgid "Run the exact same SeedSigner mnemonic generation code from the command line to quickly test and externally verify the results."
+msgstr "Jalankan kode pembuatan mnemonik SeedSigner yang persis sama dari baris perintah untuk menguji dengan cepat dan memverifikasi hasilnya secara eksternal."
+
+#: docs/dice_verification.md
+msgid "Create a python virtualenv (out of the scope of this doc) and install dependencies:"
+msgstr "Buat virtualenv python (di luar cakupan dokumen ini) dan pasang dependensinya:"
+
+#: docs/dice_verification.md
+msgid "Then run the utility script with `-h` to view the usage instructions:"
+msgstr "Lalu jalankan skrip utilitas dengan `-h` untuk melihat petunjuk penggunaan:"
+
+#: docs/dice_verification.md
+msgid "How to get the same results in iancoleman.io"
+msgstr "Cara mendapatkan hasil yang sama di iancoleman.io"
+
+#: docs/dice_verification.md
+msgid "Always specify your expected length in the \"Mnemonic Length\" droplist (defaults to \"Use Raw Entropy (3 words per 32 bits)\")."
+msgstr "Selalu tentukan panjang yang Anda harapkan di daftar tarik-turun \"Mnemonic Length\" (bawaannya \"Use Raw Entropy (3 words per 32 bits)\")."
+
+#: docs/dice_verification.md
+msgid "Dice Rolls: Do NOT use the \"Dice [1-6]\" option; select \"Base 10 [0-9]\" or \"Hex [0-9A-F]\""
+msgstr "Lemparan dadu: JANGAN gunakan opsi \"Dice [1-6]\"; pilih \"Base 10 [0-9]\" atau \"Hex [0-9A-F]\""
+
+#: docs/dice_verification.md
+msgid "Zero-indexed dice rolls: Select \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Lemparan dadu berindeks nol: Pilih \"Base 6 [0-5]\", \"Base 10 [0-9]\", atau \"Hex [0-9A-F]\""
+
+#: docs/dice_verification.md
+msgid "Coin Flips: Select \"Binary [0-1]\", \"Base 6 [0-5]\", \"Base 10 [0-9]\", or \"Hex [0-9A-F]\""
+msgstr "Lemparan koin: Pilih \"Binary [0-1]\", \"Base 6 [0-5]\", \"Base 10 [0-9]\", atau \"Hex [0-9A-F]\""
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
 msgstr "Dukungan frasa seed Electrum"
 
+#: docs/electrum.md
+msgid "SeedSigner supports loading of [Electrum's SegWit seed phrases](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system). This is considered an Advanced feature that is disabled by default."
+msgstr "SeedSigner mendukung pemuatan [frasa seed SegWit Electrum](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system). Ini dianggap fitur Lanjutan yang nonaktif secara bawaan."
+
+#: docs/electrum.md
+msgid "Some SeedSigner functionality is deliberately disabled when using an Electrum mnemonic:"
+msgstr "Beberapa fungsi SeedSigner sengaja dinonaktifkan saat memakai mnemonik Electrum:"
+
+#: docs/electrum.md
+msgid "Not applicable for Electrum seed types"
+msgstr "Tidak berlaku untuk jenis seed Electrum"
+
+#: docs/electrum.md
+msgid "SeedQR backups"
+msgstr "Cadangan SeedQR"
+
+#: docs/electrum.md
+msgid "Since Electrum seeds are not supported by other SeedQR implementations, it would be dangerous to use SeedQR as a backup tool for Electrum seeds and is thus disabled"
+msgstr "Karena seed Electrum tidak didukung oleh implementasi SeedQR lain, memakai SeedQR sebagai alat pencadangan seed Electrum akan berbahaya, sehingga dinonaktifkan"
+
+#: docs/electrum.md
+msgid "Custom derivations"
+msgstr "Derivasi kustom"
+
+#: docs/electrum.md
+msgid "Hard-coded derivation path and script types in SeedSigner to match Electrum wallet software. These are m/0h for single sig and m/1h for multisig"
+msgstr "Path derivasi dan jenis skrip ditetapkan langsung di kode SeedSigner agar cocok dengan perangkat lunak dompet Electrum. Nilainya m/0h untuk tanda tangan tunggal dan m/1h untuk multi-tanda tangan"
+
+#: docs/electrum.md
+msgid "User-chosen custom derivations are thus not supported for Electrum seeds"
+msgstr "Karena itu, derivasi kustom pilihan pengguna tidak didukung untuk seed Electrum"
+
 #: docs/feature_roadmap.md
 msgid "Feature Roadmap"
 msgstr "Rencana fitur"
+
+#: docs/feature_roadmap.md
+msgid "**Historical document.** This roadmap predates the smartcard fork and describes the original SeedSigner v0.5.0 preview milestones. It is kept for reference only and is no longer maintained."
+msgstr "**Dokumen historis.** Peta jalan ini dibuat sebelum fork kartu pintar dan menjelaskan tonggak pratinjau SeedSigner v0.5.0 yang asli. Dokumen ini disimpan hanya sebagai referensi dan tidak lagi dipelihara."
+
+#: docs/feature_roadmap.md
+msgid "For what the software actually does today, see the [documentation index](./README.md) and the [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md). For current development focus, see the repository's issues and releases."
+msgstr "Untuk mengetahui apa yang benar-benar dilakukan perangkat lunak ini sekarang, lihat [indeks dokumentasi](./README.md) dan [CHANGELOG](https://github.com/3rdIteration/seedsigner/blob/dev/CHANGELOG.md). Untuk fokus pengembangan saat ini, lihat issue dan rilis di repositori."
+
+#: docs/feature_roadmap.md
+msgid "Original v0.5.0 plan (archived)"
+msgstr "Rencana asli v0.5.0 (diarsipkan)"
+
+#: docs/feature_roadmap.md
+msgid "Current focus: v0.5.0 preview releases."
+msgstr "Fokus saat ini: rilis pratinjau v0.5.0."
+
+#: docs/feature_roadmap.md
+msgid "*Note: It may or may not make sense to do minor bugfix preview releases along the way (e.g. 1.0 -> 1.1).*"
+msgstr "*Catatan: Rilis pratinjau kecil untuk perbaikan bug di sepanjang jalan (mis. 1.0 -> 1.1) mungkin masuk akal, mungkin juga tidak.*"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 1.x"
+msgstr "Prarilis v0.5.0 1.x"
+
+#: docs/feature_roadmap.md
+msgid "Scan SeedQR/CompactSeedQR"
+msgstr "Memindai SeedQR/CompactSeedQR"
+
+#: docs/feature_roadmap.md
+msgid "Add/Edit passphrase"
+msgstr "Menambah/mengedit passphrase"
+
+#: docs/feature_roadmap.md
+msgid "View seed words with configurable warnings"
+msgstr "Melihat kata seed dengan peringatan yang dapat dikonfigurasi"
+
+#: docs/feature_roadmap.md
+msgid "Export xpub with configurable warnings and flow determined by Settings"
+msgstr "Mengekspor xpub dengan peringatan yang dapat dikonfigurasi dan alur yang ditentukan oleh Pengaturan"
+
+#: docs/feature_roadmap.md
+msgid "Scan PSBT"
+msgstr "Memindai PSBT"
+
+#: docs/feature_roadmap.md
+msgid "Full PSBT review screens"
+msgstr "Layar tinjauan PSBT lengkap"
+
+#: docs/feature_roadmap.md
+msgid "\"Full Spend\" (no change) warning"
+msgstr "Peringatan \"Full Spend\" (tanpa kembalian)"
+
+#: docs/feature_roadmap.md
+msgid "Fully verify PSBT change addresses"
+msgstr "Memverifikasi alamat kembalian PSBT secara menyeluruh"
+
+#: docs/feature_roadmap.md
+msgid "Send signed PSBT via QR"
+msgstr "Mengirim PSBT yang telah ditandatangani lewat QR"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness UP/DOWN"
+msgstr "Peredupan/kecerahan tampilan QR NAIK/TURUN"
+
+#: docs/feature_roadmap.md
+msgid "Subset of configurable Settings; persistent Settings storage"
+msgstr "Sebagian Pengaturan yang dapat dikonfigurasi; penyimpanan Pengaturan yang persisten"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR integration proof-of-concept"
+msgstr "Bukti konsep integrasi SettingsQR"
+
+#: docs/feature_roadmap.md
+msgid "Screens will be functional but not necessarily in their final presentation state (icons, text, positioning, etc.)."
+msgstr "Layar akan berfungsi tetapi belum tentu dalam tampilan akhirnya (ikon, teks, tata letak, dll.)."
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 2.x"
+msgstr "Prarilis v0.5.0 2.x"
+
+#: docs/feature_roadmap.md
+msgid "Existing screen refinement (visual presentation, text, etc.)"
+msgstr "Penyempurnaan layar yang ada (tampilan visual, teks, dll.)"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via image entropy"
+msgstr "Membuat seed baru lewat entropi gambar"
+
+#: docs/feature_roadmap.md
+msgid "Manual mnemonic seed word entry"
+msgstr "Memasukkan kata seed mnemonik secara manual"
+
+#: docs/feature_roadmap.md
+msgid "12th/24th word calculation"
+msgstr "Perhitungan kata ke-12/ke-24"
+
+#: docs/feature_roadmap.md
+msgid "SeedQR/CompactSeedQR manual transcription UI with configurable UI style (dots vs grid)"
+msgstr "UI penyalinan manual SeedQR/CompactSeedQR dengan gaya UI yang dapat dikonfigurasi (titik atau kisi)"
+
+#: docs/feature_roadmap.md
+msgid "Single sig address scan and verification"
+msgstr "Pemindaian dan verifikasi alamat tanda tangan tunggal"
+
+#: docs/feature_roadmap.md
+msgid "SettingsQR standalone UI refinement"
+msgstr "Penyempurnaan UI mandiri SettingsQR"
+
+#: docs/feature_roadmap.md
+msgid "Fix broken tests"
+msgstr "Memperbaiki uji yang rusak"
+
+#: docs/feature_roadmap.md
+msgid "All GUI Components support scrollable Screens"
+msgstr "Semua Komponen GUI mendukung Layar yang dapat digulir"
+
+#: docs/feature_roadmap.md
+msgid "v0.5.0 Pre-Release 3.x"
+msgstr "Prarilis v0.5.0 3.x"
+
+#: docs/feature_roadmap.md
+msgid "Settings: I/O Test"
+msgstr "Pengaturan: Uji I/O"
+
+#: docs/feature_roadmap.md
+msgid "Create new seed via dice rolls"
+msgstr "Membuat seed baru lewat lemparan dadu"
+
+#: docs/feature_roadmap.md
+msgid "Custom derivation paths in xpub export flow"
+msgstr "Path derivasi kustom dalam alur ekspor xpub"
+
+#: docs/feature_roadmap.md
+msgid "QR display dimming/brightness, framerate, density(?) controls in transparent overlay"
+msgstr "Kontrol peredupan/kecerahan, laju bingkai, kepadatan(?) tampilan QR dalam overlay transparan"
+
+#: docs/feature_roadmap.md
+msgid "HRF partner logo on startup"
+msgstr "Logo mitra HRF saat mulai"
+
+#: docs/feature_roadmap.md
+msgid "Improve test suite coverage"
+msgstr "Meningkatkan cakupan rangkaian uji"
+
+#: docs/feature_roadmap.md
+msgid "Further existing screen refinement"
+msgstr "Penyempurnaan lebih lanjut pada layar yang ada"
+
+#: docs/feature_roadmap.md
+msgid "\"Final\" bugfixes"
+msgstr "Perbaikan bug \"final\""
+
+#: docs/feature_roadmap.md
+msgid "Initial v0.5.0 Release"
+msgstr "Rilis awal v0.5.0"
+
+#: docs/feature_roadmap.md
+msgid "All of the above!"
+msgstr "Semua yang di atas!"
+
+#: docs/feature_roadmap.md
+msgid "Beyond v0.5.0"
+msgstr "Setelah v0.5.0"
+
+#: docs/feature_roadmap.md
+msgid "These features will not be included in the initial v0.5.0 release and will have varying degrees of priority for subsequent releases (or possibly not at all)."
+msgstr "Fitur-fitur ini tidak akan disertakan dalam rilis awal v0.5.0 dan akan memiliki tingkat prioritas yang beragam untuk rilis selanjutnya (atau mungkin tidak sama sekali)."
+
+#: docs/feature_roadmap.md
+msgid "Multisig wallet descriptor QR scan(?) and address verification(?)"
+msgstr "Pemindaian QR deskriptor dompet multisig(?) dan verifikasi alamat(?)"
+
+#: docs/feature_roadmap.md
+msgid "Sign taproot transactions"
+msgstr "Menandatangani transaksi taproot"
+
+#: docs/feature_roadmap.md
+msgid "Multi-language support (Transifex free for open source projects)"
+msgstr "Dukungan multibahasa (Transifex gratis untuk proyek sumber terbuka)"
+
+#: docs/feature_roadmap.md
+msgid "Multisig: sign PSBT with multiple keys at once"
+msgstr "Multisig: menandatangani PSBT dengan beberapa kunci sekaligus"
+
+#: docs/feature_roadmap.md
+msgid "Custom OS, possibly with swappable SD card PSBT and multisig wallet descriptor storage"
+msgstr "OS kustom, mungkin dengan penyimpanan PSBT dan deskriptor dompet multisig di kartu SD yang dapat ditukar"
+
+#: docs/feature_roadmap.md
+msgid "Decoy game mode at launch (Snake, Tetris, Sudoku...?)"
+msgstr "Mode permainan kamuflase saat dijalankan (Snake, Tetris, Sudoku...?)"
+
+#: docs/feature_roadmap.md
+msgid "BIP-39 wordlists in additional languages"
+msgstr "Daftar kata BIP-39 dalam bahasa lain"
+
+#: docs/feature_roadmap.md
+msgid "Address message signing"
+msgstr "Penandatanganan pesan alamat"
+
+#: docs/feature_roadmap.md
+msgid "UI color scheme customization"
+msgstr "Penyesuaian skema warna UI"
+
+#: docs/feature_roadmap.md
+msgid "Specify missing entropy for 12th/24th word calculation"
+msgstr "Menentukan entropi yang kurang untuk perhitungan kata ke-12/ke-24"
+
+#: docs/feature_roadmap.md
+msgid "v0.6 and Beyond...?"
+msgstr "v0.6 dan Seterusnya...?"
+
+#: docs/feature_roadmap.md
+msgid "Alternate hardware profile / touchscreen"
+msgstr "Profil perangkat keras alternatif / layar sentuh"
+
+#: docs/feature_roadmap.md
+msgid "PGP signer"
+msgstr "Penanda tangan PGP"
+
+#: docs/feature_roadmap.md
+msgid "Liquid?"
+msgstr "Liquid?"
+
+#: docs/gpg_tools.md
+msgid "For environments without `gpg2`, a standalone console script is available at `tools/bip85_pgp.py`. It prompts for a mnemonic, derives a BIP85-based key, optionally adds a trio of subkeys of a chosen type, can add extra subkey sets, and prints the public or private key in ASCII-armored form."
+msgstr "Untuk lingkungan tanpa `gpg2`, skrip konsol mandiri tersedia di `tools/bip85_pgp.py`. Skrip ini meminta mnemonik, menurunkan kunci berbasis BIP85, secara opsional menambahkan tiga subkunci berjenis pilihan Anda, dapat menambahkan set subkunci ekstra, dan mencetak kunci publik atau privat dalam bentuk ASCII-armored."
+
+#: docs/gpg_tools.md
+msgid "Within the **File Operations** submenu the **Sign** option offers two workflows. Selecting **File** prompts for a file on the microSD card and a private key from the local GPG keyring; a detached signature (`.sig`) is saved alongside the original file."
+msgstr "Di dalam submenu **File Operations**, opsi **Sign** menawarkan dua alur kerja. Memilih **File** akan meminta berkas di kartu microSD dan kunci privat dari keyring GPG lokal; tanda tangan terpisah (`.sig`) disimpan di samping berkas asli."
+
+#: docs/gpg_tools.md
+msgid "The **Encrypt** and **Decrypt** options invoke the native ``gpg`` binary rather than the pure-Python ``pgpy`` library so large files are processed quickly.  Encryption can optionally sign the file before writing the ASCII-armored result, and decryption automatically verifies any embedded signature."
+msgstr "Opsi **Encrypt** dan **Decrypt** memanggil biner ``gpg`` native, bukan pustaka Python murni ``pgpy``, sehingga berkas besar diproses dengan cepat.  Enkripsi secara opsional dapat menandatangani berkas sebelum menulis hasil ASCII-armored, dan dekripsi otomatis memverifikasi tanda tangan yang tertanam, bila ada."
+
+#: docs/gpg_tools.md
+msgid "Choosing **Manifest** creates a `sha256.txt` file listing each file's SHA256 hash and signs it in one step, saving both `sha256.txt` and `sha256.txt.sig` to the same microSD folder. The manifest uses the same format as the `sha256sum` utility so it can be verified with the existing **Verify Signature** workflow. When the `sha256sum` utility isn't available (such as on Windows), SeedSigner calculates the hashes internally for both manifest creation and verification so the workflow still works."
+msgstr "Memilih **Manifest** membuat berkas `sha256.txt` berisi daftar hash SHA256 setiap berkas dan menandatanganinya dalam satu langkah, lalu menyimpan `sha256.txt` dan `sha256.txt.sig` di folder microSD yang sama. Manifes ini memakai format yang sama dengan utilitas `sha256sum` sehingga dapat diverifikasi dengan alur kerja **Verify Signature** yang sudah ada. Bila utilitas `sha256sum` tidak tersedia (misalnya di Windows), SeedSigner menghitung hash secara internal, baik untuk pembuatan maupun verifikasi manifes, sehingga alur kerjanya tetap berfungsi."
+
+#: docs/gpg_tools.md
+msgid "The **Verify Signature** option lists files in the working folder, pairs each selected file with its detached signature (`.sig` or `.asc`) when present, and runs `gpg --verify`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly. Beyond cryptographic validity, SeedSigner checks *who* signed: filenames are matched against a per-project whitelist of trusted signers (`src/seedsigner/models/gpg_trusted_projects.py`), and the result screen shows the project name plus the full fingerprint(s) of every valid signer. A signature from a key not associated with the file's project (or an untracked key for a known project) raises a blocking warning that must be acknowledged before the success screen; files from untracked projects are shown neutrally. See [GPG Trusted Signers by Project](./gpg_trusted_signers.md) for the full list of tracked projects, their signers, and evidence links."
+msgstr "Opsi **Verify Signature** menampilkan daftar berkas di folder kerja, memasangkan setiap berkas yang dipilih dengan tanda tangan terpisahnya (`.sig` atau `.asc`) bila ada, dan menjalankan `gpg --verify`. Berkas clearsigned (mis. `signatures.txt` milik COLDCARD) diverifikasi langsung. Selain keabsahan kriptografis, SeedSigner memeriksa *siapa* yang menandatangani: nama berkas dicocokkan dengan daftar putih penanda tangan tepercaya per proyek (`src/seedsigner/models/gpg_trusted_projects.py`), dan layar hasil menampilkan nama proyek beserta sidik jari lengkap setiap penanda tangan yang sah. Tanda tangan dari kunci yang tidak terkait dengan proyek berkas itu (atau kunci tak terlacak untuk proyek yang dikenal) memunculkan peringatan pemblokir yang harus Anda setujui sebelum layar sukses; berkas dari proyek yang tidak terlacak ditampilkan secara netral. Lihat [Penanda tangan GPG tepercaya per proyek](./gpg_trusted_signers.md) untuk daftar lengkap proyek yang dilacak, penanda tangannya, dan tautan buktinya."
+
+#: docs/gpg_tools.md
+msgid "Additional menu options can export existing GPG keys. Public keys are written to the microSD card in ASCII armor, while private keys are first exported and then symmetrically encrypted with a user-provided passphrase before being saved."
+msgstr "Opsi menu tambahan dapat mengekspor kunci GPG yang sudah ada. Kunci publik ditulis ke kartu microSD dalam ASCII armor, sedangkan kunci privat diekspor lebih dahulu lalu dienkripsi secara simetris dengan passphrase dari pengguna sebelum disimpan."
+
+#: docs/gpg_tools.md
+msgid "The **Advanced** submenu offers more key management through **Subkey Operations** and **User ID Operations**. A dedicated **BIP85 Metadata** menu lets you save or load BIP85 derivation data as JSON (via file, animated QR, or Seedkeeper) and rebuild a key when the original seed is available. The metadata includes the SeedSigner version that created the key, and saving to microSD writes one file per derived key, named `BIP85_<first 4>_<last 4>.json` after the primary key's shortened fingerprint (so multiple keys from the same seed are all preserved). When BIP85 data is loaded, SeedSigner automatically selects the derivation scheme matching the firmware version that created the key (`bip85_version`), so keys from earlier releases (such as B9–B12) are rebuilt/verified correctly; this is stored per-key and overrides the global manual version for that key. **Add Subkeys** attaches three new subkeys—encryption, authentication, and signing—to an existing primary key, with the user selecting the key type (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1, or Ed25519). If the primary key was derived via BIP85, these additional subkeys are deterministically derived via BIP85 and continue from the last subkey index. SeedSigner automatically selects the matching seed from BIP85 metadata and verifies that the seed and index match the existing key before derivation, warning if the required seed is not loaded. Other options can revoke or delete existing subkeys, change their expiration, or export up to three selected subkey secrets (one signing, one encryption, one authentication) as a passphrase-protected armored file, animated QR, or directly onto a smartcard. Deleting is rarely necessary—revoking a subkey is almost always preferred. For BIP85-derived keys, only the most recently indexed subkey can be deleted to preserve deterministic derivation."
+msgstr "Submenu **Advanced** menawarkan pengelolaan kunci lebih lanjut lewat **Subkey Operations** dan **User ID Operations**. Menu khusus **BIP85 Metadata** memungkinkan Anda menyimpan atau memuat data derivasi BIP85 sebagai JSON (lewat berkas, QR animasi, atau Seedkeeper) dan membangun ulang kunci bila seed aslinya tersedia. Metadata itu mencakup versi SeedSigner yang membuat kunci, dan penyimpanan ke microSD menulis satu berkas per kunci turunan, dinamai `BIP85_<first 4>_<last 4>.json` menurut sidik jari kunci utama yang dipersingkat (sehingga beberapa kunci dari seed yang sama semuanya tersimpan). Saat data BIP85 dimuat, SeedSigner otomatis memilih skema derivasi yang sesuai dengan versi firmware yang membuat kunci (`bip85_version`), sehingga kunci dari rilis sebelumnya (seperti B9–B12) dibangun ulang/diverifikasi dengan benar; ini disimpan per kunci dan mengesampingkan versi manual global untuk kunci tersebut. **Add Subkeys** memasang tiga subkunci baru—enkripsi, autentikasi, dan penandatanganan—pada kunci utama yang sudah ada, dengan jenis kunci dipilih pengguna (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1, atau Ed25519). Jika kunci utama diturunkan lewat BIP85, subkunci tambahan ini diturunkan secara deterministik lewat BIP85 dan melanjutkan dari indeks subkunci terakhir. SeedSigner otomatis memilih seed yang sesuai dari metadata BIP85 dan memverifikasi bahwa seed dan indeksnya cocok dengan kunci yang ada sebelum derivasi, serta memberi peringatan bila seed yang diperlukan tidak termuat. Opsi lain dapat mencabut atau menghapus subkunci yang ada, mengubah masa berlakunya, atau mengekspor hingga tiga rahasia subkunci pilihan (satu penandatanganan, satu enkripsi, satu autentikasi) sebagai berkas armored yang dilindungi passphrase, QR animasi, atau langsung ke kartu pintar. Penghapusan jarang diperlukan—mencabut subkunci hampir selalu lebih disarankan. Untuk kunci turunan BIP85, hanya subkunci dengan indeks terbaru yang dapat dihapus, agar derivasi deterministiknya tetap terjaga."
+
+#: docs/gpg_tools.md
+msgid "For SeedSignerOS, everything is stateless. If running on desktop or some other normal system, you will be interacting with your system GPG2 install..."
+msgstr "Di SeedSignerOS, semuanya stateless. Jika berjalan di desktop atau sistem biasa lainnya, Anda akan berinteraksi dengan instalasi GPG2 di sistem Anda..."
+
+#: docs/gpg_tools.md
+msgid "During import, SeedSigner prompts for the key type, user name, email address, and expiration date. The expiration defaults to **the end of 2029 for RSA 2048 keys and the end of 2035 for all other key types**. (Noting that NIST guidelines have RSA2048 deprecated in 2030 and non-quantum safe keys, including ECC keys, being discontinued for government applications after 2035)"
+msgstr "Saat impor, SeedSigner meminta jenis kunci, nama pengguna, alamat email, dan tanggal kedaluwarsa. Bawaannya, kunci kedaluwarsa pada **akhir 2029 untuk kunci RSA 2048 dan akhir 2035 untuk semua jenis kunci lainnya**. (Perlu dicatat bahwa pedoman NIST menyatakan RSA2048 usang pada 2030, dan kunci yang tidak aman terhadap kuantum, termasuk kunci ECC, dihentikan untuk aplikasi pemerintah setelah 2035)"
+
+#: docs/gpg_tools.md
+msgid "Note: The key derivation with BIP85 is deterministic, meaning the key and fingerprint will always be the same, but metadata like the username, email address and expiration date can be changed. (And are not saved on-device, but can be exported to a Smartcard, etc)"
+msgstr "Catatan: Derivasi kunci dengan BIP85 bersifat deterministik, artinya kunci dan sidik jarinya akan selalu sama, tetapi metadata seperti nama pengguna, alamat email, dan tanggal kedaluwarsa dapat diubah. (Metadata ini tidak disimpan di perangkat, tetapi dapat diekspor ke kartu pintar, dll.)"
+
+#: docs/gpg_tools.md
+msgid "Existing GPG keys can also be exported. After selecting a key, SeedSigner offers to save the ASCII-armored public key either to the microSD card or directly to a connected Seedkeeper smartcard. On Seedkeeper, the key is saved as ASCII-armored text so it can be copied and pasted easily."
+msgstr "Kunci GPG yang sudah ada juga dapat diekspor. Setelah sebuah kunci dipilih, SeedSigner menawarkan untuk menyimpan kunci publik ASCII-armored ke kartu microSD atau langsung ke kartu pintar Seedkeeper yang terhubung. Di Seedkeeper, kunci disimpan sebagai teks ASCII-armored sehingga mudah disalin dan ditempel."
+
+#: docs/gpg_tools.md
+msgid "SmartPGP Applet Installation"
+msgstr "Pemasangan Applet SmartPGP"
 
 #: docs/gpg_trusted_signers.md
 msgid "GPG Trusted Signers by Project"
 msgstr "Penanda tangan GPG tepercaya per proyek"
 
+#: docs/gpg_trusted_signers.md
+msgid "The **GPG Tools → File Operations → Verify Signature** workflow cryptographically verifies a file's signature, then checks *who* signed it. A valid signature from the wrong project (e.g. an Electrum builder key \"signing\" a Bitcoin Core release) is still dangerous, so SeedSigner maps filenames to projects and fingerprints to expected signers via `src/seedsigner/models/gpg_trusted_projects.py`."
+msgstr "Alur kerja **GPG Tools → File Operations → Verify Signature** memverifikasi tanda tangan berkas secara kriptografis, lalu memeriksa *siapa* yang menandatanganinya. Tanda tangan sah dari proyek yang salah (mis. kunci pembuat build Electrum yang \"menandatangani\" rilis Bitcoin Core) tetap berbahaya, jadi SeedSigner memetakan nama berkas ke proyek dan sidik jari ke penanda tangan yang diharapkan lewat `src/seedsigner/models/gpg_trusted_projects.py`."
+
+#: docs/gpg_trusted_signers.md
+msgid "**How the result is shown:**"
+msgstr "**Cara hasil ditampilkan:**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Situation"
+msgstr "Situasi"
+
+#: docs/gpg_trusted_signers.md
+msgid "Result"
+msgstr "Hasil"
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project **and** at least one signer is trusted for that project"
+msgstr "Berkas cocok dengan proyek yang dikenal **dan** setidaknya satu penanda tangan tepercaya untuk proyek itu"
+
+#: docs/gpg_trusted_signers.md
+msgid "Success screen showing the project name and full 40-character fingerprint(s) of the valid signer(s). Multi-signature files pass if *any* signer is in the project's set."
+msgstr "Layar sukses yang menampilkan nama proyek dan sidik jari lengkap 40 karakter milik penanda tangan yang sah. Berkas dengan beberapa tanda tangan lolos jika *salah satu* penanda tangan termasuk dalam himpunan proyek itu."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project but the signer belongs to a different tracked project"
+msgstr "Berkas cocok dengan proyek yang dikenal tetapi penanda tangannya milik proyek terlacak yang lain"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning naming both projects; you must acknowledge (\"I Understand\") before the success screen."
+msgstr "Peringatan pemblokir yang menyebut kedua proyek; Anda harus menyetujuinya (\"I Understand\") sebelum layar sukses."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project and the signer is not tracked at all"
+msgstr "Berkas cocok dengan proyek yang dikenal dan penanda tangannya sama sekali tidak terlacak"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning for an unknown key; same acknowledgment flow."
+msgstr "Peringatan pemblokir untuk kunci tak dikenal; alur persetujuan yang sama."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filename matches no tracked project (or is ambiguous, e.g. a bare `SHA256SUMS` that can't be attributed to one project)"
+msgstr "Nama berkas tidak cocok dengan proyek terlacak mana pun (atau ambigu, mis. `SHA256SUMS` polos yang tidak dapat dikaitkan dengan satu proyek)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Neutral success screen with fingerprints only — no trust judgment is made."
+msgstr "Layar sukses netral yang hanya menampilkan sidik jari — tanpa penilaian kepercayaan."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filenames are matched case-insensitively; one trailing detached-signature extension (`.sig` or `.asc`) is stripped before matching, so `foo.tar.gz.sig` matches the patterns for `foo.tar.gz`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly without a data-file pairing step."
+msgstr "Nama berkas dicocokkan tanpa membedakan huruf besar dan kecil; satu ekstensi tanda tangan terpisah di akhir (`.sig` atau `.asc`) dibuang sebelum pencocokan, sehingga `foo.tar.gz.sig` cocok dengan pola untuk `foo.tar.gz`. Berkas clearsigned (mis. `signatures.txt` milik COLDCARD) diverifikasi langsung tanpa langkah pemasangan dengan berkas data."
+
+#: docs/gpg_trusted_signers.md
+msgid "**Keep this page and `src/seedsigner/models/gpg_trusted_projects.py` consistent whenever entries change.**"
+msgstr "**Jaga halaman ini dan `src/seedsigner/models/gpg_trusted_projects.py` tetap konsisten setiap kali entri berubah.**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://seedsigner.org"
+msgstr "Situs web: https://seedsigner.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/SeedSigner/seedsigner/releases"
+msgstr "Rilis: https://github.com/SeedSigner/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner-*` images (`.img`, `.zip`) with detached signatures; `SHA256SUMS` manifest."
+msgstr "Artefak: citra `seedsigner-*` (`.img`, `.zip`) dengan tanda tangan terpisah; manifes `SHA256SUMS`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Signer"
+msgstr "Penanda tangan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Bundled key"
+msgstr "Kunci yang disertakan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Keith Mukai"
+msgstr "Keith Mukai"
+
+#: docs/gpg_trusted_signers.md
+msgid "ShieldSigner"
+msgstr "ShieldSigner"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://cryptoguide.tips"
+msgstr "Situs web: https://cryptoguide.tips"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/3rdIteration/seedsigner/releases"
+msgstr "Rilis: https://github.com/3rdIteration/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner_os.*-smartcard.img[.zip]` OS images, `seedsigner-luckfox-pico-*` files for Luckfox Pico devices, and a versioned `SHA256SUMS` manifest (e.g. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) with detached signatures."
+msgstr "Artefak: citra OS `seedsigner_os.*-smartcard.img[.zip]`, berkas `seedsigner-luckfox-pico-*` untuk perangkat Luckfox Pico, dan manifes `SHA256SUMS` berversi (mis. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) dengan tanda tangan terpisah."
+
+#: docs/gpg_trusted_signers.md
+msgid "Steve Rothery (CryptoGuide)"
+msgstr "Steve Rothery (CryptoGuide)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: ShieldSigner is a fork of SeedSigner (see [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) and [docs/repositories.md](./repositories.md)). Its release artifacts reuse the upstream `seedsigner_os.` filename prefix, so the whitelist patterns are scoped to fork-specific names (`-smartcard.`, `-luckfox`, versioned `SHA256SUMS`). Where a name still matches both projects (the versioned manifest), attribution falls back to the signer's fingerprint."
+msgstr "Catatan: ShieldSigner adalah fork dari SeedSigner (lihat [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) dan [docs/repositories.md](./repositories.md)). Artefak rilisnya memakai kembali awalan nama berkas `seedsigner_os.` dari upstream, sehingga pola daftar putihnya dibatasi pada nama khusus fork (`-smartcard.`, `-luckfox`, `SHA256SUMS` berversi). Bila suatu nama masih cocok dengan kedua proyek (manifes berversi), penentuannya beralih ke sidik jari penanda tangan."
+
+#: docs/gpg_trusted_signers.md
+msgid "Sparrow Wallet"
+msgstr "Sparrow Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://sparrowwallet.com"
+msgstr "Situs web: https://sparrowwallet.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/sparrowwallet/sparrow/releases"
+msgstr "Rilis: https://github.com/sparrowwallet/sparrow/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `sparrow-*` installers with detached signatures; manifest file named `manifest`."
+msgstr "Artefak: penginstal `sparrow-*` dengan tanda tangan terpisah; berkas manifes bernama `manifest`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Craig Raw"
+msgstr "Craig Raw"
+
+#: docs/gpg_trusted_signers.md
+msgid "Liana Wallet"
+msgstr "Liana Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://liana.wiki"
+msgstr "Situs web: https://liana.wiki"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/wizardsardine/liana/releases"
+msgstr "Rilis: https://github.com/wizardsardine/liana/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `liana-*` installers with detached signatures; checksums use the `shasums` naming convention."
+msgstr "Artefak: penginstal `liana-*` dengan tanda tangan terpisah; checksum memakai konvensi penamaan `shasums`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Edouard Paris"
+msgstr "Edouard Paris"
+
+#: docs/gpg_trusted_signers.md
+msgid "Krux Firmware"
+msgstr "Firmware Krux"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://kruxfirmware.com"
+msgstr "Situs web: https://kruxfirmware.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/selfcustody/krux/releases"
+msgstr "Rilis: https://github.com/selfcustody/krux/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `krux-*` firmware files with a `.sig` sidecar."
+msgstr "Artefak: berkas firmware `krux-*` dengan berkas pendamping `.sig`."
+
+#: docs/gpg_trusted_signers.md
+msgid "qlrd"
+msgstr "qlrd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the published `.sig` files are **not OpenPGP signatures** (they are a small non-PGP binary blob, consistent across releases), so GPG verification of Krux firmware reports \"no valid OpenPGP data\" regardless of imported keys. The qlrd key is retained for reference; it also expired on 2026-05-14."
+msgstr "Keterbatasan yang diketahui: berkas `.sig` yang dipublikasikan **bukan tanda tangan OpenPGP** (melainkan blob biner kecil non-PGP, konsisten di semua rilis), sehingga verifikasi GPG untuk firmware Krux melaporkan \"no valid OpenPGP data\" apa pun kunci yang diimpor. Kunci qlrd dipertahankan sebagai referensi; kunci itu juga kedaluwarsa pada 2026-05-14."
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Desktop"
+msgstr "Specter Desktop"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://specterdesktop.com"
+msgstr "Situs web: https://specterdesktop.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/cryptoadvance/specter-desktop/releases (moved from the old `keepkey` org)"
+msgstr "Rilis: https://github.com/cryptoadvance/specter-desktop/releases (dipindahkan dari org lama `keepkey`)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `specter-*` / `specterd-*` installers, `cryptoadvance_specter*` firmware, and a bare `SHA256SUMS` manifest (ambiguous with Bitcoin Core's — disambiguated by the signer's fingerprint)."
+msgstr "Artefak: penginstal `specter-*` / `specterd-*`, firmware `cryptoadvance_specter*`, dan manifes `SHA256SUMS` polos (ambigu dengan milik Bitcoin Core — dibedakan lewat sidik jari penanda tangan)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Stepan Snigirev (previous signer)"
+msgstr "Stepan Snigirev (penanda tangan sebelumnya)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Signer 2026"
+msgstr "Specter Signer 2026"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: Stepan Snigirev's last signed release (v2.1.0-pre1, June 2024) predates the current two-year recency guideline; the key is retained deliberately so older releases remain verifiable. The Specter Signer 2026 key was fetched from a public keyserver and its fingerprint verified against the project's release announcements."
+msgstr "Catatan: Rilis terakhir yang ditandatangani Stepan Snigirev (v2.1.0-pre1, Juni 2024) mendahului pedoman kebaruan dua tahun yang berlaku saat ini; kuncinya sengaja dipertahankan agar rilis lama tetap dapat diverifikasi. Kunci Specter Signer 2026 diambil dari keyserver publik dan sidik jarinya diverifikasi terhadap pengumuman rilis proyek."
+
+#: docs/gpg_trusted_signers.md
+msgid "Electrum"
+msgstr "Electrum"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://electrum.org"
+msgstr "Situs web: https://electrum.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://download.electrum.org/ (per-version directories, each containing `.asc` signatures; no GitHub release objects)"
+msgstr "Rilis: https://download.electrum.org/ (direktori per versi, masing-masing berisi tanda tangan `.asc`; tanpa objek rilis GitHub)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signatures. Releases are multi-signed by several builders; **any** of the keys below is trusted."
+msgstr "Artefak: penginstal `Electrum-*` / `electrum-*` dengan tanda tangan terpisah. Rilis ditandatangani oleh beberapa pembuat build; kunci **mana pun** di bawah ini dipercaya."
+
+#: docs/gpg_trusted_signers.md
+msgid "Axel Gembe (SomberNight)"
+msgstr "Axel Gembe (SomberNight)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Thomas Voegtlin (ThomasV)"
+msgstr "Thomas Voegtlin (ThomasV)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy"
+msgstr "Emzy"
+
+#: docs/gpg_trusted_signers.md
+msgid "Felix B. (felixb_f321x)"
+msgstr "Felix B. (felixb_f321x)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian van Staa (svanstaa)"
+msgstr "Sebastian van Staa (svanstaa)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f321x and svanstaa keys were added from the key IDs observed in Electrum's published release signatures."
+msgstr "Emzy juga menandatangani rilis Bitcoin Core (tercantum di kedua proyek). Kunci felixb_f321x dan svanstaa ditambahkan dari ID kunci yang ditemukan pada tanda tangan rilis Electrum yang dipublikasikan."
+
+#: docs/gpg_trusted_signers.md
+msgid "Bitcoin Core"
+msgstr "Bitcoin Core"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://bitcoincore.org"
+msgstr "Situs web: https://bitcoincore.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://bitcoincore.org/en/releases/ (mirrored at https://github.com/bitcoin/bitcoin/releases)"
+msgstr "Rilis: https://bitcoincore.org/en/releases/ (dicerminkan di https://github.com/bitcoin/bitcoin/releases)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bitcoin-*` archives with detached signatures; bare `SHA256SUMS` manifest (ambiguous with Specter's — disambiguated by the signer's fingerprint)."
+msgstr "Artefak: arsip `bitcoin-*` dengan tanda tangan terpisah; manifes `SHA256SUMS` polos (ambigu dengan milik Specter — dibedakan lewat sidik jari penanda tangan)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andrew \"Ava\" Chow (achow101)"
+msgstr "Andrew \"Ava\" Chow (achow101)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (CoinForensics)"
+msgstr "Michael Ford (CoinForensics)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
+msgstr "Michael Ford (fanquake) — kunci kedua, berbeda dari kunci CoinForensics di atas"
+
+#: docs/gpg_trusted_signers.md
+msgid "Dmitry Kalinkin (Dimitri)"
+msgstr "Dmitry Kalinkin (Dimitri)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Gloria Zhao"
+msgstr "Gloria Zhao"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matthew Zipkin"
+msgstr "Matthew Zipkin"
+
+#: docs/gpg_trusted_signers.md
+msgid "Oliver Gugger"
+msgstr "Oliver Gugger"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian Kung"
+msgstr "Sebastian Kung"
+
+#: docs/gpg_trusted_signers.md
+msgid "Will Clark"
+msgstr "Will Clark"
+
+#: docs/gpg_trusted_signers.md
+msgid "Wladimir J. van der Laan"
+msgstr "Wladimir J. van der Laan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matt Edwards (m3dwards)"
+msgstr "Matt Edwards (m3dwards)"
+
+#: docs/gpg_trusted_signers.md
+msgid "0xB10C"
+msgstr "0xB10C"
+
+#: docs/gpg_trusted_signers.md
+msgid "Hennadii Stepanov (hebasto)"
+msgstr "Hennadii Stepanov (hebasto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Ben Carman (benthecarman)"
+msgstr "Ben Carman (benthecarman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Marcel Fornasier (marleo)"
+msgstr "Marcel Fornasier (marleo)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sjors Provoost"
+msgstr "Sjors Provoost"
+
+#: docs/gpg_trusted_signers.md
+msgid "The fanquake, hebasto, benthecarman, marleo, and Sjors Provoost keys were added after auditing the v31.1 (July 2026) `SHA256SUMS` signatures: each key ID observed in that manifest was mapped to its primary fingerprint via a public keyserver. Note that several Bitcoin Core signers — including Sjors Provoost's key above (expired 2026-07-01, yet used for v31.1) and the Ava Chow key — have lapsed expirations; GPG still verifies signatures made with them cryptographically, so they remain trusted here."
+msgstr "Kunci fanquake, hebasto, benthecarman, marleo, dan Sjors Provoost ditambahkan setelah mengaudit tanda tangan `SHA256SUMS` v31.1 (Juli 2026): setiap ID kunci yang ditemukan dalam manifes itu dipetakan ke sidik jari utamanya lewat keyserver publik. Perhatikan bahwa beberapa penanda tangan Bitcoin Core — termasuk kunci Sjors Provoost di atas (kedaluwarsa 2026-07-01, tetapi dipakai untuk v31.1) dan kunci Ava Chow — telah lewat masa berlakunya; GPG tetap memverifikasi secara kriptografis tanda tangan yang dibuat dengannya, sehingga kunci-kunci itu tetap dipercaya di sini."
+
+#: docs/gpg_trusted_signers.md
+msgid "GnuPG"
+msgstr "GnuPG"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://gnupg.org"
+msgstr "Situs web: https://gnupg.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://www.gnupg.org/download/ (source at https://github.com/gpg/gnupg)"
+msgstr "Rilis: https://www.gnupg.org/download/ (kode sumber di https://github.com/gpg/gnupg)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `gnupg-*` source archives with detached signatures, plus Gpg4Win's `gpg4win-*` Windows installers and source archives — since 2021 those are signed by the official GnuPG release keys (see https://www.gpg4win.org/package-integrity.html)."
+msgstr "Artefak: arsip sumber `gnupg-*` dengan tanda tangan terpisah, ditambah penginstal Windows dan arsip sumber `gpg4win-*` dari Gpg4Win — sejak 2021 semuanya ditandatangani dengan kunci rilis resmi GnuPG (lihat https://www.gpg4win.org/package-integrity.html)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andre Heinecke (release signing key)"
+msgstr "Andre Heinecke (kunci penandatanganan rilis)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Werner Koch (dist signing 2020)"
+msgstr "Werner Koch (dist signing 2020)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Niibe Yutaka (GnuPG release key)"
+msgstr "Niibe Yutaka (kunci rilis GnuPG)"
+
+#: docs/gpg_trusted_signers.md
+msgid "All three keys (plus a fourth, \"GnuPG.com Release Signing Key 2021\", which is not listed because it has not signed any release in the tracked window) are bundled together in the single `GNUPG_ReleaseKeys.asc` file. Current releases (gnupg-2.4.x and later) are signed by Werner Koch and/or Niibe Yutaka; older 2.0–2.3 era releases used yet other keys that predate this list."
+msgstr "Ketiga kunci (ditambah kunci keempat, \"GnuPG.com Release Signing Key 2021\", yang tidak dicantumkan karena belum menandatangani rilis apa pun dalam rentang yang dilacak) disertakan bersama dalam satu berkas `GNUPG_ReleaseKeys.asc`. Rilis saat ini (gnupg-2.4.x dan yang lebih baru) ditandatangani oleh Werner Koch dan/atau Niibe Yutaka; rilis lama era 2.0–2.3 memakai kunci lain lagi yang mendahului daftar ini."
+
+#: docs/gpg_trusted_signers.md
+msgid "COLDCARD (Coinkite)"
+msgstr "COLDCARD (Coinkite)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://coldcard.com"
+msgstr "Situs web: https://coldcard.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware downloads: https://coldcard.com/downloads (source repo without GitHub releases: https://github.com/Coldcard/firmware); upgrade instructions at https://coldcard.com/docs/upgrade/"
+msgstr "Unduhan firmware: https://coldcard.com/downloads (repo sumber tanpa rilis GitHub: https://github.com/Coldcard/firmware); petunjuk peningkatan di https://coldcard.com/docs/upgrade/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `*-coldcard.dfu` firmware files. The release manifest `signatures.txt` (published in the source repo's `releases/` directory) is **clearsigned** (signature embedded in the file) and verified directly; its SHA-256 hashes cover the `.dfu` files."
+msgstr "Artefak: berkas firmware `*-coldcard.dfu`. Manifes rilis `signatures.txt` (dipublikasikan di direktori `releases/` pada repo sumber) bersifat **clearsigned** (tanda tangan tertanam di berkas) dan diverifikasi langsung; hash SHA-256 di dalamnya mencakup berkas `.dfu`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Peter D. Gray"
+msgstr "Peter D. Gray"
+
+#: docs/gpg_trusted_signers.md
+msgid "Trezor Suite (SatoshiLabs)"
+msgstr "Trezor Suite (SatoshiLabs)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://trezor.io"
+msgstr "Situs web: https://trezor.io"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/trezor/trezor-suite/releases"
+msgstr "Rilis: https://github.com/trezor/trezor-suite/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `trezor-suite-*` installers with detached signatures. Only the desktop app is tracked — SatoshiLabs does not publish GPG signatures for device firmware, which is verified through other means (see https://wiki.trezor.io)."
+msgstr "Artefak: penginstal `trezor-suite-*` dengan tanda tangan terpisah. Hanya aplikasi desktop yang dilacak — SatoshiLabs tidak memublikasikan tanda tangan GPG untuk firmware perangkat, yang diverifikasi dengan cara lain (lihat https://wiki.trezor.io)."
+
+#: docs/gpg_trusted_signers.md
+msgid "SatoshiLabs 2021 Signing Key"
+msgstr "SatoshiLabs 2021 Signing Key"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/Foundation-Devices/passport-firmware/releases (redirect target of the old `Foundation-Devices/Passport` repo)"
+msgstr "Rilis: https://github.com/Foundation-Devices/passport-firmware/releases (tujuan pengalihan dari repo lama `Foundation-Devices/Passport`)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `passport-fw-*` firmware files with detached signatures."
+msgstr "Artefak: berkas firmware `passport-fw-*` dengan tanda tangan terpisah."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ken Carpenter"
+msgstr "Ken Carpenter"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: the latest published release (v1.1.0, August 2022) predates the two-year recency window and was signed with Ken Carpenter's older \"GitHub\" key (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), which is not bundled. No newer releases have been published in the tracked window, so no action was taken."
+msgstr "Catatan: rilis terbaru yang dipublikasikan (v1.1.0, Agustus 2022) mendahului rentang kebaruan dua tahun dan ditandatangani dengan kunci \"GitHub\" Ken Carpenter yang lebih lama (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), yang tidak disertakan. Tidak ada rilis lebih baru yang dipublikasikan dalam rentang yang dilacak, sehingga tidak ada tindakan yang diambil."
+
+#: docs/gpg_trusted_signers.md
+msgid "BIP39 Tool (Ian Coleman)"
+msgstr "Alat BIP39 (Ian Coleman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://iancoleman.io/bip39/"
+msgstr "Situs web: https://iancoleman.io/bip39/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/iancoleman/bip39-standalone/releases"
+msgstr "Rilis: https://github.com/iancoleman/bip39-standalone/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bip39-standalone*` archives with detached signatures."
+msgstr "Artefak: arsip `bip39-standalone*` dengan tanda tangan terpisah."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ian Coleman"
+msgstr "Ian Coleman"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the currently published signatures are made with an older key (key ID `8DA6044ECA5B2250`) that does not match the bundled public key, so verification of recent releases reports \"Signing key not found\" until the matching key is imported manually."
+msgstr "Keterbatasan yang diketahui: tanda tangan yang saat ini dipublikasikan dibuat dengan kunci lama (ID kunci `8DA6044ECA5B2250`) yang tidak cocok dengan kunci publik yang disertakan, sehingga verifikasi rilis terbaru melaporkan \"Signing key not found\" sampai kunci yang cocok diimpor secara manual."
+
+#: docs/gpg_trusted_signers.md
+msgid "BitBox02 (Shift Crypto)"
+msgstr "BitBox02 (Shift Crypto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://shiftcrypto.ch"
+msgstr "Situs web: https://shiftcrypto.ch"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; app releases at https://github.com/shiftcrypto/bitbox02-app"
+msgstr "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; rilis aplikasi di https://github.com/shiftcrypto/bitbox02-app"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `firmware-bitbox*`, `bitbox02-*` files, and `assertion*` reproducibility-build assertion files. Shift Crypto does not publish conventional GitHub release signatures for the firmware; integrity is established through reproducible builds — the `assertion` files record that independent rebuilds produced byte-identical output. Verify the assertions' signature with the key below and confirm the recorded hashes match the downloaded artifacts."
+msgstr "Artefak: berkas `firmware-bitbox*`, `bitbox02-*`, dan berkas pernyataan kompilasi yang dapat direproduksi `assertion*`. Shift Crypto tidak memublikasikan tanda tangan rilis GitHub konvensional untuk firmware; integritas dibuktikan lewat kompilasi yang dapat direproduksi — berkas `assertion` mencatat bahwa kompilasi ulang independen menghasilkan keluaran yang identik byte demi byte. Verifikasi tanda tangan pernyataan itu dengan kunci di bawah dan pastikan hash yang tercatat cocok dengan artefak yang diunduh."
+
+#: docs/gpg_trusted_signers.md
+msgid "ShiftCrypto Security"
+msgstr "ShiftCrypto Security"
+
+#: docs/gpg_trusted_signers.md
+msgid "Not tracked"
+msgstr "Tidak dilacak"
+
+#: docs/gpg_trusted_signers.md
+msgid "Files whose names match no project above (including Tails, which was previously bundled but removed because its public key is stale — it lacks the EdDSA subkey used by current signatures) are verified cryptographically and shown neutrally: SeedSigner reports the valid signer's fingerprint(s) without making a trust judgment."
+msgstr "Berkas yang namanya tidak cocok dengan proyek mana pun di atas (termasuk Tails, yang sebelumnya disertakan tetapi dihapus karena kunci publiknya usang — tidak memiliki subkunci EdDSA yang dipakai tanda tangan saat ini) diverifikasi secara kriptografis dan ditampilkan secara netral: SeedSigner melaporkan sidik jari penanda tangan yang sah tanpa memberi penilaian kepercayaan."
+
 #: docs/hardware.md
 msgid "Hardware Shopping and Assembly"
 msgstr "Belanja dan perakitan perangkat keras"
 
+#: docs/hardware.md
+msgid "This page covers choosing, buying and assembling the hardware for a SeedSigner. For the software side, start with the [Quick starts](./README.md#quick-starts)."
+msgstr "Halaman ini membahas pemilihan, pembelian, dan perakitan perangkat keras untuk SeedSigner. Untuk sisi perangkat lunak, mulailah dari [Panduan cepat](./README.md#quick-starts)."
+
+#: docs/hardware.md
+msgid "Choose a platform"
+msgstr "Pilih platform"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi** (any model with a 40-pin GPIO header) — the classic build. Use a Waveshare 1.3\" 240x240 LCD HAT or the SeedSigner Plus Hat."
+msgstr "**Raspberry Pi** (model apa pun dengan header GPIO 40-pin) — rakitan klasik. Gunakan Waveshare 1.3\" 240x240 LCD HAT atau SeedSigner Plus Hat."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico** — three routes:"
+msgstr "**Luckfox Pico** — tiga jalur:"
+
+#: docs/hardware.md
+msgid "**Pico Mini / Pro-Max + adaptor board** — the adaptor presents a standard Raspberry Pi-style 40-pin header, so it works with existing Waveshare display hats. Design files: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+msgstr "**Pico Mini / Pro-Max + papan adaptor** — adaptornya menyediakan header 40-pin standar bergaya Raspberry Pi, sehingga berfungsi dengan hat layar Waveshare yang ada. Berkas desain: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico (all-in-one)** — a single board for the Luckfox Pico Mini with the 2.8\" display, buttons and SEC1210 smartcard interface. [Board design files](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+msgstr "**SeedSigner-Plus Smartcard Pico (all-in-one)** — satu papan untuk Luckfox Pico Mini dengan layar 2,8\", tombol, dan antarmuka kartu pintar SEC1210. [Berkas desain papan](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Pi**."
+msgstr "**Luckfox Pico Pi**."
+
+#: docs/hardware.md
+msgid "**Libre Computer La Frite** AML-S805X-AC (USB camera)."
+msgstr "**Libre Computer La Frite** AML-S805X-AC (kamera USB)."
+
+#: docs/hardware.md
+msgid "Shopping list"
+msgstr "Daftar belanja"
+
+#: docs/hardware.md
+msgid "See the [Shopping List](./shopping_list.md) for the full component list, including the parts available from the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Lihat [Daftar Belanja](./shopping_list.md) untuk daftar komponen lengkap, termasuk komponen yang tersedia di [toko Crypto Guide](https://cryptoguide.tips/shop/)."
+
+#: docs/hardware.md
+msgid "At a minimum you need:"
+msgstr "Minimal Anda memerlukan:"
+
+#: docs/hardware.md
+msgid "A main board (Raspberry Pi / Luckfox Pico / La Frite)"
+msgstr "Papan utama (Raspberry Pi / Luckfox Pico / La Frite)"
+
+#: docs/hardware.md
+msgid "A compatible camera"
+msgstr "Kamera yang kompatibel"
+
+#: docs/hardware.md
+msgid "A supported display (or the all-in-one SeedSigner-Plus Smartcard Pico)"
+msgstr "Layar yang didukung (atau SeedSigner-Plus Smartcard Pico yang all-in-one)"
+
+#: docs/hardware.md
+msgid "A microSD card"
+msgstr "Kartu microSD"
+
+#: docs/hardware.md
+msgid "For smartcard features: a smartcard reader (e.g. the SEC1210 hat) and JavaCards"
+msgstr "Untuk fitur kartu pintar: pembaca kartu pintar (mis. hat SEC1210) dan JavaCard"
+
+#: docs/hardware.md
+msgid "Boards, cameras and displays"
+msgstr "Papan, kamera, dan layar"
+
+#: docs/hardware.md
+msgid "Main boards and cameras: [Shopping List → Main Board and Camera](./shopping_list.md#main-board-and-camera)"
+msgstr "Papan utama dan kamera: [Daftar Belanja → Papan Utama dan Kamera](./shopping_list.md#main-board-and-camera)"
+
+#: docs/hardware.md
+msgid "Displays: [Shopping List → Display](./shopping_list.md#display) and the display table in [Hardware platform support](./hardware_platform_support.md)"
+msgstr "Layar: [Daftar Belanja → Layar](./shopping_list.md#display) dan tabel layar di [Dukungan platform perangkat keras](./hardware_platform_support.md)"
+
+#: docs/hardware.md
+msgid "Pin mappings and profiles: [IO config](./io_config.md)"
+msgstr "Pemetaan pin dan profil: [Konfigurasi IO](./io_config.md)"
+
+#: docs/hardware.md
+msgid "Smartcard hardware"
+msgstr "Perangkat keras kartu pintar"
+
+#: docs/hardware.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers and wiring"
+msgstr "[Integrasi dan pemasangan kartu pintar](./smartcard_support_installation.md) — pembaca dan pengabelan"
+
+#: docs/hardware.md
+msgid "[Electronics designs](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — smartcard hats and the all-in-one Luckfox board"
+msgstr "[Desain elektronik](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — hat kartu pintar dan papan Luckfox all-in-one"
+
+#: docs/hardware.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what to flash onto a card"
+msgstr "[Applet JavaCard bawaan](./javacard_applets.md) — apa yang dipasang ke kartu"
+
+#: docs/hardware.md
+msgid "Cases and assembly"
+msgstr "Casing dan perakitan"
+
+#: docs/hardware.md
+msgid "Free 3D-printable cases live in the [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) folder:"
+msgstr "Casing gratis yang dapat dicetak 3D ada di folder [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures):"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill and more"
+msgstr "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill, dan lainnya"
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Mini/Max adaptor boards** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+msgstr "**Papan adaptor Luckfox Pico Mini/Max** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (the camera is held with 2x M2 6–8 mm screws; the body and faceplate depend on the mounting method and board revision)"
+msgstr "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (kamera dipasang dengan 2x sekrup M2 6–8 mm; badan dan pelat depan bergantung pada metode pemasangan dan revisi papan)"
+
+#: docs/hardware.md
+msgid "Ready-made cases and kits are also sold at the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Casing dan kit siap pakai juga dijual di [toko Crypto Guide](https://cryptoguide.tips/shop/)."
+
+#: docs/hardware.md
+msgid "Related hardware docs"
+msgstr "Dokumentasi perangkat keras terkait"
+
+#: docs/hardware.md
+msgid "[Battery](./battery.md) — battery monitoring hardware"
+msgstr "[Baterai](./battery.md) — perangkat keras pemantau baterai"
+
+#: docs/hardware.md
+msgid "[Legacy hardware](./legacy_hardware.md) — older Raspberry Pi revisions"
+msgstr "[Perangkat keras lama](./legacy_hardware.md) — revisi Raspberry Pi yang lebih tua"
+
 #: docs/hardware_platform_support.md
 msgid "Hardware Platform Support"
 msgstr "Platform perangkat keras yang didukung"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports multiple hardware platforms via runtime profile detection and per-platform IO mappings."
+msgstr "SeedSigner mendukung beberapa platform perangkat keras lewat deteksi profil saat aplikasi berjalan dan pemetaan IO per platform."
+
+#: docs/hardware_platform_support.md
+msgid "For a consolidated per-profile mapping table and GPIO40 header reference, see `docs/io_config.md`."
+msgstr "Untuk tabel pemetaan gabungan per profil dan referensi header GPIO40, lihat `docs/io_config.md`."
+
+#: docs/hardware_platform_support.md
+msgid "Where platform support is defined"
+msgstr "Di mana dukungan platform didefinisikan"
+
+#: docs/hardware_platform_support.md
+msgid "Source of truth for supported models, detection regex patterns, and IO pin maps."
+msgstr "Sumber kebenaran untuk model yang didukung, pola regex deteksi, dan peta pin IO."
+
+#: docs/hardware_platform_support.md
+msgid "Loads platform definitions and resolves runtime profile to hardware profile."
+msgstr "Memuat definisi platform dan menentukan profil perangkat keras dari profil runtime."
+
+#: docs/hardware_platform_support.md
+msgid "Detects runtime profile from `/proc/device-tree/model`."
+msgstr "Mendeteksi profil runtime dari `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Applies platform defaults for hardware profile, display config, and camera rotation."
+msgstr "Menerapkan nilai bawaan platform untuk profil perangkat keras, konfigurasi layar, dan rotasi kamera."
+
+#: docs/hardware_platform_support.md
+msgid "How detection works"
+msgstr "Cara kerja deteksi"
+
+#: docs/hardware_platform_support.md
+msgid "Device model string is read from `/proc/device-tree/model`."
+msgstr "String model perangkat dibaca dari `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Regex patterns in `io_config.json` are matched to select a `runtime_profile`."
+msgstr "Pola regex di `io_config.json` dicocokkan untuk memilih `runtime_profile`."
+
+#: docs/hardware_platform_support.md
+msgid "Runtime profile is mapped to a hardware profile (`shortname`, e.g. `RPI_40`)."
+msgstr "Profil runtime dipetakan ke profil perangkat keras (`shortname`, mis. `RPI_40`)."
+
+#: docs/hardware_platform_support.md
+msgid "Hardware profile pin mappings are used by hardware modules (display, buttons, camera)."
+msgstr "Pemetaan pin pada profil perangkat keras dipakai oleh modul perangkat keras (layar, tombol, kamera)."
+
+#: docs/hardware_platform_support.md
+msgid "Supported platform profiles"
+msgstr "Profil platform yang didukung"
+
+#: docs/hardware_platform_support.md
+msgid "Current profiles in `io_config.json`:"
+msgstr "Profil saat ini di `io_config.json`:"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_40` (Raspberry Pi 40-pin variants, includes Zero/Zero W/Zero 2 W and newer Pis)"
+msgstr "`RPI_40` (varian Raspberry Pi 40-pin, mencakup Zero/Zero W/Zero 2 W dan Pi yang lebih baru)"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_26` (legacy Raspberry Pi 26-pin variants)"
+msgstr "`RPI_26` (varian lama Raspberry Pi 26-pin)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_22` (Luckfox Pico 22-pin)"
+msgstr "`FOX_22` (Luckfox Pico 22-pin)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_40` (Luckfox Pico 40-pin)"
+msgstr "`FOX_40` (Luckfox Pico 40-pin)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_PI` (Luckfox Pico Pi)"
+msgstr "`FOX_PI` (Luckfox Pico Pi)"
+
+#: docs/hardware_platform_support.md
+msgid "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB camera)"
+msgstr "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, kamera USB)"
+
+#: docs/hardware_platform_support.md
+msgid "Supported displays"
+msgstr "Layar yang didukung"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports several SPI display modules. The active display driver is selected via **Settings → Hardware → Display type** (or via a SettingsQR)."
+msgstr "SeedSigner mendukung beberapa modul layar SPI. Driver layar aktif dipilih lewat **Settings → Hardware → Display type** (atau lewat SettingsQR)."
+
+#: docs/hardware_platform_support.md docs/shopping_list.md
+msgid "Display"
+msgstr "Layar"
+
+#: docs/hardware_platform_support.md
+msgid "Config value"
+msgstr "Nilai konfigurasi"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution"
+msgstr "Resolusi"
+
+#: docs/hardware_platform_support.md docs/io_config.md
+msgid "Driver"
+msgstr "Driver"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.3\" LCD HAT (ST7789)"
+msgstr "Waveshare 1.3\" LCD HAT (ST7789)"
+
+#: docs/hardware_platform_support.md
+msgid "Default; original SeedSigner display"
+msgstr "Bawaan; layar SeedSigner asli"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240 (e.g. 2.0\" IPS)"
+msgstr "ST7789 320×240 (mis. IPS 2,0\")"
+
+#: docs/hardware_platform_support.md
+msgid "Natively portrait; 90° rotation applied"
+msgstr "Aslinya potret; rotasi 90° diterapkan"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.44\" LCD HAT (ST7735S)"
+msgstr "Waveshare 1.44\" LCD HAT (ST7735S)"
+
+#: docs/hardware_platform_support.md
+msgid "UI renders at 240×240 and downscales"
+msgstr "UI dirender pada 240×240 lalu diperkecil"
+
+#: docs/hardware_platform_support.md
+msgid "ILI9341 320×240"
+msgstr "ILI9341 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "Beta support"
+msgstr "Dukungan beta"
+
+#: docs/hardware_platform_support.md
+msgid "The Waveshare 1.3\" and 1.44\" LCD HATs share the same GPIO40 header pinout and use the same `RPI_40` hardware profile — only the display driver setting differs. See `docs/io_config.md` for wiring details."
+msgstr "Waveshare 1.3\" dan 1.44\" LCD HAT memiliki pinout header GPIO40 yang sama dan memakai profil perangkat keras `RPI_40` yang sama — hanya pengaturan driver layarnya yang berbeda. Lihat `docs/io_config.md` untuk detail pengabelan."
+
+#: docs/hardware_platform_support.md
+msgid "Display switching shortcut (very-long-press)"
+msgstr "Pintasan pergantian layar (tekan sangat lama)"
+
+#: docs/hardware_platform_support.md
+msgid "While on the **home screen**, holding the joystick in one direction for **5 seconds or more** will switch the display driver without navigating to Settings. This is useful when the current display setting doesn't match the physical hardware (e.g. after swapping HATs) and the screen is unreadable."
+msgstr "Saat berada di **layar utama**, menahan joystick ke satu arah selama **5 detik atau lebih** akan mengganti driver layar tanpa membuka Pengaturan. Ini berguna bila pengaturan layar saat ini tidak sesuai dengan perangkat keras fisiknya (mis. setelah menukar HAT) dan layar tidak terbaca."
+
+#: docs/hardware_platform_support.md
+msgid "Joystick direction"
+msgstr "Arah joystick"
+
+#: docs/hardware_platform_support.md
+msgid "Switches to"
+msgstr "Beralih ke"
+
+#: docs/hardware_platform_support.md
+msgid "**Up** (hold 5 s)"
+msgstr "**Atas** (tahan 5 dtk)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 240×240"
+msgstr "ST7789 240×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Right** (hold 5 s)"
+msgstr "**Kanan** (tahan 5 dtk)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240"
+msgstr "ST7789 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Down** (hold 5 s)"
+msgstr "**Bawah** (tahan 5 dtk)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7735 128×128"
+msgstr "ST7735 128×128"
+
+#: docs/hardware_platform_support.md
+msgid "The setting is persisted if **Persistent Settings** is enabled. After switching, the home screen re-renders automatically with the new display dimensions."
+msgstr "Pengaturan ini disimpan bila **Persistent Settings** diaktifkan. Setelah beralih, layar utama otomatis dirender ulang dengan dimensi layar yang baru."
+
+#: docs/hardware_platform_support.md
+msgid "Button GPIO mapping format"
+msgstr "Format pemetaan GPIO tombol"
+
+#: docs/hardware_platform_support.md
+msgid "Button mappings live under each model's `buttons` object."
+msgstr "Pemetaan tombol berada di bawah objek `buttons` setiap model."
+
+#: docs/hardware_platform_support.md
+msgid "Accepted entry formats:"
+msgstr "Format entri yang diterima:"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip1\", 25]`"
+msgstr "Contoh: `[\"/dev/gpiochip1\", 25]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+msgstr "Contoh: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`[line]` (platforms using global line numbering with periphery)"
+msgstr "`[line]` (platform yang memakai penomoran line global dengan periphery)"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[58]`"
+msgstr "Contoh: `[58]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[6, \"pull_up\"]`"
+msgstr "Contoh: `[6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`bias` is optional. When present as the last string element (e.g. `[chip, line, \"pull_up\"]` or `[line, \"pull_up\"]`), it is passed to `periphery.GPIO(..., bias=<value>)`. When absent, input GPIO is opened without an explicit bias."
+msgstr "`bias` bersifat opsional. Bila ada sebagai elemen string terakhir (mis. `[chip, line, \"pull_up\"]` atau `[line, \"pull_up\"]`), nilainya diteruskan ke `periphery.GPIO(..., bias=<value>)`. Bila tidak ada, GPIO masukan dibuka tanpa bias eksplisit."
+
+#: docs/hardware_platform_support.md
+msgid "For Raspberry Pi profiles (`RPI_40`, `RPI_26`), button entries are configured with inline `\"pull_up\"` bias to match active-low button reads."
+msgstr "Untuk profil Raspberry Pi (`RPI_40`, `RPI_26`), entri tombol dikonfigurasi dengan bias `\"pull_up\"` sebaris agar sesuai dengan pembacaan tombol aktif-rendah."
+
+#: docs/hardware_platform_support.md
+msgid "IO mapping summary by profile"
+msgstr "Ringkasan pemetaan IO per profil"
+
+#: docs/hardware_platform_support.md
+msgid "This is a quick reference summary of the mappings currently defined in `src/seedsigner/hardware/io_config.json`."
+msgstr "Ini adalah ringkasan referensi cepat untuk pemetaan yang saat ini didefinisikan di `src/seedsigner/hardware/io_config.json`."
+
+#: docs/hardware_platform_support.md
+msgid "Display:"
+msgstr "Layar:"
+
+#: docs/hardware_platform_support.md
+msgid "SPI: `bus 0`, `device 0`"
+msgstr "SPI: `bus 0`, `device 0`"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`):"
+msgstr "Tombol (semua dengan `\"pull_up\"`):"
+
+#: docs/hardware_platform_support.md
+msgid "Camera:"
+msgstr "Kamera:"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `480x480`"
+msgstr "Resolusi: `480x480`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `4`"
+msgstr "Laju bingkai: `4`"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video12`"
+msgstr "Perangkat: `/dev/video12`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `GREY`"
+msgstr "Format piksel: `GREY`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `6`"
+msgstr "Laju bingkai: `6`"
+
+#: docs/hardware_platform_support.md
+msgid "Display (explicit gpiochip + line selectors; 7J1 header, Waveshare-compatible physical pin positions):"
+msgstr "Layar (pemilih gpiochip + line eksplisit; header 7J1, posisi pin fisik kompatibel dengan Waveshare):"
+
+#: docs/hardware_platform_support.md
+msgid "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+msgstr "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+
+#: docs/hardware_platform_support.md
+msgid "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+msgstr "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+msgstr "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`; explicit gpiochip + line mappings):"
+msgstr "Tombol (semua dengan `\"pull_up\"`; pemetaan gpiochip + line eksplisit):"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+msgstr "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+msgstr "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+msgstr "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+msgstr "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+msgstr "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+msgstr "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+msgstr "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+msgstr "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+
+#: docs/hardware_platform_support.md
+msgid "Camera (USB):"
+msgstr "Kamera (USB):"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video1`"
+msgstr "Perangkat: `/dev/video1`"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `1280x720`"
+msgstr "Resolusi: `1280x720`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `YUYV`"
+msgstr "Format piksel: `YUYV`"
 
 #: docs/io_config.md
 msgid "IO Config Reference"
@@ -1158,10 +3688,6 @@ msgstr "Panduan cepat 07 — Cadangan SLIP-39"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 membagi seed menjadi beberapa bagian; dibutuhkan jumlah minimum (ambang) untuk membangunnya kembali. Panduan ini membuat cadangan 2 dari 3 dan menyimpan bagiannya di kartu SeedKeeper."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 **nonaktif secara bawaan**. Aktifkan dulu **SLIP39 seeds** di **Settings → Advanced**. Aktifkan **Extendable SLIP39 shares** bila Anda berencana memperluas cadangan nanti."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"

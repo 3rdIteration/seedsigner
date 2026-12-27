@@ -25,7 +25,8 @@ contains no derivation data — to be signed by a single key.
 
 1. Enable **WIF keys**.
 2. Provide the key by scanning a WIF QR code, or by loading an unsealed Satodime slot
-   (**Satodime → slot → Load Key to SeedSigner**).
+   (**Satodime Functions → Key Slots**, choose the slot, then
+   **Load Key to SeedSigner**).
 3. Scan the PSBT from a wallet that watches that key's address.
 4. Review and sign.
 

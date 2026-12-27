@@ -13,9 +13,8 @@ a SeedKeeper, and store individual shares on a SeedKeeper.
 ## Enabling SLIP-39
 
 SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in
-Settings → Advanced. Enable **Extendable SLIP39 shares** if you want shares that can be
-extended with additional groups later (also the default for Satochip/Specter
-compatibility).
+Settings → Advanced. **Extendable SLIP39 shares** is enabled by default: it lets you
+regenerate a new set of shares for the same seed later.
 
 ## Creating shares
 

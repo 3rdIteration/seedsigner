@@ -17,7 +17,7 @@ QR code, or save it to a **SeedKeeper** smartcard.
 | Type | What you get |
 |---|---|
 | **Custom** | A random string with your choice of character sets |
-| **Diceware-EFF Short** | EFF short wordlist passphrase (fewer, longer words) |
+| **Diceware-EFF Short** | EFF short wordlist passphrase (shorter words, but more of them) |
 | **Diceware-EFF Long** | EFF long wordlist passphrase |
 | **Diceware-BIP39** | A passphrase built from the BIP-39 wordlist |
 | **Base85 / Base64 / Hex** | Random strings in the chosen alphabet |
@@ -35,7 +35,7 @@ character sets to include.
 |---|---|
 | **System RNG** | The device's hardware/OS random number generator |
 | **Camera** | Entropy from camera sensor noise |
-| **Dice** | Entropy from rolls you enter (6 / 10 / 20-sided dice) |
+| **Dice** | Entropy from rolls you enter (6 / 10 / 20 sides) |
 | **BIP85** | Deterministically derive the password from a loaded seed |
 
 The **System RNG** is health-monitored in the background. If the RNG monitor has flagged

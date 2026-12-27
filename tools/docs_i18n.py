@@ -11,6 +11,13 @@ never show a stale translation.
     python tools/docs_i18n.py check             # validate every .po
     python tools/docs_i18n.py stage docs OUT    # one markdown tree per language in OUT/
 
+The SeedSigner OS pages and their translations live in the seedsigner-os repository, in
+`docs/` and `docs/l10n/`. Maintain those with `--docs`:
+
+    python tools/docs_i18n.py extract --docs ../seedsigner-os/docs
+
+tools/mirror_os_docs.sh copies both here, to docs/os/, before the site is built.
+
 `stage` output is what tools/build_docs_site.sh feeds to Jekyll. See l10n/README.md.
 
 On-screen labels: write them in translations exactly as in the English docs, in bold, e.g.
@@ -37,6 +44,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS = REPO_ROOT / "docs"
 PO_DIR = REPO_ROOT / "l10n" / "docs"
 POT = PO_DIR / "docs.pot"
+OS_PO_DIR = DOCS / "os" / "l10n"
 UPSTREAM_L10N = REPO_ROOT / "src/seedsigner/resources/seedsigner-translations/l10n"
 FORK_L10N = REPO_ROOT / "l10n" / "fork"
 LOCALIZED_IMAGES = "img/guide-i18n"
@@ -257,10 +265,14 @@ def nav_entries(nav: dict):
 
 def source_pages(docs: Path) -> list:
     return [p for p in sorted(docs.rglob("*.md"))
-            if p.relative_to(docs).parts[0] not in ("os", "nav") and p.name != "index.md"]
+            if p.relative_to(docs).parts[0] not in ("os", "nav", "l10n") and p.name != "index.md"]
 
 
-def extract() -> Catalog:
+def po_dir(docs: Path) -> Path:
+    return PO_DIR if docs == DOCS else docs / "l10n"
+
+
+def extract(docs: Path = DOCS) -> Catalog:
     pot = Catalog(project="seedsigner docs", charset="utf-8")
 
     ui = ui_msgids()
@@ -270,19 +282,20 @@ def extract() -> Catalog:
             return
         pot.add(text, locations=[(where, None)], auto_comments=[comment] if comment else [])
 
-    for text in SITE_STRINGS.values():
-        add(text, "tools/docs_i18n.py")
-    config = yaml.safe_load((DOCS / "_config.yml").read_text(encoding="utf-8"))
-    for key in ("title", "description", "footer_content"):
-        add(config[key].strip(), "docs/_config.yml")
-    nav = yaml.safe_load((DOCS / "nav.yml").read_text(encoding="utf-8"))
-    for entry in nav_entries(nav):
-        for key in ("title", "desc"):
-            if entry.get(key) and is_translatable(entry[key]):
-                add(entry[key].strip(), "docs/nav.yml")
+    if docs == DOCS:
+        for text in SITE_STRINGS.values():
+            add(text, "tools/docs_i18n.py")
+        config = yaml.safe_load((DOCS / "_config.yml").read_text(encoding="utf-8"))
+        for key in ("title", "description", "footer_content"):
+            add(config[key].strip(), "docs/_config.yml")
+        nav = yaml.safe_load((DOCS / "nav.yml").read_text(encoding="utf-8"))
+        for entry in nav_entries(nav):
+            for key in ("title", "desc"):
+                if entry.get(key) and is_translatable(entry[key]):
+                    add(entry[key].strip(), "docs/nav.yml")
 
-    for page in source_pages(DOCS):
-        where = page.relative_to(REPO_ROOT).as_posix()
+    for page in source_pages(docs):
+        where = page.relative_to(docs.parent).as_posix()
 
         def collect(text, kind):
             add(text, where, None if kind == "text" else kind)
@@ -292,8 +305,8 @@ def extract() -> Catalog:
     return pot
 
 
-def po_locales() -> list:
-    return sorted(p.stem for p in PO_DIR.glob("*.po"))
+def po_locales(docs: Path = DOCS) -> list:
+    return sorted(p.stem for p in po_dir(docs).glob("*.po"))
 
 
 def write_catalog(path: Path, catalog: Catalog):
@@ -301,11 +314,15 @@ def write_catalog(path: Path, catalog: Catalog):
         write_po(f, catalog, width=0, omit_header=False, sort_by_file=False, ignore_obsolete=True)
 
 
-def translations(locale: str) -> dict:
-    path = PO_DIR / f"{locale}.po"
-    if not path.is_file():
-        return {}
-    return {m.id: m.string for m in load(path, locale) if m.id and m.string and not m.fuzzy}
+def translations(locale: str, *dirs: Path) -> dict:
+    """The translated messages of l10n/docs, or of `dirs`: the first one with a message wins."""
+    done = {}
+    for path in [d / f"{locale}.po" for d in dirs or (PO_DIR,)]:
+        if path.is_file():
+            for m in load(path, locale):
+                if m.id and m.string and not m.fuzzy:
+                    done.setdefault(m.id, m.string)
+    return done
 
 
 def ui_labels(locale: str) -> dict:
@@ -344,14 +361,20 @@ def only_labels(text: str, ui: set) -> bool:
 """****************************************************************************
     Commands
 ****************************************************************************"""
-def cmd_extract(_args) -> int:
-    PO_DIR.mkdir(parents=True, exist_ok=True)
-    pot = extract()
-    write_catalog(POT, pot)
+def docs_folder(args) -> Path:
+    return Path(args.docs).resolve() if getattr(args, "docs", None) else DOCS
+
+
+def cmd_extract(args) -> int:
+    docs = docs_folder(args)
+    folder = po_dir(docs)
+    folder.mkdir(parents=True, exist_ok=True)
+    pot = extract(docs)
+    write_catalog(folder / "docs.pot", pot)
     for locale in LANGUAGES:
         if locale == "en":
             continue
-        path = PO_DIR / f"{locale}.po"
+        path = folder / f"{locale}.po"
         catalog = load(path, locale) if path.is_file() else Catalog(locale=locale)
         known = {m.id: m.string for m in catalog if m.id and m.string}
         merged = Catalog(locale=locale, project="seedsigner docs", charset="utf-8")
@@ -360,7 +383,7 @@ def cmd_extract(_args) -> int:
             if message.id in known:
                 merged.add(message.id, known[message.id], locations=message.locations)
         write_catalog(path, merged)
-    print(f"{POT.relative_to(REPO_ROOT)}: {len(pot)} messages")
+    print(f"{folder / 'docs.pot'}: {len(pot)} messages")
     return 0
 
 
@@ -378,11 +401,12 @@ def page_messages(docs: Path) -> dict:
     return pages
 
 
-def cmd_status(_args) -> int:
-    pages = page_messages(DOCS)
+def cmd_status(args) -> int:
+    docs = docs_folder(args)
+    pages = page_messages(docs)
     print(f"{'locale':<12}{'messages':>10}{'pages':>14}")
-    for locale in po_locales():
-        done = translations(locale)
+    for locale in po_locales(docs):
+        done = translations(locale, po_dir(docs))
         complete = sum(all(m in done for m in messages) for messages in pages.values())
         print(f"{locale:<12}{len(done):>10}{complete:>8} of {len(pages)}")
     return 0
@@ -397,10 +421,11 @@ def mnemonic_words() -> set:
     return set(bip39.WORDLIST) | set(WORDLIST)
 
 
-def mnemonic_runs(text: str, words: set, min_length: int = 6) -> list:
+def mnemonic_runs(text: str, words: set, min_length: int = min(MNEMONIC_LENGTHS)) -> list:
     """
     Runs of consecutive wordlist words long enough to be a mnemonic. Ordinary English
-    contains plenty of single wordlist words ("card", "you"), so those don't count.
+    contains plenty of wordlist words ("card", "you"), even several in a row, so shorter
+    runs don't count.
     """
     runs, run = [], []
     for token in re.findall(r"\S+", text) + [""]:
@@ -436,20 +461,21 @@ def message_errors(source: str, translated: str, words: set) -> list:
     return errors
 
 
-def cmd_check(_args) -> int:
-    pot_ids = {m.id for m in extract() if m.id}
+def cmd_check(args) -> int:
+    docs = docs_folder(args)
+    pot_ids = {m.id for m in extract(docs) if m.id}
     words = mnemonic_words()
     ui = ui_msgids()
     failures = 0
-    if {m.id for m in load(POT) if m.id} != pot_ids:
+    if {m.id for m in load(po_dir(docs) / "docs.pot") if m.id} != pot_ids:
         print("ERROR docs.pot is out of date: run tools/docs_i18n.py extract")
         failures += 1
-    for locale in po_locales():
+    for locale in po_locales(docs):
         if locale not in LANGUAGES:
             print(f"ERROR {locale}.po is not in LANGUAGES")
             failures += 1
             continue
-        for source, translated in translations(locale).items():
+        for source, translated in translations(locale, po_dir(docs)).items():
             errors = message_errors(source, translated, words)
             # A label has to be one the device knows, or it stays English on the page
             english = {part for match in BOLD_RE.finditer(source) for part in match[1].split(ARROW)}
@@ -519,7 +545,7 @@ def add_notices(text: str, notices: list) -> str:
 
 def stage_locale(docs: Path, out: Path, locale: str) -> int:
     """Write the translated markdown tree; returns the number of fully translated pages."""
-    done = translations(locale)
+    done = translations(locale, PO_DIR, OS_PO_DIR)
     labels = ui_labels(locale)
     ui = ui_msgids()
     rtl = locale in RTL_LOCALES
@@ -618,7 +644,7 @@ def cmd_stage(args) -> int:
         tag = LANGUAGES[locale][0]
         tree = out / tag
         if locale == "en":
-            shutil.copytree(docs, tree)
+            shutil.copytree(docs, tree, ignore=shutil.ignore_patterns("*.po", "*.pot"))
             for page in docs.rglob("*.md"):
                 text = page.read_text(encoding="utf-8")
                 fixed = fix_targets(text, page, docs, locale, False)
@@ -640,7 +666,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
     for name, func in (("extract", cmd_extract), ("status", cmd_status), ("check", cmd_check)):
-        commands.add_parser(name).set_defaults(func=func)
+        command = commands.add_parser(name)
+        command.add_argument("--docs", help="another repository's docs folder, with its translations in l10n/")
+        command.set_defaults(func=func)
     stage = commands.add_parser("stage")
     stage.add_argument("docs")
     stage.add_argument("out")

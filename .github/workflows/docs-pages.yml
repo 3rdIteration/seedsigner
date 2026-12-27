@@ -41,12 +41,12 @@ jobs:
       # The device's own translations: the docs quote on-screen labels from them
       - name: Check out the upstream translations
         run: git submodule update --init --depth 1 src/seedsigner/resources/seedsigner-translations
-      - name: Mirror SeedSigner OS docs into docs/os/
-        run: tools/mirror_os_docs.sh
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python3 -m pip install --quiet pyyaml babel
+      - name: Mirror SeedSigner OS docs into docs/os/
+        run: tools/mirror_os_docs.sh
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"

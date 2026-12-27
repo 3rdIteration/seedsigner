@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 17:14+0000\n"
+"POT-Creation-Date: 2026-12-27 20:52+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -391,25 +391,106 @@ msgstr "[Luckfox Pico: збірка та розробка](./os/luckfox/README.m
 msgid "Battery calibration (UPS HAT)"
 msgstr "Калібрування акумулятора (UPS HAT)"
 
+#: docs/battery.md
+msgid "SeedSigner works out of the box with the [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm). The stock 1000mAh battery provides about 4 hours of runtime."
+msgstr "SeedSigner працює з [Waveshare UPS HAT (C)](https://www.waveshare.com/ups-hat-c.htm) без додаткових налаштувань. Штатний акумулятор на 1000 мА·год забезпечує близько 4 годин роботи."
+
+#: docs/battery.md
+msgid "The battery meter will also work with any hardware that uses an INA219 battery meter connected over I2C at address `0x43`."
+msgstr "Індикатор заряду працюватиме й з будь-яким обладнанням, у якому використано вимірювач батареї INA219, підключений через I2C за адресою `0x43`."
+
+#: docs/battery.md
+msgid "Battery curves and calibration"
+msgstr "Криві розряду та калібрування"
+
+#: docs/battery.md
+#, python-format
+msgid "Calibration runs the discharge test from **Tools → Battery Calibration**, logging a voltage sample every minute while the device discharges. That log is converted into a voltage-to-percent curve in 5% steps and written to the microSD card as `custom_battery_discharge_curve.json` (in the MicroSD directory)."
+msgstr "Під час калібрування виконується тест розряду (**Tools → Battery Calibration**): поки пристрій розряджається, щохвилини записується значення напруги. Цей журнал перетворюється на криву залежності відсотка заряду від напруги з кроком 5% і записується на картку microSD як `custom_battery_discharge_curve.json` (у каталозі MicroSD)."
+
+#: docs/battery.md
+msgid "By default, the battery meter assumes a standard 3.7V LiPo cell."
+msgstr "За замовчуванням індикатор заряду розрахований на стандартний елемент LiPo 3,7 В."
+
+#: docs/battery.md
+msgid "On boot, SeedSigner loads the custom curve when it exists; otherwise it falls back to the built-in default curve."
+msgstr "Під час завантаження SeedSigner використовує власну криву, якщо вона є; інакше — вбудовану криву за замовчуванням."
+
 #: docs/bip85.md
 msgid "BIP85 Child Seeds"
 msgstr "Дочірні seed BIP85"
+
+#: docs/bip85.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deterministically derives **child seeds** from a parent seed. The same parent seed and index always produce the same child, so you can back up one seed phrase and derive as many child wallets as you like from it."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) детерміновано виводить **дочірні seed'и** з батьківського seed. Той самий батьківський seed і той самий індекс завжди дають той самий дочірній seed, тож можна зробити резервну копію однієї seed-фрази й вивести з неї скільки завгодно дочірніх гаманців."
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85 support lets you generate a child seed, load it, and use it like any other in-memory seed. (BIP85 is also used for [GPG keys](./gpg_tools.md), which have their own documentation.)"
+msgstr "Підтримка BIP85 у SeedSigner дає змогу створити дочірній seed, завантажити його та використовувати як будь-який інший seed у пам'яті. (BIP85 використовується також для [ключів GPG](./gpg_tools.md), про які є окрема документація.)"
+
+#: docs/bip85.md
+msgid "Generating a child seed"
+msgstr "Створення дочірнього seed"
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Load the **parent** seed."
 msgstr "Завантажте **основний** seed."
 
+#: docs/bip85.md
+msgid "On the seed's **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "На екрані **Seed Options** потрібного seed виберіть **BIP-85 child seed**."
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Choose the child's word count: **12**, **18** or **24 words**."
 msgstr "Виберіть кількість слів дочірнього seed: **12**, **18** або **24 слова**."
+
+#: docs/bip85.md
+msgid "Choose the **index** (0, 1, 2, …). Different indexes give different children."
+msgstr "Виберіть **індекс** (0, 1, 2, …). Різні індекси дають різні дочірні seed'и."
+
+#: docs/bip85.md
+msgid "SeedSigner derives the child and shows it. You can verify/transcribe it like any seed, or finalize it into memory to use for signing."
+msgstr "SeedSigner виводить дочірній seed і показує його. Його можна перевірити чи переписати, як будь-який seed, або завершити й залишити в пам'яті, щоб використовувати для підпису."
 
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
 msgstr "Параметр **BIP-85 child seeds** має бути увімкнено в **Settings → Advanced** (увімкнено за замовчуванням)."
 
+#: docs/bip85.md
+msgid "Using a child seed"
+msgstr "Використання дочірнього seed"
+
+#: docs/bip85.md
+msgid "A finalized child seed behaves like a normal seed:"
+msgstr "Завершений дочірній seed поводиться як звичайний seed:"
+
+#: docs/bip85.md
+msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
+msgstr "**Backup seed** (слова, SeedQR або запис на SeedKeeper)"
+
 #: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
 msgid "Scan a PSBT to sign with it."
 msgstr "Відсканувати PSBT, щоб підписати її."
+
+#: docs/bip85.md
+msgid "Because derivation is deterministic, you do **not** need to back up each child seed — backing up the parent seed and recording the index is enough. That is the point of BIP85, and also its risk: anyone with the parent seed can derive every child."
+msgstr "Оскільки деривація детермінована, робити резервну копію кожного дочірнього seed **не** потрібно — достатньо резервної копії батьківського seed і записаного індексу. У цьому суть BIP85, але й його ризик: кожен, хто має батьківський seed, може вивести всі дочірні."
+
+#: docs/bip85.md
+msgid "BIP85 in the Password Generator"
+msgstr "BIP85 у генераторі паролів"
+
+#: docs/bip85.md
+msgid "The [Password Generator](./password_generator.md) can use **BIP85** as its entropy source to derive a password deterministically from a loaded seed, for password types it supports."
+msgstr "[Генератор паролів](./password_generator.md) може використовувати **BIP85** як джерело ентропії, щоб детерміновано вивести пароль із завантаженого seed для тих типів паролів, які це підтримують."
+
+#: docs/bip85.md
+msgid "Version history"
+msgstr "Історія версій"
+
+#: docs/bip85.md
+msgid "SeedSigner's BIP85-derived **GPG** keys have changed derivation scheme across releases; see [BIP85 GPG version history](./bip85_gpg_version_history.md). Plain BIP85 child seeds use the standard BIP85 path."
+msgstr "Схема деривації ключів **GPG**, які SeedSigner виводить через BIP85, змінювалася від релізу до релізу; див. [історію версій BIP85 GPG](./bip85_gpg_version_history.md). Звичайні дочірні seed'и BIP85 використовують стандартний шлях BIP85."
 
 #: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
 #: docs/multisig_descriptors.md docs/password_generator.md
@@ -430,39 +511,1004 @@ msgstr "Див. також"
 msgid "BIP85 GPG Version History"
 msgstr "Історія версій BIP85 GPG"
 
+#: docs/bip85_gpg_version_history.md
+msgid "SeedSigner implements [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) for deterministic GPG key derivation. The derivation scheme has evolved through several versions as the spec and available hardware matured."
+msgstr "SeedSigner реалізує [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) для детермінованої деривації ключів GPG. Із розвитком специфікації та доступного обладнання схема деривації змінилася кілька разів."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Overview"
+msgstr "Огляд"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Version"
+msgstr "Версія"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Period"
+msgstr "Період"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Tags"
+msgstr "Теги"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Key change"
+msgstr "Основна зміна"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Aug 31 – Sep 14, 2025"
+msgstr "31 серпня – 14 вересня 2025"
+
+#: docs/bip85_gpg_version_history.md
+msgid "*(development only, no release)*"
+msgstr "*(лише розробка, без релізу)*"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Initial implementation; all keys use app 828365"
+msgstr "Початкова реалізація; усі ключі використовують застосунок 828365"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Sep 15, 2025 – Mar 8, 2026"
+msgstr "15 вересня 2025 – 8 березня 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Separate BIP85 app per curve"
+msgstr "Окремий застосунок BIP85 для кожної кривої"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Mar 9, 2026 – Jun 2026"
+msgstr "9 березня 2026 – червень 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified app 828365 with `key_type` codes"
+msgstr "Єдиний застосунок 828365 з кодами `key_type`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Jun 2026+"
+msgstr "З червня 2026"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Split RSA (828365) and ECC (828366) apps"
+msgstr "Розділення на застосунки RSA (828365) та ECC (828366)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA spec path (`m/83696968'/828365'/{bits}'/{index}'`)"
+msgstr "Шлях RSA за специфікацією (`m/83696968'/828365'/{bits}'/{index}'`)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Detailed per-version description"
+msgstr "Докладний опис версій"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v0 (development — unreleased)"
+msgstr "v0 (розробка — не випущено)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "First working implementation. Every curve used the same BIP85 app number and a simple `[param, index]` path."
+msgstr "Перша робоча реалізація. Усі криві використовували той самий номер застосунку BIP85 і простий шлях `[param, index]`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**App**: `828365'` for all key types"
+msgstr "**Застосунок**: `828365'` для всіх типів ключів"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{param}'/{index}'`"
+msgstr "**Формат шляху**: `m/83696968'/828365'/{param}'/{index}'`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Param**: `{key_bits}` for RSA (e.g. 2048), `259` for Curve25519, `256` for ECDSA curves"
+msgstr "**Параметр**: `{key_bits}` для RSA (наприклад, 2048), `259` для Curve25519, `256` для кривих ECDSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+msgstr "**Криві**: RSA 2048/3072/4096, Curve25519, secp256k1, NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: None — development-only. The compatible upstream [bipsea](https://github.com/3rdIteration/bipsea) test vectors were never generated for this version."
+msgstr "**Теги**: немає — лише розробка. Сумісні тестові вектори проєкту [bipsea](https://github.com/3rdIteration/bipsea) для цієї версії ніколи не створювалися."
+
+#: docs/bip85_gpg_version_history.md
+msgid "v1 (tagged releases B4 through B8)"
+msgstr "v1 (теговані релізи від B4 до B8)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Each curve got its own BIP85 app number. ECC was restricted to 256-bit."
+msgstr "Кожна крива отримала власний номер застосунку BIP85. ECC було обмежено 256 бітами."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**:"
+msgstr "**Застосунки**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve"
+msgstr "Крива"
+
+#: docs/bip85_gpg_version_history.md
+msgid "App"
+msgstr "Застосунок"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA"
+msgstr "RSA"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Curve25519"
+msgstr "Curve25519"
+
+#: docs/bip85_gpg_version_history.md
+msgid "secp256k1"
+msgstr "secp256k1"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256"
+msgstr "NIST P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256"
+msgstr "Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+msgstr "**Формат шляху**: `m/83696968'/{app}'/256'/{index}'` (ECC); `m/83696968'/828365'/{bits}'/{index}'` (RSA)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**: Not used — the curve was encoded in the app number"
+msgstr "**Коди типів ключів**: не використовуються — крива була закодована в номері застосунку"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+msgstr "**Криві**: RSA, Curve25519, secp256k1, NIST P-256, Brainpool P-256"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SS0.8.6+Satochip+Earthdiver-B4` through `SeSi-0.8.6+ShSi-B8`"
+msgstr "**Теги**: від `SS0.8.6+Satochip+Earthdiver-B4` до `SeSi-0.8.6+ShSi-B8`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "v2 (tagged releases B9, B10)"
+msgstr "v2 (теговані релізи B9, B10)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Unified all curves under a single app number with a `key_type` discriminator. Added P-384, P-521, Brainpool P-384, Brainpool P-512."
+msgstr "Усі криві об'єднано під одним номером застосунку з дискримінатором `key_type`. Додано P-384, P-521, Brainpool P-384, Brainpool P-512."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "**Формат шляху**: `m/83696968'/828365'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Key type codes**:"
+msgstr "**Коди типів ключів**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Code"
+msgstr "Код"
+
+#: docs/bip85_gpg_version_history.md
+msgid "NIST P-256 / P-384 / P-521"
+msgstr "NIST P-256 / P-384 / P-521"
+
+#: docs/bip85_gpg_version_history.md
+msgid "Brainpool P-256 / P-384 / P-512"
+msgstr "Brainpool P-256 / P-384 / P-512"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+msgstr "**Криві**: RSA, Curve25519, secp256k1, NIST (P-256/P-384/P-521), Brainpool (P-256/P-384/P-512)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Tags**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+msgstr "**Теги**: `SeSi-0.8.6+ShSi-B9`, `SeSi-0.8.6+ShSi-B10`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Breaking change for ECC keys only.** RSA key derivation is identical to v2."
+msgstr "**Несумісна зміна лише для ключів ECC.** Деривація ключів RSA така сама, як у v2."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Splits RSA and ECC into separate apps and remaps ECC `key_type` codes so the least-used curve (Brainpool) occupies code 0, reducing migration friction."
+msgstr "RSA та ECC розділено на окремі застосунки, а коди `key_type` для ECC перепризначено так, щоб код 0 належав найменш уживаній кривій (Brainpool); це полегшує перехід."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Family"
+msgstr "Родина"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828365'` (unchanged from v2)"
+msgstr "`828365'` (без змін порівняно з v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC"
+msgstr "ECC"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`828366'` (new)"
+msgstr "`828366'` (новий)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Path format**:"
+msgstr "**Формат шляху**:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/0'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+msgstr "ECC: `m/83696968'/828366'/{key_type}'/{key_bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes** (remapped):"
+msgstr "**Коди типів ключів ECC** (перепризначені):"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: 0 (unchanged from v2)"
+msgstr "**Код типу ключа RSA**: 0 (без змін порівняно з v2)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Curves**: Same as v2"
+msgstr "**Криві**: ті самі, що й у v2"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Restores the BIP85-spec RSA derivation path** (`m/83696968'/828365'/{bits}'/{index}'`, back in line with the B8 scheme). The leftover `0'` RSA `key_type` discriminator introduced in v2/v3 is dropped. **ECC derivation is unchanged from v3.**"
+msgstr "**Відновлює шлях деривації RSA за специфікацією BIP85** (`m/83696968'/828365'/{bits}'/{index}'`, знову відповідно до схеми B8). Зайвий дискримінатор `key_type` для RSA зі значенням `0'`, запроваджений у v2/v3, прибрано. **Деривація ECC не змінилася порівняно з v3.**"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Apps**: unchanged from v3 (`828365'` RSA, `828366'` ECC)"
+msgstr "**Застосунки**: без змін порівняно з v3 (`828365'` RSA, `828366'` ECC)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+msgstr "RSA: `m/83696968'/828365'/{bits}'/{index}'[/{sub_index}']`"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**ECC key type codes**: unchanged from v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+msgstr "**Коди типів ключів ECC**: без змін порівняно з v3 (1=C25519, 2=secp256k1, 3=NIST, 0=Brainpool)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA key type code**: removed from the path"
+msgstr "**Код типу ключа RSA**: вилучено зі шляху"
+
+#: docs/bip85_gpg_version_history.md
+msgid "**RSA warning:** B9–B12 firmware derived RSA GPG keys with the extra `0'` discriminator. Those keys are no longer re-derivable with the v4 default path. When restoring from BIP85 metadata saved by B9–B12 firmware, the device automatically selects the matching v2/v3 scheme from the saved `ss_version` (see the metadata auto-select notes below)."
+msgstr "**Попередження щодо RSA:** прошивки B9–B12 виводили ключі RSA GPG із додатковим дискримінатором `0'`. Такі ключі більше не можна повторно вивести за стандартним шляхом v4. Під час відновлення з метаданих BIP85, збережених прошивкою B9–B12, пристрій автоматично вибирає відповідну схему v2/v3 за збереженим `ss_version` (див. примітки про автоматичний вибір за метаданими нижче)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Metadata auto-select"
+msgstr "Автоматичний вибір за метаданими"
+
+#: docs/bip85_gpg_version_history.md
+msgid "When BIP85 metadata is imported or loaded, SeedSigner resolves each key's deriving scheme from the `ss_version` field (the firmware that created the key) and stores it as `bip85_version` on the in-memory entry. Rebuild / verify / add-subkeys then use that per-key scheme instead of the global `SETTING__BIP85_GPG_VERSION` setting, so old keys are restored correctly even under newer firmware. The mapping is:"
+msgstr "Під час імпорту або завантаження метаданих BIP85 SeedSigner визначає схему деривації кожного ключа за полем `ss_version` (прошивка, що створила ключ) і зберігає її як `bip85_version` у записі в пам'яті. Надалі відтворення, перевірка та додавання підключів використовують цю схему конкретного ключа замість глобального налаштування `SETTING__BIP85_GPG_VERSION`, тому старі ключі правильно відновлюються навіть на новішій прошивці. Відповідність така:"
+
+#: docs/bip85_gpg_version_history.md
+msgid "`B13`+      -> v4 (latest)"
+msgstr "`B13`+      -> v4 (остання)"
+
+#: docs/bip85_gpg_version_history.md
+msgid "The manual `SETTING__BIP85_GPG_VERSION` setting still governs brand-new key generation and is the default when metadata provides no `ss_version`."
+msgstr "Ручне налаштування `SETTING__BIP85_GPG_VERSION`, як і раніше, визначає схему для створення нових ключів і є значенням за замовчуванням, коли в метаданих немає `ss_version`."
+
+#: docs/bip85_gpg_version_history.md
+msgid "Summary table"
+msgstr "Зведена таблиця"
+
 #: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
 #: docs/io_config.md docs/password_generator.md
 #: docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Notes"
 msgstr "Примітки"
 
+#: docs/bip85_gpg_version_history.md
+msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
+msgstr "**v0 ніколи не випускалася** — її немає в жодному тегованому релізі чи публічній збірці. Сумісні тестові вектори bipsea створено, починаючи з v1."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
+msgstr "**Основний проєкт SeedSigner (v0.8.7)** **не** містить жодної підтримки GPG. Усі описані вище версії стосуються форка [3rdIteration](https://github.com/3rdIteration/SeedSigner)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "See also"
+msgstr "Див. також"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`docs/gpg_tools.md`](gpg_tools.md) — user-facing GPG feature documentation"
+msgstr "[`docs/gpg_tools.md`](gpg_tools.md) — документація з функцій GPG для користувачів"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — standalone CLI tool"
+msgstr "[`tools/bip85_pgp.py`](https://github.com/3rdIteration/seedsigner/blob/dev/tools/bip85_pgp.py) — окремий інструмент командного рядка"
+
+#: docs/bip85_gpg_version_history.md
+msgid "[bipsea test vectors](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+msgstr "[Тестові вектори bipsea](https://github.com/3rdIteration/bipsea/blob/main/test_vectors.md)"
+
 #: docs/building.md
 msgid "Building SeedSigner OS Images"
 msgstr "Збірка образів SeedSigner OS"
+
+#: docs/building.md
+msgid "SeedSigner runs on a minimal, purpose-built Linux image called **SeedSigner OS**. It is built with [Buildroot](https://buildroot.org) and is an order of magnitude smaller than a stock Raspberry Pi OS image — the whole system is loaded into RAM at boot, so the microSD card can be removed once the splash screen appears."
+msgstr "SeedSigner працює на мінімальному спеціалізованому образі Linux під назвою **SeedSigner OS**. Його збирають за допомогою [Buildroot](https://buildroot.org), і він на порядок менший за стандартний образ Raspberry Pi OS: під час завантаження вся система потрапляє в оперативну пам'ять, тому картку microSD можна вийняти, щойно з'явиться заставка."
+
+#: docs/building.md
+msgid "The OS lives in a separate repository, included here as the [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) git submodule and pinned per release (see [Repositories and releases](./repositories.md))."
+msgstr "ОС міститься в окремому репозиторії, доданому сюди як підмодуль git [`seedsigner-os/`](https://github.com/3rdIteration/seedsigner-os) і закріпленому для кожного релізу (див. [Репозиторії та релізи](./repositories.md))."
+
+#: docs/building.md
+msgid "Two build pipelines"
+msgstr "Два конвеєри збірки"
+
+#: docs/building.md
+msgid "Hardware family"
+msgstr "Родина обладнання"
+
+#: docs/building.md
+msgid "Toolchain"
+msgstr "Інструментарій"
+
+#: docs/building.md
+msgid "Reference"
+msgstr "Довідка"
+
+#: docs/building.md
+msgid "Raspberry Pi / Libre Computer La Frite"
+msgstr "Raspberry Pi / Libre Computer La Frite"
+
+#: docs/building.md
+msgid "Mainline Buildroot (the `opt/buildroot` submodule)"
+msgstr "Основна версія Buildroot (підмодуль `opt/buildroot`)"
+
+#: docs/building.md
+msgid "[OS repo `docs/building.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+msgstr "[`docs/building.md` у репозиторії ОС](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/building.md)"
+
+#: docs/building.md
+msgid "Luckfox Pico (`RV1103` / `RV1106`)"
+msgstr "Luckfox Pico (`RV1103` / `RV1106`)"
+
+#: docs/building.md
+msgid "Rockchip Luckfox Pico vendor SDK, with SeedSigner injected"
+msgstr "SDK виробника Rockchip для Luckfox Pico з доданим SeedSigner"
+
+#: docs/building.md
+msgid "[OS repo `docs/luckfox/README.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+msgstr "[`docs/luckfox/README.md` у репозиторії ОС](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/luckfox/README.md)"
+
+#: docs/building.md
+msgid "A dispatcher at the OS repo root routes to the right pipeline:"
+msgstr "Диспетчер у корені репозиторію ОС вибирає потрібний конвеєр:"
+
+#: docs/building.md
+msgid "Quickstart (Docker, reproducible build)"
+msgstr "Швидкий старт (Docker, відтворювана збірка)"
+
+#: docs/building.md
+msgid "Prerequisites: Docker (Desktop or Engine) and `git`. On Windows, WSL2 is recommended."
+msgstr "Потрібні Docker (Desktop або Engine) і `git`. У Windows рекомендовано WSL2."
+
+#: docs/building.md
+msgid "A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk space. The finished image is written to `images/` along with its SHA256 hash — this hash should match the published release image for the same tag and board, which is how reproducible builds are verified."
+msgstr "Збірка триває приблизно від 25 хвилин до 2,5 години й потребує 20–30 ГБ вільного місця на диску. Готовий образ записується в `images/` разом із його хешем SHA256 — цей хеш має збігатися з хешем опублікованого образу релізу для того самого тегу та плати; саме так перевіряють відтворювані збірки."
+
+#: docs/building.md
+msgid "Board configs"
+msgstr "Конфігурації плат"
+
+#: docs/building.md
+msgid "Board"
+msgstr "Плата"
+
+#: docs/building.md
+msgid "Image name"
+msgstr "Назва образу"
+
+#: docs/building.md
+msgid "Build option"
+msgstr "Параметр збірки"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero / Zero W"
+msgstr "Raspberry Pi Zero / Zero W"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 2 Model B"
+msgstr "Raspberry Pi 2 Model B"
+
+#: docs/building.md
+msgid "Raspberry Pi Zero 2 W / Pi 3"
+msgstr "Raspberry Pi Zero 2 W / Pi 3"
+
+#: docs/building.md docs/shopping_list.md
+msgid "Raspberry Pi 4 Model B"
+msgstr "Raspberry Pi 4 Model B"
+
+#: docs/building.md
+msgid "La Frite (AML-S805X-AC)"
+msgstr "La Frite (AML-S805X-AC)"
+
+#: docs/building.md
+msgid "Luckfox Pico (Mini / Pro Max / Pi)"
+msgstr "Luckfox Pico (Mini / Pro Max / Pi)"
+
+#: docs/building.md
+msgid "Build variants"
+msgstr "Варіанти збірки"
+
+#: docs/building.md
+msgid "**Smartcard** (`-smartcard`) — adds the NFC reader stack, JavaCard crypto tools and DIY tooling needed for the smartcard features. Recommended if you are unsure which to pick."
+msgstr "**Smartcard** (`-smartcard`) — додає стек NFC-зчитувача, криптографічні інструменти JavaCard та засоби для саморобних карток, потрібні для функцій смарткарток. Рекомендовано, якщо ви не впевнені, що вибрати."
+
+#: docs/building.md
+msgid "**Dev** (`-dev`) — adds networking (SSH, git, curl, WiFi), a writable rootfs and a MicroSD source override so the app can be run from source. Much less secure — never use it with real funds."
+msgstr "**Dev** (`-dev`) — додає мережу (SSH, git, curl, WiFi), кореневу файлову систему з можливістю запису та підміну вихідного коду з MicroSD, щоб запускати застосунок із вихідного коду. Значно менш безпечний — ніколи не використовуйте його зі справжніми коштами."
+
+#: docs/building.md
+msgid "**Non-dev** — hardened, air-gapped production image (no networking, HDMI or serial console; read-only rootfs on Luckfox)."
+msgstr "**Non-dev** — захищений ізольований робочий образ (без мережі, HDMI та послідовної консолі; на Luckfox коренева файлова система лише для читання)."
+
+#: docs/building.md
+msgid "The full matrix — dev vs non-dev, smartcard vs non-smartcard, and per-platform kernel config — is documented in the OS repo's [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md)."
+msgstr "Повну матрицю — dev і non-dev, зі смарткартками й без них, а також конфігурацію ядра для кожної платформи — описано в [`docs/build_profiles.md`](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/build_profiles.md) у репозиторії ОС."
+
+#: docs/building.md
+msgid "Building without Docker / customizing"
+msgstr "Збірка без Docker / власні зміни"
+
+#: docs/building.md
+msgid "[Building without Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+msgstr "[Збірка без Docker](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/without_docker.md)"
+
+#: docs/building.md
+msgid "[Customizing Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+msgstr "[Налаштування Buildroot](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/customize_buildroot.md)"
+
+#: docs/building.md
+msgid "[SeedSigner OS structure](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+msgstr "[Структура SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/structure.md)"
+
+#: docs/building.md
+msgid "Development"
+msgstr "Розробка"
+
+#: docs/building.md
+msgid "[SeedSigner OS dev workflow](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — interactive Docker container (`--no-op`), and SSH/WiFi access to dev images"
+msgstr "[Процес розробки SeedSigner OS](https://github.com/3rdIteration/seedsigner-os/blob/main/docs/dev_workflow.md) — інтерактивний контейнер Docker (`--no-op`) і доступ до dev-образів через SSH/WiFi"
+
+#: docs/building.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md) — running the app on a standard Raspberry Pi OS install"
+msgstr "[Інструкції зі збірки для Raspberry Pi OS](./raspberry_pi_os_build_instructions.md) — запуск застосунку на стандартній Raspberry Pi OS"
+
+#: docs/building.md
+msgid "[Desktop simulation](./desktop_simulation.md) — run SeedSigner on a regular PC"
+msgstr "[Симуляція на комп'ютері](./desktop_simulation.md) — запуск SeedSigner на звичайному ПК"
+
+#: docs/building.md
+msgid "[Developer tips](./developer_tips.md) and [code structure](./code_structure.md)"
+msgstr "[Поради розробникам](./developer_tips.md) і [структура коду](./code_structure.md)"
+
+#: docs/building.md
+msgid "CI builds"
+msgstr "Збірки CI"
+
+#: docs/building.md
+msgid "`build-buildroot.yml` and `build-luckfox.yml` in this repository dispatch the OS repo's reusable workflows to build images. Every pull request gets a development image built automatically, downloadable from the PR checks."
+msgstr "`build-buildroot.yml` і `build-luckfox.yml` у цьому репозиторії запускають багаторазові workflow репозиторію ОС для збірки образів. Для кожного pull request автоматично збирається образ для розробки, який можна завантажити з перевірок PR."
 
 #: docs/code_structure.md
 msgid "Code Structure"
 msgstr "Структура коду"
 
+#: docs/code_structure.md
+msgid "SeedSigner roughly follows a Model-View-Controller approach. Like in a typical web app (e.g. Flask), the `View`s can be called as needed like individual web URLs. After completing display and interaction with the user, the `View` then decides where to route the user next, analogous to a web app returning a `response.redirect(URL)`."
+msgstr "SeedSigner загалом дотримується підходу «модель — подання — контролер» (Model-View-Controller). Як і в типовому вебзастосунку (наприклад, на Flask), кожен `View` можна викликати за потреби, як окрему веб-URL. Завершивши показ і взаємодію з користувачем, `View` вирішує, куди спрямувати користувача далі, — подібно до вебзастосунку, що повертає `response.redirect(URL)`."
+
+#: docs/code_structure.md
+msgid "The `Controller` then ends up being quite stripped down. For example, there's no need for a web app's `urls.py` since there are no mappings from URL to `View` to maintain since we're not actually using a URL/HTTP routing approach."
+msgstr "Завдяки цьому `Controller` виходить досить простим. Наприклад, немає потреби в `urls.py`, як у вебзастосунку: не треба підтримувати відповідності між URL та `View`, адже маршрутизація через URL/HTTP насправді не використовується."
+
+#: docs/code_structure.md
+msgid "`View`s have to handle user interaction, so there are `while True` loops that cycle between waiting for user input, gathering data, and then updating the UI components accordingly. You wouldn't find this kind of cycle in a web app because this sort of interactive user input is handled in the browser at the HTML/CSS/JS level."
+msgstr "Кожен `View` має обробляти взаємодію з користувачем, тому в них є цикли `while True`, які по черзі очікують на введення, збирають дані й відповідно оновлюють компоненти інтерфейсу. У вебзастосунку такого циклу немає, бо інтерактивне введення обробляє браузер на рівні HTML/CSS/JS."
+
+#: docs/code_structure.md
+msgid "`Model`s: Store the persistent settings, the in-memory seeds, current wallet information, etc."
+msgstr "`Model`: зберігають постійні налаштування, seed'и в пам'яті, відомості про поточний гаманець тощо."
+
+#: docs/code_structure.md
+msgid "`Controller`: Manages the state of the world and controls access to global resources."
+msgstr "`Controller`: керує загальним станом і контролює доступ до глобальних ресурсів."
+
+#: docs/code_structure.md
+msgid "`View`s: Implementation of each screen. Prepares relevant data for display. Must also instantiate the display objects that will actually render the UI."
+msgstr "`View`: реалізація кожного екрана. Готує потрібні дані для показу. Також має створювати об'єкти відображення, які власне малюють інтерфейс."
+
+#: docs/code_structure.md
+msgid "`gui.screens`: Reusable formatted UI renderers."
+msgstr "`gui.screens`: багаторазові засоби малювання оформленого інтерфейсу."
+
+#: docs/code_structure.md
+msgid "`gui.components`: Basic individual UI elements that are used by the `templates` such as the top nav, buttons, button lists, text displays."
+msgstr "`gui.components`: базові окремі елементи інтерфейсу, які використовують `templates`: верхня панель навігації, кнопки, списки кнопок, текстові поля."
+
+#: docs/code_structure.md
+msgid "In a typical web server context, the `View` would send data to an HTML template (e.g. Jinja) which would then dynamically populate the page with HTML elements like `<input>`, `<button>`, `<img>`, etc. This is analogous to our `gui.screens` constructing a UI renderer by piecing together various `gui.components` as needed."
+msgstr "У типовому вебсервері `View` надсилав би дані до шаблону HTML (наприклад, Jinja), який динамічно заповнював би сторінку елементами HTML, як-от `<input>`, `<button>`, `<img>` тощо. Так само `gui.screens` будує інтерфейс, складаючи за потреби різні `gui.components`."
+
+#: docs/code_structure.md
+msgid "`Controller` is a global singleton that any `View` can access and update as needed."
+msgstr "`Controller` — глобальний singleton, до якого будь-який `View` може звертатися і який може оновлювати за потреби."
+
 #: docs/debug_crash.md
 msgid "Debugging a Crash for Advanced (Technical) Users"
 msgstr "Налагодження збою (для досвідчених)"
+
+#: docs/debug_crash.md
+msgid "These instructions help users provide crash exception and traceback logs to developers to aid troubleshooting."
+msgstr "Ці інструкції допоможуть користувачам передати розробникам журнали винятків і трасування (traceback) після збою, щоб полегшити пошук несправностей."
+
+#: docs/debug_crash.md
+msgid "Testnet vs Mainnet"
+msgstr "Testnet чи mainnet"
+
+#: docs/debug_crash.md
+msgid "Whenever possible, recreate a crash in testnet. This avoids accidentally revealing private information about yourself, your Bitcoin transactions, or losing funds."
+msgstr "За можливості відтворюйте збій у testnet. Так ви випадково не розкриєте приватні відомості про себе чи свої транзакції Bitcoin і не втратите кошти."
+
+#: docs/debug_crash.md
+msgid "Network-Connected SeedSigner"
+msgstr "SeedSigner, підключений до мережі"
+
+#: docs/debug_crash.md
+msgid "For development and testing, we recommend network access via SSH to view crash logs. Follow [these](usb_relay.md) instructions to set up a USB relay for internet access. On a Raspberry Pi Zero W you can also connect to WiFi."
+msgstr "Для розробки й тестування радимо доступ до мережі через SSH, щоб переглядати журнали збоїв. Виконайте [ці](usb_relay.md) інструкції, щоб налаштувати доступ до інтернету через USB. На Raspberry Pi Zero W можна також підключитися до WiFi."
+
+#: docs/debug_crash.md
+msgid "Airgapped Debugging Setup"
+msgstr "Ізольоване налагодження"
+
+#: docs/debug_crash.md
+msgid "For mainnet use, do not connect your device to a network. Instead connect an HDMI display (no internet) and a USB keyboard. This requires an HDMI adapter and a micro USB-to-USB-A adapter. Plug both in before powering on SeedSigner. The password for the SeedSigner `pi` user is `raspberry`."
+msgstr "Якщо ви працюєте з mainnet, не підключайте пристрій до мережі. Натомість під'єднайте HDMI-дисплей (без інтернету) та USB-клавіатуру. Для цього потрібні перехідник HDMI і перехідник micro USB на USB-A. Під'єднайте обидва до ввімкнення SeedSigner. Пароль користувача `pi` на SeedSigner — `raspberry`."
+
+#: docs/debug_crash.md
+msgid "Debugging Steps"
+msgstr "Кроки налагодження"
+
+#: docs/debug_crash.md
+msgid "Once signed in as `pi` (HDMI or SSH):"
+msgstr "Після входу як `pi` (HDMI або SSH):"
+
+#: docs/debug_crash.md
+msgid "Enable the **debug** setting. This fork stores settings in `settings.json`, not the old `settings.ini`."
+msgstr "Увімкніть налаштування **debug**. Цей форк зберігає налаштування в `settings.json`, а не в старому `settings.ini`."
+
+#: docs/debug_crash.md
+msgid "On SeedSigner OS the file lives under the writable data directory, e.g. `/mnt/microsd/settings.json` (Pi-style builds) or `/mnt/sdcard/settings.json` (Luckfox). On a development checkout it is `settings.json` in the source directory."
+msgstr "На SeedSigner OS файл міститься в каталозі даних, доступному для запису, наприклад `/mnt/microsd/settings.json` (збірки типу Pi) або `/mnt/sdcard/settings.json` (Luckfox). У робочій копії для розробки це `settings.json` у каталозі з вихідним кодом."
+
+#: docs/debug_crash.md
+msgid "Set `\"debug\": \"E\"`:"
+msgstr "Установіть `\"debug\": \"E\"`:"
+
+#: docs/debug_crash.md
+msgid "You can also flip it through a SettingsQR. Save a copy and then restart the app."
+msgstr "Його можна перемкнути й через SettingsQR. Збережіть копію, а потім перезапустіть застосунок."
+
+#: docs/debug_crash.md
+msgid "Stop the SeedSigner systemd process:"
+msgstr "Зупиніть процес systemd SeedSigner:"
+
+#: docs/debug_crash.md
+msgid "Start the Python app manually from the source directory:"
+msgstr "Запустіть застосунок Python вручну з каталогу з вихідним кодом:"
+
+#: docs/debug_crash.md
+msgid "SeedSigner should now be running with debug logging. Keep it connected to the display and keyboard, recreate the crash, and the traceback will be shown on the HDMI display (and written to the logs)."
+msgstr "Тепер SeedSigner має працювати з журналюванням налагодження. Не від'єднуйте дисплей і клавіатуру, відтворіть збій — трасування з'явиться на HDMI-дисплеї (і буде записане в журнали)."
+
+#: docs/debug_crash.md
+msgid "The fork also has a **Test hardening** and **Memory info** screen under Settings → Hardware for additional diagnostics."
+msgstr "У форку для додаткової діагностики є також екрани **Test hardening** і **Memory info** у розділі Settings → Hardware."
 
 #: docs/desktop_simulation.md
 msgid "Desktop Simulation Mode"
 msgstr "Режим симуляції на комп'ютері"
 
+#: docs/desktop_simulation.md
+msgid "SeedSigner can run on a standard PC for development and testing. This mode uses your computer's display and camera and is **not** intended for handling real seeds or private keys."
+msgstr "SeedSigner можна запускати на звичайному ПК для розробки й тестування. Цей режим використовує дисплей і камеру комп'ютера та **не** призначений для роботи зі справжніми seed'ами чи приватними ключами."
+
+#: docs/desktop_simulation.md
+msgid "Installation"
+msgstr "Встановлення"
+
+#: docs/desktop_simulation.md
+msgid "Install the Python requirements:"
+msgstr "Встановіть залежності Python:"
+
+#: docs/desktop_simulation.md
+msgid "Run the application:"
+msgstr "Запустіть застосунок:"
+
+#: docs/desktop_simulation.md
+msgid "On start-up a warning splash screen reminds you that desktop mode is for testing only."
+msgstr "Під час запуску заставка з попередженням нагадує, що режим для ПК призначений лише для тестування."
+
+#: docs/desktop_simulation.md
+msgid "QR scanning (pyzbar) on Windows"
+msgstr "Сканування QR (pyzbar) у Windows"
+
+#: docs/desktop_simulation.md
+msgid "QR scanning needs [pyzbar](https://pypi.org/project/pyzbar/), which wraps the native ZBar library. `requirements.txt` pins our [pyzbar fork](https://github.com/seedsigner/pyzbar) (commit `c3c2378`), whose `decode()` supports the `binary=` keyword argument used for binary QR formats such as SeedQR."
+msgstr "Для сканування QR потрібен [pyzbar](https://pypi.org/project/pyzbar/) — обгортка нативної бібліотеки ZBar. У `requirements.txt` закріплено наш [форк pyzbar](https://github.com/seedsigner/pyzbar) (коміт `c3c2378`), у якому `decode()` підтримує іменований аргумент `binary=`, потрібний для двійкових форматів QR, як-от SeedQR."
+
+#: docs/desktop_simulation.md
+msgid "On Linux you also install the native library (`sudo apt install libzbar0`). On Windows there is no equivalent package-manager step: the fork ships only source, so after installing the requirements you must supply ZBar's DLLs yourself. The official PyPI `pyzbar` wheel bundles them; copy the two DLLs out of it into the installed fork's package directory:"
+msgstr "У Linux треба також встановити нативну бібліотеку (`sudo apt install libzbar0`). У Windows відповідного кроку через менеджер пакетів немає: форк постачається лише у вихідному коді, тому після встановлення залежностей потрібно самостійно додати DLL-файли ZBar. Вони є в офіційному wheel `pyzbar` з PyPI; скопіюйте звідти два DLL-файли в каталог пакета встановленого форка:"
+
+#: docs/desktop_simulation.md
+msgid "The fork's `zbar_library.py` loads `libzbar-64.dll` (and its dependency `libiconv.dll`) from the package directory on 64-bit Windows. Without them, importing pyzbar fails with `FileNotFoundError: Could not find module 'libiconv.dll'`, and QR scanning is disabled at run time (`DecodeQR.is_qr_scanner_available()` returns False)."
+msgstr "У 64-розрядній Windows `zbar_library.py` форка завантажує `libzbar-64.dll` (і його залежність `libiconv.dll`) з каталогу пакета. Без них імпорт pyzbar завершується помилкою `FileNotFoundError: Could not find module 'libiconv.dll'`, а сканування QR під час роботи вимикається (`DecodeQR.is_qr_scanner_available()` повертає False)."
+
+#: docs/desktop_simulation.md
+msgid "The same two DLLs work for any Python version; re-copy them if you ever reinstall pyzbar into a fresh environment."
+msgstr "Ті самі два DLL-файли підходять для будь-якої версії Python; скопіюйте їх знову, якщо перевстановите pyzbar у нове середовище."
+
+#: docs/desktop_simulation.md
+msgid "Controls"
+msgstr "Керування"
+
+#: docs/desktop_simulation.md
+msgid "The Waveshare HAT's physical buttons are mapped to your keyboard:"
+msgstr "Фізичні кнопки Waveshare HAT прив'язано до клавіатури:"
+
+#: docs/desktop_simulation.md
+msgid "Hardware button"
+msgstr "Апаратна кнопка"
+
+#: docs/desktop_simulation.md
+msgid "Keyboard key"
+msgstr "Клавіша"
+
+#: docs/desktop_simulation.md
+msgid "Up"
+msgstr "Вгору"
+
+#: docs/desktop_simulation.md
+msgid "Up Arrow"
+msgstr "Стрілка вгору"
+
+#: docs/desktop_simulation.md
+msgid "Down"
+msgstr "Вниз"
+
+#: docs/desktop_simulation.md
+msgid "Down Arrow"
+msgstr "Стрілка вниз"
+
+#: docs/desktop_simulation.md
+msgid "Left"
+msgstr "Ліворуч"
+
+#: docs/desktop_simulation.md
+msgid "Left Arrow"
+msgstr "Стрілка ліворуч"
+
+#: docs/desktop_simulation.md
+msgid "Right"
+msgstr "Праворуч"
+
+#: docs/desktop_simulation.md
+msgid "Right Arrow"
+msgstr "Стрілка праворуч"
+
+#: docs/desktop_simulation.md
+msgid "Center"
+msgstr "Центр"
+
+#: docs/desktop_simulation.md
+msgid "Enter/Return"
+msgstr "Enter/Return"
+
+#: docs/desktop_simulation.md
+msgid "Key 1"
+msgstr "Key 1"
+
+#: docs/desktop_simulation.md
+msgid "Key 2"
+msgstr "Key 2"
+
+#: docs/desktop_simulation.md
+msgid "Key 3"
+msgstr "Key 3"
+
+#: docs/desktop_simulation.md
+msgid "A row of clickable on‑screen buttons is also displayed beneath the simulated screen. Clicking these buttons is equivalent to pressing the associated keys."
+msgstr "Під імітованим екраном також показано ряд екранних кнопок. Натискання на них рівнозначне натисканню відповідних клавіш."
+
+#: docs/desktop_simulation.md
+msgid "Camera selection"
+msgstr "Вибір камери"
+
+#: docs/desktop_simulation.md
+msgid "Desktop mode can use any camera recognised by your operating system. The active device can be selected from the **Settings → Hardware** menu, which presents a drop-down list of the detected cameras by name."
+msgstr "Режим для ПК може використовувати будь-яку камеру, яку розпізнає операційна система. Активний пристрій вибирають у меню **Settings → Hardware**, де є розкривний список виявлених камер із назвами."
+
+#: docs/desktop_simulation.md
+msgid "The display can simulate either a 240×240 or 320×240 screen. Choose the desired size from **Settings → Hardware → Display type**."
+msgstr "Дисплей може імітувати екран 240×240 або 320×240. Виберіть потрібний розмір у **Settings → Hardware → Display type**."
+
 #: docs/dev_device_setup_instructions.md
 msgid "Dev Device Setup Instructions"
 msgstr "Налаштування пристрою для розробки"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Raspberry Pi"
+msgstr "Raspberry Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Since v0.6.0, official releases use our custom [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). However, project contributors looking to do rapid development cycles can use any recent standard Raspberry Pi OS image. This guide was tested with `raspios_arm64 2025-12-04`."
+msgstr "Починаючи з v0.6.0 офіційні релізи використовують нашу власну [SeedSigner OS](https://github.com/SeedSigner/seedsigner-os/). Проте учасники проєкту, яким потрібні швидкі цикли розробки, можуть використовувати будь-який свіжий стандартний образ Raspberry Pi OS. Цей посібник перевірено з `raspios_arm64 2025-12-04`."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The setup no longer requires manual Python compilation or a specific old OS image."
+msgstr "Для налаштування більше не потрібні ручна компіляція Python чи певний старий образ ОС."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "The installation process requires an internet connection on the Pi to download the necessary libraries and code.<br>If your Pi does not have onboard Wi-Fi, you have two options:"
+msgstr "Під час встановлення Pi потребує підключення до інтернету, щоб завантажити потрібні бібліотеки та код.<br>Якщо у вашому Pi немає вбудованого Wi-Fi, є два варіанти:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run these steps on a separate Raspberry Pi with onboard Wi-Fi, then move the SD card to the target Pi when complete."
+msgstr "Виконайте ці кроки на іншому Raspberry Pi із вбудованим Wi-Fi, а після завершення переставте SD-картку в цільовий Pi."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "OR configure the Pi directly by relaying through your computer's internet connection over USB. See instructions [here](usb_relay.md)."
+msgstr "АБО налаштуйте Pi безпосередньо, використовуючи підключення комп'ютера до інтернету через USB. Див. інструкції [тут](usb_relay.md)."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Use the Pi's onboard Wi-Fi only if you are setting up a local development environment, never for real funds or binary image creation."
+msgstr "Використовуйте вбудований Wi-Fi на Pi лише для локального середовища розробки, ніколи — для справжніх коштів або створення двійкових образів."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "For the following steps you'll need to either connect a keyboard & monitor to the Raspberry Pi or SSH into it."
+msgstr "Для наступних кроків потрібно або під'єднати до Raspberry Pi клавіатуру та монітор, або зайти на нього через SSH."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Flash the OS image"
+msgstr "Запис образу ОС"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to write a recent Raspberry Pi OS (or Raspberry Pi OS Lite) image to a microSD card (4 GB or larger). Either the 32-bit or 64-bit image will work, but older devices like the Pi Zero, Pi1 or Pi2 will require a 32-bit Raspberry Pi OS image."
+msgstr "За допомогою [Raspberry Pi Imager](https://www.raspberrypi.com/software/) запишіть свіжий образ Raspberry Pi OS (або Raspberry Pi OS Lite) на картку microSD (4 ГБ або більше). Підійде і 32-, і 64-розрядний образ, але для старіших пристроїв, як-от Pi Zero, Pi1 або Pi2, потрібен 32-розрядний образ Raspberry Pi OS."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Configure the Pi"
+msgstr "Налаштування Pi"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Launch the Raspberry Pi's System Configuration tool:"
+msgstr "Запустіть інструмент System Configuration на Raspberry Pi:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Set the following:"
+msgstr "Установіть такі параметри:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`SPI`: enable"
+msgstr "`SPI`: увімкнути"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "`I2C`: enable (optional, only needed for I2C-based displays)"
+msgstr "`I2C`: увімкнути (необов'язково, потрібно лише для дисплеїв з I2C)"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Disable the login shell over the serial port"
+msgstr "Вимкніть оболонку входу через послідовний порт"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Keep the serial port hardware enabled"
+msgstr "Залиште апаратний послідовний порт увімкненим"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "When you exit the System Configuration tool, reboot when prompted and then continue."
+msgstr "Після виходу з інструмента System Configuration перезавантажте пристрій, коли з'явиться запит, і продовжуйте."
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install system dependencies"
+msgstr "Встановлення системних залежностей"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Clone SeedSigner"
+msgstr "Клонування SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Install Python dependencies"
+msgstr "Встановлення залежностей Python"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you encounter permission errors, use `pip3 install --break-system-packages` or install inside a virtual environment:"
+msgstr "Якщо виникають помилки доступу, використайте `pip3 install --break-system-packages` або встановіть залежності у віртуальне середовище:"
+
+#: docs/dev_device_setup_instructions.md
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Run SeedSigner"
+msgstr "Запуск SeedSigner"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Libre Computer La Frite (AML-S805X-AC) on Raspberry Pi OS 12"
+msgstr "Libre Computer La Frite (AML-S805X-AC) на Raspberry Pi OS 12"
+
+#: docs/dev_device_setup_instructions.md
+msgid "When running on Raspberry Pi OS 12 (Bookworm) on La Frite, SPI0 CS0 may be claimed by `spi-nor` and not exposed as `/dev/spidev0.0` by default."
+msgstr "Під час роботи Raspberry Pi OS 12 (Bookworm) на La Frite лінію SPI0 CS0 може за замовчуванням займати `spi-nor`, і тоді вона недоступна як `/dev/spidev0.0`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Prerequisites"
+msgstr "Попередні вимоги"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable La Frite SPI overlays for pin 24 (CS0)"
+msgstr "Увімкніть оверлеї SPI для La Frite для контакту 24 (CS0)"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Reboot after merge."
+msgstr "Перезавантажте після злиття (merge)."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Persistently bind `spi0.0` to `spidev`"
+msgstr "Постійно прив'яжіть `spi0.0` до `spidev`"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Create `/etc/systemd/system/spi0-spidev.service`:"
+msgstr "Створіть `/etc/systemd/system/spi0-spidev.service`:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Enable it:"
+msgstr "Увімкніть його:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify:"
+msgstr "Перевірте:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Then run:"
+msgstr "Потім виконайте:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "USB webcam support"
+msgstr "Підтримка USB-вебкамер"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Install webcam dependencies:"
+msgstr "Встановіть залежності для вебкамери:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Verify the camera is detected:"
+msgstr "Переконайтеся, що камеру виявлено:"
+
+#: docs/dev_device_setup_instructions.md
+msgid "On La Frite, `/dev/video0` is often the Amlogic decoder and the USB webcam is typically `/dev/video1`. Confirm with `v4l2-ctl --list-devices` and use the USB camera node in `io_config.json`."
+msgstr "На La Frite `/dev/video0` часто є декодером Amlogic, а USB-вебкамера зазвичай — `/dev/video1`. Перевірте це командою `v4l2-ctl --list-devices` і вкажіть вузол USB-камери в `io_config.json`."
+
+#: docs/dev_device_setup_instructions.md
+msgid "Run the SeedSigner I/O test and verify camera capture from the UI:"
+msgstr "Запустіть тест введення-виведення SeedSigner і перевірте захоплення зображення з камери в інтерфейсі:"
 
 #: docs/developer_tips.md
 msgid "Developer Tips"
 msgstr "Поради розробникам"
 
+#: docs/developer_tips.md
+msgid "Quickly generate a new seed to test with"
+msgstr "Швидке створення нового seed для тестування"
+
+#: docs/developer_tips.md
+msgid "Generate a new 12- or 24-word seed via [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+msgstr "Створіть новий seed із 12 або 24 слів на [https://iancoleman.io/bip39/](https://iancoleman.io/bip39/)."
+
+#: docs/developer_tips.md
+msgid "Access a `python3` environment that has the `embit` library installed (e.g., your own local machine, SSH into the SeedSigner, etc.)."
+msgstr "Відкрийте середовище `python3`, у якому встановлено бібліотеку `embit` (наприклад, на власному комп'ютері, через SSH на SeedSigner тощо)."
+
+#: docs/developer_tips.md
+msgid "Start a `python3` REPL session by typing:"
+msgstr "Запустіть сеанс REPL `python3`, ввівши:"
+
+#: docs/developer_tips.md
+msgid "Paste in the following code (replace the seed phrase with your newly generated mnemonic):"
+msgstr "Вставте наведений код (замініть seed-фразу на щойно створену мнемоніку):"
+
+#: docs/developer_tips.md
+msgid "For the example seed phrase above, you should see:"
+msgstr "Для наведеної вище seed-фрази-прикладу ви маєте побачити:"
+
+#: docs/developer_tips.md
+msgid "Take the output and paste it into a [QR code generator](https://www.the-qrcode-generator.com/)."
+msgstr "Скопіюйте результат і вставте його в [генератор QR-кодів](https://www.the-qrcode-generator.com/)."
+
+#: docs/developer_tips.md
+msgid "Start up SeedSigner's UI to import a seed from a QR code. Scan the new QR code and you're good to go!"
+msgstr "Відкрийте в інтерфейсі SeedSigner імпорт seed із QR-коду. Відскануйте новий QR-код — і все готово!"
+
+#: docs/developer_tips.md
+msgid "Advanced developer notes"
+msgstr "Додаткові примітки для розробників"
+
+#: docs/developer_tips.md
+msgid "Backup an SD card"
+msgstr "Резервна копія SD-картки"
+
+#: docs/developer_tips.md
+msgid "You can back up and restore any size SD card, but the process is a little inefficient. The bigger the source SD card, the bigger the backup will be and the longer it'll take to create (and even longer to image back to a new SD card), even if most of the card is blank."
+msgstr "Можна створити резервну копію SD-картки будь-якого розміру та відновити її, але процес дещо неефективний. Що більша вихідна SD-картка, то більшою буде копія і то довше вона створюватиметься (а запис на нову SD-картку триватиме ще довше), навіть якщо картка майже порожня."
+
+#: docs/developer_tips.md
+msgid "You can restore a backup image to an SD card of the same or larger size. It's strongly recommended to do repetitive development work on a smaller card that's easier to backup and restore. Once the image is stabilized, then write it to a bigger card, if necessary (that being said, there's really no reason to use a large SD card for SeedSigner. An 8GB SD card is more than big enough)."
+msgstr "Образ резервної копії можна відновити на SD-картку такого самого або більшого розміру. Для повторюваної роботи з розробки настійно радимо брати меншу картку: її легше копіювати й відновлювати. Коли образ стане стабільним, за потреби запишіть його на більшу картку (утім, для SeedSigner велика SD-картка насправді ні до чого: 8 ГБ більш ніж достатньо)."
+
+#: docs/developer_tips.md
+msgid "Steps to create a backup:"
+msgstr "Кроки створення резервної копії:"
+
+#: docs/developer_tips.md
+msgid "Insert the SD card into a Mac/Linux machine"
+msgstr "Вставте SD-картку в комп'ютер із Mac/Linux"
+
+#: docs/developer_tips.md
+msgid "Verify the name of your SD card:"
+msgstr "Перевірте назву своєї SD-картки:"
+
+#: docs/developer_tips.md
+msgid "The device will most likely be `/dev/disk1` on most systems."
+msgstr "На більшості систем це, найімовірніше, буде `/dev/disk1`."
+
+#: docs/developer_tips.md
+msgid "Create a compressed backup using `dd` and `gzip`. Note that we reference the SD card by adding an `r` in front of the disk name to speed up the cloning process:"
+msgstr "Створіть стиснену резервну копію за допомогою `dd` і `gzip`. Зверніть увагу: до імені диска SD-картки спереду додано `r`, щоб прискорити клонування:"
+
+#: docs/developer_tips.md
+msgid "The process should take about 15 minutes and will typically generate a roughly 1.1GB image."
+msgstr "Процес має тривати близько 15 хвилин і зазвичай створює образ приблизно на 1,1 ГБ."
+
+#: docs/developer_tips.md
+msgid "Restoring from backup"
+msgstr "Відновлення з резервної копії"
+
+#: docs/developer_tips.md
+msgid "To restore from your backup image, use the Raspberry Pi Imager. Remember that you can only write it to an SD card of equal or greater size than the original SD card."
+msgstr "Щоб відновити систему з образу резервної копії, скористайтеся Raspberry Pi Imager. Пам'ятайте: записати його можна лише на SD-картку такого самого або більшого розміру, ніж вихідна."
+
 #: docs/dice_verification.md
 msgid "Verifying dice seed generation"
 msgstr "Перевірка створення seed кубиками"
+
+#: docs/dice_verification.md
+msgid "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+msgstr "eyebrow obvious such suggest poet seven breeze blame virtual frown dynamic donor harsh pigeon express broccoli easy apology scatter force recipe shadow claim radio"
+
+#: docs/dice_verification.md
+msgid "hole luggage safe present express tragic orbit shed switch metal identify path"
+msgstr "hole luggage safe present express tragic orbit shed switch metal identify path"
 
 #: docs/electrum.md
 msgid "SeedSigner Electrum Seed Phrase Support"
@@ -472,25 +1518,1649 @@ msgstr "Підтримка seed-фраз Electrum"
 msgid "Feature Roadmap"
 msgstr "Заплановані функції"
 
+#: docs/gpg_tools.md
+msgid "For environments without `gpg2`, a standalone console script is available at `tools/bip85_pgp.py`. It prompts for a mnemonic, derives a BIP85-based key, optionally adds a trio of subkeys of a chosen type, can add extra subkey sets, and prints the public or private key in ASCII-armored form."
+msgstr "Для середовищ без `gpg2` є окремий консольний скрипт `tools/bip85_pgp.py`. Він запитує мнемоніку, виводить ключ на основі BIP85, за бажанням додає трійку підключів вибраного типу, може додавати ще набори підключів і друкує публічний або приватний ключ у форматі ASCII armor."
+
+#: docs/gpg_tools.md
+msgid "Within the **File Operations** submenu the **Sign** option offers two workflows. Selecting **File** prompts for a file on the microSD card and a private key from the local GPG keyring; a detached signature (`.sig`) is saved alongside the original file."
+msgstr "У підменю **File Operations** пункт **Sign** пропонує два способи роботи. Якщо вибрати **File**, потрібно вказати файл на картці microSD і приватний ключ із локального сховища ключів GPG; відокремлений підпис (`.sig`) зберігається поруч із вихідним файлом."
+
+#: docs/gpg_tools.md
+msgid "The **Encrypt** and **Decrypt** options invoke the native ``gpg`` binary rather than the pure-Python ``pgpy`` library so large files are processed quickly.  Encryption can optionally sign the file before writing the ASCII-armored result, and decryption automatically verifies any embedded signature."
+msgstr "Пункти **Encrypt** і **Decrypt** викликають нативну програму ``gpg``, а не бібліотеку ``pgpy``, написану повністю на Python, тому великі файли обробляються швидко. Під час шифрування файл можна за бажанням підписати перед записом результату у форматі ASCII armor, а під час розшифрування вбудований підпис перевіряється автоматично."
+
+#: docs/gpg_tools.md
+msgid "Choosing **Manifest** creates a `sha256.txt` file listing each file's SHA256 hash and signs it in one step, saving both `sha256.txt` and `sha256.txt.sig` to the same microSD folder. The manifest uses the same format as the `sha256sum` utility so it can be verified with the existing **Verify Signature** workflow. When the `sha256sum` utility isn't available (such as on Windows), SeedSigner calculates the hashes internally for both manifest creation and verification so the workflow still works."
+msgstr "Пункт **Manifest** створює файл `sha256.txt` із хешами SHA256 кожного файлу й одразу підписує його, зберігаючи `sha256.txt` та `sha256.txt.sig` в ту саму папку на microSD. Маніфест має той самий формат, що й в утиліті `sha256sum`, тож його можна перевірити наявною функцією **Verify Signature**. Коли утиліта `sha256sum` недоступна (наприклад, у Windows), SeedSigner сам обчислює хеші й для створення, і для перевірки маніфесту, тому процес однаково працює."
+
+#: docs/gpg_tools.md
+msgid "The **Verify Signature** option lists files in the working folder, pairs each selected file with its detached signature (`.sig` or `.asc`) when present, and runs `gpg --verify`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly. Beyond cryptographic validity, SeedSigner checks *who* signed: filenames are matched against a per-project whitelist of trusted signers (`src/seedsigner/models/gpg_trusted_projects.py`), and the result screen shows the project name plus the full fingerprint(s) of every valid signer. A signature from a key not associated with the file's project (or an untracked key for a known project) raises a blocking warning that must be acknowledged before the success screen; files from untracked projects are shown neutrally. See [GPG Trusted Signers by Project](./gpg_trusted_signers.md) for the full list of tracked projects, their signers, and evidence links."
+msgstr "Пункт **Verify Signature** показує файли в робочій папці, знаходить для кожного вибраного файлу відокремлений підпис (`.sig` або `.asc`), якщо він є, і запускає `gpg --verify`. Файли з підписом у відкритому тексті (clearsigned; наприклад, `signatures.txt` від COLDCARD) перевіряються безпосередньо. Окрім криптографічної дійсності, SeedSigner перевіряє, *хто* підписав: імена файлів зіставляються зі списком довірених підписантів для кожного проєкту (`src/seedsigner/models/gpg_trusted_projects.py`), а на екрані результату показано назву проєкту й повні відбитки всіх дійсних підписантів. Якщо підпис зроблено ключем, не пов'язаним із проєктом цього файлу (або невідстежуваним ключем для відомого проєкту), з'являється блокувальне попередження, яке треба підтвердити, перш ніж відкриється екран успіху; файли з невідстежуваних проєктів показуються нейтрально. Повний перелік відстежуваних проєктів, їхніх підписантів і посилань на докази див. у [Довірені підписанти GPG за проєктами](./gpg_trusted_signers.md)."
+
+#: docs/gpg_tools.md
+msgid "Additional menu options can export existing GPG keys. Public keys are written to the microSD card in ASCII armor, while private keys are first exported and then symmetrically encrypted with a user-provided passphrase before being saved."
+msgstr "Інші пункти меню дають змогу експортувати наявні ключі GPG. Публічні ключі записуються на картку microSD у форматі ASCII armor, а приватні спершу експортуються, а потім перед збереженням симетрично шифруються кодовою фразою, яку задає користувач."
+
+#: docs/gpg_tools.md
+msgid "The **Advanced** submenu offers more key management through **Subkey Operations** and **User ID Operations**. A dedicated **BIP85 Metadata** menu lets you save or load BIP85 derivation data as JSON (via file, animated QR, or Seedkeeper) and rebuild a key when the original seed is available. The metadata includes the SeedSigner version that created the key, and saving to microSD writes one file per derived key, named `BIP85_<first 4>_<last 4>.json` after the primary key's shortened fingerprint (so multiple keys from the same seed are all preserved). When BIP85 data is loaded, SeedSigner automatically selects the derivation scheme matching the firmware version that created the key (`bip85_version`), so keys from earlier releases (such as B9–B12) are rebuilt/verified correctly; this is stored per-key and overrides the global manual version for that key. **Add Subkeys** attaches three new subkeys—encryption, authentication, and signing—to an existing primary key, with the user selecting the key type (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1, or Ed25519). If the primary key was derived via BIP85, these additional subkeys are deterministically derived via BIP85 and continue from the last subkey index. SeedSigner automatically selects the matching seed from BIP85 metadata and verifies that the seed and index match the existing key before derivation, warning if the required seed is not loaded. Other options can revoke or delete existing subkeys, change their expiration, or export up to three selected subkey secrets (one signing, one encryption, one authentication) as a passphrase-protected armored file, animated QR, or directly onto a smartcard. Deleting is rarely necessary—revoking a subkey is almost always preferred. For BIP85-derived keys, only the most recently indexed subkey can be deleted to preserve deterministic derivation."
+msgstr "Підменю **Advanced** пропонує більше можливостей керування ключами через **Subkey Operations** і **User ID Operations**. Окреме меню **BIP85 Metadata** дає змогу зберегти або завантажити дані деривації BIP85 у форматі JSON (через файл, анімований QR або Seedkeeper) і відтворити ключ, коли доступний вихідний seed. Метадані містять версію SeedSigner, якою створено ключ, а під час збереження на microSD для кожного виведеного ключа записується окремий файл із назвою `BIP85_<first 4>_<last 4>.json` за скороченим відбитком основного ключа (тож зберігаються всі ключі з того самого seed). Коли дані BIP85 завантажено, SeedSigner автоматично вибирає схему деривації, що відповідає версії прошивки, якою створено ключ (`bip85_version`), тому ключі з раніших релізів (наприклад, B9–B12) відтворюються й перевіряються правильно; це значення зберігається окремо для кожного ключа й має для нього пріоритет над глобальною версією, заданою вручну. **Add Subkeys** додає до наявного основного ключа три нові підключі — для шифрування, автентифікації та підпису, — а тип ключа вибирає користувач (NIST P-256, Brainpool P-256, RSA 2048/3072/4096, secp256k1 або Ed25519). Якщо основний ключ виведено через BIP85, ці додаткові підключі також детерміновано виводяться через BIP85 і продовжують нумерацію від останнього індексу підключа. SeedSigner автоматично вибирає відповідний seed за метаданими BIP85 і перед деривацією перевіряє, що seed та індекс відповідають наявному ключу, а якщо потрібний seed не завантажено — попереджає. Інші пункти дають змогу відкликати або видалити наявні підключі, змінити їхній термін дії чи експортувати до трьох вибраних секретних підключів (один для підпису, один для шифрування, один для автентифікації) у вигляді захищеного кодовою фразою файлу ASCII armor, анімованого QR або безпосередньо на смарткартку. Видалення рідко буває потрібним — майже завжди краще відкликати підключ. Для ключів, виведених через BIP85, можна видалити лише підключ з останнім індексом, щоб зберегти детерміновану деривацію."
+
+#: docs/gpg_tools.md
+msgid "For SeedSignerOS, everything is stateless. If running on desktop or some other normal system, you will be interacting with your system GPG2 install..."
+msgstr "У SeedSignerOS нічого не зберігається між запусками. Якщо ж ви працюєте на ПК чи іншій звичайній системі, ви взаємодієте з GPG2, установленим у вашій системі..."
+
+#: docs/gpg_tools.md
+msgid "During import, SeedSigner prompts for the key type, user name, email address, and expiration date. The expiration defaults to **the end of 2029 for RSA 2048 keys and the end of 2035 for all other key types**. (Noting that NIST guidelines have RSA2048 deprecated in 2030 and non-quantum safe keys, including ECC keys, being discontinued for government applications after 2035)"
+msgstr "Під час імпорту SeedSigner запитує тип ключа, ім'я користувача, адресу електронної пошти та термін дії. За замовчуванням термін дії — **до кінця 2029 року для ключів RSA 2048 і до кінця 2035 року для всіх інших типів ключів**. (Зауважте: за рекомендаціями NIST RSA2048 вважається застарілим із 2030 року, а ключі, не стійкі до квантових атак, зокрема ECC, після 2035 року більше не використовуватимуться в державних системах)"
+
+#: docs/gpg_tools.md
+msgid "Note: The key derivation with BIP85 is deterministic, meaning the key and fingerprint will always be the same, but metadata like the username, email address and expiration date can be changed. (And are not saved on-device, but can be exported to a Smartcard, etc)"
+msgstr "Примітка: деривація ключа через BIP85 детермінована, тобто ключ і відбиток завжди будуть однакові, але метадані, як-от ім'я користувача, адресу електронної пошти й термін дії, можна змінити. (Вони не зберігаються на пристрої, але їх можна експортувати на смарткартку тощо)"
+
+#: docs/gpg_tools.md
+msgid "Existing GPG keys can also be exported. After selecting a key, SeedSigner offers to save the ASCII-armored public key either to the microSD card or directly to a connected Seedkeeper smartcard. On Seedkeeper, the key is saved as ASCII-armored text so it can be copied and pasted easily."
+msgstr "Наявні ключі GPG також можна експортувати. Після вибору ключа SeedSigner пропонує зберегти публічний ключ у форматі ASCII armor на картку microSD або безпосередньо на під'єднану смарткартку Seedkeeper. На Seedkeeper ключ зберігається як текст ASCII armor, щоб його було легко копіювати та вставляти."
+
+#: docs/gpg_tools.md
+msgid "SmartPGP Applet Installation"
+msgstr "Встановлення аплета SmartPGP"
+
 #: docs/gpg_trusted_signers.md
 msgid "GPG Trusted Signers by Project"
 msgstr "Довірені підписанти GPG за проєктами"
+
+#: docs/gpg_trusted_signers.md
+msgid "The **GPG Tools → File Operations → Verify Signature** workflow cryptographically verifies a file's signature, then checks *who* signed it. A valid signature from the wrong project (e.g. an Electrum builder key \"signing\" a Bitcoin Core release) is still dangerous, so SeedSigner maps filenames to projects and fingerprints to expected signers via `src/seedsigner/models/gpg_trusted_projects.py`."
+msgstr "Функція **GPG Tools → File Operations → Verify Signature** криптографічно перевіряє підпис файлу, а потім — *хто* його підписав. Дійсний підпис від іншого проєкту (наприклад, ключ збирача Electrum, яким «підписано» реліз Bitcoin Core) однаково небезпечний, тому SeedSigner зіставляє імена файлів із проєктами, а відбитки — з очікуваними підписантами за допомогою `src/seedsigner/models/gpg_trusted_projects.py`."
+
+#: docs/gpg_trusted_signers.md
+msgid "**How the result is shown:**"
+msgstr "**Як показується результат:**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Situation"
+msgstr "Ситуація"
+
+#: docs/gpg_trusted_signers.md
+msgid "Result"
+msgstr "Результат"
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project **and** at least one signer is trusted for that project"
+msgstr "Файл відповідає відомому проєкту, **і** принаймні один підписант є довіреним для цього проєкту"
+
+#: docs/gpg_trusted_signers.md
+msgid "Success screen showing the project name and full 40-character fingerprint(s) of the valid signer(s). Multi-signature files pass if *any* signer is in the project's set."
+msgstr "Екран успіху з назвою проєкту та повними 40-символьними відбитками дійсних підписантів. Файли з кількома підписами проходять перевірку, якщо *будь-який* підписант входить до набору проєкту."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project but the signer belongs to a different tracked project"
+msgstr "Файл відповідає відомому проєкту, але підписант належить до іншого відстежуваного проєкту"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning naming both projects; you must acknowledge (\"I Understand\") before the success screen."
+msgstr "Блокувальне попередження з назвами обох проєктів; перш ніж з'явиться екран успіху, його треба підтвердити («I Understand»)."
+
+#: docs/gpg_trusted_signers.md
+msgid "File matches a known project and the signer is not tracked at all"
+msgstr "Файл відповідає відомому проєкту, а підписант узагалі не відстежується"
+
+#: docs/gpg_trusted_signers.md
+msgid "Blocking warning for an unknown key; same acknowledgment flow."
+msgstr "Блокувальне попередження про невідомий ключ; підтвердження таке саме."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filename matches no tracked project (or is ambiguous, e.g. a bare `SHA256SUMS` that can't be attributed to one project)"
+msgstr "Ім'я файлу не відповідає жодному відстежуваному проєкту (або неоднозначне, наприклад просто `SHA256SUMS`, яке не можна віднести до одного проєкту)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Neutral success screen with fingerprints only — no trust judgment is made."
+msgstr "Нейтральний екран успіху лише з відбитками — без жодних висновків про довіру."
+
+#: docs/gpg_trusted_signers.md
+msgid "Filenames are matched case-insensitively; one trailing detached-signature extension (`.sig` or `.asc`) is stripped before matching, so `foo.tar.gz.sig` matches the patterns for `foo.tar.gz`. Clearsigned files (e.g. COLDCARD's `signatures.txt`) are verified directly without a data-file pairing step."
+msgstr "Імена файлів зіставляються без урахування регістру; перед зіставленням відкидається одне кінцеве розширення відокремленого підпису (`.sig` або `.asc`), тож `foo.tar.gz.sig` відповідає шаблонам для `foo.tar.gz`. Файли з підписом у відкритому тексті (clearsigned; наприклад, `signatures.txt` від COLDCARD) перевіряються безпосередньо, без пошуку парного файлу даних."
+
+#: docs/gpg_trusted_signers.md
+msgid "**Keep this page and `src/seedsigner/models/gpg_trusted_projects.py` consistent whenever entries change.**"
+msgstr "**Після кожної зміни записів підтримуйте цю сторінку та `src/seedsigner/models/gpg_trusted_projects.py` узгодженими.**"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://seedsigner.org"
+msgstr "Вебсайт: https://seedsigner.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/SeedSigner/seedsigner/releases"
+msgstr "Релізи: https://github.com/SeedSigner/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner-*` images (`.img`, `.zip`) with detached signatures; `SHA256SUMS` manifest."
+msgstr "Файли: образи `seedsigner-*` (`.img`, `.zip`) з відокремленими підписами; маніфест `SHA256SUMS`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Signer"
+msgstr "Підписант"
+
+#: docs/gpg_trusted_signers.md
+msgid "Bundled key"
+msgstr "Ключ у комплекті"
+
+#: docs/gpg_trusted_signers.md
+msgid "Keith Mukai"
+msgstr "Keith Mukai"
+
+#: docs/gpg_trusted_signers.md
+msgid "ShieldSigner"
+msgstr "ShieldSigner"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://cryptoguide.tips"
+msgstr "Вебсайт: https://cryptoguide.tips"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/3rdIteration/seedsigner/releases"
+msgstr "Релізи: https://github.com/3rdIteration/seedsigner/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `seedsigner_os.*-smartcard.img[.zip]` OS images, `seedsigner-luckfox-pico-*` files for Luckfox Pico devices, and a versioned `SHA256SUMS` manifest (e.g. `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) with detached signatures."
+msgstr "Файли: образи ОС `seedsigner_os.*-smartcard.img[.zip]`, файли `seedsigner-luckfox-pico-*` для пристроїв Luckfox Pico та маніфест `SHA256SUMS` з версією в назві (наприклад, `seedsigner_os.SeSi-0.8.7_ShSi-B12_.SHA256SUMS`) з відокремленими підписами."
+
+#: docs/gpg_trusted_signers.md
+msgid "Steve Rothery (CryptoGuide)"
+msgstr "Steve Rothery (CryptoGuide)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: ShieldSigner is a fork of SeedSigner (see [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) and [docs/repositories.md](./repositories.md)). Its release artifacts reuse the upstream `seedsigner_os.` filename prefix, so the whitelist patterns are scoped to fork-specific names (`-smartcard.`, `-luckfox`, versioned `SHA256SUMS`). Where a name still matches both projects (the versioned manifest), attribution falls back to the signer's fingerprint."
+msgstr "Примітка: ShieldSigner — це форк SeedSigner (див. [SECURITY.md](https://github.com/3rdIteration/seedsigner/blob/dev/SECURITY.md) і [docs/repositories.md](./repositories.md)). Файли його релізів використовують той самий префікс `seedsigner_os.`, що й основний проєкт, тому шаблони списку обмежено назвами, характерними для форка (`-smartcard.`, `-luckfox`, `SHA256SUMS` з версією). Якщо назва все одно відповідає обом проєктам (маніфест із версією), належність визначається за відбитком підписанта."
+
+#: docs/gpg_trusted_signers.md
+msgid "Sparrow Wallet"
+msgstr "Sparrow Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://sparrowwallet.com"
+msgstr "Вебсайт: https://sparrowwallet.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/sparrowwallet/sparrow/releases"
+msgstr "Релізи: https://github.com/sparrowwallet/sparrow/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `sparrow-*` installers with detached signatures; manifest file named `manifest`."
+msgstr "Файли: інсталятори `sparrow-*` з відокремленими підписами; файл маніфесту має назву `manifest`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Craig Raw"
+msgstr "Craig Raw"
+
+#: docs/gpg_trusted_signers.md
+msgid "Liana Wallet"
+msgstr "Liana Wallet"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://liana.wiki"
+msgstr "Вебсайт: https://liana.wiki"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/wizardsardine/liana/releases"
+msgstr "Релізи: https://github.com/wizardsardine/liana/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `liana-*` installers with detached signatures; checksums use the `shasums` naming convention."
+msgstr "Файли: інсталятори `liana-*` з відокремленими підписами; для контрольних сум використовуються назви за зразком `shasums`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Edouard Paris"
+msgstr "Edouard Paris"
+
+#: docs/gpg_trusted_signers.md
+msgid "Krux Firmware"
+msgstr "Прошивка Krux"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://kruxfirmware.com"
+msgstr "Вебсайт: https://kruxfirmware.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/selfcustody/krux/releases"
+msgstr "Релізи: https://github.com/selfcustody/krux/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `krux-*` firmware files with a `.sig` sidecar."
+msgstr "Файли: файли прошивки `krux-*` із супровідним файлом `.sig`."
+
+#: docs/gpg_trusted_signers.md
+msgid "qlrd"
+msgstr "qlrd"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the published `.sig` files are **not OpenPGP signatures** (they are a small non-PGP binary blob, consistent across releases), so GPG verification of Krux firmware reports \"no valid OpenPGP data\" regardless of imported keys. The qlrd key is retained for reference; it also expired on 2026-05-14."
+msgstr "Відоме обмеження: опубліковані файли `.sig` **не є підписами OpenPGP** (це невеликий двійковий блок не у форматі PGP, однаковий за видом у всіх релізах), тому перевірка GPG прошивки Krux повідомляє «no valid OpenPGP data» незалежно від імпортованих ключів. Ключ qlrd збережено для довідки; крім того, термін його дії закінчився 2026-05-14."
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Desktop"
+msgstr "Specter Desktop"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://specterdesktop.com"
+msgstr "Вебсайт: https://specterdesktop.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/cryptoadvance/specter-desktop/releases (moved from the old `keepkey` org)"
+msgstr "Релізи: https://github.com/cryptoadvance/specter-desktop/releases (перенесено зі старої організації `keepkey`)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `specter-*` / `specterd-*` installers, `cryptoadvance_specter*` firmware, and a bare `SHA256SUMS` manifest (ambiguous with Bitcoin Core's — disambiguated by the signer's fingerprint)."
+msgstr "Файли: інсталятори `specter-*` / `specterd-*`, прошивка `cryptoadvance_specter*` і маніфест із назвою просто `SHA256SUMS` (збігається з назвою маніфесту Bitcoin Core — розрізняються за відбитком підписанта)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Stepan Snigirev (previous signer)"
+msgstr "Stepan Snigirev (попередній підписант)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Specter Signer 2026"
+msgstr "Specter Signer 2026"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: Stepan Snigirev's last signed release (v2.1.0-pre1, June 2024) predates the current two-year recency guideline; the key is retained deliberately so older releases remain verifiable. The Specter Signer 2026 key was fetched from a public keyserver and its fingerprint verified against the project's release announcements."
+msgstr "Примітка: останній реліз, підписаний ключем Stepan Snigirev (v2.1.0-pre1, червень 2024), вийшов раніше, ніж передбачає чинне правило дворічної давності; ключ навмисно збережено, щоб старіші релізи й далі можна було перевірити. Ключ Specter Signer 2026 отримано з публічного сервера ключів, а його відбиток звірено з оголошеннями про релізи проєкту."
+
+#: docs/gpg_trusted_signers.md
+msgid "Electrum"
+msgstr "Electrum"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://electrum.org"
+msgstr "Вебсайт: https://electrum.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://download.electrum.org/ (per-version directories, each containing `.asc` signatures; no GitHub release objects)"
+msgstr "Релізи: https://download.electrum.org/ (каталоги для кожної версії, у кожному — підписи `.asc`; релізів на GitHub немає)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signatures. Releases are multi-signed by several builders; **any** of the keys below is trusted."
+msgstr "Файли: інсталятори `Electrum-*` / `electrum-*` з відокремленими підписами. Релізи підписують кілька збирачів; довіреним є **будь-який** із наведених нижче ключів."
+
+#: docs/gpg_trusted_signers.md
+msgid "Axel Gembe (SomberNight)"
+msgstr "Axel Gembe (SomberNight)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Thomas Voegtlin (ThomasV)"
+msgstr "Thomas Voegtlin (ThomasV)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy"
+msgstr "Emzy"
+
+#: docs/gpg_trusted_signers.md
+msgid "Felix B. (felixb_f321x)"
+msgstr "Felix B. (felixb_f321x)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian van Staa (svanstaa)"
+msgstr "Sebastian van Staa (svanstaa)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f321x and svanstaa keys were added from the key IDs observed in Electrum's published release signatures."
+msgstr "Emzy підписує також релізи Bitcoin Core (вказано в обох проєктах). Ключі felixb_f321x і svanstaa додано за ідентифікаторами ключів, виявленими в опублікованих підписах релізів Electrum."
+
+#: docs/gpg_trusted_signers.md
+msgid "Bitcoin Core"
+msgstr "Bitcoin Core"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://bitcoincore.org"
+msgstr "Вебсайт: https://bitcoincore.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://bitcoincore.org/en/releases/ (mirrored at https://github.com/bitcoin/bitcoin/releases)"
+msgstr "Релізи: https://bitcoincore.org/en/releases/ (дзеркало: https://github.com/bitcoin/bitcoin/releases)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bitcoin-*` archives with detached signatures; bare `SHA256SUMS` manifest (ambiguous with Specter's — disambiguated by the signer's fingerprint)."
+msgstr "Файли: архіви `bitcoin-*` з відокремленими підписами; маніфест із назвою просто `SHA256SUMS` (збігається з назвою маніфесту Specter — розрізняються за відбитком підписанта)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andrew \"Ava\" Chow (achow101)"
+msgstr "Andrew \"Ava\" Chow (achow101)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (CoinForensics)"
+msgstr "Michael Ford (CoinForensics)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
+msgstr "Michael Ford (fanquake) — другий ключ, відмінний від наведеного вище CoinForensics"
+
+#: docs/gpg_trusted_signers.md
+msgid "Dmitry Kalinkin (Dimitri)"
+msgstr "Dmitry Kalinkin (Dimitri)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Gloria Zhao"
+msgstr "Gloria Zhao"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matthew Zipkin"
+msgstr "Matthew Zipkin"
+
+#: docs/gpg_trusted_signers.md
+msgid "Oliver Gugger"
+msgstr "Oliver Gugger"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sebastian Kung"
+msgstr "Sebastian Kung"
+
+#: docs/gpg_trusted_signers.md
+msgid "Will Clark"
+msgstr "Will Clark"
+
+#: docs/gpg_trusted_signers.md
+msgid "Wladimir J. van der Laan"
+msgstr "Wladimir J. van der Laan"
+
+#: docs/gpg_trusted_signers.md
+msgid "Matt Edwards (m3dwards)"
+msgstr "Matt Edwards (m3dwards)"
+
+#: docs/gpg_trusted_signers.md
+msgid "0xB10C"
+msgstr "0xB10C"
+
+#: docs/gpg_trusted_signers.md
+msgid "Hennadii Stepanov (hebasto)"
+msgstr "Hennadii Stepanov (hebasto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Ben Carman (benthecarman)"
+msgstr "Ben Carman (benthecarman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Marcel Fornasier (marleo)"
+msgstr "Marcel Fornasier (marleo)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Sjors Provoost"
+msgstr "Sjors Provoost"
+
+#: docs/gpg_trusted_signers.md
+msgid "The fanquake, hebasto, benthecarman, marleo, and Sjors Provoost keys were added after auditing the v31.1 (July 2026) `SHA256SUMS` signatures: each key ID observed in that manifest was mapped to its primary fingerprint via a public keyserver. Note that several Bitcoin Core signers — including Sjors Provoost's key above (expired 2026-07-01, yet used for v31.1) and the Ava Chow key — have lapsed expirations; GPG still verifies signatures made with them cryptographically, so they remain trusted here."
+msgstr "Ключі fanquake, hebasto, benthecarman, marleo та Sjors Provoost додано після перевірки підписів `SHA256SUMS` для v31.1 (липень 2026): кожен ідентифікатор ключа, виявлений у цьому маніфесті, зіставлено з його основним відбитком через публічний сервер ключів. Зауважте: у кількох підписантів Bitcoin Core — зокрема в наведеного вище ключа Sjors Provoost (термін дії закінчився 2026-07-01, проте його використано для v31.1) і ключа Ava Chow — термін дії минув; GPG однаково криптографічно перевіряє зроблені ними підписи, тому тут вони залишаються довіреними."
+
+#: docs/gpg_trusted_signers.md
+msgid "GnuPG"
+msgstr "GnuPG"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://gnupg.org"
+msgstr "Вебсайт: https://gnupg.org"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://www.gnupg.org/download/ (source at https://github.com/gpg/gnupg)"
+msgstr "Релізи: https://www.gnupg.org/download/ (вихідний код: https://github.com/gpg/gnupg)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `gnupg-*` source archives with detached signatures, plus Gpg4Win's `gpg4win-*` Windows installers and source archives — since 2021 those are signed by the official GnuPG release keys (see https://www.gpg4win.org/package-integrity.html)."
+msgstr "Файли: архіви вихідного коду `gnupg-*` з відокремленими підписами, а також інсталятори для Windows і архіви вихідного коду `gpg4win-*` від Gpg4Win — з 2021 року їх підписують офіційними ключами релізів GnuPG (див. https://www.gpg4win.org/package-integrity.html)."
+
+#: docs/gpg_trusted_signers.md
+msgid "Andre Heinecke (release signing key)"
+msgstr "Andre Heinecke (ключ підпису релізів)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Werner Koch (dist signing 2020)"
+msgstr "Werner Koch (dist signing 2020)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Niibe Yutaka (GnuPG release key)"
+msgstr "Niibe Yutaka (ключ релізів GnuPG)"
+
+#: docs/gpg_trusted_signers.md
+msgid "All three keys (plus a fourth, \"GnuPG.com Release Signing Key 2021\", which is not listed because it has not signed any release in the tracked window) are bundled together in the single `GNUPG_ReleaseKeys.asc` file. Current releases (gnupg-2.4.x and later) are signed by Werner Koch and/or Niibe Yutaka; older 2.0–2.3 era releases used yet other keys that predate this list."
+msgstr "Усі три ключі (а також четвертий, «GnuPG.com Release Signing Key 2021», якого немає в списку, бо ним не підписано жодного релізу за відстежуваний період) містяться разом в одному файлі `GNUPG_ReleaseKeys.asc`. Поточні релізи (gnupg-2.4.x і новіші) підписують Werner Koch та/або Niibe Yutaka; для старіших релізів часів 2.0–2.3 використовувалися ще інші ключі, давніші за цей список."
+
+#: docs/gpg_trusted_signers.md
+msgid "COLDCARD (Coinkite)"
+msgstr "COLDCARD (Coinkite)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://coldcard.com"
+msgstr "Вебсайт: https://coldcard.com"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware downloads: https://coldcard.com/downloads (source repo without GitHub releases: https://github.com/Coldcard/firmware); upgrade instructions at https://coldcard.com/docs/upgrade/"
+msgstr "Завантаження прошивки: https://coldcard.com/downloads (репозиторій вихідного коду без релізів GitHub: https://github.com/Coldcard/firmware); інструкції з оновлення: https://coldcard.com/docs/upgrade/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `*-coldcard.dfu` firmware files. The release manifest `signatures.txt` (published in the source repo's `releases/` directory) is **clearsigned** (signature embedded in the file) and verified directly; its SHA-256 hashes cover the `.dfu` files."
+msgstr "Файли: файли прошивки `*-coldcard.dfu`. Маніфест релізу `signatures.txt` (опублікований у каталозі `releases/` репозиторію вихідного коду) **підписано у відкритому тексті (clearsigned)**: підпис вбудовано у файл, і він перевіряється безпосередньо; наведені в ньому хеші SHA-256 охоплюють файли `.dfu`."
+
+#: docs/gpg_trusted_signers.md
+msgid "Peter D. Gray"
+msgstr "Peter D. Gray"
+
+#: docs/gpg_trusted_signers.md
+msgid "Trezor Suite (SatoshiLabs)"
+msgstr "Trezor Suite (SatoshiLabs)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://trezor.io"
+msgstr "Вебсайт: https://trezor.io"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/trezor/trezor-suite/releases"
+msgstr "Релізи: https://github.com/trezor/trezor-suite/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `trezor-suite-*` installers with detached signatures. Only the desktop app is tracked — SatoshiLabs does not publish GPG signatures for device firmware, which is verified through other means (see https://wiki.trezor.io)."
+msgstr "Файли: інсталятори `trezor-suite-*` з відокремленими підписами. Відстежується лише застосунок для ПК — SatoshiLabs не публікує підписів GPG для прошивки пристроїв, її перевіряють іншими способами (див. https://wiki.trezor.io)."
+
+#: docs/gpg_trusted_signers.md
+msgid "SatoshiLabs 2021 Signing Key"
+msgstr "SatoshiLabs 2021 Signing Key"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/Foundation-Devices/passport-firmware/releases (redirect target of the old `Foundation-Devices/Passport` repo)"
+msgstr "Релізи: https://github.com/Foundation-Devices/passport-firmware/releases (сюди переспрямовує старий репозиторій `Foundation-Devices/Passport`)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `passport-fw-*` firmware files with detached signatures."
+msgstr "Файли: файли прошивки `passport-fw-*` з відокремленими підписами."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ken Carpenter"
+msgstr "Ken Carpenter"
+
+#: docs/gpg_trusted_signers.md
+msgid "Note: the latest published release (v1.1.0, August 2022) predates the two-year recency window and was signed with Ken Carpenter's older \"GitHub\" key (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), which is not bundled. No newer releases have been published in the tracked window, so no action was taken."
+msgstr "Примітка: останній опублікований реліз (v1.1.0, серпень 2022) вийшов раніше за дворічний період давності й підписаний старішим ключем «GitHub» Ken Carpenter (`E7FA9F9E 3477BA54 9091B6A7 57C004A5 20148A68`), якого немає в комплекті. За відстежуваний період нових релізів не публікували, тому жодних дій не вжито."
+
+#: docs/gpg_trusted_signers.md
+msgid "BIP39 Tool (Ian Coleman)"
+msgstr "BIP39 Tool (Ian Coleman)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://iancoleman.io/bip39/"
+msgstr "Вебсайт: https://iancoleman.io/bip39/"
+
+#: docs/gpg_trusted_signers.md
+msgid "Releases: https://github.com/iancoleman/bip39-standalone/releases"
+msgstr "Релізи: https://github.com/iancoleman/bip39-standalone/releases"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `bip39-standalone*` archives with detached signatures."
+msgstr "Файли: архіви `bip39-standalone*` з відокремленими підписами."
+
+#: docs/gpg_trusted_signers.md
+msgid "Ian Coleman"
+msgstr "Ian Coleman"
+
+#: docs/gpg_trusted_signers.md
+msgid "Known limitation: the currently published signatures are made with an older key (key ID `8DA6044ECA5B2250`) that does not match the bundled public key, so verification of recent releases reports \"Signing key not found\" until the matching key is imported manually."
+msgstr "Відоме обмеження: опубліковані нині підписи зроблено старішим ключем (ідентифікатор ключа `8DA6044ECA5B2250`), який не відповідає публічному ключу в комплекті, тому перевірка останніх релізів повідомляє «Signing key not found», доки відповідний ключ не буде імпортовано вручну."
+
+#: docs/gpg_trusted_signers.md
+msgid "BitBox02 (Shift Crypto)"
+msgstr "BitBox02 (Shift Crypto)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://shiftcrypto.ch"
+msgstr "Вебсайт: https://shiftcrypto.ch"
+
+#: docs/gpg_trusted_signers.md
+msgid "Firmware: https://github.com/shiftcrypto/firmware-bitbox02; app releases at https://github.com/shiftcrypto/bitbox02-app"
+msgstr "Прошивка: https://github.com/shiftcrypto/firmware-bitbox02; релізи застосунку: https://github.com/shiftcrypto/bitbox02-app"
+
+#: docs/gpg_trusted_signers.md
+msgid "Artifacts: `firmware-bitbox*`, `bitbox02-*` files, and `assertion*` reproducibility-build assertion files. Shift Crypto does not publish conventional GitHub release signatures for the firmware; integrity is established through reproducible builds — the `assertion` files record that independent rebuilds produced byte-identical output. Verify the assertions' signature with the key below and confirm the recorded hashes match the downloaded artifacts."
+msgstr "Файли: файли `firmware-bitbox*`, `bitbox02-*` та файли підтверджень відтворюваної збірки `assertion*`. Shift Crypto не публікує для прошивки звичайних підписів релізів GitHub; цілісність забезпечують відтворювані збірки — файли `assertion` засвідчують, що незалежні збірки дали побайтово однаковий результат. Перевірте підпис підтверджень наведеним нижче ключем і переконайтеся, що записані хеші збігаються із завантаженими файлами."
+
+#: docs/gpg_trusted_signers.md
+msgid "ShiftCrypto Security"
+msgstr "ShiftCrypto Security"
+
+#: docs/gpg_trusted_signers.md
+msgid "Not tracked"
+msgstr "Не відстежуються"
+
+#: docs/gpg_trusted_signers.md
+msgid "Files whose names match no project above (including Tails, which was previously bundled but removed because its public key is stale — it lacks the EdDSA subkey used by current signatures) are verified cryptographically and shown neutrally: SeedSigner reports the valid signer's fingerprint(s) without making a trust judgment."
+msgstr "Файли, назви яких не відповідають жодному з наведених проєктів (зокрема Tails, який раніше входив у комплект, але був вилучений, бо його публічний ключ застарів: у ньому немає підключа EdDSA, яким роблять поточні підписи), перевіряються криптографічно й показуються нейтрально: SeedSigner повідомляє відбитки дійсних підписантів, не роблячи висновків про довіру."
 
 #: docs/hardware.md
 msgid "Hardware Shopping and Assembly"
 msgstr "Купівля та складання обладнання"
 
+#: docs/hardware.md
+msgid "This page covers choosing, buying and assembling the hardware for a SeedSigner. For the software side, start with the [Quick starts](./README.md#quick-starts)."
+msgstr "На цій сторінці йдеться про вибір, купівлю та складання обладнання для SeedSigner. Щодо програмної частини почніть із [коротких посібників](./README.md#quick-starts)."
+
+#: docs/hardware.md
+msgid "Choose a platform"
+msgstr "Вибір платформи"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi** (any model with a 40-pin GPIO header) — the classic build. Use a Waveshare 1.3\" 240x240 LCD HAT or the SeedSigner Plus Hat."
+msgstr "**Raspberry Pi** (будь-яка модель із 40-контактним роз'ємом GPIO) — класичний варіант. Використовуйте Waveshare 1.3\" 240x240 LCD HAT або SeedSigner Plus Hat."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico** — three routes:"
+msgstr "**Luckfox Pico** — три варіанти:"
+
+#: docs/hardware.md
+msgid "**Pico Mini / Pro-Max + adaptor board** — the adaptor presents a standard Raspberry Pi-style 40-pin header, so it works with existing Waveshare display hats. Design files: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+msgstr "**Pico Mini / Pro-Max + плата-адаптер** — адаптер має стандартний 40-контактний роз'єм, як у Raspberry Pi, тож працює з наявними платами дисплеїв Waveshare. Файли проєкту: [seedsigner-luckfox-pico](https://github.com/3rdIteration/seedsigner-luckfox-pico/tree/master/hardware-kicad)."
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico (all-in-one)** — a single board for the Luckfox Pico Mini with the 2.8\" display, buttons and SEC1210 smartcard interface. [Board design files](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+msgstr "**SeedSigner-Plus Smartcard Pico (усе в одному)** — єдина плата для Luckfox Pico Mini з дисплеєм 2.8\", кнопками та інтерфейсом смарткарток SEC1210. [Файли проєкту плати](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero)."
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Pi**."
+msgstr "**Luckfox Pico Pi**."
+
+#: docs/hardware.md
+msgid "**Libre Computer La Frite** AML-S805X-AC (USB camera)."
+msgstr "**Libre Computer La Frite** AML-S805X-AC (USB-камера)."
+
+#: docs/hardware.md
+msgid "Shopping list"
+msgstr "Список покупок"
+
+#: docs/hardware.md
+msgid "See the [Shopping List](./shopping_list.md) for the full component list, including the parts available from the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Повний перелік компонентів, зокрема деталей, доступних у [магазині Crypto Guide](https://cryptoguide.tips/shop/), див. у [Списку покупок](./shopping_list.md)."
+
+#: docs/hardware.md
+msgid "At a minimum you need:"
+msgstr "Щонайменше вам потрібні:"
+
+#: docs/hardware.md
+msgid "A main board (Raspberry Pi / Luckfox Pico / La Frite)"
+msgstr "Основна плата (Raspberry Pi / Luckfox Pico / La Frite)"
+
+#: docs/hardware.md
+msgid "A compatible camera"
+msgstr "Сумісна камера"
+
+#: docs/hardware.md
+msgid "A supported display (or the all-in-one SeedSigner-Plus Smartcard Pico)"
+msgstr "Підтримуваний дисплей (або SeedSigner-Plus Smartcard Pico, де все в одному)"
+
+#: docs/hardware.md
+msgid "A microSD card"
+msgstr "Картка microSD"
+
+#: docs/hardware.md
+msgid "For smartcard features: a smartcard reader (e.g. the SEC1210 hat) and JavaCards"
+msgstr "Для функцій смарткарток: зчитувач смарткарток (наприклад, плата SEC1210) і картки JavaCard"
+
+#: docs/hardware.md
+msgid "Boards, cameras and displays"
+msgstr "Плати, камери та дисплеї"
+
+#: docs/hardware.md
+msgid "Main boards and cameras: [Shopping List → Main Board and Camera](./shopping_list.md#main-board-and-camera)"
+msgstr "Основні плати та камери: [Список покупок → Основна плата та камера](./shopping_list.md#main-board-and-camera)"
+
+#: docs/hardware.md
+msgid "Displays: [Shopping List → Display](./shopping_list.md#display) and the display table in [Hardware platform support](./hardware_platform_support.md)"
+msgstr "Дисплеї: [Список покупок → Дисплей](./shopping_list.md#display) і таблиця дисплеїв у [Підтримка апаратних платформ](./hardware_platform_support.md)"
+
+#: docs/hardware.md
+msgid "Pin mappings and profiles: [IO config](./io_config.md)"
+msgstr "Призначення контактів і профілі: [Конфігурація IO](./io_config.md)"
+
+#: docs/hardware.md
+msgid "Smartcard hardware"
+msgstr "Обладнання для смарткарток"
+
+#: docs/hardware.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers and wiring"
+msgstr "[Підключення та налаштування смарткарток](./smartcard_support_installation.md) — зчитувачі та підключення"
+
+#: docs/hardware.md
+msgid "[Electronics designs](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — smartcard hats and the all-in-one Luckfox board"
+msgstr "[Електронні схеми](https://github.com/3rdIteration/seedsigner/tree/dev/electronics) — плати для смарткарток і плата Luckfox «усе в одному»"
+
+#: docs/hardware.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what to flash onto a card"
+msgstr "[Аплети JavaCard у комплекті](./javacard_applets.md) — що встановлювати на картку"
+
+#: docs/hardware.md
+msgid "Cases and assembly"
+msgstr "Корпуси та складання"
+
+#: docs/hardware.md
+msgid "Free 3D-printable cases live in the [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures) folder:"
+msgstr "Безкоштовні корпуси для 3D-друку містяться в папці [`enclosures/`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures):"
+
+#: docs/hardware.md
+msgid "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill and more"
+msgstr "**Raspberry Pi Zero** — Open Pill, Orange Pill, Rugged Pill, Simple Pill та інші"
+
+#: docs/hardware.md
+msgid "**Luckfox Pico Mini/Max adaptor boards** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+msgstr "**Плати-адаптери Luckfox Pico Mini/Max** — [`seedsigner-luckfox-pico-mini-max-case`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/seedsigner-luckfox-pico-mini-max-case)"
+
+#: docs/hardware.md
+msgid "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (the camera is held with 2x M2 6–8 mm screws; the body and faceplate depend on the mounting method and board revision)"
+msgstr "**SeedSigner-Plus Smartcard Pico** — [`plus-hat-smartcard-pico-zero`](https://github.com/3rdIteration/seedsigner/tree/dev/enclosures/luckfox_pico/plus-hat-smartcard-pico-zero) (камеру тримають 2 гвинти M2 6–8 мм; корпус і лицьова панель залежать від способу кріплення та ревізії плати)"
+
+#: docs/hardware.md
+msgid "Ready-made cases and kits are also sold at the [Crypto Guide store](https://cryptoguide.tips/shop/)."
+msgstr "Готові корпуси та набори також продаються в [магазині Crypto Guide](https://cryptoguide.tips/shop/)."
+
+#: docs/hardware.md
+msgid "Related hardware docs"
+msgstr "Пов'язана документація з обладнання"
+
+#: docs/hardware.md
+msgid "[Battery](./battery.md) — battery monitoring hardware"
+msgstr "[Акумулятор](./battery.md) — обладнання для контролю заряду"
+
+#: docs/hardware.md
+msgid "[Legacy hardware](./legacy_hardware.md) — older Raspberry Pi revisions"
+msgstr "[Застаріле обладнання](./legacy_hardware.md) — старіші ревізії Raspberry Pi"
+
 #: docs/hardware_platform_support.md
 msgid "Hardware Platform Support"
 msgstr "Підтримувані апаратні платформи"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports multiple hardware platforms via runtime profile detection and per-platform IO mappings."
+msgstr "SeedSigner підтримує кілька апаратних платформ завдяки виявленню профілю під час роботи та призначенню IO для кожної платформи."
+
+#: docs/hardware_platform_support.md
+msgid "For a consolidated per-profile mapping table and GPIO40 header reference, see `docs/io_config.md`."
+msgstr "Зведену таблицю призначень для кожного профілю та довідку щодо роз'єму GPIO40 див. у `docs/io_config.md`."
+
+#: docs/hardware_platform_support.md
+msgid "Where platform support is defined"
+msgstr "Де визначено підтримку платформ"
+
+#: docs/hardware_platform_support.md
+msgid "Source of truth for supported models, detection regex patterns, and IO pin maps."
+msgstr "Основне джерело відомостей про підтримувані моделі, регулярні вирази для виявлення та призначення контактів IO."
+
+#: docs/hardware_platform_support.md
+msgid "Loads platform definitions and resolves runtime profile to hardware profile."
+msgstr "Завантажує визначення платформ і зіставляє профіль середовища виконання з апаратним профілем."
+
+#: docs/hardware_platform_support.md
+msgid "Detects runtime profile from `/proc/device-tree/model`."
+msgstr "Визначає профіль середовища виконання за `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Applies platform defaults for hardware profile, display config, and camera rotation."
+msgstr "Застосовує стандартні значення платформи для апаратного профілю, конфігурації дисплея та повороту камери."
+
+#: docs/hardware_platform_support.md
+msgid "How detection works"
+msgstr "Як працює виявлення"
+
+#: docs/hardware_platform_support.md
+msgid "Device model string is read from `/proc/device-tree/model`."
+msgstr "Рядок із моделлю пристрою зчитується з `/proc/device-tree/model`."
+
+#: docs/hardware_platform_support.md
+msgid "Regex patterns in `io_config.json` are matched to select a `runtime_profile`."
+msgstr "Він зіставляється з регулярними виразами в `io_config.json`, щоб вибрати `runtime_profile`."
+
+#: docs/hardware_platform_support.md
+msgid "Runtime profile is mapped to a hardware profile (`shortname`, e.g. `RPI_40`)."
+msgstr "Профіль середовища виконання зіставляється з апаратним профілем (`shortname`, наприклад `RPI_40`)."
+
+#: docs/hardware_platform_support.md
+msgid "Hardware profile pin mappings are used by hardware modules (display, buttons, camera)."
+msgstr "Призначення контактів апаратного профілю використовують модулі обладнання (дисплей, кнопки, камера)."
+
+#: docs/hardware_platform_support.md
+msgid "Supported platform profiles"
+msgstr "Підтримувані профілі платформ"
+
+#: docs/hardware_platform_support.md
+msgid "Current profiles in `io_config.json`:"
+msgstr "Поточні профілі в `io_config.json`:"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_40` (Raspberry Pi 40-pin variants, includes Zero/Zero W/Zero 2 W and newer Pis)"
+msgstr "`RPI_40` (варіанти Raspberry Pi із 40 контактами, зокрема Zero/Zero W/Zero 2 W і новіші Pi)"
+
+#: docs/hardware_platform_support.md
+msgid "`RPI_26` (legacy Raspberry Pi 26-pin variants)"
+msgstr "`RPI_26` (застарілі варіанти Raspberry Pi із 26 контактами)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_22` (Luckfox Pico 22-pin)"
+msgstr "`FOX_22` (Luckfox Pico, 22 контакти)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_40` (Luckfox Pico 40-pin)"
+msgstr "`FOX_40` (Luckfox Pico, 40 контактів)"
+
+#: docs/hardware_platform_support.md
+msgid "`FOX_PI` (Luckfox Pico Pi)"
+msgstr "`FOX_PI` (Luckfox Pico Pi)"
+
+#: docs/hardware_platform_support.md
+msgid "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB camera)"
+msgstr "`LC_LAFRITE` (Libre Computer La Frite AML-S805X-AC, USB-камера)"
+
+#: docs/hardware_platform_support.md
+msgid "Supported displays"
+msgstr "Підтримувані дисплеї"
+
+#: docs/hardware_platform_support.md
+msgid "SeedSigner supports several SPI display modules. The active display driver is selected via **Settings → Hardware → Display type** (or via a SettingsQR)."
+msgstr "SeedSigner підтримує кілька модулів дисплеїв SPI. Активний драйвер дисплея вибирають у **Settings → Hardware → Display type** (або через SettingsQR)."
+
+#: docs/hardware_platform_support.md docs/shopping_list.md
+msgid "Display"
+msgstr "Дисплей"
+
+#: docs/hardware_platform_support.md
+msgid "Config value"
+msgstr "Значення конфігурації"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution"
+msgstr "Роздільна здатність"
+
+#: docs/hardware_platform_support.md docs/io_config.md
+msgid "Driver"
+msgstr "Драйвер"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.3\" LCD HAT (ST7789)"
+msgstr "Waveshare 1.3\" LCD HAT (ST7789)"
+
+#: docs/hardware_platform_support.md
+msgid "Default; original SeedSigner display"
+msgstr "За замовчуванням; оригінальний дисплей SeedSigner"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240 (e.g. 2.0\" IPS)"
+msgstr "ST7789 320×240 (наприклад, 2.0\" IPS)"
+
+#: docs/hardware_platform_support.md
+msgid "Natively portrait; 90° rotation applied"
+msgstr "Фізично вертикальний; застосовується поворот на 90°"
+
+#: docs/hardware_platform_support.md
+msgid "Waveshare 1.44\" LCD HAT (ST7735S)"
+msgstr "Waveshare 1.44\" LCD HAT (ST7735S)"
+
+#: docs/hardware_platform_support.md
+msgid "UI renders at 240×240 and downscales"
+msgstr "Інтерфейс малюється у 240×240 і зменшується"
+
+#: docs/hardware_platform_support.md
+msgid "ILI9341 320×240"
+msgstr "ILI9341 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "Beta support"
+msgstr "Бета-підтримка"
+
+#: docs/hardware_platform_support.md
+msgid "The Waveshare 1.3\" and 1.44\" LCD HATs share the same GPIO40 header pinout and use the same `RPI_40` hardware profile — only the display driver setting differs. See `docs/io_config.md` for wiring details."
+msgstr "Плати Waveshare 1.3\" і 1.44\" LCD HAT мають однакове розведення роз'єму GPIO40 і використовують той самий апаратний профіль `RPI_40` — відрізняється лише налаштування драйвера дисплея. Подробиці підключення див. у `docs/io_config.md`."
+
+#: docs/hardware_platform_support.md
+msgid "Display switching shortcut (very-long-press)"
+msgstr "Швидке перемикання дисплея (дуже довге натискання)"
+
+#: docs/hardware_platform_support.md
+msgid "While on the **home screen**, holding the joystick in one direction for **5 seconds or more** will switch the display driver without navigating to Settings. This is useful when the current display setting doesn't match the physical hardware (e.g. after swapping HATs) and the screen is unreadable."
+msgstr "Якщо на **головному екрані** утримувати джойстик в одному напрямку **5 секунд або довше**, драйвер дисплея перемкнеться без переходу в Settings. Це зручно, коли поточне налаштування дисплея не відповідає фактичному обладнанню (наприклад, після заміни HAT) і на екрані нічого не розібрати."
+
+#: docs/hardware_platform_support.md
+msgid "Joystick direction"
+msgstr "Напрямок джойстика"
+
+#: docs/hardware_platform_support.md
+msgid "Switches to"
+msgstr "Перемикає на"
+
+#: docs/hardware_platform_support.md
+msgid "**Up** (hold 5 s)"
+msgstr "**Вгору** (утримувати 5 с)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 240×240"
+msgstr "ST7789 240×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Right** (hold 5 s)"
+msgstr "**Праворуч** (утримувати 5 с)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7789 320×240"
+msgstr "ST7789 320×240"
+
+#: docs/hardware_platform_support.md
+msgid "**Down** (hold 5 s)"
+msgstr "**Вниз** (утримувати 5 с)"
+
+#: docs/hardware_platform_support.md
+msgid "ST7735 128×128"
+msgstr "ST7735 128×128"
+
+#: docs/hardware_platform_support.md
+msgid "The setting is persisted if **Persistent Settings** is enabled. After switching, the home screen re-renders automatically with the new display dimensions."
+msgstr "Налаштування зберігається, якщо ввімкнено **Persistent Settings**. Після перемикання головний екран автоматично перемальовується з новими розмірами дисплея."
+
+#: docs/hardware_platform_support.md
+msgid "Button GPIO mapping format"
+msgstr "Формат призначення GPIO для кнопок"
+
+#: docs/hardware_platform_support.md
+msgid "Button mappings live under each model's `buttons` object."
+msgstr "Призначення кнопок містяться в об'єкті `buttons` кожної моделі."
+
+#: docs/hardware_platform_support.md
+msgid "Accepted entry formats:"
+msgstr "Допустимі формати записів:"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip1\", 25]`"
+msgstr "Приклад: `[\"/dev/gpiochip1\", 25]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+msgstr "Приклад: `[\"/dev/gpiochip0\", 6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`[line]` (platforms using global line numbering with periphery)"
+msgstr "`[line]` (платформи з наскрізною нумерацією ліній через periphery)"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[58]`"
+msgstr "Приклад: `[58]`"
+
+#: docs/hardware_platform_support.md
+msgid "Example: `[6, \"pull_up\"]`"
+msgstr "Приклад: `[6, \"pull_up\"]`"
+
+#: docs/hardware_platform_support.md
+msgid "`bias` is optional. When present as the last string element (e.g. `[chip, line, \"pull_up\"]` or `[line, \"pull_up\"]`), it is passed to `periphery.GPIO(..., bias=<value>)`. When absent, input GPIO is opened without an explicit bias."
+msgstr "`bias` не є обов'язковим. Якщо його вказано останнім рядковим елементом (наприклад, `[chip, line, \"pull_up\"]` або `[line, \"pull_up\"]`), він передається в `periphery.GPIO(..., bias=<value>)`. Якщо його немає, вхідний GPIO відкривається без явно заданої підтяжки."
+
+#: docs/hardware_platform_support.md
+msgid "For Raspberry Pi profiles (`RPI_40`, `RPI_26`), button entries are configured with inline `\"pull_up\"` bias to match active-low button reads."
+msgstr "Для профілів Raspberry Pi (`RPI_40`, `RPI_26`) записи кнопок містять підтяжку `\"pull_up\"` безпосередньо в рядку, бо кнопки зчитуються з активним низьким рівнем."
+
+#: docs/hardware_platform_support.md
+msgid "IO mapping summary by profile"
+msgstr "Зведення призначень IO за профілями"
+
+#: docs/hardware_platform_support.md
+msgid "This is a quick reference summary of the mappings currently defined in `src/seedsigner/hardware/io_config.json`."
+msgstr "Це коротка довідка про призначення, визначені наразі в `src/seedsigner/hardware/io_config.json`."
+
+#: docs/hardware_platform_support.md
+msgid "Display:"
+msgstr "Дисплей:"
+
+#: docs/hardware_platform_support.md
+msgid "SPI: `bus 0`, `device 0`"
+msgstr "SPI: `bus 0`, `device 0`"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`):"
+msgstr "Кнопки (усі з `\"pull_up\"`):"
+
+#: docs/hardware_platform_support.md
+msgid "Camera:"
+msgstr "Камера:"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `480x480`"
+msgstr "Роздільна здатність: `480x480`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `4`"
+msgstr "Частота кадрів: `4`"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video12`"
+msgstr "Пристрій: `/dev/video12`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `GREY`"
+msgstr "Формат пікселів: `GREY`"
+
+#: docs/hardware_platform_support.md
+msgid "Framerate: `6`"
+msgstr "Частота кадрів: `6`"
+
+#: docs/hardware_platform_support.md
+msgid "Display (explicit gpiochip + line selectors; 7J1 header, Waveshare-compatible physical pin positions):"
+msgstr "Дисплей (явно задані gpiochip і лінія; роз'єм 7J1, фізичне розташування контактів сумісне з Waveshare):"
+
+#: docs/hardware_platform_support.md
+msgid "`dc`: `[\"/dev/gpiochip1\", 79]` (pin 22, sysfs 480, GPIOX_0)"
+msgstr "`dc`: `[\"/dev/gpiochip1\", 79]` (контакт 22, sysfs 480, GPIOX_0)"
+
+#: docs/hardware_platform_support.md
+msgid "`rst`: `[\"/dev/gpiochip1\", 20]` (pin 13, sysfs 421, GPIOH_4)"
+msgstr "`rst`: `[\"/dev/gpiochip1\", 20]` (контакт 13, sysfs 421, GPIOH_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`bl`: `[\"/dev/gpiochip1\", 25]` (pin 18, sysfs 426, GPIOH_9)"
+msgstr "`bl`: `[\"/dev/gpiochip1\", 25]` (контакт 18, sysfs 426, GPIOH_9)"
+
+#: docs/hardware_platform_support.md
+msgid "Buttons (all with `\"pull_up\"`; explicit gpiochip + line mappings):"
+msgstr "Кнопки (усі з `\"pull_up\"`; явно задані gpiochip і лінія):"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (pin 31, sysfs 503, GPIOAO_2)"
+msgstr "`KEY_UP`: `[\"/dev/gpiochip0\", 2, \"pull_up\"]` (контакт 31, sysfs 503, GPIOAO_2)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (pin 35, sysfs 487, GPIOX_7)"
+msgstr "`KEY_DOWN`: `[\"/dev/gpiochip1\", 86, \"pull_up\"]` (контакт 35, sysfs 487, GPIOX_7)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (pin 29, sysfs 477, GPIODV_27)"
+msgstr "`KEY_LEFT`: `[\"/dev/gpiochip1\", 76, \"pull_up\"]` (контакт 29, sysfs 477, GPIODV_27)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (pin 37, sysfs 485, GPIOX_5)"
+msgstr "`KEY_RIGHT`: `[\"/dev/gpiochip1\", 84, \"pull_up\"]` (контакт 37, sysfs 485, GPIOX_5)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (pin 33, sysfs 486, GPIOX_6)"
+msgstr "`KEY_PRESS`: `[\"/dev/gpiochip1\", 85, \"pull_up\"]` (контакт 33, sysfs 486, GPIOX_6)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (pin 40, sysfs 484, GPIOX_4)"
+msgstr "`KEY1`: `[\"/dev/gpiochip1\", 83, \"pull_up\"]` (контакт 40, sysfs 484, GPIOX_4)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (pin 38, sysfs 483, GPIOX_3)"
+msgstr "`KEY2`: `[\"/dev/gpiochip1\", 82, \"pull_up\"]` (контакт 38, sysfs 483, GPIOX_3)"
+
+#: docs/hardware_platform_support.md
+msgid "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (pin 36, sysfs 482, GPIOX_2)"
+msgstr "`KEY3`: `[\"/dev/gpiochip1\", 81, \"pull_up\"]` (контакт 36, sysfs 482, GPIOX_2)"
+
+#: docs/hardware_platform_support.md
+msgid "Camera (USB):"
+msgstr "Камера (USB):"
+
+#: docs/hardware_platform_support.md
+msgid "Device: `/dev/video1`"
+msgstr "Пристрій: `/dev/video1`"
+
+#: docs/hardware_platform_support.md
+msgid "Resolution: `1280x720`"
+msgstr "Роздільна здатність: `1280x720`"
+
+#: docs/hardware_platform_support.md
+msgid "Pixel format: `YUYV`"
+msgstr "Формат пікселів: `YUYV`"
 
 #: docs/io_config.md
 msgid "IO Config Reference"
 msgstr "Довідник з конфігурації введення-виведення"
 
+#: docs/io_config.md
+msgid "This document summarizes the hardware mappings in `src/seedsigner/hardware/io_config.json` and how to add new profiles."
+msgstr "Цей документ підсумовує призначення контактів обладнання в `src/seedsigner/hardware/io_config.json` і пояснює, як додавати нові профілі."
+
+#: docs/io_config.md
+msgid "GPIO40 Header (Raspberry Pi style physical pinout)"
+msgstr "Роз'єм GPIO40 (фізичне розведення як у Raspberry Pi)"
+
+#: docs/io_config.md
+msgid "The table below uses standard 40-pin physical numbering and highlights:"
+msgstr "У таблиці нижче використано стандартну фізичну нумерацію 40 контактів і виділено:"
+
+#: docs/io_config.md
+msgid "Waveshare 1.3\" LCD HAT signals (`DC`, `RST`, `BL`, keys)"
+msgstr "Сигнали Waveshare 1.3\" LCD HAT (`DC`, `RST`, `BL`, кнопки)"
+
+#: docs/io_config.md
+msgid "UART (`UART-TX`, `UART-RX`; e.g., SEC1210 smart card reader)"
+msgstr "UART (`UART-TX`, `UART-RX`; наприклад, зчитувач смарткарток SEC1210)"
+
+#: docs/io_config.md
+msgid "I2C (`I2C-SDA`, `I2C-SCL`; e.g., NFC reader, battery monitor, or touchscreen interface)"
+msgstr "I2C (`I2C-SDA`, `I2C-SCL`; наприклад, NFC-зчитувач, контроль акумулятора або інтерфейс сенсорного екрана)"
+
+#: docs/io_config.md
+msgid "Power / Ground"
+msgstr "Живлення / земля"
+
+#: docs/io_config.md
+msgid "Left Pin"
+msgstr "Лівий контакт"
+
+#: docs/io_config.md
+msgid "Left Signal"
+msgstr "Лівий сигнал"
+
+#: docs/io_config.md
+msgid "Right Signal"
+msgstr "Правий сигнал"
+
+#: docs/io_config.md
+msgid "Right Pin"
+msgstr "Правий контакт"
+
+#: docs/io_config.md
+msgid "GPIO2 / SDA1 (`I2C-SDA`)"
+msgstr "GPIO2 / SDA1 (`I2C-SDA`)"
+
+#: docs/io_config.md
+msgid "GPIO3 / SCL1 (`I2C-SCL`)"
+msgstr "GPIO3 / SCL1 (`I2C-SCL`)"
+
+#: docs/io_config.md
+msgid "GND"
+msgstr "GND"
+
+#: docs/io_config.md
+msgid "GPIO4"
+msgstr "GPIO4"
+
+#: docs/io_config.md
+msgid "GPIO14 / TXD0 (`UART-TX`)"
+msgstr "GPIO14 / TXD0 (`UART-TX`)"
+
+#: docs/io_config.md
+msgid "GPIO15 / RXD0 (`UART-RX`)"
+msgstr "GPIO15 / RXD0 (`UART-RX`)"
+
+#: docs/io_config.md
+msgid "GPIO17"
+msgstr "GPIO17"
+
+#: docs/io_config.md
+msgid "GPIO18"
+msgstr "GPIO18"
+
+#: docs/io_config.md
+msgid "GPIO27 (`LCD-RST`)"
+msgstr "GPIO27 (`LCD-RST`)"
+
+#: docs/io_config.md
+msgid "GPIO22"
+msgstr "GPIO22"
+
+#: docs/io_config.md
+msgid "GPIO23"
+msgstr "GPIO23"
+
+#: docs/io_config.md
+msgid "GPIO24 (`LCD-BL`)"
+msgstr "GPIO24 (`LCD-BL`)"
+
+#: docs/io_config.md
+msgid "GPIO10 / MOSI (`LCD-MOSI`)"
+msgstr "GPIO10 / MOSI (`LCD-MOSI`)"
+
+#: docs/io_config.md
+msgid "GPIO9 / MISO"
+msgstr "GPIO9 / MISO"
+
+#: docs/io_config.md
+msgid "GPIO25 (`LCD-DC`)"
+msgstr "GPIO25 (`LCD-DC`)"
+
+#: docs/io_config.md
+msgid "GPIO11 / SCLK (`LCD-SCLK`)"
+msgstr "GPIO11 / SCLK (`LCD-SCLK`)"
+
+#: docs/io_config.md
+msgid "GPIO8 / CE0 (`LCD-CS`)"
+msgstr "GPIO8 / CE0 (`LCD-CS`)"
+
+#: docs/io_config.md
+msgid "GPIO7 / CE1"
+msgstr "GPIO7 / CE1"
+
+#: docs/io_config.md
+msgid "GPIO0 / ID_SD (`I2C0-SDA`)"
+msgstr "GPIO0 / ID_SD (`I2C0-SDA`)"
+
+#: docs/io_config.md
+msgid "GPIO1 / ID_SC (`I2C0-SCL`)"
+msgstr "GPIO1 / ID_SC (`I2C0-SCL`)"
+
+#: docs/io_config.md
+msgid "GPIO5 (`KEY_LEFT`)"
+msgstr "GPIO5 (`KEY_LEFT`)"
+
+#: docs/io_config.md
+msgid "GPIO6 (`KEY_UP`)"
+msgstr "GPIO6 (`KEY_UP`)"
+
+#: docs/io_config.md
+msgid "GPIO12"
+msgstr "GPIO12"
+
+#: docs/io_config.md
+msgid "GPIO13 (`KEY_PRESS`)"
+msgstr "GPIO13 (`KEY_PRESS`)"
+
+#: docs/io_config.md
+msgid "GPIO19 (`KEY_DOWN`)"
+msgstr "GPIO19 (`KEY_DOWN`)"
+
+#: docs/io_config.md
+msgid "GPIO16 (`KEY3`)"
+msgstr "GPIO16 (`KEY3`)"
+
+#: docs/io_config.md
+msgid "GPIO26 (`KEY_RIGHT`)"
+msgstr "GPIO26 (`KEY_RIGHT`)"
+
+#: docs/io_config.md
+msgid "GPIO20 (`KEY2`)"
+msgstr "GPIO20 (`KEY2`)"
+
+#: docs/io_config.md
+msgid "GPIO21 (`KEY1`)"
+msgstr "GPIO21 (`KEY1`)"
+
+#: docs/io_config.md
+msgid "Waveshare SPI display pin notes"
+msgstr "Примітки щодо контактів SPI-дисплеїв Waveshare"
+
+#: docs/io_config.md
+msgid "The Waveshare 1.3\" LCD HAT (ST7789, 240×240) and 1.44\" LCD HAT (ST7735S, 128×128) share the same GPIO40 header pinout:"
+msgstr "Waveshare 1.3\" LCD HAT (ST7789, 240×240) і 1.44\" LCD HAT (ST7735S, 128×128) мають однакове розведення роз'єму GPIO40:"
+
+#: docs/io_config.md
+msgid "`SPI0_MOSI`: pin `19` (`GPIO10`)"
+msgstr "`SPI0_MOSI`: контакт `19` (`GPIO10`)"
+
+#: docs/io_config.md
+msgid "`SPI0_SCLK`: pin `23` (`GPIO11`)"
+msgstr "`SPI0_SCLK`: контакт `23` (`GPIO11`)"
+
+#: docs/io_config.md
+msgid "`CS` / `LCD-CS` (`SPI0_CE0`): pin `24` (`GPIO8`)"
+msgstr "`CS` / `LCD-CS` (`SPI0_CE0`): контакт `24` (`GPIO8`)"
+
+#: docs/io_config.md
+msgid "`DC`: pin `22` (`GPIO25`)"
+msgstr "`DC`: контакт `22` (`GPIO25`)"
+
+#: docs/io_config.md
+msgid "`RST`: pin `13` (`GPIO27`)"
+msgstr "`RST`: контакт `13` (`GPIO27`)"
+
+#: docs/io_config.md
+msgid "`BL`: pin `18` (`GPIO24`)"
+msgstr "`BL`: контакт `18` (`GPIO24`)"
+
+#: docs/io_config.md
+msgid "Power: pin `1` (`3V3`)"
+msgstr "Живлення: контакт `1` (`3V3`)"
+
+#: docs/io_config.md
+msgid "Ground: e.g. pin `6` (`GND`)"
+msgstr "Земля: наприклад, контакт `6` (`GND`)"
+
+#: docs/io_config.md
+msgid "Both HATs use the same `RPI_40` hardware profile — the only difference is the display driver setting:"
+msgstr "Обидві плати використовують той самий апаратний профіль `RPI_40` — відрізняється лише налаштування драйвера дисплея:"
+
+#: docs/io_config.md
+msgid "HAT"
+msgstr "HAT"
+
+#: docs/io_config.md
+msgid "Display setting"
+msgstr "Налаштування дисплея"
+
+#: docs/io_config.md
+msgid "1.3\" LCD HAT (240×240)"
+msgstr "1.3\" LCD HAT (240×240)"
+
+#: docs/io_config.md
+msgid "`st7789_240x240` (default)"
+msgstr "`st7789_240x240` (за замовчуванням)"
+
+#: docs/io_config.md
+msgid "1.44\" LCD HAT (128×128)"
+msgstr "1.44\" LCD HAT (128×128)"
+
+#: docs/io_config.md
+msgid "To use the 1.44\" HAT, change the **Display type** setting to `st7735 128x128` (or use a SettingsQR with `disp_conf=st7735_128x128`)."
+msgstr "Щоб використовувати 1.44\" HAT, змініть налаштування **Display type** на `st7735 128x128` (або скористайтеся SettingsQR із `disp_conf=st7735_128x128`)."
+
+#: docs/io_config.md
+msgid "CS and the three wiring options"
+msgstr "CS і три варіанти підключення"
+
+#: docs/io_config.md
+msgid "When `\"cs\"` is **not** set to `\"disabled\"`, the kernel manages the CE GPIO (e.g. CE0/GPIO8 for `spi_device: 0`) as a pure output — it drives the pin low before each transfer and high afterwards.  What matters for the display is the **LCD CS pin state**, which is determined by whichever path you choose:"
+msgstr "Якщо для `\"cs\"` **не** задано `\"disabled\"`, ядро керує GPIO лінії CE (наприклад, CE0/GPIO8 для `spi_device: 0`) суто як виходом: установлює низький рівень перед кожною передачею і високий після неї. Для дисплея важливий **стан контакту CS на LCD**, який залежить від вибраного варіанта:"
+
+#: docs/io_config.md
+msgid "LCD CS wiring"
+msgstr "Підключення CS на LCD"
+
+#: docs/io_config.md
+msgid "CE wiring"
+msgstr "Підключення CE"
+
+#: docs/io_config.md
+msgid "Display works?"
+msgstr "Чи працює дисплей?"
+
+#: docs/io_config.md
+msgid "Tied to GND"
+msgstr "З'єднано з GND"
+
+#: docs/io_config.md
+msgid "Not connected to LCD"
+msgstr "Не з'єднано з LCD"
+
+#: docs/io_config.md
+msgid "✅ Yes"
+msgstr "✅ Так"
+
+#: docs/io_config.md
+msgid "LCD always selected; CE is irrelevant. Use `\"cs\": \"disabled\"`."
+msgstr "LCD завжди вибраний; CE не має значення. Використовуйте `\"cs\": \"disabled\"`."
+
+#: docs/io_config.md
+msgid "Connected to LCD CS"
+msgstr "З'єднано з CS на LCD"
+
+#: docs/io_config.md
+msgid "⚠️ Risky"
+msgstr "⚠️ Ризиковано"
+
+#: docs/io_config.md
+msgid "GND and CE fight when CE goes high. Do not do this."
+msgstr "GND і CE конфліктують, коли CE переходить у високий рівень. Не робіть так."
+
+#: docs/io_config.md
+msgid "Wired to CE0"
+msgstr "З'єднано з CE0"
+
+#: docs/io_config.md
+msgid "CE0 connected to LCD CS"
+msgstr "CE0 з'єднано з CS на LCD"
+
+#: docs/io_config.md
+msgid "Standard HAT wiring; default config."
+msgstr "Стандартне підключення HAT; конфігурація за замовчуванням."
+
+#: docs/io_config.md
+msgid "Floating"
+msgstr "Не підключено (висить у повітрі)"
+
+#: docs/io_config.md
+msgid "CE0 not wired to LCD"
+msgstr "CE0 не з'єднано з LCD"
+
+#: docs/io_config.md
+msgid "❌ No"
+msgstr "❌ Ні"
+
+#: docs/io_config.md
+msgid "**Silent failure** — SPI transfers succeed in software but LCD ignores all bytes."
+msgstr "**Прихований збій** — на програмному рівні передачі SPI успішні, але LCD ігнорує всі байти."
+
+#: docs/io_config.md
+msgid "**Key insight:** if the LCD CS pin is **permanently tied to GND**, the LCD is always selected and will receive every SPI byte regardless of whether the SBC's CE pin is connected.  The CE pin becomes irrelevant.  In this case the `spidev` device (e.g. `/dev/spidev0.0`) still works, but you should add `\"cs\": \"disabled\"` to make the configuration explicit and to prevent the kernel from driving the CE GPIO unnecessarily."
+msgstr "**Головне:** якщо контакт CS на LCD **постійно з'єднано з GND**, LCD завжди вибраний і отримуватиме кожен байт SPI незалежно від того, чи підключено контакт CE одноплатного комп'ютера. Контакт CE стає неважливим. У такому разі пристрій `spidev` (наприклад, `/dev/spidev0.0`) і далі працює, але варто додати `\"cs\": \"disabled\"`, щоб явно зазначити це в конфігурації та щоб ядро без потреби не керувало GPIO лінії CE."
+
+#: docs/io_config.md
+msgid "**Silent failure:** if LCD CS is **floating** (not tied to GND and not wired to CE), every `SPI.transfer()` call succeeds in software — no exception, no `errno` — but the LCD ignores every byte.  The display stays blank with no error.  The driver logs a `WARNING` at startup when kernel-managed CS is active to alert you to this risk."
+msgstr "**Прихований збій:** якщо CS на LCD **висить у повітрі** (не з'єднаний ні з GND, ні з CE), кожен виклик `SPI.transfer()` на програмному рівні успішний — ні винятку, ні `errno`, — але LCD ігнорує кожен байт. Дисплей залишається порожнім без жодної помилки. Щоб попередити про цей ризик, драйвер під час запуску записує в журнал `WARNING`, якщо CS керує ядро."
+
+#: docs/io_config.md
+msgid "CS tied to ground (no GPIO chip-select)"
+msgstr "CS з'єднано із землею (без вибору мікросхеми через GPIO)"
+
+#: docs/io_config.md
+msgid "If there are no other devices on the SPI bus, the simplest and most robust wiring is to tie the LCD CS pin directly to GND.  Leave the SBC CE pin unconnected (or simply don't wire it to the LCD).  Then add `\"cs\": \"disabled\"` to the `display` section of the profile:"
+msgstr "Якщо на шині SPI немає інших пристроїв, найпростіше й найнадійніше з'єднати контакт CS на LCD безпосередньо з GND. Контакт CE одноплатного комп'ютера залиште непідключеним (або просто не з'єднуйте його з LCD). Потім додайте `\"cs\": \"disabled\"` до розділу `display` профілю:"
+
+#: docs/io_config.md
+msgid "When `\"cs\": \"disabled\"` is present the driver opens the SPI device with the `SPI_NO_CS` kernel flag (`0x40`), which prevents the kernel from asserting or de-asserting any CE GPIO.  The display is always selected via the hardwired ground connection, and the RST line handles the hardware reset during initialisation."
+msgstr "Якщо вказано `\"cs\": \"disabled\"`, драйвер відкриває пристрій SPI з прапорцем ядра `SPI_NO_CS` (`0x40`), і ядро не вмикає та не вимикає жодного GPIO лінії CE. Дисплей завжди вибраний завдяки постійному з'єднанню із землею, а апаратне скидання під час ініціалізації виконує лінія RST."
+
+#: docs/io_config.md
+msgid "If the display is blank and you are using kernel-managed CS, check:"
+msgstr "Якщо дисплей порожній, а CS керує ядро, перевірте:"
+
+#: docs/io_config.md
+msgid "The CE pin is physically connected to the LCD CS pin, **or** LCD CS is tied to GND."
+msgstr "Контакт CE фізично з'єднано з контактом CS на LCD **або** CS на LCD з'єднано з GND."
+
+#: docs/io_config.md
+msgid "The correct `spi_device` index matches the CE pin used (e.g. `0` → CE0/GPIO8, `1` → CE1/GPIO7 on a Raspberry Pi)."
+msgstr "Індекс `spi_device` відповідає використаному контакту CE (наприклад, `0` → CE0/GPIO8, `1` → CE1/GPIO7 на Raspberry Pi)."
+
+#: docs/io_config.md
+msgid "If there is only one device on the bus, prefer `\"cs\": \"disabled\"` + LCD CS to GND."
+msgstr "Якщо на шині лише один пристрій, краще вибрати `\"cs\": \"disabled\"` і з'єднати CS на LCD з GND."
+
+#: docs/io_config.md
+msgid "Hardware profile mapping summary"
+msgstr "Зведення призначень апаратних профілів"
+
+#: docs/io_config.md
+msgid "Values shown are exactly how mappings are stored in `io_config.json`."
+msgstr "Значення показано точно так, як вони записані в `io_config.json`."
+
+#: docs/io_config.md
+msgid "Profile"
+msgstr "Профіль"
+
+#: docs/io_config.md
+msgid "Runtime profile"
+msgstr "Профіль середовища виконання"
+
+#: docs/io_config.md
+msgid "Display (`dc/rst/bl`)"
+msgstr "Дисплей (`dc/rst/bl`)"
+
+#: docs/io_config.md
+msgid "Buttons"
+msgstr "Кнопки"
+
+#: docs/io_config.md
+msgid "**Note:** Raspberry Pi profiles use explicit `/dev/gpiochip0` selectors for display and button pins and do not include a `pixelformat` camera setting. PiCamera uses its own capture format (always RGB) and the OpenCV fallback handles pixel format conversion internally, so a V4L2-style `pixelformat` field is not applicable. The `pixelformat` setting is only used by Luckfox and other V4L2-based camera backends."
+msgstr "**Примітка:** профілі Raspberry Pi явно вказують `/dev/gpiochip0` для контактів дисплея й кнопок і не містять налаштування камери `pixelformat`. PiCamera використовує власний формат захоплення (завжди RGB), а резервний варіант OpenCV сам перетворює формат пікселів, тому поле `pixelformat` у стилі V4L2 тут не застосовується. Налаштування `pixelformat` використовують лише Luckfox та інші бекенди камери на основі V4L2."
+
+#: docs/io_config.md
+msgid "**Luckfox Pico note:** GPIO pins on Luckfox Pico boards often require additional configuration beyond what is possible in python-periphery or standard Linux GPIO tools. See the [Luckfox startup workflow — GPIO button configuration](https://github.com/3rdIteration/seedsigner-luckfox-pico/blob/master/docs/LUCKFOX_STARTUP_WORKFLOW.md#gpio-button-configuration) documentation for details."
+msgstr "**Примітка щодо Luckfox Pico:** контакти GPIO на платах Luckfox Pico часто потребують додаткової конфігурації, яку не можна виконати через python-periphery чи стандартні інструменти GPIO в Linux. Докладніше див. у документації [Процес запуску Luckfox — конфігурація GPIO для кнопок](https://github.com/3rdIteration/seedsigner-luckfox-pico/blob/master/docs/LUCKFOX_STARTUP_WORKFLOW.md#gpio-button-configuration)."
+
+#: docs/io_config.md
+msgid "Supported pin selector formats"
+msgstr "Підтримувані формати вибору контактів"
+
+#: docs/io_config.md
+msgid "`buttons` currently accepts all of the following:"
+msgstr "`buttons` наразі приймає всі такі формати:"
+
+#: docs/io_config.md
+msgid "`\"disabled\"` — the button will not be initialized and will never register as pressed"
+msgstr "`\"disabled\"` — кнопка не ініціалізується й ніколи не реєструється як натиснута"
+
+#: docs/io_config.md
+msgid "`display` selectors are consumed directly by `periphery.GPIO(...)` and therefore can be either chip/line or a global line selector."
+msgstr "Значення для `display` передаються безпосередньо в `periphery.GPIO(...)`, тому можуть бути або парою «мікросхема/лінія», або глобальним номером лінії."
+
+#: docs/io_config.md
+msgid "How to add a new hardware profile"
+msgstr "Як додати новий апаратний профіль"
+
+#: docs/io_config.md
+msgid "Add a new model entry to `src/seedsigner/hardware/io_config.json`:"
+msgstr "Додайте новий запис моделі до `src/seedsigner/hardware/io_config.json`:"
+
+#: docs/io_config.md
+msgid "Use a unique `runtime_profile` and `shortname`."
+msgstr "Використайте унікальні `runtime_profile` і `shortname`."
+
+#: docs/io_config.md
+msgid "Ensure regexes are specific enough to avoid matching unrelated boards."
+msgstr "Переконайтеся, що регулярні вирази достатньо точні й не збігаються зі сторонніми платами."
+
+#: docs/io_config.md
+msgid "Prefer adding pull-up bias on button inputs where hardware is active-low."
+msgstr "Для входів кнопок з активним низьким рівнем бажано додати підтяжку до живлення (pull-up)."
+
+#: docs/io_config.md
+msgid "Add/update tests in:"
+msgstr "Додайте або оновіть тести в:"
+
+#: docs/io_config.md
+msgid "`tests/test_luckfox_camera_backend.py` (if runtime profile affects camera handling)"
+msgstr "`tests/test_luckfox_camera_backend.py` (якщо профіль середовища виконання впливає на роботу камери)"
+
+#: docs/io_config.md
+msgid "Validate locally:"
+msgstr "Перевірте локально:"
+
 #: docs/javacard_applets.md
 msgid "Bundled JavaCard Applets"
 msgstr "Аплети JavaCard у комплекті"
+
+#: docs/javacard_applets.md
+msgid "This fork ships a set of pre-built JavaCard applets and can build more from source. This page explains **what each applet is and does**, and **which one to install**."
+msgstr "Цей форк містить набір готових аплетів JavaCard і може збирати інші з вихідного коду. На цій сторінці пояснено, **що це за аплети й що вони роблять**, а також **який із них встановити**."
+
+#: docs/javacard_applets.md
+msgid "If you are looking at the **Install Applet** list on the device and wondering which file to pick, jump to [Which applet should I install?](#which-applet-should-i-install)."
+msgstr "Якщо ви дивитеся на список **Install Applet** на пристрої й не знаєте, який файл вибрати, переходьте до розділу [Який аплет встановити?](#which-applet-should-i-install)."
+
+#: docs/javacard_applets.md
+msgid "**Official Satochip documentation:** for the vendor's own guides to the Satochip, SeedKeeper and Satodime ecosystems, see the [Satochip quick-start documentation](https://satochip.io/quick-start/). This page covers how the applets are used *from SeedSigner*."
+msgstr "**Офіційна документація Satochip:** посібники виробника з екосистем Satochip, SeedKeeper і Satodime див. у [документації Satochip для початківців](https://satochip.io/quick-start/). На цій сторінці йдеться про використання аплетів *із SeedSigner*."
+
+#: docs/javacard_applets.md
+msgid "Where the applets come from"
+msgstr "Звідки беруться аплети"
+
+#: docs/javacard_applets.md
+msgid "The files live in the repository's [`javacard-cap/`](https://github.com/3rdIteration/seedsigner/tree/dev/javacard-cap) directory and are copied onto the SeedSigner OS image. On the device they appear under **Tools → Smartcard Tools → DIY Tools → Install Applet** and can be flashed straight to a blank JavaCard."
+msgstr "Файли містяться в каталозі [`javacard-cap/`](https://github.com/3rdIteration/seedsigner/tree/dev/javacard-cap) репозиторію та копіюються в образ SeedSigner OS. На пристрої вони доступні в **Tools → Smartcard Tools → DIY Tools → Install Applet**, і їх можна встановити одразу на порожню JavaCard."
+
+#: docs/javacard_applets.md
+msgid "`javacard-cap/javacard-cap.sha256` pins each file by SHA-256. A test (`tests/test_javacard_cap_manifest.py`) verifies the manifest on every ordinary test run, so a corrupted or substituted CAP is caught before it can be flashed."
+msgstr "`javacard-cap/javacard-cap.sha256` фіксує SHA-256 кожного файлу. Тест (`tests/test_javacard_cap_manifest.py`) перевіряє цей маніфест під час кожного звичайного запуску тестів, тому пошкоджений або підмінений CAP буде виявлено ще до встановлення."
+
+#: docs/javacard_applets.md
+msgid "The applets"
+msgstr "Аплети"
+
+#: docs/javacard_applets.md
+msgid "CAP file"
+msgstr "CAP-файл"
+
+#: docs/javacard_applets.md
+msgid "Applet"
+msgstr "Аплет"
+
+#: docs/javacard_applets.md
+msgid "What it is for"
+msgstr "Для чого він"
+
+#: docs/javacard_applets.md
+msgid "Menu"
+msgstr "Меню"
+
+#: docs/javacard_applets.md
+msgid "PIN-protected storage for BIP-39 seeds, passphrases, multisig descriptors, generic secrets and GPG/BIP85 data"
+msgstr "Захищене PIN-кодом сховище для seed'ів BIP-39, кодових фраз, дескрипторів multisig, довільних секретів і даних GPG/BIP85"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → SeedKeeper Functions"
+msgstr "Tools → Smartcard Tools → SeedKeeper Functions"
+
+#: docs/javacard_applets.md
+msgid "**SeedKeeper + NDEF**"
+msgstr "**SeedKeeper + NDEF**"
+
+#: docs/javacard_applets.md
+msgid "The same SeedKeeper applet **plus** a small companion NDEF applet, so the card can answer NFC tag reads and carry a \"tap to open\" record for the Seedkeeper phone app"
+msgstr "Той самий аплет SeedKeeper **і** невеликий супровідний аплет NDEF, завдяки якому картка може відповідати на зчитування NFC-міток і містити запис для відкриття застосунку Seedkeeper на телефоні одним дотиком"
+
+#: docs/javacard_applets.md
+msgid "A seed-bearing signing card: store a seed, export xpubs, verify/sign PSBTs and messages on-card, 2FA"
+msgstr "Картка для підпису, що містить seed: збереження seed, експорт xpub, перевірка й підпис PSBT та повідомлень на картці, 2FA"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → Satochip Functions"
+msgstr "Tools → Smartcard Tools → Satochip Functions"
+
+#: docs/javacard_applets.md
+msgid "A *bearer* card: pre-generated key slots you can seal/unseal and spend, with no PIN"
+msgstr "Картка *на пред'явника*: заздалегідь створені слоти ключів, які можна запечатувати, розпечатувати й витрачати, без PIN"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → Satodime Functions"
+msgstr "Tools → Smartcard Tools → Satodime Functions"
+
+#: docs/javacard_applets.md
+msgid "Status Keycard applet: store a seed, export xpubs, sign PSBTs; PIN/PUK management and optional duress PIN"
+msgstr "Аплет Status Keycard: збереження seed, експорт xpub, підпис PSBT; керування PIN/PUK і необов'язковий PIN під примусом"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → KeyCard Functions"
+msgstr "Tools → Smartcard Tools → KeyCard Functions"
+
+#: docs/javacard_applets.md
+msgid "**Specter-DIY** MemoryCard"
+msgstr "**Specter-DIY** MemoryCard"
+
+#: docs/javacard_applets.md
+msgid "A simple secure-element store for one BIP-39 mnemonic, with a card PIN"
+msgstr "Просте сховище в захищеному елементі для однієї мнемоніки BIP-39 із PIN картки"
+
+#: docs/javacard_applets.md
+msgid "Tools → Smartcard Tools → Specter-DIY Functions"
+msgstr "Tools → Smartcard Tools → Specter-DIY Functions"
+
+#: docs/javacard_applets.md
+msgid "**SmartPGP** (RSA-2048)"
+msgstr "**SmartPGP** (RSA-2048)"
+
+#: docs/javacard_applets.md
+msgid "Open-source OpenPGP smart card applet ([github-af/SmartPGP](https://github.com/github-af/SmartPGP)); installed with a random serial; used by the GPG Tools' SmartGPG flows"
+msgstr "Аплет смарткартки OpenPGP з відкритим кодом ([github-af/SmartPGP](https://github.com/github-af/SmartPGP)); встановлюється з випадковим серійним номером; використовується в SmartGPG у GPG Tools"
+
+#: docs/javacard_applets.md
+msgid "GPG Tools → SmartGPG"
+msgstr "GPG Tools → SmartGPG"
+
+#: docs/javacard_applets.md
+msgid "**SmartPGP** (RSA-4096)"
+msgstr "**SmartPGP** (RSA-4096)"
+
+#: docs/javacard_applets.md
+msgid "As above, built for RSA-4096 keys"
+msgstr "Те саме, але зібрано для ключів RSA-4096"
+
+#: docs/javacard_applets.md
+msgid "**VivoKey OTP**"
+msgstr "**VivoKey OTP**"
+
+#: docs/javacard_applets.md
+msgid "YubiKey-compatible TOTP authenticator — turns the card into a hardware one-time-password token you can use anywhere a YubiKey OTP/TOTP is accepted (see [VivoKey/OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator))"
+msgstr "Автентифікатор TOTP, сумісний із YubiKey, — перетворює картку на апаратний токен одноразових паролів, який можна використовувати всюди, де приймають YubiKey OTP/TOTP (див. [VivoKey/OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator))"
+
+#: docs/javacard_applets.md
+msgid "— (install only)"
+msgstr "— (лише встановлення)"
+
+#: docs/javacard_applets.md
+msgid "A **legacy SeedKeeper v0.1** CAP also exists, but only as a hardware-test fixture under [`tests/javacard-cap-legacy/`](https://github.com/3rdIteration/seedsigner/blob/dev/tests/javacard-cap-legacy/README.md). It is deliberately **not** offered in the on-device installer. See [SeedKeeper v0.1](#seedkeeper-v01-legacy) below."
+msgstr "Існує також **застарілий CAP SeedKeeper v0.1**, але лише як тестовий зразок для апаратних тестів у [`tests/javacard-cap-legacy/`](https://github.com/3rdIteration/seedsigner/blob/dev/tests/javacard-cap-legacy/README.md). Його навмисно **не** пропонує інсталятор на пристрої. Див. [SeedKeeper v0.1](#seedkeeper-v01-legacy) нижче."
+
+#: docs/javacard_applets.md
+msgid "Which applet should I install?"
+msgstr "Який аплет встановити?"
+
+#: docs/javacard_applets.md
+msgid "The device's menu is the quickest guide. Your choices depend on what you want to do:"
+msgstr "Найшвидша підказка — меню пристрою. Вибір залежить від того, що ви хочете робити:"
+
+#: docs/javacard_applets.md
+msgid "I want to store seeds / passphrases / descriptors on a card — SeedKeeper"
+msgstr "Хочу зберігати на картці seed'и, кодові фрази, дескриптори — SeedKeeper"
+
+#: docs/javacard_applets.md
+msgid "Install **`SeedKeeper-0.2-official.cap`**."
+msgstr "Встановіть **`SeedKeeper-0.2-official.cap`**."
+
+#: docs/javacard_applets.md
+msgid "`SeedKeeper-0.2-official.cap` contains the standard `536565644B6565706572` package only."
+msgstr "`SeedKeeper-0.2-official.cap` містить лише стандартний пакет `536565644B6565706572`."
+
+#: docs/javacard_applets.md
+msgid "`SeedKeeper-Ndef-v0.2-0.1.cap` contains the **same** SeedKeeper applet **plus** a companion NDEF applet (`...01`). It is otherwise identical and stores secrets the same way."
+msgstr "`SeedKeeper-Ndef-v0.2-0.1.cap` містить **той самий** аплет SeedKeeper **і** супровідний аплет NDEF (`...01`). В усьому іншому він ідентичний і зберігає секрети так само."
+
+#: docs/javacard_applets.md
+msgid "Pick the **NDEF** build only if you want the card to behave as an NFC tag. In practice that means: tapping the card on an Android phone can pop up the Seedkeeper mobile app (the card carries an \"Android App Launch\" NDEF record for `org.satochip.seedkeeper`), or you want to read/write arbitrary NDEF payloads from SeedSigner's **Configure NDEF** menu. If you never tap the card on a phone and only use it with SeedSigner, the plain build is enough."
+msgstr "Вибирайте збірку **NDEF**, лише якщо хочете, щоб картка поводилася як NFC-мітка. На практиці це означає: після торкання карткою телефону Android може відкритися мобільний застосунок Seedkeeper (картка містить запис NDEF «Android App Launch» для `org.satochip.seedkeeper`), або ви хочете зчитувати й записувати довільні дані NDEF із меню **Configure NDEF** на SeedSigner. Якщо ви ніколи не прикладаєте картку до телефону й користуєтеся нею лише із SeedSigner, звичайної збірки достатньо."
+
+#: docs/javacard_applets.md
+msgid "Both builds are fully usable by SeedSigner. The on-device **Configure NDEF** and **Use Seedkeeper App Link** options in the SeedKeeper card settings only do something useful on the NDEF build."
+msgstr "SeedSigner повноцінно працює з обома збірками. Пункти **Configure NDEF** і **Use Seedkeeper App Link** у налаштуваннях картки SeedKeeper на пристрої дають користь лише зі збіркою NDEF."
+
+#: docs/javacard_applets.md
+msgid "**DIY shortcut:** in the Install Applet list, choose **8 KB** storage unless you have a reason not to. It is the default and is enough for a handful of seeds, passphrases and descriptors."
+msgstr "**Коротко для саморобних карток:** у списку Install Applet вибирайте обсяг **8 KB**, якщо немає причини вибрати інший. Це значення за замовчуванням, і його вистачає для кількох seed'ів, кодових фраз і дескрипторів."
+
+#: docs/javacard_applets.md
+msgid "I want a card that signs transactions itself — Satochip"
+msgstr "Хочу картку, яка сама підписує транзакції, — Satochip"
+
+#: docs/javacard_applets.md
+msgid "Install **`SatoChip-0.12-official.cap`**. This is a full signing card. You can import a seed, export xpubs for a watch-only wallet, and have the card verify and sign PSBTs (and messages) directly. See [Satochip](./satochip.md)."
+msgstr "Встановіть **`SatoChip-0.12-official.cap`**. Це повноцінна картка для підпису. На неї можна імпортувати seed, експортувати xpub для гаманця лише для перегляду, а сама картка може перевіряти й підписувати PSBT (і повідомлення). Див. [Satochip](./satochip.md)."
+
+#: docs/javacard_applets.md
+msgid "I want a bearer card — Satodime"
+msgstr "Хочу картку на пред'явника — Satodime"
+
+#: docs/javacard_applets.md
+msgid "Install **`SatoDime-0.1.2-official.cap`**. A Satodime has key slots whose private keys the card generated and never reveals until you *unseal* a slot. It has **no PIN**. See [Satodime](./satodime.md)."
+msgstr "Встановіть **`SatoDime-0.1.2-official.cap`**. У Satodime є слоти ключів, приватні ключі яких створила сама картка й не розкриває їх, доки ви не *розпечатаєте* слот. PIN у неї **немає**. Див. [Satodime](./satodime.md)."
+
+#: docs/javacard_applets.md
+msgid "I want to use a Status Keycard — Keycard"
+msgstr "Хочу використовувати Status Keycard — Keycard"
+
+#: docs/javacard_applets.md
+msgid "Install **`Keycard_v3.2.cap`**, then enable **KeyCard support** in Settings → Advanced. See [Keycard](./keycard.md)."
+msgstr "Встановіть **`Keycard_v3.2.cap`**, а потім увімкніть **KeyCard support** у Settings → Advanced. Див. [Keycard](./keycard.md)."
+
+#: docs/javacard_applets.md
+msgid "I want a simple mnemonic card — Specter-DIY"
+msgstr "Хочу просту картку для мнемоніки — Specter-DIY"
+
+#: docs/javacard_applets.md
+msgid "Install **`SpecterDIY.cap`**, then enable **Specter-DIY support** in Settings → Advanced. See [Specter-DIY](./specter_diy.md)."
+msgstr "Встановіть **`SpecterDIY.cap`**, а потім увімкніть **Specter-DIY support** у Settings → Advanced. Див. [Specter-DIY](./specter_diy.md)."
+
+#: docs/javacard_applets.md
+msgid "I want an OpenPGP card — SmartPGP"
+msgstr "Хочу картку OpenPGP — SmartPGP"
+
+#: docs/javacard_applets.md
+msgid "Install **`SmartPGP-RSA2048.cap`** or **`SmartPGP-RSA4096.cap`**. [SmartPGP](https://github.com/github-af/SmartPGP) is an open-source OpenPGP smart card applet for JavaCard. It implements the OpenPGP card specification, so you can use the card for GPG key storage, encryption, signing and authentication with any OpenPGP-compatible software, and it supports RSA as well as elliptic-curve (ECC) keys — the two bundled CAPs differ only in the key sizes they are built for."
+msgstr "Встановіть **`SmartPGP-RSA2048.cap`** або **`SmartPGP-RSA4096.cap`**. [SmartPGP](https://github.com/github-af/SmartPGP) — аплет смарткартки OpenPGP з відкритим кодом для JavaCard. Він реалізує специфікацію картки OpenPGP, тож картку можна використовувати для зберігання ключів GPG, шифрування, підпису й автентифікації з будь-якою програмою, сумісною з OpenPGP. Підтримуються ключі RSA та ключі на еліптичних кривих (ECC) — два CAP у комплекті відрізняються лише розмірами ключів, для яких їх зібрано."
+
+#: docs/javacard_applets.md
+msgid "SeedSigner generates a random 4-byte serial and embeds it in the AID during installation, matching the [flexsecure applet procedure](https://github.com/DangerousThings/flexsecure-applets/blob/master/docs/applets/1-pgp.md). See [GPG Tools](./gpg_tools.md), including the **SmartGPG** menu for on-card key generation and PIN management."
+msgstr "Під час встановлення SeedSigner створює випадковий 4-байтовий серійний номер і вбудовує його в AID відповідно до [процедури для аплета flexsecure](https://github.com/DangerousThings/flexsecure-applets/blob/master/docs/applets/1-pgp.md). Див. [Інструменти GPG](./gpg_tools.md), зокрема меню **SmartGPG** для створення ключів на картці та керування PIN."
+
+#: docs/javacard_applets.md
+msgid "I want YubiKey-compatible TOTP — VivoKey OTP"
+msgstr "Хочу TOTP, сумісний із YubiKey, — VivoKey OTP"
+
+#: docs/javacard_applets.md
+msgid "Install **`Vivokey-OTP.cap`**. The [VivoKey OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator) applet makes the JavaCard behave like a YubiKey for one-time passwords, so the same card you keep seeds on can also act as a hardware authenticator. SeedSigner installs and uninstalls it like any other applet; the TOTP secrets are managed with VivoKey tooling, not from SeedSigner's menus."
+msgstr "Встановіть **`Vivokey-OTP.cap`**. З аплетом [VivoKey OTPAuthenticator](https://github.com/VivoKey/OTPAuthenticator) картка JavaCard працює як YubiKey для одноразових паролів, тож картка, на якій ви зберігаєте seed'и, може водночас бути апаратним автентифікатором. SeedSigner встановлює та видаляє його, як будь-який інший аплет; секретами TOTP керують інструментами VivoKey, а не з меню SeedSigner."
+
+#: docs/javacard_applets.md
+msgid "Installing an applet"
+msgstr "Встановлення аплета"
+
+#: docs/javacard_applets.md
+msgid "Smartcard Tools menu"
+msgstr "Меню «Інструменти смарткарток»"
 
 #: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
 msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
@@ -500,17 +3170,563 @@ msgstr "Відкрийте **Tools → Smartcard Tools → DIY Tools**."
 msgid "Choose **Install Applet**."
 msgstr "Виберіть **Install Applet**."
 
+#: docs/javacard_applets.md
+msgid "Select the `.cap` file. Files from the repository come first, followed by any `.cap` files in `javacard-cap/` on the MicroSD card (labelled **Internal** / **MicroSD** so you can tell them apart)."
+msgstr "Виберіть файл `.cap`. Спочатку йдуть файли з репозиторію, а потім файли `.cap` із `javacard-cap/` на картці MicroSD (з позначками **Internal** / **MicroSD**, щоб їх можна було розрізнити)."
+
+#: docs/javacard_applets.md
+msgid "For **SeedKeeper**, choose a storage size:"
+msgstr "Для **SeedKeeper** виберіть обсяг сховища:"
+
+#: docs/javacard_applets.md
+msgid "Button"
+msgstr "Кнопка"
+
+#: docs/javacard_applets.md
+msgid "Install parameter"
+msgstr "Параметр встановлення"
+
+#: docs/javacard_applets.md
+msgid "For **SmartPGP**, SeedSigner generates a random serial number automatically."
+msgstr "Для **SmartPGP** SeedSigner автоматично створює випадковий серійний номер."
+
+#: docs/javacard_applets.md
+msgid "Wait for the success screen."
+msgstr "Дочекайтеся екрана успіху."
+
+#: docs/javacard_applets.md
+msgid "DIY Tools menu"
+msgstr "Меню DIY Tools"
+
+#: docs/javacard_applets.md
+msgid "Requirements"
+msgstr "Вимоги"
+
+#: docs/javacard_applets.md
+msgid "A blank (or previously wiped) JavaCard. The J3H145 cards sold for Satochip/SeedKeeper use are typical."
+msgstr "Порожня (або попередньо очищена) JavaCard. Зазвичай використовують картки J3H145, які продаються для Satochip/SeedKeeper."
+
+#: docs/javacard_applets.md
+msgid "A smart card reader. On a contactless/NFC reader, applet *installation* can be less reliable than on a contact reader; if an install fails, try a USB contact reader."
+msgstr "Зчитувач смарткарток. *Встановлення* аплета через безконтактний зчитувач (NFC) може бути менш надійним, ніж через контактний; якщо встановлення не вдається, спробуйте контактний USB-зчитувач."
+
+#: docs/javacard_applets.md
+msgid "Installation uses the bundled `pygp` module — you do **not** need `gp.jar` or a separate GlobalPlatform install."
+msgstr "Для встановлення використовується модуль `pygp` з комплекту — ні `gp.jar`, ні окреме встановлення GlobalPlatform **не** потрібні."
+
+#: docs/javacard_applets.md
+msgid "Uninstalling"
+msgstr "Видалення"
+
+#: docs/javacard_applets.md
+msgid "**DIY Tools → Uninstall Applet** lists the applets currently on the card, using friendly names (SeedKeeper, Satochip, Satodime, Keycard, SmartPGP, SpecterDIY, …). Uninstalling erases the applet's data and cannot be undone."
+msgstr "**DIY Tools → Uninstall Applet** показує аплети, які зараз є на картці, зі зрозумілими назвами (SeedKeeper, Satochip, Satodime, Keycard, SmartPGP, SpecterDIY, …). Видалення стирає дані аплета, і скасувати його не можна."
+
+#: docs/javacard_applets.md
+msgid "Card Keys menu"
+msgstr "Меню Card Keys"
+
+#: docs/javacard_applets.md
+msgid "Build applets from source (optional)"
+msgstr "Збірка аплетів із вихідного коду (необов'язково)"
+
+#: docs/javacard_applets.md
+msgid "**DIY Tools → Build Applets** compiles the Satochip/SeedKeeper/Satodime applets from source and writes the resulting `.cap` files into `javacard-cap/` on the MicroSD card, where **Install Applet** can then flash them."
+msgstr "**DIY Tools → Build Applets** компілює аплети Satochip/SeedKeeper/Satodime з вихідного коду й записує отримані файли `.cap` у `javacard-cap/` на картці MicroSD, звідки їх можна встановити через **Install Applet**."
+
+#: docs/javacard_applets.md
+msgid "The ANT build file is generated from trusted, hard-coded toolchain paths inside SeedSigner. A `javacard-build.xml` on the MicroSD is **never executed** — ANT build files are arbitrary code and would be a security risk."
+msgstr "Файл збірки ANT створюється з довірених, жорстко заданих у SeedSigner шляхів до інструментарію. Файл `javacard-build.xml` на MicroSD **ніколи не виконується** — файли збірки ANT є довільним кодом і становили б ризик для безпеки."
+
+#: docs/javacard_applets.md
+msgid "To customise the build, place a strictly-validated `javacard-build.json` at the root of the MicroSD:"
+msgstr "Щоб налаштувати збірку, покладіть у корінь MicroSD файл `javacard-build.json`, який проходить сувору перевірку:"
+
+#: docs/javacard_applets.md
+msgid "Only `applets` (a list of known names) and per-applet `aid` (32 hex chars) / `version` (`N.N`) are honoured. Unknown names are dropped; `sources`/`jckit` paths cannot be overridden."
+msgstr "Враховуються лише `applets` (список відомих назв) та `aid` (32 шістнадцяткові символи) / `version` (`N.N`) для кожного аплета. Невідомі назви відкидаються; шляхи `sources`/`jckit` перевизначити не можна."
+
+#: docs/javacard_applets.md
+msgid "Buildable variants include **THD89** versions for that secure element. The output CAPs are named e.g. `SeedKeeper-built-0.2.cap`, `SatoChip-built-0.12.cap`, `SatoDime-built-0.1.2.cap`."
+msgstr "Серед варіантів збірки є версії **THD89** для цього захищеного елемента. Отримані CAP мають назви на кшталт `SeedKeeper-built-0.2.cap`, `SatoChip-built-0.12.cap`, `SatoDime-built-0.1.2.cap`."
+
+#: docs/javacard_applets.md
+msgid "The source is expected in a `Satochip-DIY` checkout at `/mnt/diy/Satochip-DIY` (SeedSigner OS) or `/home/pi/Satochip-DIY` (a development board). See [Smartcard installation](./smartcard_support_installation.md) for build prerequisites."
+msgstr "Вихідний код має бути в робочій копії `Satochip-DIY` за шляхом `/mnt/diy/Satochip-DIY` (SeedSigner OS) або `/home/pi/Satochip-DIY` (плата для розробки). Вимоги для збірки див. у [Налаштування смарткарток](./smartcard_support_installation.md)."
+
+#: docs/javacard_applets.md
+msgid "JavaCard keys (GlobalPlatform)"
+msgstr "Ключі JavaCard (GlobalPlatform)"
+
+#: docs/javacard_applets.md
+msgid "**DIY Tools → Card Keys** manages the GlobalPlatform keys used to install/ uninstall applets:"
+msgstr "**DIY Tools → Card Keys** керує ключами GlobalPlatform, які використовуються для встановлення та видалення аплетів:"
+
+#: docs/javacard_applets.md
+msgid "**Load Keys / Save Keys** — read/write `javacard-keys.txt` at the card root, or store the same plaintext format on a SeedKeeper (entries are labelled with the `jc_keys` prefix)."
+msgstr "**Load Keys / Save Keys** — зчитати або записати `javacard-keys.txt` у корені картки чи зберегти той самий формат відкритого тексту на SeedKeeper (записи позначаються префіксом `jc_keys`)."
+
+#: docs/javacard_applets.md
+msgid "**Generate Single Key / Key Set** — generate random ENC/MAC/DEK keys on the device."
+msgstr "**Generate Single Key / Key Set** — створити на пристрої випадкові ключі ENC/MAC/DEK."
+
+#: docs/javacard_applets.md
+msgid "**Unlock Card** — reset the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`). Use with care."
+msgstr "**Unlock Card** — повернути картці **стандартні ключі розробника** (`404142434445464748494A4B4C4D4E4F`). Використовуйте обережно."
+
+#: docs/javacard_applets.md
+msgid "**Lock Card** — set the card's keys to the loaded ENC/MAC/DEK set. Save the keys first."
+msgstr "**Lock Card** — установити на картку завантажений набір ключів ENC/MAC/DEK. Спершу збережіть ключі."
+
+#: docs/javacard_applets.md
+msgid "**Clear Loaded Keys** — forget the keys currently held in memory."
+msgstr "**Clear Loaded Keys** — забути ключі, які зараз зберігаються в пам'яті."
+
+#: docs/javacard_applets.md
+msgid "If you lock a card with custom keys and lose them, you can no longer install or uninstall applets on it."
+msgstr "Якщо заблокувати картку власними ключами та втратити їх, встановлювати чи видаляти аплети на ній більше не вдасться."
+
+#: docs/javacard_applets.md
+msgid "SeedKeeper v0.1 (legacy)"
+msgstr "SeedKeeper v0.1 (застарілий)"
+
+#: docs/javacard_applets.md
+msgid "SeedKeeper **v0.1** is superseded and is not shipped in `javacard-cap/`. It is worth knowing about because a card flashed with it behaves differently:"
+msgstr "SeedKeeper **v0.1** замінено новішою версією, і в `javacard-cap/` його немає. Про нього варто знати, бо картка з цим аплетом поводиться інакше:"
+
+#: docs/javacard_applets.md
+msgid "It hard-codes a **4 KB** object memory and **ignores** the install parameters, so choosing 8/16/32/64 KB has no effect."
+msgstr "У ньому жорстко задано пам'ять об'єктів **4 KB**, і він **ігнорує** параметри встановлення, тому вибір 8/16/32/64 KB нічого не змінює."
+
+#: docs/javacard_applets.md
+msgid "It **cannot delete secrets** (`RESET_SECRET` throws `0x9C05`), so once full it can only be recovered by a factory reset or re-flash."
+msgstr "Він **не може видаляти секрети** (`RESET_SECRET` повертає помилку `0x9C05`), тому заповнену картку можна відновити лише скиданням до заводських налаштувань або перевстановленням аплета."
+
+#: docs/javacard_applets.md
+msgid "Both v0.1 and v0.2 report *applet* version 0.1; the discriminator is the **protocol** minor version (v0.1 → 1, v0.2 → 2)."
+msgstr "І v0.1, і v0.2 повідомляють версію *аплета* 0.1; розрізняє їх молодший номер версії **протоколу** (v0.1 → 1, v0.2 → 2)."
+
+#: docs/javacard_applets.md
+msgid "If an import fails with `SW_NO_MEMORY_LEFT` (0x9C01) on a card that seems to have room, you are likely on a v0.1 applet. SeedSigner's error message tells you the correct recovery for the version it detects. Re-flashing `SeedKeeper-0.2-official.cap` (or the NDEF build) fixes it."
+msgstr "Якщо імпорт завершується помилкою `SW_NO_MEMORY_LEFT` (0x9C01), хоча на картці начебто є місце, імовірно, на ній аплет v0.1. Повідомлення про помилку в SeedSigner підкаже правильний спосіб відновлення для виявленої версії. Перевстановлення `SeedKeeper-0.2-official.cap` (або збірки NDEF) усуває проблему."
+
+#: docs/javacard_applets.md
+msgid "See [`tests/javacard-cap-legacy/README.md`](https://github.com/3rdIteration/seedsigner/blob/dev/tests/javacard-cap-legacy/README.md) for the full behavioural comparison."
+msgstr "Повне порівняння поведінки див. у [`tests/javacard-cap-legacy/README.md`](https://github.com/3rdIteration/seedsigner/blob/dev/tests/javacard-cap-legacy/README.md)."
+
+#: docs/javacard_applets.md
+msgid "Testing build: quick applet flashing"
+msgstr "Тестова збірка: швидке встановлення аплетів"
+
+#: docs/javacard_applets.md
+msgid "Developer/testing builds (`SEEDSIGNER_TESTING_BUILD=1`) add a **Flash Applet** button to the Home screen that jumps straight to the Install Applet picker, so you can flash a card without navigating the Tools menus."
+msgstr "У збірках для розробки й тестування (`SEEDSIGNER_TESTING_BUILD=1`) на головному екрані є кнопка **Flash Applet**, яка одразу відкриває вибір аплета для встановлення, тож картку можна прошити, не проходячи меню Tools."
+
+#: docs/javacard_applets.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md)"
+msgstr "[Підключення та налаштування смарткарток](./smartcard_support_installation.md)"
+
+#: docs/javacard_applets.md
+msgid "[SeedKeeper guide](./seedkeeper.md)"
+msgstr "[Посібник із SeedKeeper](./seedkeeper.md)"
+
+#: docs/javacard_applets.md
+msgid "[Satochip guide](./satochip.md)"
+msgstr "[Посібник із Satochip](./satochip.md)"
+
+#: docs/javacard_applets.md
+msgid "[Keycard guide](./keycard.md)"
+msgstr "[Посібник із Keycard](./keycard.md)"
+
+#: docs/javacard_applets.md
+msgid "[Specter-DIY guide](./specter_diy.md)"
+msgstr "[Посібник зі Specter-DIY](./specter_diy.md)"
+
+#: docs/javacard_applets.md
+msgid "[Satodime guide](./satodime.md)"
+msgstr "[Посібник із Satodime](./satodime.md)"
+
+#: docs/keycard.md
+msgid "A **Status Keycard** is a JavaCard that stores a seed and signs like a Satochip. This fork supports it through a compatibility backend, so most Satochip-style flows work on a Keycard."
+msgstr "**Status Keycard** — це JavaCard, яка зберігає seed і підписує так само, як Satochip. Цей форк підтримує її через бекенд сумісності, тому більшість процесів, знайомих за Satochip, працюють і на Keycard."
+
+#: docs/keycard.md
+msgid "See also: [Bundled JavaCard Applets](./javacard_applets.md) and the Keycard notes in [Smartcard integration and installation](./smartcard_support_installation.md)."
+msgstr "Див. також: [Аплети JavaCard у комплекті](./javacard_applets.md) і примітки про Keycard у [Підключення та налаштування смарткарток](./smartcard_support_installation.md)."
+
+#: docs/keycard.md docs/satochip.md docs/seedkeeper.md docs/specter_diy.md
+msgid "Requirements and setup"
+msgstr "Вимоги та налаштування"
+
+#: docs/keycard.md
+msgid "The **Keycard applet** flashed to a JavaCard (`Keycard_v3.2.cap`)."
+msgstr "**Аплет Keycard**, встановлений на JavaCard (`Keycard_v3.2.cap`)."
+
+#: docs/keycard.md
+msgid "**Smartcard support** and **KeyCard support** enabled in Settings → Advanced. **KeyCard support is disabled by default** — turn it on before the menu appears."
+msgstr "**Smartcard support** і **KeyCard support**, увімкнені в Settings → Advanced. **Підтримку KeyCard за замовчуванням вимкнено** — меню з'явиться лише після її ввімкнення."
+
+#: docs/keycard.md
+msgid "The `keycard-cli` Python compatibility layer installed. If it is not in the active environment, point SeedSigner at a checkout:"
+msgstr "Встановлений шар сумісності Python `keycard-cli`. Якщо його немає в активному середовищі, вкажіть SeedSigner шлях до робочої копії:"
+
+#: docs/keycard.md
+msgid "For a card with a custom pairing password:"
+msgstr "Для картки з власним паролем сполучення:"
+
+#: docs/keycard.md
+msgid "The Keycard menu forces the **keycard** backend (no auto-detection), while generic Satochip flows may fall back between backends. Override with `SEEDSIGNER_SMARTCARD_BACKEND=pysatochip|keycard|auto`."
+msgstr "Меню Keycard примусово використовує бекенд **keycard** (без автовизначення), а загальні процеси Satochip можуть переходити з одного бекенда на інший. Перевизначити це можна через `SEEDSIGNER_SMARTCARD_BACKEND=pysatochip|keycard|auto`."
+
+#: docs/keycard.md
+msgid "Keycard PINs are **6 digits**."
+msgstr "PIN у Keycard складається з **6 цифр**."
+
+#: docs/keycard.md
+msgid "The KeyCard menu"
+msgstr "Меню KeyCard"
+
+#: docs/keycard.md
+msgid "KeyCard menu"
+msgstr "Меню KeyCard"
+
+#: docs/keycard.md docs/microsd_tools.md docs/satochip.md docs/seedkeeper.md
+#: docs/specter_diy.md
+msgid "Menu item"
+msgstr "Пункт меню"
+
+#: docs/keycard.md docs/microsd_tools.md docs/satochip.md docs/seedkeeper.md
+#: docs/specter_diy.md
+msgid "What it does"
+msgstr "Що він робить"
+
+#: docs/keycard.md
+msgid "Initialise a blank card and write a seed"
+msgstr "Ініціалізувати порожню картку та записати seed"
+
+#: docs/keycard.md
+msgid "Export single-sig / multisig xpubs"
+msgstr "Експортувати xpub для single sig / multisig"
+
+#: docs/keycard.md
+msgid "Show the card's master fingerprint"
+msgstr "Показати основний відбиток картки"
+
+#: docs/keycard.md
+msgid "Build a single-sig descriptor and open the Address Explorer"
+msgstr "Створити дескриптор single sig і відкрити оглядач адрес"
+
+#: docs/keycard.md
+msgid "Verify and sign a transaction"
+msgstr "Перевірити й підписати транзакцію"
+
+#: docs/keycard.md
+msgid "Set a new 6-digit PIN"
+msgstr "Установити новий 6-значний PIN"
+
+#: docs/keycard.md
+msgid "Set the PIN-unblock key"
+msgstr "Установити ключ розблокування PIN (PUK)"
+
+#: docs/keycard.md
+msgid "Reset a blocked PIN using the PUK"
+msgstr "Скинути заблокований PIN за допомогою PUK"
+
+#: docs/keycard.md docs/satochip.md docs/seedkeeper.md
+msgid "Give the card a friendly name"
+msgstr "Дати картці зрозумілу назву"
+
+#: docs/keycard.md
+msgid "Delete the seed from the card"
+msgstr "Видалити seed із картки"
+
+#: docs/keycard.md
+msgid "Wipe the card"
+msgstr "Стерти картку"
+
+#: docs/keycard.md
+msgid "Benchmarks and signing-bias check"
+msgstr "Вимірювання швидкодії та перевірка упередженості підписів"
+
+#: docs/keycard.md
+msgid "Initialising a Keycard"
+msgstr "Ініціалізація Keycard"
+
+#: docs/keycard.md
+msgid "Have the seed loaded in SeedSigner."
+msgstr "Завантажте seed у SeedSigner."
+
+#: docs/keycard.md
+msgid "A blank card is initialised in-app: set a **New Card PIN** (6 digits, entered twice)."
+msgstr "Порожню картку ініціалізує сам застосунок: задайте **New Card PIN** (6 цифр, вводяться двічі)."
+
+#: docs/keycard.md
+msgid "Optionally set a **Duress PIN**. Entering the duress PIN instead of the main PIN unlocks a **decoy wallet** with different keys. The applet only accepts a duress PIN during initialisation — it cannot be added or changed afterwards. If you skip it, the applet defaults it to the first half of a randomly generated, unrecorded PUK."
+msgstr "За бажанням задайте **Duress PIN**. Якщо замість основного PIN ввести PIN під примусом, відкриється **гаманець-приманка** з іншими ключами. Аплет приймає PIN під примусом лише під час ініціалізації — додати чи змінити його пізніше не можна. Якщо цей крок пропустити, аплет за замовчуванням використає для нього першу половину випадково створеного PUK, який ніде не записується."
+
+#: docs/keycard.md
+msgid "Choose the seed to import."
+msgstr "Виберіть seed для імпорту."
+
+#: docs/keycard.md
+msgid "Once seeded, the same export/sign/descriptor flows as Satochip are available."
+msgstr "Після запису seed доступні ті самі експорт, підпис і робота з дескрипторами, що й у Satochip."
+
+#: docs/keycard.md
+msgid "Signing and xpub export"
+msgstr "Підпис та експорт xpub"
+
+#: docs/keycard.md
+msgid "`Export Xpub`, `Load as Descriptor` and `Load PSBT` behave like their [Satochip counterparts](./satochip.md#exporting-xpubs): choose sig type, script type and (when enabled) BIP32 account, then scan the resulting QR into a watch-only wallet."
+msgstr "`Export Xpub`, `Load as Descriptor` і `Load PSBT` працюють як [відповідні функції Satochip](./satochip.md#exporting-xpubs): виберіть тип підпису, тип скрипту та (якщо ввімкнено) акаунт BIP32, а потім відскануйте отриманий QR у гаманець лише для перегляду."
+
+#: docs/keycard.md
+msgid "PIN, PUK and card management"
+msgstr "PIN, PUK і керування карткою"
+
+#: docs/keycard.md
+msgid "**Change PIN** sets a new 6-digit PIN."
+msgstr "**Change PIN** установлює новий 6-значний PIN."
+
+#: docs/keycard.md
+msgid "**Set PUK** / **Unblock PIN with PUK** manage the unblock key. If the PIN is blocked after too many wrong attempts, use the PUK to unblock it (or reset the card)."
+msgstr "**Set PUK** / **Unblock PIN with PUK** керують ключем розблокування. Якщо PIN заблоковано після надто багатьох помилкових спроб, розблокуйте його за допомогою PUK (або скиньте картку)."
+
+#: docs/keycard.md
+msgid "**Set Name** labels the card."
+msgstr "**Set Name** дає картці назву."
+
+#: docs/keycard.md
+msgid "**Remove Seed** deletes the seed; the card can then be re-seeded."
+msgstr "**Remove Seed** видаляє seed; після цього на картку можна записати новий."
+
+#: docs/keycard.md
+msgid "**Factory Reset Card** wipes the card completely."
+msgstr "**Factory Reset Card** повністю стирає картку."
+
+#: docs/keycard.md docs/satochip.md docs/seedkeeper.md docs/specter_diy.md
+msgid "[Install applets on DIY JavaCards](./javacard_applets.md)"
+msgstr "[Встановлення аплетів на саморобні JavaCard](./javacard_applets.md)"
+
 #: docs/legacy_hardware.md
 msgid "Legacy Hardware Modifications"
 msgstr "Доопрацювання старого обладнання"
+
+#: docs/legacy_hardware.md
+msgid "Older Raspberry Pi devices have a smaller GPIO header, 26 pin as opposed to the 40 pin header found on more recent models. The Waveshare LCD hat uses some of the pins between 26 and 40 for the buttons, meaning that these will need to be reassigned (and remapped in software) when used with an older device."
+msgstr "У старіших пристроїв Raspberry Pi менший роз'єм GPIO: 26 контактів замість 40 у новіших моделей. Плата Waveshare LCD використовує для кнопок деякі контакти між 26 і 40, тому для старішого пристрою їх доведеться перепризначити (і переналаштувати в програмі)."
+
+#: docs/legacy_hardware.md
+msgid "Hardware Changes"
+msgstr "Зміни в обладнанні"
+
+#: docs/legacy_hardware.md
+msgid "A suggested remapping can be found here: ![Remapped Pins Schematic](./img/legacy_hardware_remapped_pins.jpg)"
+msgstr "Пропоновану схему перепризначення наведено тут: ![Схема перепризначених контактів](./img/legacy_hardware_remapped_pins.jpg)"
+
+#: docs/legacy_hardware.md
+msgid "This remapping can be done by soldering wires on to the Waveshare hat as below: ![Remapped Pins Photo](./img/legacy_hardware_remapped_pins_photo.jpg)"
+msgstr "Перепризначити контакти можна, припаявши до плати Waveshare дроти, як показано нижче: ![Фото перепризначених контактів](./img/legacy_hardware_remapped_pins_photo.jpg)"
+
+#: docs/legacy_hardware.md
+msgid "Alternatively, you could do this by connecting the LCD hat with individual breadboard jumper wires."
+msgstr "Або можна підключити плату LCD окремими дротами-перемичками для макетної плати."
+
+#: docs/legacy_hardware.md
+msgid "Once you have re-mapped the pins, it is advised to do an I/O Test to ensure that everything works."
+msgstr "Після перепризначення контактів радимо виконати тест введення-виведення (I/O Test), щоб переконатися, що все працює."
+
+#: docs/legacy_hardware.md
+msgid "**Warning: Some of the GPIO pins contain 5 volt output. Raspberry Pi GPIO pins are NOT 5V tolerant, meaning that if you accidentally connect a 5V supply pin to a GPIO input pin, you risk permanent damage.**"
+msgstr "**Попередження: на деяких контактах GPIO є вихід 5 вольтів. Контакти GPIO на Raspberry Pi НЕ розраховані на 5 В: якщо випадково з'єднати контакт живлення 5 В із вхідним контактом GPIO, можна назавжди пошкодити пристрій.**"
+
+#: docs/legacy_hardware.md
+msgid "Software Changes"
+msgstr "Зміни в програмі"
+
+#: docs/legacy_hardware.md
+msgid "The SeedSigner software will automatically detect which hardware revision you are using and if the older hardware is detected, will remap the software to match the above modifications to the Waveshare hat."
+msgstr "Програма SeedSigner автоматично визначає ревізію обладнання і, якщо виявлено старіше обладнання, перепризначає контакти відповідно до описаних вище змін плати Waveshare."
+
+#: docs/legacy_hardware.md
+msgid "If you are using a pre-built SeedSigner image that hasn't yet had this incorporated, you can simply take the file \"buttons.py\" (/src/seedsigner/hardware/ in this repository) and overwrite the same file on your SeedSigner SD card. (The easiest way to do this is to copy it to the /boot/ partition of the SD card then copy it over via the command line while connected to your Pi via monitor+keyboard.)"
+msgstr "Якщо ви користуєтеся готовим образом SeedSigner, у якому цього ще немає, просто візьміть файл \"buttons.py\" (/src/seedsigner/hardware/ у цьому репозиторії) і замініть ним такий самий файл на SD-картці SeedSigner. (Найпростіше скопіювати його в розділ /boot/ на SD-картці, а потім перенести на місце з командного рядка, під'єднавши до Pi монітор і клавіатуру.)"
+
+#: docs/microsd_tools.md
+msgid "**Tools → MicroSD Tools** bundles utilities for preparing and maintaining the MicroSD card, so you do not need a computer for common tasks."
+msgstr "**Tools → MicroSD Tools** містить засоби для підготовки та обслуговування картки MicroSD, тож для типових завдань комп'ютер не потрібен."
+
+#: docs/microsd_tools.md
+msgid "Write a bundled SeedSigner image to a MicroSD card"
+msgstr "Записати на картку MicroSD образ SeedSigner з комплекту"
+
+#: docs/microsd_tools.md
+msgid "Verify a freshly flashed card against a known image"
+msgstr "Перевірити щойно записану картку за відомим образом"
+
+#: docs/microsd_tools.md
+msgid "Overwrite the card with zeros"
+msgstr "Перезаписати картку нулями"
+
+#: docs/microsd_tools.md
+msgid "Overwrite the card with random data"
+msgstr "Перезаписати картку випадковими даними"
+
+#: docs/microsd_tools.md
+msgid "**These tools are only available on the device.** In desktop simulation mode the menu reports that the tools are unavailable, because there is no Raspberry Pi SD interface to drive."
+msgstr "**Ці засоби доступні лише на пристрої.** У режимі симуляції на ПК меню повідомляє, що вони недоступні, бо там немає інтерфейсу SD Raspberry Pi, яким можна керувати."
+
+#: docs/microsd_tools.md
+msgid "**Flash Image** writes one of the official SeedSigner images bundled with the OS to another MicroSD card. Choose the image from the list and confirm. This is the in-app equivalent of Etcher / Raspberry Pi Imager."
+msgstr "**Flash Image** записує на іншу картку MicroSD один з офіційних образів SeedSigner, що входять до комплекту ОС. Виберіть образ зі списку й підтвердьте. Це аналог Etcher / Raspberry Pi Imager у самому застосунку."
+
+#: docs/microsd_tools.md
+msgid "The device must have the source images available (they ship with SeedSigner OS) and a target card inserted. Flashing overwrites the target card completely."
+msgstr "На пристрої мають бути доступні вихідні образи (вони постачаються із SeedSigner OS), а цільова картка має бути вставлена. Запис повністю перезаписує цільову картку."
 
 #: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
 msgid "Verify warning"
 msgstr "Попередження про перевірку"
 
+#: docs/microsd_tools.md
+msgid "**Verify MicroSD** compares the contents of a freshly flashed card against the known bundled image, so you can confirm a flash succeeded without a computer. It is intended to be run on a card you are holding aside, before trusting it."
+msgstr "**Verify MicroSD** порівнює вміст щойно записаної картки з відомим образом із комплекту, тож успішність запису можна перевірити без комп'ютера. Цю перевірку призначено для картки, яку ви тримаєте окремо, перш ніж їй довіряти."
+
+#: docs/microsd_tools.md
+msgid "Wipe"
+msgstr "Стирання"
+
+#: docs/microsd_tools.md
+msgid "The two wipe options overwrite the card with zeros or with random data. For each you choose how much to write:"
+msgstr "Два варіанти стирання перезаписують картку нулями або випадковими даними. Для кожного можна вибрати обсяг запису:"
+
+#: docs/microsd_tools.md
+msgid "**64MB** – enough to overwrite the metadata/partition table on most cards."
+msgstr "**64MB** – достатньо, щоб перезаписати метадані та таблицю розділів на більшості карток."
+
+#: docs/microsd_tools.md
+msgid "**256MB** – a deeper wipe."
+msgstr "**256MB** – глибше стирання."
+
+#: docs/microsd_tools.md
+msgid "**All** – overwrite the whole card (slow)."
+msgstr "**All** – перезапис усієї картки (повільно)."
+
+#: docs/microsd_tools.md
+msgid "Secure erasure is about removing data you no longer want recoverable. **Wipe (Random)** is the stronger option; **Wipe (Zero)** is faster. Neither can recover a card that has already failed."
+msgstr "Мета безпечного стирання — видалити дані так, щоб їх не можна було відновити. **Wipe (Random)** — надійніший варіант; **Wipe (Zero)** — швидший. Жоден із них не врятує картку, яка вже вийшла з ладу."
+
+#: docs/microsd_tools.md
+msgid "SeedSigner is stateless and never writes seeds to the MicroSD card, so a normal card does not contain secret material. Use these tools when recycling or disposing of a card, or when preparing one for a fresh image."
+msgstr "SeedSigner не зберігає стану й ніколи не записує seed'и на картку MicroSD, тому звичайна картка не містить секретних даних. Використовуйте ці засоби, коли віддаєте картку на переробку, утилізуєте її або готуєте до нового образу."
+
+#: docs/microsd_tools.md
+msgid "[Repositories and release pairing](./repositories.md)"
+msgstr "[Репозиторії та відповідність релізів](./repositories.md)"
+
 #: docs/multisig_descriptors.md
 msgid "Multisig Descriptors"
 msgstr "Дескриптори multisig"
+
+#: docs/multisig_descriptors.md
+msgid "A **wallet descriptor** is a compact, exact description of a wallet — its script type, keys and derivation paths. SeedSigner uses descriptors to understand multisig wallets (which keys, what threshold, change/receive branches) and to verify addresses and transactions against them."
+msgstr "**Дескриптор гаманця** — це стислий точний опис гаманця: типу скрипту, ключів і шляхів деривації. За допомогою дескрипторів SeedSigner розуміє гаманці multisig (які ключі, який поріг, гілки решти й отримання) та звіряє з ними адреси й транзакції."
+
+#: docs/multisig_descriptors.md
+msgid "This fork keeps a loaded descriptor **in memory until you clear it**, and makes it available to the Address Explorer. That makes descriptor workflows far less repetitive than re-scanning each time."
+msgstr "Цей форк зберігає завантажений дескриптор **у пам'яті, доки ви його не очистите**, і надає його оглядачу адрес. Завдяки цьому працювати з дескрипторами значно зручніше, ніж щоразу сканувати їх заново."
+
+#: docs/multisig_descriptors.md
+msgid "Loading a descriptor"
+msgstr "Завантаження дескриптора"
+
+#: docs/multisig_descriptors.md
+msgid "A descriptor can come from:"
+msgstr "Дескриптор можна отримати з таких джерел:"
+
+#: docs/multisig_descriptors.md
+msgid "**A wallet's exported descriptor QR** — e.g. Sparrow, Specter Desktop, Nunchuk. Scanned from the normal **Scan** flow, or from **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "**QR дескриптора, експортований гаманцем**, — наприклад, Sparrow, Specter Desktop, Nunchuk. Сканується через звичайний **Scan** або через **Tools → Address explorer → Scan wallet descriptor**."
+
+#: docs/multisig_descriptors.md
+msgid "**A SeedKeeper card** — see [SeedKeeper → Load a descriptor](./seedkeeper.md#load-a-descriptor)."
+msgstr "**Картка SeedKeeper** — див. [SeedKeeper → Завантаження дескриптора](./seedkeeper.md#load-a-descriptor)."
+
+#: docs/multisig_descriptors.md
+msgid "**A Satochip card** — **Satochip Functions → Load as Descriptor** builds a single-sig descriptor from the card's master key."
+msgstr "**Картка Satochip** — **Satochip Functions → Load as Descriptor** створює дескриптор single sig з основного ключа картки."
+
+#: docs/multisig_descriptors.md
+msgid "The descriptor-load screen offers **Scan descriptor**, **Load SeedKeeper** and **Cancel**."
+msgstr "На екрані завантаження дескриптора є **Scan descriptor**, **Load SeedKeeper** і **Cancel**."
+
+#: docs/multisig_descriptors.md
+msgid "Reviewing a loaded descriptor"
+msgstr "Перевірка завантаженого дескриптора"
+
+#: docs/multisig_descriptors.md
+msgid "After loading, SeedSigner shows the descriptor summary: the multisig policy (e.g. \"2 of 3\") and the fingerprint of every key, with buttons for the next action:"
+msgstr "Після завантаження SeedSigner показує зведення дескриптора: правило multisig (наприклад, «2 of 3») і відбиток кожного ключа, а також кнопки наступних дій:"
+
+#: docs/multisig_descriptors.md
+msgid "**Address explorer** — derive and display receive/change addresses from the descriptor."
+msgstr "**Address explorer** — вивести з дескриптора й показати адреси отримання та решти."
+
+#: docs/multisig_descriptors.md
+msgid "**Verify addr** — when the descriptor was loaded while verifying an address."
+msgstr "**Verify addr** — якщо дескриптор завантажено під час перевірки адреси."
+
+#: docs/multisig_descriptors.md
+msgid "**Return to transaction** — when the descriptor was loaded from a PSBT review."
+msgstr "**Return to transaction** — якщо дескриптор завантажено під час перевірки PSBT."
+
+#: docs/multisig_descriptors.md
+msgid "Use the **Address explorer** to check that a wallet's first receive addresses match what SeedSigner derives from the same descriptor."
+msgstr "За допомогою **Address explorer** перевірте, що перші адреси отримання гаманця збігаються з тими, які SeedSigner виводить із того самого дескриптора."
+
+#: docs/multisig_descriptors.md
+msgid "Why the descriptor matters for signing"
+msgstr "Чому дескриптор важливий для підпису"
+
+#: docs/multisig_descriptors.md
+msgid "When you scan a PSBT from a multisig watch-only wallet, the wallet's change output can look like an ordinary payment. With the matching descriptor loaded, SeedSigner can identify which outputs are **change** and verify them properly. Without it, you may get an **Identify Change** prompt or an \"unidentified change\" warning."
+msgstr "Коли ви скануєте PSBT із multisig-гаманця лише для перегляду, вихід із рештою може виглядати як звичайний платіж. Якщо завантажено відповідний дескриптор, SeedSigner може визначити, які виходи є рештою (**change**), і належно їх перевірити. Без нього може з'явитися запит **Identify Change** або попередження про нерозпізнану решту."
+
+#: docs/multisig_descriptors.md
+msgid "Storing descriptors on a SeedKeeper"
+msgstr "Зберігання дескрипторів на SeedKeeper"
+
+#: docs/multisig_descriptors.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor** stores the currently loaded descriptor. **Load MultiSig Descriptor** brings it back."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor** зберігає поточний завантажений дескриптор. **Load MultiSig Descriptor** завантажує його назад."
+
+#: docs/multisig_descriptors.md
+msgid "The storage format depends on the card:"
+msgstr "Формат зберігання залежить від картки:"
+
+#: docs/multisig_descriptors.md
+msgid "**SeedKeeper v0.2** stores the whole descriptor as a single `Descriptor` secret."
+msgstr "**SeedKeeper v0.2** зберігає весь дескриптор як один секрет `Descriptor`."
+
+#: docs/multisig_descriptors.md
+msgid "**SeedKeeper v0.1** cannot store a full descriptor, so it is split into an `msig_desc_…` template plus one `xpub_…` secret per key, reassembled on load."
+msgstr "**SeedKeeper v0.1** не може зберегти повний дескриптор, тому його поділено на шаблон `msig_desc_…` і по одному секрету `xpub_…` для кожного ключа, а під час завантаження він збирається назад."
+
+#: docs/multisig_descriptors.md
+msgid "Clearing a descriptor"
+msgstr "Очищення дескриптора"
+
+#: docs/multisig_descriptors.md
+msgid "**Tools → Clear Multisig Descriptor** removes the loaded descriptor from memory. Do this when you are finished, so a different wallet's descriptor cannot be mistaken for the current one."
+msgstr "**Tools → Clear Multisig Descriptor** видаляє завантажений дескриптор із пам'яті. Зробіть це після завершення роботи, щоб дескриптор іншого гаманця не можна було сплутати з поточним."
+
+#: docs/multisig_descriptors.md
+msgid "[PSBT / transaction review](./qr_formats.md)"
+msgstr "[Перевірка PSBT / транзакцій](./qr_formats.md)"
+
+#: docs/multisig_descriptors.md docs/seedkeeper.md
+msgid "[Quick start: multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[Короткий посібник: дескриптор multisig на SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
 
 #: docs/qr_formats.md
 msgid "QR Formats"
@@ -1158,10 +4374,6 @@ msgstr "Короткий посібник 07 — Резервна копія SLI
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 ділить seed на частки; для відновлення потрібна їхня мінімальна кількість (поріг). У цьому посібнику створюється копія «2 з 3», а частки зберігаються на картки SeedKeeper."
-
-#: docs/quickstarts/07-slip39-backup.md
-msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
-msgstr "SLIP-39 **вимкнено за замовчуванням**. Спершу увімкніть **SLIP39 seeds** у **Settings → Advanced**. Увімкніть **Extendable SLIP39 shares**, якщо плануєте згодом розширити копію."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"
