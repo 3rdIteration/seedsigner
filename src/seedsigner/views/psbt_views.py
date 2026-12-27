@@ -2134,7 +2134,7 @@ class PSBTFinalizeView(View):
                         title=_("Signing Timeout"),
                         status_headline=None,
                         text=(
-                            _("{} signing timed out at {}s.\n\nRetry with a higher timeout?").format(card_label, current_timeout)
+                            _("{} signing timed out at {}s.\nRetry with a higher timeout?").format(card_label, current_timeout)
                         ),
                         button_data=[ButtonOption("Retry (higher timeout)"), ButtonOption("Cancel")],
                     )

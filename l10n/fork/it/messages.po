@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:27+0000\n"
+"POT-Creation-Date: 2026-12-27 13:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -4471,11 +4471,9 @@ msgstr "Timeout di firma"
 #: src/seedsigner/views/psbt_views.py
 msgid ""
 "{} signing timed out at {}s.\n"
-"\n"
 "Retry with a higher timeout?"
 msgstr ""
 "Firma {} scaduta dopo {}s.\n"
-"\n"
 "Riprovare con un timeout più lungo?"
 
 #. FORK: translated by Claude 2026-07-11
@@ -4870,8 +4868,8 @@ msgstr "Nessun bundle necessario"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py
-msgid "Signs bare digests from the card's seedsigner-release-sign/ folder: a few dozen bytes in, one signature out. The PC lays the digests there and splices the signatures back."
-msgstr "Firma i digest della cartella seedsigner-release-sign/ della scheda: entrano poche decine di byte, esce una firma. Il PC li mette lì e reinserisce le firme."
+msgid "Signs bare digests from the card's seedsigner-release-sign/ folder. Your PC then splices the signatures back in."
+msgstr "Firma i digest della cartella seedsigner-release-sign/ della scheda. Il PC li mette lì e reinserisce le firme."
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py

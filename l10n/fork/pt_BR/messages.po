@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:23+0000\n"
+"POT-Creation-Date: 2026-12-27 13:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -4114,11 +4114,9 @@ msgstr "Tempo de assinatura esgotado"
 #: src/seedsigner/views/psbt_views.py
 msgid ""
 "{} signing timed out at {}s.\n"
-"\n"
 "Retry with a higher timeout?"
 msgstr ""
 "A assinatura com {} expirou em {}s.\n"
-"\n"
 "Tentar com mais tempo?"
 
 #. FORK: translated by Claude 2026-07-11
@@ -4503,8 +4501,8 @@ msgstr "Bundle não necessário"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py
-msgid "Signs bare digests from the card's seedsigner-release-sign/ folder: a few dozen bytes in, one signature out. The PC lays the digests there and splices the signatures back."
-msgstr "Assina digests da pasta seedsigner-release-sign/ do cartão: entram algumas dezenas de bytes, sai uma assinatura. O PC os coloca lá e insere as assinaturas de volta."
+msgid "Signs bare digests from the card's seedsigner-release-sign/ folder. Your PC then splices the signatures back in."
+msgstr "Assina digests da pasta seedsigner-release-sign/ do cartão. O PC os coloca lá e insere as assinaturas de volta."
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py
@@ -4790,7 +4788,7 @@ msgstr "IRREVERSÍVEL"
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py
 msgid "Its next boot burns this key into OTP. The board then runs ONLY images it signs, forever."
-msgstr "O próximo boot queima esta chave no OTP. Depois a placa SÓ executa imagens assinadas por ela, para sempre."
+msgstr "O próximo boot queima esta chave no OTP. A placa SÓ executará imagens assinadas por ela, para sempre."
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py

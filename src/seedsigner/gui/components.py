@@ -83,6 +83,7 @@ class GUIConstants:
     BODY_FONT_MIN_SIZE = 15
     BODY_FONT_COLOR = "#FCFCFC"
     BODY_LINE_SPACING = COMPONENT_PADDING
+    BODY_LINE_SPACING_MIN = 5  # Tightest gap used when text has to be squeezed to fit
 
     FIXED_WIDTH_FONT_NAME = "Inconsolata-Regular"
     FIXED_WIDTH_EMPHASIS_FONT_NAME = "Inconsolata-SemiBold"
@@ -1919,6 +1920,37 @@ def calc_bezier_curve(p1: Tuple[int,int], p2: Tuple[int,int], p3: Tuple[int,int]
         points.append(q1)
     
     return points
+
+
+
+def get_text_style_to_fit(text: str, width: int, height: int) -> dict:
+    """
+    Returns the `font_size` and `line_spacing` (`TextArea` kwargs) to render body
+    `text` with so that it fits in `width` x `height` (px, excluding edge padding).
+
+    The locale's normal body style is returned whenever it fits. Translations often
+    run longer than the English they replace, so tighten the line spacing first and
+    then shrink the font, down to BODY_FONT_MIN_SIZE. If the text still doesn't fit
+    the tightest style is returned.
+    """
+    font_name = GUIConstants.get_body_font_name()
+    default_size = GUIConstants.get_body_font_size()
+
+    styles = [(default_size, GUIConstants.BODY_LINE_SPACING)]
+    styles += [(size, GUIConstants.BODY_LINE_SPACING_MIN) for size in range(default_size, GUIConstants.BODY_FONT_MIN_SIZE - 1, -1)]
+
+    for font_size, line_spacing in styles:
+        # Must match how `TextArea` calculates its height and width
+        (left, top, right, bottom) = Fonts.get_font(font_name, font_size).getbbox(text, anchor="ls")
+        lines = reflow_text_for_width(text, width=width, font_name=font_name, font_size=font_size)
+        if len(lines) == 1:
+            text_height = bottom - top
+        else:
+            text_height = -1 * top * len(lines) + line_spacing * (len(lines) - 1) + lines[-1].get("px_below_baseline", 0)
+        if text_height <= height and max(line["text_width"] for line in lines) <= width:
+            break
+
+    return dict(font_size=font_size, line_spacing=line_spacing)
 
 
 

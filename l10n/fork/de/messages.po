@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:27+0000\n"
+"POT-Creation-Date: 2026-12-27 13:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -4329,11 +4329,9 @@ msgstr "Zeitüberschreitung beim Signieren"
 #: src/seedsigner/views/psbt_views.py
 msgid ""
 "{} signing timed out at {}s.\n"
-"\n"
 "Retry with a higher timeout?"
 msgstr ""
 "{}-Signatur nach {}s abgelaufen.\n"
-"\n"
 "Mit längerem Zeitlimit erneut versuchen?"
 
 #. FORK: translated by Claude 2026-07-10
@@ -4718,8 +4716,8 @@ msgstr "Kein Bundle nötig"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py
-msgid "Signs bare digests from the card's seedsigner-release-sign/ folder: a few dozen bytes in, one signature out. The PC lays the digests there and splices the signatures back."
-msgstr "Signiert reine Digests aus dem Kartenordner seedsigner-release-sign/: ein paar Dutzend Bytes rein, eine Signatur raus. Der PC legt sie dort ab und fügt die Signaturen ein."
+msgid "Signs bare digests from the card's seedsigner-release-sign/ folder. Your PC then splices the signatures back in."
+msgstr "Signiert reine Digests aus dem Kartenordner seedsigner-release-sign/. Der PC legt sie dort ab und fügt die Signaturen ein."
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py

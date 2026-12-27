@@ -875,8 +875,7 @@ class ToolsSignDigestStartView(View):
             title=_("Sign Digests on Card"),
             status_headline=_("No bundle needed"),
             text=_("Signs bare digests from the card's seedsigner-release-sign/ "
-                   "folder: a few dozen bytes in, one signature out. The PC lays "
-                   "the digests there and splices the signatures back."),
+                   "folder. Your PC then splices the signatures back in."),
             button_data=[self.CONTINUE],
         )
         if selected == RET_CODE__BACK_BUTTON:

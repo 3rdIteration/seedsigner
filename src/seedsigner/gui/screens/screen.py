@@ -10,8 +10,9 @@ from typing import Any, List, Tuple
 
 from seedsigner.helpers.l10n import mark_for_translation as _mft
 from seedsigner.gui.components import (GUIConstants,
-    BaseComponent, Button, Icon, IconButton, LargeIconButton,
-    SeedSignerIconConstants, TopNav, TextArea, load_image)
+    BaseComponent, Button, Fonts, Icon, IconButton, LargeIconButton,
+    SeedSignerIconConstants, TopNav, TextArea,
+    get_text_style_to_fit, load_image)
 from seedsigner.gui.keyboard import Keyboard, TextEntryDisplay
 from seedsigner.hardware.buttons import HardwareButtonsConstants, HardwareButtons
 from seedsigner.models.encode_qr import BaseQrEncoder
@@ -1106,23 +1107,41 @@ class LargeIconStatusScreen(ButtonListScreen):
             self.status_icon = None
             next_y = self.top_nav.height + int(GUIConstants.COMPONENT_PADDING/2)
         if self.status_headline:
+            headline = _(self.status_headline)  # Wrap here for just-in-time translations
+
+            # The headline should be on one line but some translations are too wide for
+            # that. It can't scroll, so shrink it, or wrap it if that isn't enough.
+            headline_kwargs = dict(auto_line_break=False)
+            headline_width = self.canvas_width - 2*GUIConstants.EDGE_PADDING
+            for font_size in range(GUIConstants.get_body_font_size(), GUIConstants.BODY_FONT_MIN_SIZE - 1, -1):
+                font = Fonts.get_font(GUIConstants.get_body_font_name(), font_size)
+                if font.getbbox(headline, anchor="ls")[2] <= self.canvas_width:
+                    headline_kwargs["font_size"] = font_size
+                    break
+            else:
+                headline_kwargs = get_text_style_to_fit(headline, width=headline_width, height=2*GUIConstants.get_body_font_size())
+
             self.warning_headline_textarea = TextArea(
-                text=_(self.status_headline),  # Wrap here for just-in-time translations
+                text=headline,
                 width=self.canvas_width,
                 screen_y=next_y,
                 font_color=self.status_color,
-                auto_line_break=False,  # Force headline to be on one line
+                **headline_kwargs,
             )
             self.components.append(self.warning_headline_textarea)
             next_y = next_y + self.warning_headline_textarea.height
 
         if self.text:
+            text = _(self.text)
+            text_height = self.buttons[0].screen_y - next_y
             self.components.append(TextArea(
-                height=self.buttons[0].screen_y - next_y,
-                text=_(self.text),
+                height=text_height,
+                text=text,
                 width=self.canvas_width,
                 edge_padding=self.text_edge_padding,  # Don't render all the way up to the far left/right edges
                 screen_y=next_y,
+                # Translations can be longer than the English text; squeeze them if necessary
+                **get_text_style_to_fit(text, width=self.canvas_width - 2*self.text_edge_padding, height=text_height),
             ))
 
 
