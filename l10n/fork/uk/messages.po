@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:58+0000\n"
+"POT-Creation-Date: 2026-12-27 14:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -4710,7 +4710,7 @@ msgstr "Картка готова"
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py
 msgid "Boot the Luckfox with it inserted. Then REMOVE the card, or it reflashes on every boot."
-msgstr "Запустіть Luckfox із цією карткою. Потім ВИЙМІТЬ її, інакше прошивка повториться при кожному запуску."
+msgstr "Запустіть Luckfox із цією карткою. Потім ВИЙМІТЬ її, інакше прошивка повторюватиметься."
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/resign_views.py
