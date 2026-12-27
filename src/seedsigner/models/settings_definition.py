@@ -306,7 +306,7 @@ class SettingsConstants:
     SMARTCARD_INTERFACE_SEC1210 = "sec1210"
     SMARTCARD_INTERFACE_PHOENIX = "phoenix-usb"
     ALL_SMARTCARD_INTERFACES = [
-        (SMARTCARD_INTERFACE_USB, "USB PC/SC Reader"),
+        (SMARTCARD_INTERFACE_USB, _mft("USB PC/SC Reader")),
         (SMARTCARD_INTERFACE_PN532, "PN532 via GPIO"),
         (SMARTCARD_INTERFACE_SEC1210, "SEC1210 via GPIO"),
         (SMARTCARD_INTERFACE_PHOENIX, "Phoenix via USB")
@@ -726,9 +726,9 @@ class SettingsConstants:
     BIP85_GPG_VERSION_V3 = "v3"
     BIP85_GPG_VERSION_V4 = "v4"
     ALL_BIP85_GPG_VERSIONS = [
-        (BIP85_GPG_VERSION_V4, "v4 (latest)"),
-        (BIP85_GPG_VERSION_V3, "v3 (B11-B12 compatibility)"),
-        (BIP85_GPG_VERSION_V2, "v2 (B9-B10 compatibility)"),
+        (BIP85_GPG_VERSION_V4, _mft("v4 (latest)")),
+        (BIP85_GPG_VERSION_V3, _mft("v3 (B11-B12 compatibility)")),
+        (BIP85_GPG_VERSION_V2, _mft("v2 (B9-B10 compatibility)")),
     ]
 
     # GPG key type constants

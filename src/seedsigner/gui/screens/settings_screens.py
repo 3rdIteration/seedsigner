@@ -11,7 +11,7 @@ from typing import List
 
 from seedsigner.helpers.l10n import mark_for_translation as _mft
 from seedsigner.helpers.system_memory import format_kb, get_memory_stats
-from seedsigner.gui.components import Button, CheckboxButton, CheckedSelectionButton, FontAwesomeIconConstants, Fonts, GUIConstants, Icon, IconButton, IconTextLine, SeedSignerIconConstants, TextArea, resize_image_to_fit
+from seedsigner.gui.components import Button, CheckboxButton, CheckedSelectionButton, FontAwesomeIconConstants, Fonts, GUIConstants, Icon, IconButton, IconTextLine, SeedSignerIconConstants, TextArea, get_single_line_font_size, resize_image_to_fit
 from seedsigner.gui.screens.scan_screens import ScanScreen
 from seedsigner.gui.keyboard import Keyboard
 from seedsigner.gui.screens.screen import BaseScreen, BaseTopNavScreen, ButtonListScreen, ButtonOption, KeyboardScreen, PagedTextScreen
@@ -45,23 +45,48 @@ class SettingsEntryUpdateSelectionScreen(ButtonListScreen):
 
         super().__post_init__()
 
-        self.components.append(TextArea(
-            text=_(self.display_name),
-            font_size=GUIConstants.BODY_FONT_MAX_SIZE,
-            is_text_centered=True,
-            auto_line_break=True,
-            screen_y=self.top_nav.height + GUIConstants.COMPONENT_PADDING
-        ))
+        # Everything has to fit above the option buttons, however many there are and
+        # however long the translation is.
+        text_bottom = self.buttons[0].screen_y - GUIConstants.LIST_ITEM_PADDING
+        if self.has_scroll_arrows or text_bottom - self.top_nav.height - GUIConstants.COMPONENT_PADDING < GUIConstants.BODY_FONT_MIN_SIZE:
+            # The option list needs the whole screen
+            return
 
-        if self.help_text:
-            prev_component_bottom = self.components[-1].screen_y + self.components[-1].height
-            self.components.append(TextArea(
+        # Prefer a smaller one-line name to one that wraps
+        display_name = _(self.display_name)
+        font_size = get_single_line_font_size(display_name, self.canvas_width - 2*GUIConstants.EDGE_PADDING, font_size=GUIConstants.BODY_FONT_MAX_SIZE)
+
+        # Close up the gaps if that's what it takes to fit the help text
+        for gap in (GUIConstants.COMPONENT_PADDING, GUIConstants.LIST_ITEM_PADDING):
+            screen_y = self.top_nav.height + gap
+            name_textarea = TextArea(
+                text=display_name,
+                font_size=font_size,
+                is_text_centered=True,
+                auto_line_break=True,
+                screen_y=screen_y,
+                max_height=text_bottom - screen_y,
+            )
+            if not self.help_text:
+                self.components.append(name_textarea)
+                return
+
+            screen_y += name_textarea.height + gap
+            help_textarea = TextArea(
                 text=_(self.help_text),
                 font_color=GUIConstants.LABEL_FONT_COLOR,
                 is_text_centered=True,
-                screen_y=prev_component_bottom + GUIConstants.COMPONENT_PADDING,
+                screen_y=screen_y,
                 auto_line_break=True,
-            ))
+                max_height=max(text_bottom - screen_y, 0),
+            )
+            if help_textarea.height <= text_bottom - screen_y:
+                self.components += [name_textarea, help_textarea]
+                return
+
+        # Leave the help out rather than show it cut off by the buttons
+        name_textarea.screen_y = self.top_nav.height + GUIConstants.COMPONENT_PADDING
+        self.components.append(name_textarea)
 
 
 
@@ -384,6 +409,7 @@ class DonateScreen(BaseTopNavScreen):
             # TRANSLATOR_NOTE: If your language uses the percent sign ("%"), your translation must also use two percent signs ("%%") due to python formatting oddities. "100%%" will be rendered as "100%".
             text=_("SeedSigner is 100%% free & open source, funded solely by the Bitcoin community.\n\nDonate onchain or LN at:").replace("%%", "%"),
             screen_y=self.top_nav.height + 3*GUIConstants.COMPONENT_PADDING,
+            max_height=self.canvas_height - self.top_nav.height - 4*GUIConstants.COMPONENT_PADDING - 36,  # Leave room for the url
         ))
 
         self.components.append(TextArea(
@@ -865,7 +891,8 @@ class SettingsQRReviewScreen(ButtonListScreen):
             text=_(self.status_message),
             is_text_centered=True,
             auto_line_break=True,
-            screen_y=start_y
+            screen_y=start_y,
+            max_height=self.buttons[0].screen_y - start_y - GUIConstants.LIST_ITEM_PADDING,
         ))
 
 

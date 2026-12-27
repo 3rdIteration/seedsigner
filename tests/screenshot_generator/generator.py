@@ -1,3 +1,5 @@
+from gettext import gettext as _
+
 import embit
 import os
 import pathlib
@@ -669,28 +671,28 @@ def generate_screenshots(locale):
                     problems=[], fixable=["boot.img: the script writes 0x313200 of 0x374400 bytes"],
                     overwrite=True, in_place=False, files=["sd_update.txt"], bytes=1 << 20,
                     identity=dict(model="Luckfox Pico Pro Max"),
-                    warnings=["Signed with the PUBLISHED dev keys: anyone could "
-                              "have signed it."])):
+                    warnings=[_("Signed with the PUBLISHED dev keys: anyone could "
+                                "have signed it.")])):
                 yield
 
         sample_check_text = "\n".join([
-            "VALID: every signature checks out.", "",
-            "Hardware", "Luckfox Pico Pro Max", "Medium: nand", "Rootfs: ubifs (writable)",
+            _("VALID: every signature checks out."), "",
+            _("Hardware"), "Luckfox Pico Pro Max", "Medium: nand", "Rootfs: ubifs (writable)",
             "Serial console: off", "DDR blob: 1.15", "",
-            "Signatures", "idblock.img: OK", "download.bin: OK", "uboot.img: OK",
+            _("Signatures"), "idblock.img: OK", "download.bin: OK", "uboot.img: OK",
             "boot.img: OK", "uboot.img key: OK", "rootfs.img: OK", "",
-            "Keys", "Boot key:", "3f0a26d1c9e8b4f2", "",
-            "Rootfs key:", "FB935B80871B6C36", "PUBLISHED DEV KEY", "",
+            _("Keys"), _("Boot key:"), "3f0a26d1c9e8b4f2", "",
+            _("Rootfs key:"), "FB935B80871B6C36", _("PUBLISHED DEV KEY"), "",
             "Forced rootfs check: off", "", "eFuse burn armed: no"])
         sample_resign_text = "\n".join([
-            "Done:",
+            _("Done:"),
             "- idblock.img: key re-embedded, header re-signed",
             "- download.bin: key re-embedded, header re-signed",
             "- uboot.img: key re-embedded (1), re-signed",
             "- rootfs.img: signed with key 2251599AA9CD5177 (the signature is stored in boot.img)",
             "- boot.img: re-signed",
             "- sd_update.txt: write lengths corrected for boot.img", "",
-            "Verified afterwards: idblock.img, download.bin, uboot.img, boot.img, rootfs.img"])
+            _("Verified afterwards: {}").format("idblock.img, download.bin, uboot.img, boot.img, rootfs.img")])
 
         screenshot_sections = {
             "Main Menu Views": [
@@ -878,8 +880,8 @@ def generate_screenshots(locale):
                 ScreenshotConfig(resign_views.ToolsLuckfoxBuildToolsMenuView, mock_context_manager=mock_microsd_with_release),
                 ScreenshotConfig(resign_views.ToolsLuckfoxBuildToolsMenuView, screenshot_name="ToolsLuckfoxBuildToolsMenuView_no_microsd", mock_context_manager=mock_microsd_absent),
                 ScreenshotConfig(resign_views.ToolsLuckfoxSelectFolderView, dict(flow=dict(action=resign_views.ACTION__CHECK)), mock_context_manager=mock_microsd_with_release),
-                ScreenshotConfig(resign_views.ToolsLuckfoxResultView, dict(title="Check Release", text=sample_check_text, finish="back"), screenshot_name="ToolsLuckfoxResultView_check_release"),
-                ScreenshotConfig(resign_views.ToolsLuckfoxResultView, dict(title="Cannot continue", text="This release's rootfs verifier predates the forced check, so it cannot be turned on. Use a newer build.", finish="back"), screenshot_name="ToolsLuckfoxResultView_refused"),
+                ScreenshotConfig(resign_views.ToolsLuckfoxResultView, dict(title=_("Check Release"), text=sample_check_text, finish="back"), screenshot_name="ToolsLuckfoxResultView_check_release"),
+                ScreenshotConfig(resign_views.ToolsLuckfoxResultView, dict(title=_("Cannot continue"), text=_("This release's rootfs verifier predates the forced check, so it cannot be turned on. Use a newer build."), finish="back"), screenshot_name="ToolsLuckfoxResultView_refused"),
                 ScreenshotConfig(resign_views.ToolsResignReleaseStartView),
                 ScreenshotConfig(resign_views.ToolsLuckfoxKeySourceView, dict(flow=dict(action=resign_views.ACTION__RESIGN))),
                 ScreenshotConfig(resign_views.ToolsLuckfoxKeyFileView, dict(flow=dict(action=resign_views.ACTION__RESIGN, source=resign_views.KEY_SOURCE__MICROSD)), mock_context_manager=mock_microsd_with_release),
@@ -888,11 +890,11 @@ def generate_screenshots(locale):
                 ScreenshotConfig(resign_views.ToolsLuckfoxRsaIndexView, dict(flow=dict(action=resign_views.ACTION__RESIGN, seed_num=0))),
                 ScreenshotConfig(resign_views.ToolsLuckfoxEd25519IndexView, dict(flow=dict(action=resign_views.ACTION__RESIGN, seed_num=0, rsa_index=0))),
                 ScreenshotConfig(resign_views.ToolsResignConfirmView, dict(flow=dict(resign_flow, folder=release_dir)), mock_context_manager=mock_release_helpers),
-                ScreenshotConfig(resign_views.ToolsLuckfoxUpdateImgDeletedView, dict(title="Resign Release", text=sample_resign_text)),
-                ScreenshotConfig(resign_views.ToolsLuckfoxResultView, dict(title="Resign Release", text=sample_resign_text), screenshot_name="ToolsLuckfoxResultView_resign_all"),
+                ScreenshotConfig(resign_views.ToolsLuckfoxUpdateImgDeletedView, dict(title=_("Resign Release"), text=sample_resign_text)),
+                ScreenshotConfig(resign_views.ToolsLuckfoxResultView, dict(title=_("Resign Release"), text=sample_resign_text), screenshot_name="ToolsLuckfoxResultView_resign_all"),
                 ScreenshotConfig(resign_views.ToolsRekeyMenuView),
                 ScreenshotConfig(resign_views.ToolsLuckfoxResultView, dict(
-                    title="Re-Key: Export Pubkeys",
+                    title=_("Re-Key: Export Pubkeys"),
                     text=("Public halves on the card (seedsigner-release-keys):\n"
                           "- release-rsa.pub\n- release-rootfs.pub\n\n"
                           "RSA fingerprint:\nbbeea6c72f9a1019db70d087ba3b180a\n\n"

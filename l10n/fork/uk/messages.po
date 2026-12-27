@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 14:01+0000\n"
+"POT-Creation-Date: 2026-12-27 14:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -921,6 +921,71 @@ msgid "Unsupported mnemonic length in backup."
 msgstr "Довжина мнемоніки в копії не підтримується."
 
 #. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signatures"
+msgstr "Підписи"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Boot key:"
+msgstr "Ключ завантаження:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "PUBLISHED DEV KEY"
+msgstr "ОПУБЛІКОВАНИЙ КЛЮЧ РОЗРОБКИ"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Rootfs key:"
+msgstr "Ключ rootfs:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Keys"
+msgstr "Ключі"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Warnings"
+msgstr "Попередження"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "{} did not contain the old public key, so the key U-Boot uses to verify boot.img was NOT updated. boot.img will be rejected at runtime."
+msgstr "{} не містив старого відкритого ключа, тому ключ, яким U-Boot перевіряє boot.img, НЕ оновлено. boot.img буде відхилено під час запуску."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "this key is not the one the release is signed with (RSA fingerprint {}). Use Resign Release to change keys."
+msgstr "реліз підписано не цим ключем (відбиток RSA {}). Щоб змінити ключі, скористайтеся «Перепідписати реліз»."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "This release has no sd_update.txt, so it cannot be auto-flashed from MicroSD (eMMC releases never can). Flash it over USB."
+msgstr "У цьому релізі немає sd_update.txt, тож його не можна автоматично прошити з MicroSD (релізи eMMC ніколи не можуть). Прошийте через USB."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signed with the PUBLISHED dev keys: anyone could have signed it."
+msgstr "Підписано ОПУБЛІКОВАНИМИ ключами розробки: підписати міг будь-хто."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "idblock.img is ARMED: its first boot BURNS the secure-boot fuse, irreversibly."
+msgstr "idblock.img ЗВЕДЕНО: перший запуск незворотно ПРОПАЛИТЬ запобіжник secure boot."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "the boot chain is signed with the PUBLISHED dev key. Burning it would lock the board to a key anyone can sign with."
+msgstr "ланцюжок завантаження підписано ОПУБЛІКОВАНИМ ключем розробки. Пропалення прив'яже плату до ключа, яким може підписувати будь-хто."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "ARMED: burns the secure-boot fuse on its next boot"
+msgstr "ЗВЕДЕНО: пропалить запобіжник secure boot під час наступного запуску"
+
+#. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/helpers/satochip_signer.py
 msgid "Satochip authentikey is unavailable. Verify the card PIN has been entered and that the card has been initialised with current firmware."
 msgstr "Authentikey Satochip недоступний. Перевірте, що PIN введено, а картку ініціалізовано з поточною прошивкою."
@@ -1368,6 +1433,11 @@ msgstr "Камера 3"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py
+msgid "USB PC/SC Reader"
+msgstr "USB-зчитувач PC/SC"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
 msgid "Block"
 msgstr "Блокувати"
 
@@ -1420,6 +1490,21 @@ msgstr "Перевага EncryptedQR"
 #: src/seedsigner/models/settings_definition.py
 msgid "Ask each time"
 msgstr "Запитувати щоразу"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v4 (latest)"
+msgstr "v4 (найновіша)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v3 (B11-B12 compatibility)"
+msgstr "v3 (сумісна з B11-B12)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v2 (B9-B10 compatibility)"
+msgstr "v2 (сумісна з B9-B10)"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py

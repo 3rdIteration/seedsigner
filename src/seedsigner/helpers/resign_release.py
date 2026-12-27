@@ -26,6 +26,8 @@ refusal (say, a rootfs that does not verify) leaves the folder untouched.
 The signers (and `luckfox_release`, which knows how a release fits together)
 come from SeedSigner OS; see `secure_boot_tools`.
 """
+from gettext import gettext as _
+
 import hashlib
 import os
 import shutil
@@ -391,7 +393,7 @@ def report_pages(rep):
     """A check report as a few short screens of text."""
     i = rep.identity
     console = {True: "on", False: "off"}.get(i.get("serial_console"), "?")
-    pages = [("Hardware",
+    pages = [(_("Hardware"),
               "%s\nMedium: %s\nRootfs: %s\nSerial console: %s\nDDR blob: %s" % (
                   i.get("model") or "unknown", i.get("medium") or "?",
                   i.get("rootfs") or "?", console, i.get("ddr") or "?"))]
@@ -399,24 +401,24 @@ def report_pages(rep):
     lines = []
     for name, ok, detail in rep.items:
         lines.append("%s: %s" % (name, "OK" if ok else "FAIL - " + detail))
-    pages.append(("Signatures", "\n".join(lines) or "nothing to check"))
+    pages.append((_("Signatures"), "\n".join(lines) or "nothing to check"))
 
     keys = []
     if rep.boot_key:
-        keys.append("Boot key:\n%s%s" % (
+        keys.append(_("Boot key:") + "\n%s%s" % (
             rep.boot_key["fingerprint"][:16],
-            "\nPUBLISHED DEV KEY" if rep.boot_key["dev"] else ""))
+            "\n" + _("PUBLISHED DEV KEY") if rep.boot_key["dev"] else ""))
     if rep.rootfs_key:
-        keys.append("Rootfs key:\n%s%s" % (
+        keys.append(_("Rootfs key:") + "\n%s%s" % (
             rep.rootfs_key["key_id"],
-            "\nPUBLISHED DEV KEY" if rep.rootfs_key["dev"] else ""))
+            "\n" + _("PUBLISHED DEV KEY") if rep.rootfs_key["dev"] else ""))
     keys.append("Forced rootfs check: %s" % {
         True: "on", False: "off", None: "not supported"}[rep.force_rootfs])
     keys.append("eFuse burn armed: %s" % ("YES" if rep.armed else "no"))
-    pages.append(("Keys", "\n\n".join(keys)))
+    pages.append((_("Keys"), "\n\n".join(keys)))
 
     if rep.warnings:
-        pages.append(("Warnings", "\n\n".join(rep.warnings)))
+        pages.append((_("Warnings"), "\n\n".join(rep.warnings)))
     return pages
 
 
@@ -519,9 +521,9 @@ def resign_release(folder, rsa_key, ed25519_seed, progress=None, stored_key_id=N
             hits = fs.set_pubkey(buf, n, old_n)
             if not hits:
                 report.warn(
-                    "%s did not contain the old public key, so the key U-Boot uses "
-                    "to verify boot.img was NOT updated. boot.img will be rejected "
-                    "at runtime." % FIT_KEYED)
+                    _("{} did not contain the old public key, so the key U-Boot uses "
+                      "to verify boot.img was NOT updated. boot.img will be rejected "
+                      "at runtime.").format(FIT_KEYED))
             fs.rehash_buf(buf)
         fs.sign_buf(buf, n, d)
         pending.append((path, buf))
@@ -783,9 +785,9 @@ def require_release_key(folder, rsa_key):
     rk, fs, _ms, _lr = _tools()
     n, _d = rsa_numbers(rsa_key)
     if release_modulus(folder) != n:
-        raise ResignError("this key is not the one the release is signed with "
-                          "(RSA fingerprint %s). Use Resign Release to change keys."
-                          % rsa_modulus_fingerprint(release_modulus(folder))[:16])
+        raise ResignError(_("this key is not the one the release is signed with "
+                            "(RSA fingerprint {}). Use Resign Release to change keys.")
+                          .format(rsa_modulus_fingerprint(release_modulus(folder))[:16]))
     boot = os.path.join(folder, FIT_PLAIN)
     if os.path.isfile(boot) and not fs.verify_buf(rk.read(boot), n):
         raise ResignError("boot.img is not validly signed with this key")
@@ -833,9 +835,9 @@ def provision_check(folder, card_root):
     out = dict(problems=[], warnings=[], fixable=[], files=[], bytes=0,
                identity=lr.identify(folder), overwrite=False, in_place=False)
     if not os.path.isfile(os.path.join(folder, "sd_update.txt")):
-        out["problems"].append("This release has no sd_update.txt, so it cannot be "
-                               "auto-flashed from MicroSD (eMMC releases never can). "
-                               "Flash it over USB.")
+        out["problems"].append(_("This release has no sd_update.txt, so it cannot be "
+                                 "auto-flashed from MicroSD (eMMC releases never can). "
+                                 "Flash it over USB."))
         return out
     # Refuse before anything else reads the files the script names.
     try:
@@ -849,11 +851,11 @@ def provision_check(folder, card_root):
         if not ok:
             out["problems"].append("%s: %s" % (name, detail))
     if rep.boot_key and rep.boot_key["dev"] or rep.rootfs_key and rep.rootfs_key["dev"]:
-        out["warnings"].append("Signed with the PUBLISHED dev keys: anyone could "
-                               "have signed it.")
+        out["warnings"].append(_("Signed with the PUBLISHED dev keys: anyone could "
+                                 "have signed it."))
     if rep.armed:
-        out["warnings"].append("idblock.img is ARMED: its first boot BURNS the "
-                               "secure-boot fuse, irreversibly.")
+        out["warnings"].append(_("idblock.img is ARMED: its first boot BURNS the "
+                                 "secure-boot fuse, irreversibly."))
 
     sd = lr.sd_update_check(folder, out["identity"].get("profile"))
     out["problems"].extend(sd["problems"])
@@ -952,8 +954,8 @@ def arm_burn_check(folder):
     if not rep.boot_key:
         reasons.append("no boot key found")
     elif rep.boot_key["dev"]:
-        reasons.append("the boot chain is signed with the PUBLISHED dev key. Burning "
-                       "it would lock the board to a key anyone can sign with.")
+        reasons.append(_("the boot chain is signed with the PUBLISHED dev key. Burning "
+                         "it would lock the board to a key anyone can sign with."))
     if rep.armed:
         reasons.append("idblock.img is already armed")
     return reasons
@@ -984,7 +986,7 @@ def arm_burn(folder, rsa_key):
                           % "; ".join(problems))
     _write(path, buf)
     report = ResignReport()
-    report.add("idblock.img", "ARMED: burns the secure-boot fuse on its next boot")
+    report.add("idblock.img", _("ARMED: burns the secure-boot fuse on its next boot"))
     _delete_update_img(folder, report)
     _fix_update_scripts(folder, report)
     return report

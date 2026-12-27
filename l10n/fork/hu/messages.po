@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 14:04+0000\n"
+"POT-Creation-Date: 2026-12-27 14:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hu\n"
@@ -960,6 +960,71 @@ msgid "Unsupported mnemonic length in backup."
 msgstr "A mentésben lévő mnemonika hossza nem támogatott."
 
 #. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signatures"
+msgstr "Aláírások"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Boot key:"
+msgstr "Rendszerindító kulcs:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "PUBLISHED DEV KEY"
+msgstr "NYILVÁNOS FEJLESZTŐI KULCS"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Rootfs key:"
+msgstr "Rootfs kulcs:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Keys"
+msgstr "Kulcsok"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Warnings"
+msgstr "Figyelmeztetések"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "{} did not contain the old public key, so the key U-Boot uses to verify boot.img was NOT updated. boot.img will be rejected at runtime."
+msgstr "A(z) {} nem tartalmazta a régi nyilvános kulcsot, így a boot.img ellenőrzéséhez használt U-Boot kulcs NEM frissült. A boot.img induláskor el lesz utasítva."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "this key is not the one the release is signed with (RSA fingerprint {}). Use Resign Release to change keys."
+msgstr "nem ezzel a kulccsal írták alá a kiadást (RSA ujjlenyomat: {}). Kulcscseréhez: Kiadás újraaláírása."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "This release has no sd_update.txt, so it cannot be auto-flashed from MicroSD (eMMC releases never can). Flash it over USB."
+msgstr "Ebben a kiadásban nincs sd_update.txt, ezért MicroSD-ről nem telepíthető automatikusan (eMMC kiadás soha). Telepítse USB-n."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signed with the PUBLISHED dev keys: anyone could have signed it."
+msgstr "A NYILVÁNOS fejlesztői kulcsokkal aláírva: bárki aláírhatta."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "idblock.img is ARMED: its first boot BURNS the secure-boot fuse, irreversibly."
+msgstr "Az idblock.img ÉLESÍTVE van: az első indítás visszafordíthatatlanul KIÉGETI a secure boot biztosítékot."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "the boot chain is signed with the PUBLISHED dev key. Burning it would lock the board to a key anyone can sign with."
+msgstr "a rendszerindító lánc a NYILVÁNOS fejlesztői kulccsal van aláírva. A kiégetés olyan kulcshoz kötné a lapot, amellyel bárki aláírhat."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "ARMED: burns the secure-boot fuse on its next boot"
+msgstr "ÉLESÍTVE: a következő indításkor kiégeti a secure boot biztosítékot"
+
+#. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/helpers/satochip_signer.py
 msgid "Satochip authentikey is unavailable. Verify the card PIN has been entered and that the card has been initialised with current firmware."
 msgstr "A Satochip authentikey nem elérhető. Ellenőrizze, hogy megadta-e a PIN-t, és a kártya aktuális firmware-rel van-e beállítva."
@@ -1407,6 +1472,11 @@ msgstr "3. kamera"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py
+msgid "USB PC/SC Reader"
+msgstr "USB PC/SC olvasó"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
 msgid "Block"
 msgstr "Tiltás"
 
@@ -1459,6 +1529,21 @@ msgstr "EncryptedQR előnyben"
 #: src/seedsigner/models/settings_definition.py
 msgid "Ask each time"
 msgstr "Mindig kérdezzen"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v4 (latest)"
+msgstr "v4 (legújabb)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v3 (B11-B12 compatibility)"
+msgstr "v3 (B11-B12 kompatibilis)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v2 (B9-B10 compatibility)"
+msgstr "v2 (B9-B10 kompatibilis)"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py
@@ -1542,7 +1627,7 @@ msgstr "Rejtett jelszó"
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py
 msgid "Hide QR/SeedKeeper-loaded passphrases on the confirm screen"
-msgstr "A QR-ről/SeedKeeperről betöltött jelszavak elrejtése megerősítéskor"
+msgstr "QR/SeedKeeper jelszavak elrejtése a megerősítéskor"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py

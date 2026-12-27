@@ -132,7 +132,7 @@ def measure(dialog, gettext) -> list:
         problems = []
         if headline:
             area = screen.warning_headline_textarea
-            over = area.text_width - screen.canvas_width
+            over = area.text_width - (area.width - area.edge_padding)
             if over > 0:
                 problems.append(("HEADLINE", over, headline))
         if text:

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:54+0000\n"
+"POT-Creation-Date: 2026-12-27 14:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -1001,6 +1001,77 @@ msgstr "Mnemonik geçersiz."
 msgid "Unsupported mnemonic length in backup."
 msgstr "Yedekteki mnemonik uzunluğu desteklenmiyor."
 
+#. FORK: translated by Claude 2026-07-11
+#: src/seedsigner/helpers/resign_release.py
+#: src/seedsigner/views/settings_views.py
+msgid "Hardware"
+msgstr "Donanım"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signatures"
+msgstr "İmzalar"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Boot key:"
+msgstr "Önyükleme anahtarı:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "PUBLISHED DEV KEY"
+msgstr "YAYIMLANMIŞ GELİŞTİRİCİ ANAHTARI"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Rootfs key:"
+msgstr "Rootfs anahtarı:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Keys"
+msgstr "Anahtarlar"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Warnings"
+msgstr "Uyarılar"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "{} did not contain the old public key, so the key U-Boot uses to verify boot.img was NOT updated. boot.img will be rejected at runtime."
+msgstr "{} eski açık anahtarı içermiyordu, bu yüzden U-Boot'un boot.img doğrulama anahtarı GÜNCELLENMEDİ. boot.img çalışırken reddedilecek."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "this key is not the one the release is signed with (RSA fingerprint {}). Use Resign Release to change keys."
+msgstr "sürümü imzalayan anahtar bu değil (RSA parmak izi {}). Anahtarları değiştirmek için \"Sürümü yeniden imzala\" kullanın."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "This release has no sd_update.txt, so it cannot be auto-flashed from MicroSD (eMMC releases never can). Flash it over USB."
+msgstr "Bu sürümde sd_update.txt yok; MicroSD'den otomatik yazılamaz (eMMC sürümleri hiçbir zaman). USB ile yazın."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signed with the PUBLISHED dev keys: anyone could have signed it."
+msgstr "YAYIMLANMIŞ geliştirici anahtarlarıyla imzalı: herkes imzalamış olabilir."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "idblock.img is ARMED: its first boot BURNS the secure-boot fuse, irreversibly."
+msgstr "idblock.img YAKMAYA HAZIR: ilk açılış secure boot sigortasını geri dönülmez şekilde YAKAR."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "the boot chain is signed with the PUBLISHED dev key. Burning it would lock the board to a key anyone can sign with."
+msgstr "önyükleme zinciri YAYIMLANMIŞ geliştirici anahtarıyla imzalı. Yakmak, kartı herkesin imza atabileceği bir anahtara kilitler."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "ARMED: burns the secure-boot fuse on its next boot"
+msgstr "HAZIR: sonraki açılışta secure boot sigortasını yakar"
+
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/helpers/satochip_signer.py
 msgid "Satochip authentikey is unavailable. Verify the card PIN has been entered and that the card has been initialised with current firmware."
@@ -1465,6 +1536,11 @@ msgstr "Kamera 2"
 msgid "Camera 3"
 msgstr "Kamera 3"
 
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "USB PC/SC Reader"
+msgstr "USB PC/SC okuyucu"
+
 #. FORK: translated by Claude 2026-10-17
 #: src/seedsigner/models/settings_definition.py
 msgid "Block"
@@ -1532,6 +1608,21 @@ msgstr "EncryptedQR'ı tercih et"
 #: src/seedsigner/models/settings_definition.py
 msgid "Ask each time"
 msgstr "Her seferinde sor"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v4 (latest)"
+msgstr "v4 (en yeni)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v3 (B11-B12 compatibility)"
+msgstr "v3 (B11-B12 uyumlu)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v2 (B9-B10 compatibility)"
+msgstr "v2 (B9-B10 uyumlu)"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py
@@ -6090,11 +6181,6 @@ msgstr "Gizli veri kaydedildi"
 #: src/seedsigner/views/seed_views.py
 msgid "Secret Successfully Saved to Seedkeeper"
 msgstr "Gizli veri Seedkeeper'a kaydedildi"
-
-#. FORK: translated by Claude 2026-07-11
-#: src/seedsigner/views/settings_views.py
-msgid "Hardware"
-msgstr "Donanım"
 
 #. FORK: translated by Claude 2026-10-17
 #. Settings submenu holding the checks applied to transactions before signing

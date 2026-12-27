@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:54+0000\n"
+"POT-Creation-Date: 2026-12-27 14:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: vi\n"
@@ -959,6 +959,71 @@ msgid "Unsupported mnemonic length in backup."
 msgstr "Độ dài cụm từ khóa trong bản sao lưu không được hỗ trợ."
 
 #. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signatures"
+msgstr "Chữ ký"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Boot key:"
+msgstr "Khóa khởi động:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "PUBLISHED DEV KEY"
+msgstr "KHÓA DEV ĐÃ CÔNG BỐ"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Rootfs key:"
+msgstr "Khóa rootfs:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Keys"
+msgstr "Khóa"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Warnings"
+msgstr "Cảnh báo"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "{} did not contain the old public key, so the key U-Boot uses to verify boot.img was NOT updated. boot.img will be rejected at runtime."
+msgstr "{} không chứa khóa công khai cũ, nên khóa U-Boot dùng để xác minh boot.img CHƯA được cập nhật. boot.img sẽ bị từ chối khi chạy."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "this key is not the one the release is signed with (RSA fingerprint {}). Use Resign Release to change keys."
+msgstr "đây không phải khóa đã ký bản phát hành (vân tay RSA {}). Dùng \"Ký lại bản phát hành\" để đổi khóa."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "This release has no sd_update.txt, so it cannot be auto-flashed from MicroSD (eMMC releases never can). Flash it over USB."
+msgstr "Bản phát hành này không có sd_update.txt nên không thể tự nạp từ MicroSD (bản eMMC không bao giờ được). Hãy nạp qua USB."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signed with the PUBLISHED dev keys: anyone could have signed it."
+msgstr "Được ký bằng khóa dev ĐÃ CÔNG BỐ: bất kỳ ai cũng có thể đã ký."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "idblock.img is ARMED: its first boot BURNS the secure-boot fuse, irreversibly."
+msgstr "idblock.img ĐÃ KÍCH HOẠT: lần khởi động đầu sẽ ĐỐT cầu chì secure boot, không thể đảo ngược."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "the boot chain is signed with the PUBLISHED dev key. Burning it would lock the board to a key anyone can sign with."
+msgstr "chuỗi khởi động được ký bằng khóa dev ĐÃ CÔNG BỐ. Đốt nó sẽ khóa bo mạch vào khóa mà ai cũng ký được."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "ARMED: burns the secure-boot fuse on its next boot"
+msgstr "ĐÃ KÍCH HOẠT: đốt cầu chì secure boot ở lần khởi động tới"
+
+#. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/helpers/satochip_signer.py
 msgid "Satochip authentikey is unavailable. Verify the card PIN has been entered and that the card has been initialised with current firmware."
 msgstr "Không có authentikey của Satochip. Hãy kiểm tra đã nhập PIN và thẻ đã khởi tạo với firmware hiện tại."
@@ -1422,6 +1487,11 @@ msgstr "Camera 2"
 msgid "Camera 3"
 msgstr "Camera 3"
 
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "USB PC/SC Reader"
+msgstr "Đầu đọc USB PC/SC"
+
 #. FORK: translated by Claude 2026-10-17
 #: src/seedsigner/models/settings_definition.py
 msgid "Block"
@@ -1489,6 +1559,21 @@ msgstr "Ưu tiên EncryptedQR"
 #: src/seedsigner/models/settings_definition.py
 msgid "Ask each time"
 msgstr "Hỏi mỗi lần"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v4 (latest)"
+msgstr "v4 (mới nhất)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v3 (B11-B12 compatibility)"
+msgstr "v3 (tương thích B11-B12)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v2 (B9-B10 compatibility)"
+msgstr "v2 (tương thích B9-B10)"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py

@@ -377,6 +377,7 @@ class TextArea(BaseComponent):
     text: str = "My text content"
     width: int = None       # TODO: Implement autosize width?
     height: int = None      # None = special case: autosize to min height
+    max_height: int = None  # Autosized text that would be taller than this is squeezed (see `get_text_style_to_fit`)
     screen_x: int = 0
     screen_y: int = 0
     scroll_y: int = 0
@@ -416,6 +417,19 @@ class TextArea(BaseComponent):
 
         if self.line_spacing is None:
             self.line_spacing = GUIConstants.BODY_LINE_SPACING
+
+        if self.max_height is not None and self.auto_line_break:
+            # Translations often run longer than the English text the layout was made for
+            style = get_text_style_to_fit(
+                self.text,
+                width=self.width - 2*self.edge_padding,
+                height=self.max_height,
+                font_name=self.font_name,
+                font_size=self.font_size,
+                line_spacing=self.line_spacing,
+            )
+            self.font_size = style["font_size"]
+            self.line_spacing = style["line_spacing"]
 
         # Calculate the actual font height from the "baseline" anchor ("_s")
         font = Fonts.get_font(self.font_name, self.font_size)
@@ -861,12 +875,17 @@ class IconTextLine(BaseComponent):
         else:
             text_screen_x = self.screen_x
 
+        # Neither line can scroll, so shrink whatever is too wide for the screen
+        max_text_width = self.canvas_width - text_screen_x - GUIConstants.EDGE_PADDING
+        min_font_size = 12
+
         if self.label_text:
+            label_font_size = GUIConstants.get_body_font_size() - 2
             self.label_textarea = TextArea(
                 image_draw=self.image_draw,
                 canvas=self.canvas,
                 text=self.label_text,
-                font_size=GUIConstants.get_body_font_size() - 2,
+                font_size=get_single_line_font_size(self.label_text, max_text_width, font_size=label_font_size, min_font_size=min_font_size) or min_font_size,
                 font_color=GUIConstants.LABEL_FONT_COLOR,
                 edge_padding=0,
                 is_text_centered=self.is_text_centered if not self.icon_name else False,
@@ -881,6 +900,9 @@ class IconTextLine(BaseComponent):
         if self.label_text:
             label_padding_y = int(GUIConstants.COMPONENT_PADDING / 2)
             value_textarea_screen_y += self.label_textarea.height + label_padding_y
+
+        if self.value_text and not self.auto_line_break:
+            self.font_size = get_single_line_font_size(self.value_text, max_text_width, font_name=self.font_name, font_size=self.font_size, min_font_size=min_font_size) or self.font_size
 
         self.value_textarea = TextArea(
             image_draw=self.image_draw,
@@ -1923,21 +1945,37 @@ def calc_bezier_curve(p1: Tuple[int,int], p2: Tuple[int,int], p3: Tuple[int,int]
 
 
 
-def get_text_style_to_fit(text: str, width: int, height: int) -> dict:
+def get_single_line_font_size(text: str, width: int, font_name: str = None, font_size: int = None, min_font_size: int = GUIConstants.BODY_FONT_MIN_SIZE) -> int | None:
+    """
+    Returns the largest font size, from `font_size` (default: the locale's normal body
+    size) down to `min_font_size`, that renders `text` on one line within `width`, or
+    None if no size does. For translated text that can neither wrap nor scroll.
+    """
+    font_name = font_name or GUIConstants.get_body_font_name()
+    font_size = font_size or GUIConstants.get_body_font_size()
+    for size in range(font_size, min(font_size, min_font_size) - 1, -1):
+        if Fonts.get_font(font_name, size).getbbox(text, anchor="ls")[2] <= width:
+            return size
+    return None
+
+
+
+def get_text_style_to_fit(text: str, width: int, height: int, font_name: str = None, font_size: int = None, line_spacing: int = None) -> dict:
     """
     Returns the `font_size` and `line_spacing` (`TextArea` kwargs) to render body
     `text` with so that it fits in `width` x `height` (px, excluding edge padding).
 
-    The locale's normal body style is returned whenever it fits. Translations often
+    The preferred style (default: the locale's normal body style) is returned whenever it fits. Translations often
     run longer than the English they replace, so tighten the line spacing first and
     then shrink the font, down to BODY_FONT_MIN_SIZE. If the text still doesn't fit
     the tightest style is returned.
     """
-    font_name = GUIConstants.get_body_font_name()
-    default_size = GUIConstants.get_body_font_size()
+    font_name = font_name or GUIConstants.get_body_font_name()
+    default_size = font_size or GUIConstants.get_body_font_size()
+    default_spacing = GUIConstants.BODY_LINE_SPACING if line_spacing is None else line_spacing
 
-    styles = [(default_size, GUIConstants.BODY_LINE_SPACING)]
-    styles += [(size, GUIConstants.BODY_LINE_SPACING_MIN) for size in range(default_size, GUIConstants.BODY_FONT_MIN_SIZE - 1, -1)]
+    styles = [(default_size, default_spacing)]
+    styles += [(size, min(default_spacing, GUIConstants.BODY_LINE_SPACING_MIN)) for size in range(default_size, GUIConstants.BODY_FONT_MIN_SIZE - 1, -1)]
 
     for font_size, line_spacing in styles:
         # Must match how `TextArea` calculates its height and width

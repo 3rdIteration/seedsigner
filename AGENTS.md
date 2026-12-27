@@ -6,6 +6,8 @@ For TextArea-based informational screens (especially ButtonListScreen flows), ke
 
 If additional detail is needed, prefer a second screen instead of longer text.
 
+Translations often run longer than the English text. Pass `max_height` to a `TextArea` that sits above buttons so it shrinks to fit, and run `python l10n/check_fit.py` after changing dialog text (see `l10n/README.md`). BIP-39/SLIP-39 words must never go through `_()` or a plain `ButtonOption`.
+
 ## Display resize safety guidance
 
 The canvas size (240×240) can differ from the physical display size (e.g. 128×128 on ST7735). `Renderer._resize_for_display()` handles the downscale automatically.

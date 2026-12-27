@@ -1553,9 +1553,15 @@ class SeedSelectSeedScreen(ButtonListScreen):
         self.is_bottom_list = True
         super().__post_init__()
 
+        text_height = self.buttons[0].screen_y - self.top_nav.height
+        if self.has_scroll_arrows or text_height < GUIConstants.BODY_FONT_MIN_SIZE:
+            # The seed list needs the whole screen
+            return
+
         self.components.append(TextArea(
             text=self.text,
             screen_y=self.top_nav.height,
+            max_height=text_height,
         ))
 
 
@@ -1595,9 +1601,10 @@ class SeedAddressVerificationScreen(ButtonListScreen):
         )
         self.components.append(address_display)
 
-        text = f"{self.sig_type} - {self.script_type}"
+        # Settings option labels; wrap here for just-in-time translations
+        text = f"{_(self.sig_type)} - {_(self.script_type)}"
         if not self.is_mainnet:
-            text += f" ({self.network})"
+            text += f" ({_(self.network)})"
         self.components.append(TextArea(
             text=text,
             font_size=GUIConstants.LABEL_FONT_SIZE,
@@ -1740,7 +1747,7 @@ class SeedAddressVerificationSuccessScreen(LargeIconStatusScreen):
         elif self.derivation_path:
             path_label = self.derivation_path
             if self.script_type_display:
-                path_label = f"{self.derivation_path} ({self.script_type_display})"
+                path_label = f"{self.derivation_path} ({_(self.script_type_display)})"
             self.components.append(TextArea(
                 text=path_label,
                 font_size=GUIConstants.LABEL_FONT_SIZE,
@@ -1758,6 +1765,18 @@ class SeedAddressVerificationSuccessScreen(LargeIconStatusScreen):
                 screen_y=self.components[-1].screen_y + self.components[-1].height + GUIConstants.LIST_ITEM_PADDING,
             ))
 
+        # Some locales have taller text. Close up the gaps below the icon, as evenly as
+        # possible, if the last line would otherwise run into the button.
+        rows = self.components[self.components.index(self.status_icon):]
+        max_gap = GUIConstants.COMPONENT_PADDING
+        while rows[-1].screen_y + rows[-1].height > self.buttons[0].screen_y - GUIConstants.LIST_ITEM_PADDING and max_gap > 0:
+            max_gap -= 1
+            for above, row in zip(rows, rows[1:]):
+                # FormattedAddress' height excludes descenders; never cover them (a cut
+                # off "q" is easily misread)
+                gap = max(max_gap, 6) if isinstance(above, FormattedAddress) else max_gap
+                row.screen_y = min(row.screen_y, above.screen_y + above.height + gap)
+
 
 
 @dataclass
@@ -1771,6 +1790,7 @@ class LoadMultisigWalletDescriptorScreen(ButtonListScreen):
             text=_("Load your multisig wallet descriptor to verify your receive/self-transfer or change address."),
             screen_y=self.top_nav.height,
             height=self.buttons[0].screen_y - self.top_nav.height,
+            max_height=self.buttons[0].screen_y - self.top_nav.height,
         ))
 
 

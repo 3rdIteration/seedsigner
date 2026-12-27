@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:54+0000\n"
+"POT-Creation-Date: 2026-12-27 14:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -960,6 +960,71 @@ msgid "Unsupported mnemonic length in backup."
 msgstr "Mnemonic-Länge im Backup nicht unterstützt."
 
 #. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signatures"
+msgstr "Signaturen"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Boot key:"
+msgstr "Boot-Schlüssel:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "PUBLISHED DEV KEY"
+msgstr "VERÖFFENTLICHTER DEV-SCHLÜSSEL"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Rootfs key:"
+msgstr "Rootfs-Schlüssel:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Keys"
+msgstr "Schlüssel"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Warnings"
+msgstr "Warnungen"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "{} did not contain the old public key, so the key U-Boot uses to verify boot.img was NOT updated. boot.img will be rejected at runtime."
+msgstr "{} enthielt den alten öffentlichen Schlüssel nicht. Der Schlüssel, mit dem U-Boot boot.img prüft, wurde NICHT aktualisiert. boot.img wird beim Start abgelehnt."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "this key is not the one the release is signed with (RSA fingerprint {}). Use Resign Release to change keys."
+msgstr "Mit diesem Schlüssel wurde das Release nicht signiert (RSA-Fingerprint {}). Schlüssel wechselst du mit „Release neu signieren“."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "This release has no sd_update.txt, so it cannot be auto-flashed from MicroSD (eMMC releases never can). Flash it over USB."
+msgstr "Dieses Release hat keine sd_update.txt und kann nicht automatisch von MicroSD geflasht werden (eMMC-Releases nie). Flashe es über USB."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signed with the PUBLISHED dev keys: anyone could have signed it."
+msgstr "Mit den VERÖFFENTLICHTEN Dev-Schlüsseln signiert: Jeder könnte es signiert haben."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "idblock.img is ARMED: its first boot BURNS the secure-boot fuse, irreversibly."
+msgstr "idblock.img ist SCHARF: Der erste Start BRENNT die Secure-Boot-Fuse, unumkehrbar."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "the boot chain is signed with the PUBLISHED dev key. Burning it would lock the board to a key anyone can sign with."
+msgstr "Die Boot-Kette ist mit dem VERÖFFENTLICHTEN Dev-Schlüssel signiert. Das Brennen würde das Board an einen Schlüssel binden, mit dem jeder signieren kann."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "ARMED: burns the secure-boot fuse on its next boot"
+msgstr "SCHARF: brennt beim nächsten Start die Secure-Boot-Fuse"
+
+#. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/helpers/satochip_signer.py
 msgid "Satochip authentikey is unavailable. Verify the card PIN has been entered and that the card has been initialised with current firmware."
 msgstr "Satochip-Authentikey nicht verfügbar. Prüfe, ob die PIN eingegeben und die Karte mit aktueller Firmware eingerichtet wurde."
@@ -1405,6 +1470,11 @@ msgstr "Kamera 2"
 msgid "Camera 3"
 msgstr "Kamera 3"
 
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "USB PC/SC Reader"
+msgstr "USB-PC/SC-Leser"
+
 #. FORK: translated by Claude 2026-10-17
 #: src/seedsigner/models/settings_definition.py
 msgid "Block"
@@ -1459,6 +1529,21 @@ msgstr "EncryptedQR bevorzugen"
 #: src/seedsigner/models/settings_definition.py
 msgid "Ask each time"
 msgstr "Jedes Mal fragen"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v4 (latest)"
+msgstr "v4 (neueste)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v3 (B11-B12 compatibility)"
+msgstr "v3 (kompatibel mit B11-B12)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v2 (B9-B10 compatibility)"
+msgstr "v2 (kompatibel mit B9-B10)"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py
@@ -1542,7 +1627,7 @@ msgstr "Verdeckte Passphrase"
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py
 msgid "Hide QR/SeedKeeper-loaded passphrases on the confirm screen"
-msgstr "Verbirgt per QR/SeedKeeper geladene Passphrasen beim Bestätigen"
+msgstr "QR-/SeedKeeper-Passphrasen beim Bestätigen verbergen"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py

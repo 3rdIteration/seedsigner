@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 14:15+0000\n"
+"POT-Creation-Date: 2026-12-27 14:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: th\n"
@@ -959,6 +959,71 @@ msgid "Unsupported mnemonic length in backup."
 msgstr "ไม่รองรับความยาว Mnemonic ในข้อมูลสำรอง"
 
 #. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signatures"
+msgstr "ลายเซ็น"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Boot key:"
+msgstr "กุญแจบูต:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "PUBLISHED DEV KEY"
+msgstr "กุญแจ DEV ที่เผยแพร่แล้ว"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Rootfs key:"
+msgstr "กุญแจ rootfs:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Keys"
+msgstr "กุญแจ"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Warnings"
+msgstr "คำเตือน"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "{} did not contain the old public key, so the key U-Boot uses to verify boot.img was NOT updated. boot.img will be rejected at runtime."
+msgstr "{} ไม่มีกุญแจสาธารณะเดิม กุญแจที่ U-Boot ใช้ตรวจ boot.img จึงไม่ได้อัปเดต boot.img จะถูกปฏิเสธ ตอนทำงาน"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "this key is not the one the release is signed with (RSA fingerprint {}). Use Resign Release to change keys."
+msgstr "กุญแจนี้ไม่ใช่กุญแจ ที่ใช้เซ็นรีลีสนี้ (ลายนิ้วมือ RSA {}) ใช้ \"เซ็นรีลีสใหม่\" เพื่อเปลี่ยนกุญแจ"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "This release has no sd_update.txt, so it cannot be auto-flashed from MicroSD (eMMC releases never can). Flash it over USB."
+msgstr "รีลีสนี้ไม่มี sd_update.txt จึงเขียนอัตโนมัติ จาก MicroSD ไม่ได้ (รีลีส eMMC ทำไม่ได้เสมอ) ให้เขียนผ่าน USB"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signed with the PUBLISHED dev keys: anyone could have signed it."
+msgstr "เซ็นด้วยกุญแจ dev ที่เผยแพร่แล้ว ใครก็เซ็นได้"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "idblock.img is ARMED: its first boot BURNS the secure-boot fuse, irreversibly."
+msgstr "idblock.img เตรียมเผาแล้ว การบูตครั้งแรก จะเผาฟิวส์ secure boot และย้อนกลับไม่ได้"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "the boot chain is signed with the PUBLISHED dev key. Burning it would lock the board to a key anyone can sign with."
+msgstr "ชุดบูตเซ็นด้วยกุญแจ dev ที่เผยแพร่แล้ว การเผาจะล็อกบอร์ด ไว้กับกุญแจที่ใครก็เซ็นได้"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "ARMED: burns the secure-boot fuse on its next boot"
+msgstr "เตรียมแล้ว: จะเผาฟิวส์ secure boot ในการบูตครั้งถัดไป"
+
+#. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/helpers/satochip_signer.py
 msgid "Satochip authentikey is unavailable. Verify the card PIN has been entered and that the card has been initialised with current firmware."
 msgstr "ใช้ authentikey ของ Satochip ไม่ได้ ตรวจสอบว่าใส่ PIN แล้ว และการ์ดใช้ เฟิร์มแวร์ปัจจุบัน"
@@ -1404,6 +1469,11 @@ msgstr "กล้อง 2"
 msgid "Camera 3"
 msgstr "กล้อง 3"
 
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "USB PC/SC Reader"
+msgstr "เครื่องอ่าน USB PC/SC"
+
 #. FORK: translated by Claude 2026-10-17
 #: src/seedsigner/models/settings_definition.py
 msgid "Block"
@@ -1458,6 +1528,21 @@ msgstr "เลือก EncryptedQR ก่อน"
 #: src/seedsigner/models/settings_definition.py
 msgid "Ask each time"
 msgstr "ถามทุกครั้ง"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v4 (latest)"
+msgstr "v4 (ล่าสุด)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v3 (B11-B12 compatibility)"
+msgstr "v3 (ใช้ร่วมกับ B11-B12 ได้)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v2 (B9-B10 compatibility)"
+msgstr "v2 (ใช้ร่วมกับ B9-B10 ได้)"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py

@@ -470,6 +470,7 @@ class ToolsCalcFinalWordFinalizePromptScreen(ButtonListScreen):
         self.components.append(TextArea(
             text=text,
             screen_y=self.top_nav.height + int(GUIConstants.COMPONENT_PADDING/2),
+            max_height=self.buttons[0].screen_y - self.top_nav.height - GUIConstants.COMPONENT_PADDING,
         ))
 
 
@@ -729,7 +730,7 @@ class ToolsAddressExplorerAddressTypeScreen(ButtonListScreen):
                     icon_name=SeedSignerIconConstants.DERIVATION,
                     # TRANSLATOR_NOTE: a label for the derivation-path into a BIP-32 HD wallet
                     label_text=_("Derivation"),
-                    value_text=SettingsDefinition.get_settings_entry(attr_name=SettingsConstants.SETTING__SCRIPT_TYPES).get_selection_option_display_name_by_value(value=self.script_type),
+                    value_text=_(SettingsDefinition.get_settings_entry(attr_name=SettingsConstants.SETTING__SCRIPT_TYPES).get_selection_option_display_name_by_value(value=self.script_type)),
                     screen_x=GUIConstants.EDGE_PADDING,
                     screen_y=self.components[-1].screen_y + self.components[-1].height + 2*GUIConstants.COMPONENT_PADDING,
                 ))

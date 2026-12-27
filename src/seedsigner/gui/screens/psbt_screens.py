@@ -910,7 +910,9 @@ class PSBTOpReturnScreen(ButtonListScreen):
             return
 
         # Not readable text, so show it as hex
-        font = Fonts.get_font(GUIConstants.FIXED_WIDTH_FONT_NAME, size=GUIConstants.get_body_font_size())
+        # The fixed-width font is the same in every locale, so its size should be too
+        hex_font_size = GUIConstants.BODY_FONT_SIZE["default"]
+        font = Fonts.get_font(GUIConstants.FIXED_WIDTH_FONT_NAME, size=hex_font_size)
         (left, top, right, bottom) = font.getbbox("X", anchor="ls")
         chars_per_line = int((self.canvas_width - 2*GUIConstants.EDGE_PADDING) / (right - left))
         num_lines = math.ceil(len(text) / chars_per_line)
@@ -922,8 +924,9 @@ class PSBTOpReturnScreen(ButtonListScreen):
         self.components.append(TextArea(
             text=hex_text,
             font_name=GUIConstants.FIXED_WIDTH_FONT_NAME,
-            font_size=GUIConstants.get_body_font_size(),
+            font_size=hex_font_size,
             screen_y=screen_y,
+            max_height=self.buttons[0].screen_y - screen_y,
         ))
 
 
@@ -959,9 +962,15 @@ class PSBTFinalizeScreen(ButtonListScreen):
         icon.screen_x = int((self.canvas_width - icon.width)/2)
         self.components.append(icon)
 
+        # Reserve room above the button for the property lines below
+        num_property_lines = int(self.is_rbf) + int(bool(self.locktime_text))
+        property_font_size = min(GUIConstants.get_body_font_size() - 2, GUIConstants.BODY_FONT_SIZE["default"])
+        properties_height = num_property_lines * (property_font_size + GUIConstants.LIST_ITEM_PADDING)
+        approve_y = icon.screen_y + icon.height + (1 if num_property_lines > 1 else 2)*GUIConstants.COMPONENT_PADDING
         approve_text = TextArea(
             text=_("Click to approve this transaction"),
-            screen_y=icon.screen_y + icon.height + 2*GUIConstants.COMPONENT_PADDING
+            screen_y=approve_y,
+            max_height=self.buttons[0].screen_y - approve_y - GUIConstants.COMPONENT_PADDING - properties_height,
         )
         self.components.append(approve_text)
 
@@ -972,7 +981,7 @@ class PSBTFinalizeScreen(ButtonListScreen):
                 # TRANSLATOR_NOTE: BIP-125 replace-by-fee; the sender can replace
                 # this transaction with a different one until it confirms.
                 text=_("Replaceable (RBF)"),
-                font_size=GUIConstants.get_body_font_size() - 2,
+                font_size=property_font_size,
                 font_color=GUIConstants.INFO_COLOR,
                 screen_y=next_y,
             )
@@ -982,7 +991,7 @@ class PSBTFinalizeScreen(ButtonListScreen):
         if self.locktime_text:
             self.components.append(TextArea(
                 text=self.locktime_text,
-                font_size=GUIConstants.get_body_font_size() - 2,
+                font_size=property_font_size,
                 font_color=GUIConstants.WARNING_COLOR,
                 screen_y=next_y,
             ))

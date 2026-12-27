@@ -9,7 +9,7 @@ import logging
 import time
 
 from seedsigner.models.psbt_parser import InvalidPSBTError, PSBTParser, RejectCode, RiskWarning
-from seedsigner.models.settings import SettingsConstants
+from seedsigner.models.settings import Settings, SettingsConstants
 from seedsigner.gui.components import FontAwesomeIconConstants, GUIConstants, SeedSignerIconConstants
 from seedsigner.gui.screens.screen import (
     RET_CODE__BACK_BUTTON,
@@ -1357,16 +1357,28 @@ class PSBTRiskWarningView(View):
                 continue
             messages.append(_(self.RISK_TEXT[code]))
 
-        selected_menu_num = self.run_screen(
-            WarningScreen,
-            # TRANSLATOR_NOTE: Headline above a list of things to check before approving
-            status_headline=_("Review Carefully!"),
-            text="\n\n".join(messages),
-            button_data=[ButtonOption("Continue")],
-        )
+        # One warning per screen: together they don't fit, and any that ran off the bottom
+        # would be approved without having been seen.
+        cur_message = 0
+        while cur_message < max(len(messages), 1):
+            # TRANSLATOR_NOTE: Headline above a thing to check before approving
+            status_headline = _("Review Carefully!")
+            if len(messages) > 1:
+                status_headline += f" {cur_message + 1}/{len(messages)}"
 
-        if selected_menu_num == RET_CODE__BACK_BUTTON:
-            return Destination(BackStackView)
+            selected_menu_num = self.run_screen(
+                WarningScreen,
+                status_headline=status_headline,
+                text=messages[cur_message] if messages else "",
+                button_data=[ButtonOption("Continue")],
+            )
+
+            if selected_menu_num != RET_CODE__BACK_BUTTON:
+                cur_message += 1
+            elif cur_message > 0:
+                cur_message -= 1
+            else:
+                return Destination(BackStackView)
 
         if psbt_parser.policy == None:
             return Destination(
@@ -1988,7 +2000,9 @@ class PSBTFinalizeView(View):
             when = time.gmtime(estimated)
             exact = False
 
-        stamp = time.strftime("%b %Y", when)
+        # The OS only has English month names, so use digits in every other language
+        is_english = Settings.get_instance().get_value(SettingsConstants.SETTING__LOCALE) == SettingsConstants.LOCALE__ENGLISH
+        stamp = time.strftime("%b %Y" if is_english else "%Y-%m", when)
         if exact:
             # TRANSLATOR_NOTE: Inserts a month and year, e.g. "Locked until Mar 2031"
             return _("Locked until {}").format(stamp)

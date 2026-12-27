@@ -36,6 +36,17 @@ that upstream's Transifex translators never see. Their translations live in
   (`.claude/commands/translate-gaps.md`). The agent translates using the upstream
   catalog as the terminology glossary, tags entries with `#. FORK:` provenance
   comments, and asks (batched) about any string whose sense is ambiguous.
+  `apply_translations.py` keeps entries already in the overlay unless the new batch
+  replaces them. Plural entries take a tuple with as many forms as *upstream's*
+  `Plural-Forms` header for that locale, which can differ from Babel's default.
+* **Checking that text fits:** `python l10n/check_fit.py [--locale <loc>]` builds every
+  status dialog in every locale and lists text that overflows even at the smallest font
+  size. It does not cover other kinds of screens; look at the screenshots for those
+  (`pytest tests/screenshot_generator/generator.py --locale <loc>`).
+* **Making room for long translations:** give a `TextArea` a `max_height` and it tightens
+  its line spacing, then its font, only when the text would not fit. For one line that can
+  neither wrap nor scroll, use `get_single_line_font_size()`. `LargeIconStatusScreen` and
+  `IconTextLine` already do this.
 
 
 ## "Wrapping" text for translation

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 14:01+0000\n"
+"POT-Creation-Date: 2026-12-27 14:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: el\n"
@@ -919,6 +919,71 @@ msgid "Unsupported mnemonic length in backup."
 msgstr "Μη υποστηριζόμενο μήκος μνημονικού στο αντίγραφο."
 
 #. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signatures"
+msgstr "Υπογραφές"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Boot key:"
+msgstr "Κλειδί εκκίνησης:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "PUBLISHED DEV KEY"
+msgstr "ΔΗΜΟΣΙΕΥΜΕΝΟ ΚΛΕΙΔΙ DEV"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Rootfs key:"
+msgstr "Κλειδί rootfs:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Keys"
+msgstr "Κλειδιά"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Warnings"
+msgstr "Προειδοποιήσεις"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "{} did not contain the old public key, so the key U-Boot uses to verify boot.img was NOT updated. boot.img will be rejected at runtime."
+msgstr "Το {} δεν περιείχε το παλιό δημόσιο κλειδί, άρα το κλειδί με το οποίο το U-Boot ελέγχει το boot.img ΔΕΝ ενημερώθηκε. Το boot.img θα απορριφθεί στην εκκίνηση."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "this key is not the one the release is signed with (RSA fingerprint {}). Use Resign Release to change keys."
+msgstr "αυτό δεν είναι το κλειδί που υπέγραψε την έκδοση (αποτύπωμα RSA {}). Για αλλαγή κλειδιών: Επανυπογραφή έκδοσης."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "This release has no sd_update.txt, so it cannot be auto-flashed from MicroSD (eMMC releases never can). Flash it over USB."
+msgstr "Η έκδοση δεν έχει sd_update.txt, άρα δεν εγκαθίσταται αυτόματα από MicroSD (οι εκδόσεις eMMC ποτέ). Εγκαταστήστε την μέσω USB."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signed with the PUBLISHED dev keys: anyone could have signed it."
+msgstr "Υπογράφηκε με τα ΔΗΜΟΣΙΕΥΜΕΝΑ κλειδιά dev: θα μπορούσε να το υπογράψει οποιοσδήποτε."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "idblock.img is ARMED: its first boot BURNS the secure-boot fuse, irreversibly."
+msgstr "Το idblock.img είναι ΟΠΛΙΣΜΕΝΟ: η πρώτη εκκίνηση ΚΑΙΕΙ την ασφάλεια secure boot, μη αναστρέψιμα."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "the boot chain is signed with the PUBLISHED dev key. Burning it would lock the board to a key anyone can sign with."
+msgstr "η αλυσίδα εκκίνησης έχει υπογραφεί με το ΔΗΜΟΣΙΕΥΜΕΝΟ κλειδί dev. Το κάψιμο θα κλείδωνε την πλακέτα σε κλειδί με το οποίο υπογράφει ο καθένας."
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "ARMED: burns the secure-boot fuse on its next boot"
+msgstr "ΟΠΛΙΣΜΕΝΟ: καίει την ασφάλεια secure boot στην επόμενη εκκίνηση"
+
+#. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/helpers/satochip_signer.py
 msgid "Satochip authentikey is unavailable. Verify the card PIN has been entered and that the card has been initialised with current firmware."
 msgstr "Το authentikey του Satochip δεν είναι διαθέσιμο. Ελέγξτε ότι δόθηκε το PIN και ότι η κάρτα έχει τρέχον firmware."
@@ -1364,6 +1429,11 @@ msgstr "Κάμερα 2"
 msgid "Camera 3"
 msgstr "Κάμερα 3"
 
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "USB PC/SC Reader"
+msgstr "Αναγνώστης USB PC/SC"
+
 #. FORK: translated by Claude 2026-10-17
 #: src/seedsigner/models/settings_definition.py
 msgid "Block"
@@ -1418,6 +1488,21 @@ msgstr "Προτίμηση EncryptedQR"
 #: src/seedsigner/models/settings_definition.py
 msgid "Ask each time"
 msgstr "Ερώτηση κάθε φορά"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v4 (latest)"
+msgstr "v4 (νεότερη)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v3 (B11-B12 compatibility)"
+msgstr "v3 (συμβατή με B11-B12)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v2 (B9-B10 compatibility)"
+msgstr "v2 (συμβατή με B9-B10)"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py
@@ -3961,7 +4046,7 @@ msgstr "Ο φορτωμένος περιγραφέας δεν ταιριάζει
 #. Multisig cosigners use different account numbers in their derivation paths
 #: src/seedsigner/views/psbt_views.py
 msgid "Cosigners use different accounts. Load the descriptor to verify."
-msgstr "Οι συνυπογράφοντες έχουν άλλους λογαριασμούς. Φορτώστε τον περιγραφέα."
+msgstr "Διαφορετικοί λογαριασμοί συνυπογραφόντων. Φορτώστε περιγραφέα."
 
 #. FORK: translated by Claude 2026-10-17
 #. Shown under "Unusual Key Paths" when multisig cosigners are on non-standard

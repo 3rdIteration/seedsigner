@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from gettext import gettext as _
 from PIL import Image
 
-from seedsigner.gui.components import Fonts, GUIConstants, load_image
+from seedsigner.gui.components import Fonts, GUIConstants, get_single_line_font_size, load_image
 from seedsigner.gui.screens.screen import BaseScreen
 from seedsigner.helpers.version import Version
 from seedsigner.models.settings import Settings
@@ -157,9 +157,11 @@ class OpeningSplashScreen(LogoScreen):
 
             # Set up the partner logo
             partner_logo: Image.Image = self.partner_logos[self.get_random_partner()]
-            font = Fonts.get_font(GUIConstants.get_top_nav_title_font_name(), GUIConstants.get_body_font_size())
             # TRANSLATOR_NOTE: This is on the opening splash screen, displayed above the Seedsigner logo
             sponsor_text = _("An unofficial fork of:")
+            font_name = GUIConstants.get_top_nav_title_font_name()
+            font_size = get_single_line_font_size(sponsor_text, self.renderer.canvas_width - 2*GUIConstants.EDGE_PADDING, font_name=font_name, min_font_size=12)
+            font = Fonts.get_font(font_name, font_size or 12)
             (left, top, tw, th) = font.getbbox(sponsor_text, anchor="lt")
 
             x = int((self.renderer.canvas_width) / 2)

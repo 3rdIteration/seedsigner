@@ -12,7 +12,7 @@ from seedsigner.helpers.l10n import mark_for_translation as _mft
 from seedsigner.gui.components import (GUIConstants,
     BaseComponent, Button, Fonts, Icon, IconButton, LargeIconButton,
     SeedSignerIconConstants, TopNav, TextArea,
-    get_text_style_to_fit, load_image)
+    get_single_line_font_size, get_text_style_to_fit, load_image)
 from seedsigner.gui.keyboard import Keyboard, TextEntryDisplay
 from seedsigner.hardware.buttons import HardwareButtonsConstants, HardwareButtons
 from seedsigner.models.encode_qr import BaseQrEncoder
@@ -1113,12 +1113,8 @@ class LargeIconStatusScreen(ButtonListScreen):
             # that. It can't scroll, so shrink it, or wrap it if that isn't enough.
             headline_kwargs = dict(auto_line_break=False)
             headline_width = self.canvas_width - 2*GUIConstants.EDGE_PADDING
-            for font_size in range(GUIConstants.get_body_font_size(), GUIConstants.BODY_FONT_MIN_SIZE - 1, -1):
-                font = Fonts.get_font(GUIConstants.get_body_font_name(), font_size)
-                if font.getbbox(headline, anchor="ls")[2] <= self.canvas_width:
-                    headline_kwargs["font_size"] = font_size
-                    break
-            else:
+            headline_kwargs["font_size"] = get_single_line_font_size(headline, self.canvas_width - GUIConstants.EDGE_PADDING)
+            if headline_kwargs["font_size"] is None:
                 headline_kwargs = get_text_style_to_fit(headline, width=headline_width, height=2*GUIConstants.get_body_font_size())
 
             self.warning_headline_textarea = TextArea(

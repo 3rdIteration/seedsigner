@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 14:21+0000\n"
+"POT-Creation-Date: 2026-12-27 14:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -919,6 +919,71 @@ msgid "Unsupported mnemonic length in backup."
 msgstr "बैकअप में मेमोनिक की लंबाई समर्थित नहीं"
 
 #. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signatures"
+msgstr "हस्ताक्षर"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Boot key:"
+msgstr "बूट कुंजी:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "PUBLISHED DEV KEY"
+msgstr "प्रकाशित DEV कुंजी"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Rootfs key:"
+msgstr "rootfs कुंजी:"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Keys"
+msgstr "कुंजियाँ"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Warnings"
+msgstr "चेतावनियाँ"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "{} did not contain the old public key, so the key U-Boot uses to verify boot.img was NOT updated. boot.img will be rejected at runtime."
+msgstr "{} में पुरानी सार्वजनिक कुंजी नहीं थी, इसलिए U-Boot जिस कुंजी से boot.img जाँचता है वह अपडेट नहीं हुई। चलते समय boot.img अस्वीकार होगा।"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "this key is not the one the release is signed with (RSA fingerprint {}). Use Resign Release to change keys."
+msgstr "यह वह कुंजी नहीं है जिससे रिलीज़ हस्ताक्षरित है (RSA फ़िंगरप्रिंट {})। कुंजियाँ बदलने के लिए \"रिलीज़ पर पुनः हस्ताक्षर\" उपयोग करें।"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "This release has no sd_update.txt, so it cannot be auto-flashed from MicroSD (eMMC releases never can). Flash it over USB."
+msgstr "इस रिलीज़ में sd_update.txt नहीं है, इसलिए यह MicroSD से स्वतः फ़्लैश नहीं हो सकती (eMMC रिलीज़ कभी नहीं)। इसे USB से फ़्लैश करें।"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signed with the PUBLISHED dev keys: anyone could have signed it."
+msgstr "प्रकाशित dev कुंजियों से हस्ताक्षरित: कोई भी इस पर हस्ताक्षर कर सकता था।"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "idblock.img is ARMED: its first boot BURNS the secure-boot fuse, irreversibly."
+msgstr "idblock.img बर्न के लिए तैयार है: इसका पहला बूट secure boot फ़्यूज़ को स्थायी रूप से बर्न करता है।"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "the boot chain is signed with the PUBLISHED dev key. Burning it would lock the board to a key anyone can sign with."
+msgstr "बूट चेन प्रकाशित dev कुंजी से हस्ताक्षरित है। बर्न करने पर बोर्ड ऐसी कुंजी से लॉक होगा जिससे कोई भी हस्ताक्षर कर सकता है।"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/helpers/resign_release.py
+msgid "ARMED: burns the secure-boot fuse on its next boot"
+msgstr "तैयार: अगले बूट पर secure boot फ़्यूज़ बर्न करता है"
+
+#. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/helpers/satochip_signer.py
 msgid "Satochip authentikey is unavailable. Verify the card PIN has been entered and that the card has been initialised with current firmware."
 msgstr "Satochip authentikey उपलब्ध नहीं। जाँचें कि PIN दर्ज है और कार्ड का फ़र्मवेयर नया है।"
@@ -1364,6 +1429,11 @@ msgstr "कैमरा 2"
 msgid "Camera 3"
 msgstr "कैमरा 3"
 
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "USB PC/SC Reader"
+msgstr "USB PC/SC रीडर"
+
 #. FORK: translated by Claude 2026-10-17
 #: src/seedsigner/models/settings_definition.py
 msgid "Block"
@@ -1418,6 +1488,21 @@ msgstr "EncryptedQR को प्राथमिकता"
 #: src/seedsigner/models/settings_definition.py
 msgid "Ask each time"
 msgstr "हर बार पूछें"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v4 (latest)"
+msgstr "v4 (नवीनतम)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v3 (B11-B12 compatibility)"
+msgstr "v3 (B11-B12 के अनुकूल)"
+
+#. FORK: translated by Claude 2026-12-27
+#: src/seedsigner/models/settings_definition.py
+msgid "v2 (B9-B10 compatibility)"
+msgstr "v2 (B9-B10 के अनुकूल)"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/models/settings_definition.py

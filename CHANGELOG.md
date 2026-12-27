@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 Entries marked "(SeedSigner official)" originate from the upstream project, while "(smartcard fork)" indicates releases and changes unique to this repository.
 
+## Unreleased (smartcard fork)
+
+- Translations: the fork's strings now cover all 25 languages, including Hungarian, Slovenian, Swahili and Ukrainian added by SeedSigner 0.8.8. About 820 strings that were always shown in English can now be translated
+- Text that is too long for the screen is shrunk to fit instead of running off the edge or behind the buttons
+- PSBT risk warnings are shown one per screen; with several at once, all but the first used to be cut off
+- Known gap: the per-file detail lines in the Luckfox Build Tools reports are still in English
+
 ## 2026-10-06 - SeSi-0.8.7+ShSi-B13 (smartcard fork)
 
 Paired OS release: `seedsigner-os` tag `SeSi-0.8.7+ShSi-B13`. Highlights since SeSi-0.8.7+ShSi-B12:

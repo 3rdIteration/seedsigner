@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner 0.8.8\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:30+0000\n"
+"POT-Creation-Date: 2026-12-27 14:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1369,6 +1369,73 @@ msgstr ""
 msgid "Unsupported mnemonic length in backup."
 msgstr ""
 
+#: src/seedsigner/helpers/resign_release.py
+#: src/seedsigner/views/settings_views.py
+msgid "Hardware"
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signatures"
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid "Boot key:"
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid "PUBLISHED DEV KEY"
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid "Rootfs key:"
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid "Keys"
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid "Warnings"
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid ""
+"{} did not contain the old public key, so the key U-Boot uses to verify "
+"boot.img was NOT updated. boot.img will be rejected at runtime."
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid ""
+"this key is not the one the release is signed with (RSA fingerprint {}). "
+"Use Resign Release to change keys."
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid ""
+"This release has no sd_update.txt, so it cannot be auto-flashed from "
+"MicroSD (eMMC releases never can). Flash it over USB."
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid "Signed with the PUBLISHED dev keys: anyone could have signed it."
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid ""
+"idblock.img is ARMED: its first boot BURNS the secure-boot fuse, "
+"irreversibly."
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid ""
+"the boot chain is signed with the PUBLISHED dev key. Burning it would "
+"lock the board to a key anyone can sign with."
+msgstr ""
+
+#: src/seedsigner/helpers/resign_release.py
+msgid "ARMED: burns the secure-boot fuse on its next boot"
+msgstr ""
+
 #: src/seedsigner/helpers/satochip_signer.py
 msgid ""
 "Satochip authentikey is unavailable. Verify the card PIN has been entered"
@@ -1811,6 +1878,10 @@ msgid "Regtest"
 msgstr ""
 
 #: src/seedsigner/models/settings_definition.py
+msgid "USB PC/SC Reader"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
 msgid "Block"
 msgstr ""
 
@@ -1906,6 +1977,18 @@ msgstr ""
 
 #: src/seedsigner/models/settings_definition.py
 msgid "Ask each time"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "v4 (latest)"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "v3 (B11-B12 compatibility)"
+msgstr ""
+
+#: src/seedsigner/models/settings_definition.py
+msgid "v2 (B9-B10 compatibility)"
 msgstr ""
 
 #: src/seedsigner/models/settings_definition.py
@@ -4376,7 +4459,7 @@ msgstr ""
 msgid "An OP_RETURN output burns bitcoin; it is destroyed, not sent."
 msgstr ""
 
-#. Headline above a list of things to check before approving
+#. Headline above a thing to check before approving
 #: src/seedsigner/views/psbt_views.py
 msgid "Review Carefully!"
 msgstr ""
@@ -6109,10 +6192,6 @@ msgstr ""
 
 #: src/seedsigner/views/seed_views.py
 msgid "Secret Successfully Saved to Seedkeeper"
-msgstr ""
-
-#: src/seedsigner/views/settings_views.py
-msgid "Hardware"
 msgstr ""
 
 #. Settings submenu holding the checks applied to transactions before signing
