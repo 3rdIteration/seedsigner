@@ -1,0 +1,1493 @@
+# Catalan translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ca\n"
+"Language-Team: ca <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "Cerca a la documentació"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "Contingut"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "Repositori a GitHub"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "Aquesta pàgina encara no està traduïda del tot. Les parts sense traduir es mostren en anglès."
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "Documentació de SeedSigner + Satochip"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "Documentació d'usuari del fork SeedSigner + Satochip: applets per a targetes intel·ligents, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, generador de contrasenyes, guies ràpides de GPG i còpia de seguretat de llavors, i la documentació de SeedSigner OS."
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "Publicat amb la llicència MIT. La secció de SeedSigner OS es copia del repositori seedsigner-os, al commit fixat per a aquesta versió."
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "Inici"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "Guies ràpides"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "Guies pas a pas, des d'instal·lar applets fins a fer una còpia de seguretat d'una llavor."
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "Targetes intel·ligents"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "Applets JavaCard, lectors i tipus de targeta compatibles."
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "Llavors i còpies de seguretat"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "Descriptors, SLIP-39, BIP85, SeedQR i recuperació de llavors."
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "Eines"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "Generador de contrasenyes, QR de text, eines MicroSD i eines GPG."
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "Maquinari"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "Què comprar, muntatge, plataformes compatibles i cablejat."
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "Compilació i desenvolupament"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "Compilar l'aplicació per a Raspberry Pi OS, preparar el dispositiu i consells de desenvolupament."
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "Documentació de SeedSigner OS, la imatge Linux mínima que s'executa al dispositiu, copiada del repositori seedsigner-os al commit fixat. Compilar i verificar imatges és per a usuaris; les pàgines més tècniques són per al desenvolupament de l'OS."
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "Compilar una imatge per a la targeta SD"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Documentació de compilació i desenvolupament per a les plaques Luckfox Pico, inclosos l'arrencada segura i la verificació de versions."
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox: compilació i desenvolupament"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "Aquí es documenten les funcions que aquest fork afegeix a SeedSigner, sobretot les targetes intel·ligents, juntament amb les guies ràpides que necessita la majoria d'usuaris i la documentació per compilar, desenvolupar i muntar el teu propi maquinari."
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "És el primer cop que fas servir targetes intel·ligents? Comença per la [referència d'applets](./javacard_applets.md) per decidir què instal·lar i segueix amb la guia ràpida corresponent."
+
+#: docs/README.md
+msgid "Guide"
+msgstr "Guia"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "Què explica"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – Instal·lar applets en JavaCards DIY](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "Preparar una targeta i instal·lar-hi SeedKeeper (i altres)"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – Un mnemònic en una SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "Crear una llavor, desar-la i tornar-la a carregar"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – Un descriptor multifirma en una SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "Carregar, desar i tornar a carregar un descriptor"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – Inicialitzar una Satochip amb una llavor](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "Posar una llavor en una Satochip i exportar un xpub"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – Una contrasenya generada en una SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "Generar una contrasenya i desar-la en una targeta"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – Primera configuració d'una targeta DIY](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "Claus GlobalPlatform i bloqueig d'una targeta"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – Còpia de seguretat SLIP-39](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "Dividir i desar parts SLIP-39"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – Llavor filla BIP85](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "Derivar una bitlletera filla a partir d'una de principal"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – Còpia de seguretat SeedQR](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "Transcriure una llavor a un SeedQR"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – Gravar una targeta MicroSD](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "Gravar i verificar una imatge de SeedSigner des del dispositiu"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "Referència de funcions"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[Applets JavaCard incloses](./javacard_applets.md) — què és cada CAP i quina instal·lar"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[Integració i instal·lació de targetes intel·ligents](./smartcard_support_installation.md) — lectors, cablejat i requisits de compilació"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "Llavors i còpies de seguretat"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[Descriptors multifirma](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[Parts SLIP-39](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[Llavors filles BIP85](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[Formats de SeedQR](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[Verificació de daus](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Llavors d'Electrum](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[Signatura amb WIF i BIP38](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[Generador de contrasenyes](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[Eina de QR de text](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[Eines MicroSD](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[Eines GPG](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[Signants de confiança de GPG](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[Historial de versions de BIP85 GPG](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[Llista de la compra](./shopping_list.md) — què comprar, amb enllaços a botigues"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[Compra i muntatge del maquinari](./hardware.md) — plataformes i plaques, carcasses i muntatge"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[Plataformes de maquinari compatibles](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[Configuració d'E/S](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[Bateria](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[Maquinari antic](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "Compilació i desenvolupament"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[Compilar imatges de SeedSigner OS](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[Compilar a Raspberry Pi OS](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[Preparar un dispositiu de desenvolupament](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[Repositoris i versions](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[Simulació a l'escriptori](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[Consells per a desenvolupadors](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[Estructura del codi](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "Documentació de SeedSigner OS"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "El sistema operatiu dels dispositius SeedSigner és en un repositori a part, [seedsigner-os](https://github.com/3rdIteration/seedsigner-os). La seva documentació es copia en aquest lloc quan es genera, del mateix commit amb què es compila aquesta versió. Explica com es compilen, verifiquen i protegeixen les imatges de l'OS: útil per a qui grava o reprodueix les imatges oficials i, en segon lloc, per desenvolupar l'OS."
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[Compilar una imatge per a la targeta SD](./os/building.md) — guia ràpida de compilació reproduïble i configuracions de plaques"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[Perfils de compilació](./os/build_profiles.md) — perfils dev, no dev i de targeta intel·ligent"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[Reproductibilitat](./os/reproducibility.md) — comprovar que una compilació coincideix amb la imatge publicada"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[Eines DIY](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[RNG de maquinari (hwrng)](./os/hwrng.md) — com arriba l'entropia del maquinari a l'aplicació"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[Estructura del repositori](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[Flux de desenvolupament](./os/dev_workflow.md) — cicles de docker més ràpids, configuracions dev i SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[Compilar sense Docker](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[Personalitzar Buildroot](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico: compilació i desenvolupament](./os/luckfox/README.md) — inclosos l'[arrencada segura](./os/luckfox/secure-boot.md), la [verificació d'una versió](./os/luckfox/verifying-a-release.md) i la [signatura aïllada](./os/luckfox/airgapped-signing.md)"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "Calibratge de la bateria (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "Llavors filles BIP85"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "Carrega la llavor **principal**."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "Tria el nombre de paraules de la filla: **12**, **18** o **24 paraules**."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "**BIP-85 child seeds** ha d'estar activat a **Settings → Advanced** (ho està per defecte)."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "Escanejar una PSBT per signar-la."
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "Relacionat"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "Historial de versions de BIP85 GPG"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "Notes"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "Compilar imatges de SeedSigner OS"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "Estructura del codi"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "Depurar una fallada (usuaris avançats)"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "Mode de simulació a l'escriptori"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "Preparar un dispositiu de desenvolupament"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "Consells per a desenvolupadors"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "Verificar la generació de llavors amb daus"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Compatibilitat amb frases llavor d'Electrum"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "Full de ruta"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "Signants de confiança de GPG per projecte"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "Compra i muntatge del maquinari"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "Plataformes de maquinari compatibles"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "Referència de configuració d'E/S"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "Applets JavaCard incloses"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "Ves a **Tools → Smartcard Tools → DIY Tools**."
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "Tria **Install Applet**."
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "Modificacions de maquinari antic"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "Advertència de verificació"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "Descriptors multifirma"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "Formats QR"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "Guia ràpida 01 — Instal·lar applets en JavaCards DIY"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "Aquesta guia parteix d'una JavaCard buida (per exemple, una J3H145) i hi instal·la l'applet **SeedKeeper** perquè SeedSigner hi pugui desar llavors. Els mateixos passos serveixen per a Satochip, Satodime, Keycard, Specter-DIY i SmartPGP: només canvia el fitxer `.cap`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "Llegeix abans [Applets JavaCard incloses](../javacard_applets.md) si no saps quina applet instal·lar. Per a SeedKeeper, gairebé segur que vols `SeedKeeper-0.2-official.cap` (normal) o `SeedKeeper-Ndef-v0.2-0.1.cap` (afegeix el comportament d'etiqueta NFC)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "Què necessites"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "Una JavaCard buida o esborrada."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "Un lector de targetes intel·ligents connectat a SeedSigner. Un **lector USB de contacte** és l'opció més fiable per instal·lar applets; per NFC (sense contacte) pot fallar més."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "**Smartcard support** activat (**Settings → Advanced**; activat per defecte)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "Passos"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "Col·loca la targeta al lector."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "Tria l'applet:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — SeedKeeper normal."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **més** NDEF (toca per obrir l'aplicació)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "Si has triat una versió de SeedKeeper, tria la mida d'emmagatzematge. **8 KB** és el valor per defecte i n'hi ha prou per a la majoria:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "Mida"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "Només si no hi ha més remei; hi caben molt pocs secrets"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "Recomanat"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "Per a moltes llavors o descriptors"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "Espera la pantalla d'èxit. La targeta ja té l'applet."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "Verificar l'applet"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "Ves a **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "Confirma que el **tipus** és `SeedKeeper` i la **versió** és `0.2-0.1`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "Les applets v0.1 i v0.2 indiquen totes dues la versió d'applet 0.1. El que realment les distingeix és la versió menor del **protocol** (v0.1 → `0.1`, v0.2 → `0.2`). Si veus `0.1`, has instal·lat la versió antiga v0.1."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "Primer ús: defineix un PIN"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "La primera operació amb SeedKeeper et demana definir un **New Card PIN** (s'introdueix dues vegades). Guarda'l bé: un PIN no es pot recuperar."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "Si alguna cosa va malament"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**«No s'ha detectat cap targeta intel·ligent»** — torna a col·locar la targeta, revisa el lector o prova un altre tipus de lector. Amb NFC, mou la targeta més a poc a poc o més a prop."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**La instal·lació falla en un lector sense contacte** — prova un lector USB de contacte."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**Has bloquejat la targeta amb claus GlobalPlatform pròpies** — consulta la [Guia ràpida 06 — Primera configuració d'una targeta DIY](./06-diy-card-first-time.md)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**Una SeedKeeper v0.1 plena no s'allibera eliminant secrets** — reinstal·la l'applet v0.2. Consulta [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[Applets JavaCard incloses](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[Guia ràpida 02 — Un mnemònic en una SeedKeeper](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "Guia ràpida 02 — Generar un mnemònic i desar-lo en una SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "Aquesta guia crea una llavor BIP-39 nova a SeedSigner, la desa en una targeta SeedKeeper i la torna a carregar."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Una targeta SeedKeeper amb l'applet instal·lada i un PIN definit ([Guia ràpida 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "La llavor que generis serà a la targeta. SeedSigner no conserva res, de manera que **la targeta pot ser la teva única còpia**: tracta-la com a tal."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "Part 1 — Crear una llavor"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "A la pantalla d'inici, tria **Tools**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "Tria **New seed** (entropia de la càmera) o **New seed** (entropia de daus)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "Menú d'eines"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "Tria la longitud del mnemònic (12/15/18/21/24 paraules)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "Genera entropia (fotografia una escena variada amb la càmera o introdueix tirades de daus)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "SeedSigner mostra les paraules. Anota-les i verifica-les; després finalitza la llavor."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "Opcions de la llavor"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "Part 2 — Desar la llavor a la SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "A la pantalla d'**opcions de la llavor**, tria **Backup seed**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "Tria **To SeedKeeper**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "Introdueix el PIN de la targeta si se't demana (o defineix-ne un si la targeta és buida)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "Introdueix una **Seed Label**: per defecte és l'empremta; un nom com `savings` és més fàcil de reconèixer després."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "Exemple de desar una contrasenya"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "Espera **Secret Saved**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "La llavor (llavor mestra, llista de paraules i passphrase) ja és a la targeta. Si vols, repeteix-ho amb una segona targeta per tenir-ne una altra còpia."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "Part 3 — Tornar a carregar la llavor"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "Introdueix el PIN de la targeta si se't demana."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "Tria el secret a la llista **Select Secret**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "La llavor es carrega a la memòria. Comprova que l'empremta coincideix amb la de la llavor que has desat."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "Opcional — verificar el contingut de la targeta"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** o **View Secrets on Card** per confirmar que el secret s'ha escrit."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "Espai lliure"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[Guia ràpida 09 — Còpia de seguretat SeedQR](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "Guia ràpida 03 — Carregar un descriptor multifirma i desar-lo en una SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "Un descriptor de bitlletera diu a SeedSigner exactament com és una bitlletera multifirma. Si el deses en una SeedKeeper, pots reconstruir la vista de la bitlletera (i el seu explorador d'adreces) en qualsevol SeedSigner, sense tornar a escanejar el descriptor des de l'ordinador cada vegada."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Una targeta SeedKeeper amb l'applet instal·lada ([Guia ràpida 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "Un descriptor exportat del teu coordinador (Sparrow, Specter Desktop, Nunchuk…) com a codi QR."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "Part 1 — Carregar el descriptor"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "Al teu coordinador, exporta el descriptor de la bitlletera com a codi QR."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "A SeedSigner, escaneja'l des de **Scan** o ves a **Tools → Address explorer → Scan wallet descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "Si el carregues des d'una targeta, consulta la Part 3."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "Revisa el **resum del descriptor**: la política multifirma (p. ex., `2 of 3`) i les empremtes de les claus."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "Part 2 — Desar el descriptor a la SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "Amb el descriptor carregat, ves a **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "Introdueix una **Descriptor Label** (p. ex., `family-2of3`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "Espera la pantalla d'èxit (`Multisig Descriptor Exported`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "En una targeta **SeedKeeper v0.2**, el descriptor es desa com un sol secret. En una targeta v0.1, més antiga, SeedSigner el divideix en una plantilla `msig_desc_…` i una entrada `xpub_…` per clau, i el recompon en carregar-lo. Només escriu els secrets que encara no hi són."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "Part 3 — Tornar a carregar el descriptor"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "Ves a **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "Tria el teu descriptor."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "Arribaràs al resum del descriptor."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "Part 4 — Fer-lo servir a l'explorador d'adreces"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "Al resum del descriptor, tria **Address explorer**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "Tria **Receive addresses** o **Change addresses**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "Compara les adreces amb les del teu coordinador. Si coincideixen, el descriptor és correcte i la bitlletera està configurada igual als dos llocs."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "El descriptor carregat continua disponible per a l'explorador d'adreces fins que l'esborris amb **Tools → Clear Multisig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[Descriptors multifirma](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "Guia ràpida 04 — Inicialitzar una targeta Satochip amb una llavor"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Una Satochip guarda una llavor a la targeta i pot signar amb ella. Aquesta guia posa una llavor en una Satochip i demostra que funciona exportant un xpub."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "Una targeta Satochip buida (amb `SatoChip-0.12-official.cap` instal·lada): consulta la [Guia ràpida 01](./01-install-applets-diy-javacard.md)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "**Smartcard support** i **Satochip support** activats (tots dos ho estan per defecte)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "La llavor que vols desar. Una Satochip només pot rebre una llavor **una vegada**; per canviar-la cal restablir la targeta de fàbrica o reinstal·lar l'applet."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "Carrega la llavor a SeedSigner (crea-la, escaneja-la, carrega-la des d'una SeedKeeper o escriu-la)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "Ves a **Tools → Smartcard Tools → Satochip Functions**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Menú de Satochip"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "Tria **Initialise with Seed**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "Si la targeta és buida, SeedSigner avisa que no està inicialitzada i et demana definir un **New Card PIN**. Els PIN de Satochip són numèrics; recorda'l."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "A la pantalla **Seed to Import**, tria la llavor carregada al principi de la llista (aquí també pots escanejar o escriure una llavor). Si vols passar una llavor SLIP-39, tria **SLIP-39 Shares**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "Espera **Seed Imported**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "Si la targeta ja conté una llavor, veuràs **Already Seeded**. Restableix la targeta (**Satochip Functions → Card Settings → Factory Reset Card**) si de debò vols una altra llavor. **El restabliment de fàbrica esborra les claus de la targeta.**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "Confirma-ho amb **Satochip Functions → View Master Fingerprint**: ha de coincidir amb l'empremta de la llavor."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "Exportar un xpub per a una bitlletera de només lectura"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "Tria **Single Sig** o **Multisig**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "Tria el tipus de script."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "Exportar xpub: tipus de script"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "Tria el coordinador o format QR, accepta l'advertència i revisa els detalls de derivació."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "Escaneja el QR de l'xpub amb la teva bitlletera."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "Opcional — comprovar la targeta"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info** mostra el tipus de targeta, la versió, els intents de PIN, l'estat de la llavor i la política NFC."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "Guia ràpida 05 — Generar una contrasenya i desar-la en una SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "Aquesta guia genera una contrasenya segura amb el generador de contrasenyes i la desa en una targeta SeedKeeper perquè la puguis llegir més endavant."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Una targeta SeedKeeper amb un PIN definit ([Guia ràpida 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator** està disponible en qualsevol versió, sense ajustos especials."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "Part 1 — Generar la contrasenya"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "Ves a **Tools → Password Generator**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "Tria un **Password Type**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "Per a una frase que puguis tornar a teclejar, **Diceware-BIP39** és una bona opció; per a una cadena aleatòria, tria **Base64** o **Custom**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "Tria una **seguretat** (64 / 128 / 256 bits) i, en els tipus basats en paraules, un **separador**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "Tria una **font d'entropia**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG** és el més ràpid. Si el monitor de l'RNG del dispositiu ha detectat un problema a la font, la generació s'atura amb un **System RNG Error** en lloc de crear una contrasenya feble."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera** fa servir el soroll de la càmera; mou-la per una escena variada."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice** et demana introduir tirades."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85** la deriva de manera determinista d'una llavor carregada."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "Revisa la contrasenya generada. Es mostra a la pantalla; si has triat una opció apta per a QR, també pots fer servir **Show as QR**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "Part 2 — Desar-la a la SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "A la pantalla de revisar/desar, tria **Save to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "Introdueix un **Password Name** (l'etiqueta, p. ex., `exchange-login`)."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "Espera **Password saved to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "Part 3 — Tornar-la a llegir"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "Tria l'etiqueta de la contrasenya."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "Mira-la com a text o mostra-la com a codi QR."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "Important"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "Una contrasenya desada només en una targeta es perd si es perd la targeta. Guarda a part una còpia de recuperació de tot el que sigui crític. La SeedKeeper és una comoditat, no una estratègia de còpia de seguretat per si sola."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[Generador de contrasenyes](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "Guia ràpida 06 — Primera configuració d'una targeta DIY (claus GlobalPlatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "Una JavaCard buida està protegida per claus GlobalPlatform. Mentre no les canviïs, la targeta fa servir les conegudes **claus de desenvolupament per defecte**, de manera que qualsevol amb un lector pot reinstal·lar o esborrar la teva applet. Aquesta guia defineix les teves pròpies claus."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "Fes-ho **després** d'instal·lar les applets que vulguis. Un cop bloquejada la targeta amb les teves claus, instal·lar o desinstal·lar applets les requerirà."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Una targeta amb les applets ja instal·lades ([Guia ràpida 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. Generar claus"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set** (o **Generate Single Key**)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "Un **joc de claus** conté claus ENC/MAC/DEK."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "Una **clau única** és una sola clau de 16 bytes."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD** per escriure `javacard-keys.txt` a l'arrel de la targeta. També les pots desar en una SeedKeeper (**To Seedkeeper**), que les guarda amb el prefix `jc_keys_`."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**Fes una còpia de seguretat d'aquestes claus.** Si bloqueges la targeta amb claus que no pots reproduir, ja no hi podràs instal·lar ni eliminar applets."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. Bloquejar la targeta"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "Confirma. SeedSigner s'autentica amb les claus per defecte, escriu les teves claus ENC/MAC/DEK i la targeta queda bloquejada."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "Comprova-ho intentant de nou **Install Applet**: fallarà si les claus no estan carregades."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. Desbloquejar (tornar a les claus per defecte)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "Si necessites tornar a accedir-hi o vols deixar la targeta en un estat conegut:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "Carrega primer les teves claus (si la targeta està bloquejada): **Card Keys → Load Keys**, i tria **From MicroSD** o **From Seedkeeper**."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**. S'autentica amb les claus carregades i torna la targeta a les **claus de desenvolupament per defecte** (`404142434445464748494A4B4C4D4E4F`)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "Recorda que la targeta torna a estar desprotegida."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**Desbloquejar la targeta la torna a les claus de desenvolupament per defecte.** Fes-ho només amb una targeta que vulguis deixar oberta, o torna-la a bloquejar de seguida."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. Esborrar les claus carregades"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys** oblida les claus que són a la memòria. Fes-ho servir en acabar perquè no quedin a la RAM."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[Applets JavaCard incloses](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[Integració i instal·lació de targetes intel·ligents](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "Guia ràpida 07 — Còpia de seguretat SLIP-39"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "SLIP-39 divideix una llavor en parts; cal un llindar de parts per reconstruir-la. Aquesta guia crea una còpia de seguretat de 2 de 3 i desa les parts en targetes SeedKeeper."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "SLIP-39 està **desactivat per defecte**. Activa abans **SLIP39 seeds** a **Settings → Advanced**. Activa **Extendable SLIP39 shares** si penses ampliar la còpia de seguretat més endavant."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "Part 1 — Crear les parts"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "Ves a **Tools** i tria **SLIP39 seed** (càmera) o **SLIP39 seed** (daus)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "Tria la longitud (20 o 33 paraules) i la configuració de parts. Per a un `2 of 3` senzill, tria 3 parts amb un llindar de 2."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "Genera entropia i anota les parts, o continua per desar-les."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "Part 2 — Desar parts en una SeedKeeper"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "Hi ha dues maneres:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**En generar-les** — un cop generades les parts, desa'n cada una en una targeta per torns."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**Des d'una llavor SLIP-39 carregada** — carrega la llavor (vegeu més avall), tria **Backup seed → To SeedKeeper** i escull quina part vols desar."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "SeedSigner desa cada part com un secret amb la seva pròpia etiqueta (`SLIP39:<label>`). Una sola part no serveix de res: la idea és repartir-les entre targetes i llocs."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "Part 3 — Tornar a combinar les parts"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "Introdueix parts fins a arribar al llindar. Pots combinar qualsevol d'aquestes formes:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**Text** — escriu les paraules."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — escaneja el QR d'una part."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — carrega una part desada."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "SeedSigner reconstrueix la llavor i en mostra l'empremta."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "Part 4 — Opcional: posar el resultat en una Satochip"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "Amb la llavor reconstruïda a la memòria, fes servir **Satochip Functions → Initialise with Seed** i tria la llavor (o **SLIP-39 Shares**). Consulta la [Guia ràpida 04](./04-satochip-init-with-seed.md)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[Parts SLIP-39](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "Guia ràpida 08 — Llavor filla BIP85"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) deriva llavors filles a partir d'una llavor principal. Fas una còpia de seguretat de la principal una sola vegada i pots reproduir qualsevol filla recordant-ne l'índex."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "A la pantalla d'**opcions de la llavor**, tria **BIP-85 child seed**."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "Tria l'**índex** (0, 1, 2…). Anota'l: el necessites, juntament amb la llavor principal, per reproduir la filla."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "SeedSigner deriva la llavor filla i la mostra. Pots:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "Verificar o transcriure les paraules com a còpia de seguretat, o"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "Triar **Finalize child** per carregar-la a la memòria i fer-la servir de seguida."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "Fer servir la llavor filla"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "Una llavor filla finalitzada funciona com qualsevol altra:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "**Export xpub** a una bitlletera de només lectura."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "**Backup seed** en paraules, en un SeedQR o en una SeedKeeper."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "**No** cal fer una còpia de cada filla per separat: n'hi ha prou amb la llavor principal i l'índex. Guarda bé la llavor principal: qui la tingui pot reproduir totes les filles."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[Llavors filles BIP85](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "Guia ràpida 09 — Còpia de seguretat SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "Un **SeedQR** codifica una frase llavor com un QR que pots tornar a escanejar a SeedSigner a l'instant. Hi ha dos formats: **estàndard** (paraules com a nombres decimals) i **compacte** (hexadecimal). L'estàndard es pot transcriure a mà; el compacte és més petit."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "Part 1 — Triar el format i transcriure"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "Carrega la llavor i tria **Backup seed → Export as SeedQR**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "Tria el format de SeedQR (estàndard o compacte) i la mida."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "**Compact SeedQR** ha d'estar activat a **Settings → Advanced** perquè aparegui."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "SeedSigner mostra el QR com una quadrícula. Opcions:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**QR complet** — mostra el codi sencer per a una impressora o càmera."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**Ampliat** — recorre els mòduls per transcriure'ls a mà en una plantilla impresa."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "Transcriu amb cura fent servir les plantilles imprimibles:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "Estàndard: 12 paraules = 25×25; 24 paraules = 29×29."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "Compacte: 12 paraules = 21×21; 24 paraules = 25×25."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "Les plantilles són a [Plantilles imprimibles de SeedQR](../seed_qr/printable_templates/) i es descriuen al [README de SeedQR](../seed_qr/README.md)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "Part 2 — Verificar el SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "SeedSigner pot tornar a escanejar el SeedQR i confirmar que correspon a la mateixa llavor. Fes servir **Confirm SeedQR** al final del procés per escanejar el teu codi escrit a mà abans de confiar-hi com a còpia de seguretat."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "Part 3 — Carregar des d'un SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR** (o **Scan a seed**)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "Apunta la càmera al SeedQR."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "SeedSigner carrega la llavor i en mostra l'empremta."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "Els SeedQR no estan xifrats. Guarda'ls com guardaries les paraules escrites: millor sense connexió i en un lloc protegit."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[Formats de SeedQR](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[Verificació de daus](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "Guia ràpida 10 — Gravar una targeta MicroSD"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools** pot escriure una imatge de SeedSigner inclosa en una targeta MicroSD i verificar-la, sense ordinador."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "En moltes plaques, el mateix SeedSigner s'executa des de la MicroSD, així que cal poder connectar la targeta de **destinació** amb el dispositiu en marxa. Si no és possible, fes servir Balena Etcher o Raspberry Pi Imager en un ordinador. En el mode de simulació d'escriptori, les eines MicroSD no estan disponibles."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "Gravar una imatge"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "Ves a **Tools → MicroSD Tools → Flash Image**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "Tria la imatge que vols escriure (hi apareixen les imatges oficials incloses a SeedSigner OS)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "Tria la targeta de destinació."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "Confirma i espera que acabi l'escriptura. Gravar **sobreescriu completament la targeta de destinació**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "Verificar una targeta acabada de gravar"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "Llegeix l'advertència i continua."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "SeedSigner compara la targeta amb la imatge coneguda i indica si coincideix."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "Esborrar una targeta"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "Per esborrar una targeta abans de reutilitzar-la:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — sobreescriu amb zeros."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — sobreescriu amb dades aleatòries (més segur)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "Tria quant escriure: **64MB**, **256MB** o **All**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[Eines MicroSD](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[Repositoris i versions aparellades](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[Verificar la teva descàrrega](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "Compilació local a Raspberry Pi OS"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "Informació de recuperació de SeedSigner"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "Estructura de repositoris i versions aparellades"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Compatibilitat amb Satodime"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "Especificació del format SeedQR"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "Llista de la compra"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "Desar llavors en targetes intel·ligents"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "Eina de QR de text"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "Compartir la connexió a internet amb la Pi Zero 1.3 per USB"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "Signatura amb claus WIF i BIP38"
+

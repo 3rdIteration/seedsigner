@@ -1,0 +1,1493 @@
+# Chinese (Simplified, China) translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_Hans_CN\n"
+"Language-Team: zh_Hans_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "搜索文档"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "目录"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "GitHub 仓库"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "本页尚未完全翻译，未翻译的部分以英文显示。"
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "SeedSigner + Satochip 文档"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "SeedSigner + Satochip 分支的用户文档：智能卡小程序、SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY、密码生成器、GPG 与助记词备份快速入门，以及 SeedSigner OS 文档。"
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "以 MIT 许可证发布。SeedSigner OS 部分取自 seedsigner-os 仓库中为本版本固定的提交。"
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "首页"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "快速入门"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "从安装小程序到备份助记词的分步指南。"
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "智能卡"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "JavaCard 小程序、读卡器和支持的卡类型。"
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "助记词与备份"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "描述符、SLIP-39、BIP85、SeedQR 和助记词恢复。"
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "工具"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "密码生成器、文本 QR、MicroSD 工具和 GPG 工具。"
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "硬件"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "购买清单、组装、支持的平台和接线。"
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "构建与开发"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "为 Raspberry Pi OS 构建应用、设置设备以及开发技巧。"
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "SeedSigner OS（在设备上运行的最小化 Linux 镜像）的文档，取自 seedsigner-os 仓库的固定提交。构建和验证镜像面向普通用户，更深入的页面面向 OS 开发。"
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "构建 SD 卡镜像"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Luckfox Pico 系列开发板的构建与开发文档，包括安全启动和发行版验证。"
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox 构建与开发"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "这里介绍本分支在标准 SeedSigner 之上增加的功能，重点是智能卡，同时提供大多数用户需要的快速入门，以及构建、开发和自行组装硬件的文档。"
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "第一次使用智能卡功能？请先看[小程序说明](./javacard_applets.md)，决定安装哪一个，然后按下方相应的快速入门操作。"
+
+#: docs/README.md
+msgid "Guide"
+msgstr "指南"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "内容"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – 在 DIY JavaCard 上安装小程序](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "准备卡片并安装 SeedKeeper（及其他小程序）"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – 将助记词保存到 SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "创建助记词、保存并重新载入"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – 将多签描述符保存到 SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "载入、保存并重新载入描述符"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – 用助记词初始化 Satochip](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "将助记词写入 Satochip 并导出 xpub"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – 将生成的密码保存到 SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "生成密码并存到卡上"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – DIY 卡首次设置](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "GlobalPlatform 密钥与锁定卡片"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – SLIP-39 备份](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "拆分并保存 SLIP-39 分片"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – BIP85 子助记词](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "从主助记词派生子钱包"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – SeedQR 备份](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "将助记词抄写为 SeedQR"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – 刷写 MicroSD 卡](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "在设备上刷写并验证 SeedSigner 镜像"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "功能参考"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[自带的 JavaCard 小程序](./javacard_applets.md) — 每个 CAP 是什么、该安装哪个"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[智能卡集成与安装](./smartcard_support_installation.md) — 读卡器、接线、构建前提"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "助记词与备份"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[多签描述符](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[SLIP-39 分片](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[BIP85 子助记词](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[SeedQR 格式](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[骰子验证](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Electrum 助记词](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[WIF 与 BIP38 签名](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[密码生成器](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[文本 QR 工具](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[MicroSD 工具](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[GPG 工具](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[受信任的 GPG 签名者](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[BIP85 GPG 版本历史](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[购物清单](./shopping_list.md) — 购买内容及商店链接"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[硬件选购与组装](./hardware.md) — 平台与开发板选择、外壳和组装"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[支持的硬件平台](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[IO 配置](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[电池](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[旧款硬件](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "构建与开发"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[构建 SeedSigner OS 镜像](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[在 Raspberry Pi OS 上构建](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[设置开发设备](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[仓库与发行版](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[桌面模拟](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[开发者技巧](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[代码结构](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "SeedSigner OS 文档"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "SeedSigner 设备运行的操作系统位于单独的 [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) 仓库。生成本网站时，会从构建本版本所用的同一个 OS 提交中取入其文档。文档介绍 OS 镜像如何构建、验证和加固：对刷写或复现官方镜像的用户很有用，其次也适用于 OS 开发。"
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[构建 SD 卡镜像](./os/building.md) — 可复现构建快速入门与开发板配置"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[构建配置](./os/build_profiles.md) — dev、非 dev 和智能卡配置"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[可复现性](./os/reproducibility.md) — 验证构建结果与发布的镜像一致"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[DIY 工具](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[硬件 RNG (hwrng)](./os/hwrng.md) — 硬件熵如何进入应用"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[仓库结构](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[开发流程](./os/dev_workflow.md) — 更快的 docker 周期、dev 配置、SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[不使用 Docker 构建](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[定制 Buildroot](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico 构建与开发](./os/luckfox/README.md) — 包括[安全启动](./os/luckfox/secure-boot.md)、[验证发行版](./os/luckfox/verifying-a-release.md)和[气隙签名](./os/luckfox/airgapped-signing.md)"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "电池校准 (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "BIP85 子助记词"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "载入**主**助记词。"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "选择子助记词的单词数：**12**、**18** 或 **24 个单词**。"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "必须在 **Settings → Advanced** 中启用 **BIP-85 child seeds**（默认启用）。"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "扫描 PSBT 进行签名。"
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "相关页面"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "BIP85 GPG 版本历史"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "说明"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "构建 SeedSigner OS 镜像"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "代码结构"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "调试崩溃（高级用户）"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "桌面模拟模式"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "设置开发设备"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "开发者技巧"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "验证骰子生成的助记词"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Electrum 助记词支持"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "功能路线图"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "各项目受信任的 GPG 签名者"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "硬件选购与组装"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "支持的硬件平台"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "IO 配置参考"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "自带的 JavaCard 小程序"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "前往 **Tools → Smartcard Tools → DIY Tools**。"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "选择 **Install Applet**。"
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "旧款硬件改装"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "验证警告"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "多签描述符"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "QR 格式"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "快速入门 01 — 在 DIY JavaCard 上安装小程序"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "本指南在一张空白 JavaCard（例如 J3H145）上安装 **SeedKeeper** 小程序，使 SeedSigner 可以在卡上保存助记词。安装 Satochip、Satodime、Keycard、Specter-DIY 和 SmartPGP 的步骤相同，只是 `.cap` 文件不同。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "如果不确定要安装哪个小程序，请先阅读[自带的 JavaCard 小程序](../javacard_applets.md)。对于 SeedKeeper，几乎可以肯定您需要 `SeedKeeper-0.2-official.cap`（普通版）或 `SeedKeeper-Ndef-v0.2-0.1.cap`（增加 NFC 标签功能）。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "准备工作"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "一张空白或已擦除的 JavaCard。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "一个连接到 SeedSigner 的智能卡读卡器。安装时 **USB 接触式读卡器**最可靠；通过 NFC（非接触）可能不太稳定。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "已启用 **Smartcard support**（**Settings → Advanced**，默认启用）。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "步骤"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "将卡放到读卡器上。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "选择小程序："
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — 普通 SeedKeeper。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **外加** NDEF（轻触打开应用）。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "如果选择了 SeedKeeper 版本，请选择存储大小。默认的 **8 KB** 对大多数用户已经足够："
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "大小"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "仅在不得已时使用；只能保存极少的私密"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "推荐的默认值"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "适合大量助记词或描述符"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "等待成功画面。现在小程序已在卡上。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "验证小程序"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "前往 **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "确认**类型**为 `SeedKeeper`，**版本**为 `0.2-0.1`。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "小程序 v0.1 和 v0.2 报告的小程序版本都是 0.1。真正的区别是**协议**的次版本号（v0.1 → `0.1`，v0.2 → `0.2`）。如果看到 `0.1`，说明安装的是旧版 v0.1。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "首次使用：设置 PIN"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "第一次操作 SeedKeeper 时，会要求设置 **New Card PIN**（输入两次）。请妥善保管：PIN 无法找回。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "遇到问题时"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**“未检测到智能卡”** — 重新放置卡片、检查读卡器，或换一种读卡器。使用 NFC 时，请将卡移动得更慢或更近。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**在非接触式读卡器上安装失败** — 请改用 USB 接触式读卡器。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**您用自定义的 GlobalPlatform 密钥锁定了卡** — 请参阅[快速入门 06 — DIY 卡首次设置](./06-diy-card-first-time.md)。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**已满的 SeedKeeper v0.1 无法通过删除私密来释放空间** — 请重新安装 v0.2 小程序。参阅 [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[自带的 JavaCard 小程序](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[快速入门 02 — 将助记词保存到 SeedKeeper](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "快速入门 02 — 生成助记词并保存到 SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "本指南在 SeedSigner 上创建新的 BIP-39 助记词，保存到 SeedKeeper 卡，然后重新载入。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "一张已安装小程序并设置了 PIN 的 SeedKeeper 卡（[快速入门 01](./01-install-applets-diy-javacard.md)）。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "您生成的助记词会保存在卡上。SeedSigner 本身不保存任何内容，因此**这张卡可能是您唯一的副本**，请慎重对待。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "第 1 部分 — 创建助记词"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "在主屏幕选择 **Tools**。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "选择 **New seed**（相机熵）或 **New seed**（骰子熵）。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "工具菜单"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "选择助记词长度（12/15/18/21/24 个单词）。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "生成熵（用相机拍摄内容丰富的场景，或输入掷骰结果）。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "SeedSigner 会显示单词。请抄写并核对，然后完成助记词。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "助记词选项"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "第 2 部分 — 将助记词保存到 SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "在**助记词选项**画面选择 **Backup seed**。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "选择 **To SeedKeeper**。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "如有提示，请输入卡 PIN（空白卡则设置一个）。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "输入 **Seed Label**。默认是指纹；像 `savings` 这样的名称以后更容易辨认。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "保存密码示例"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "等待出现 **Secret Saved**。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "现在助记词（主种子、单词表和密码短语）已在卡上。您可以用第二张卡重复一次作为冗余。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "第 3 部分 — 重新载入助记词"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "如有提示，请输入卡 PIN。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "从 **Select Secret** 列表中选择私密。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "助记词会载入内存。请核对指纹是否与保存的助记词一致。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "可选 — 检查卡上的内容"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "通过 **Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** 或 **View Secrets on Card** 确认私密已写入。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "剩余空间"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[快速入门 09 — SeedQR 备份](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "快速入门 03 — 载入多签描述符并保存到 SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "钱包描述符会准确告诉 SeedSigner 一个多签钱包的构成。把它保存在 SeedKeeper 上，您就能在任何 SeedSigner 上重建钱包视图（及其地址浏览器），而不必每次都从电脑重新扫描描述符。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "一张已安装小程序的 SeedKeeper 卡（[快速入门 01](./01-install-applets-diy-javacard.md)）。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "从协调软件（Sparrow、Specter Desktop、Nunchuk 等）以二维码形式导出的描述符。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "第 1 部分 — 载入描述符"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "在协调软件中，将钱包描述符导出为二维码。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "在 SeedSigner 上通过 **Scan** 扫描，或前往 **Tools → Address explorer → Scan wallet descriptor**。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "如果要从卡载入，请参阅第 3 部分。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "查看**描述符摘要**：多签策略（例如 `2 of 3`）和各密钥的指纹。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "第 2 部分 — 将描述符保存到 SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "载入描述符后，前往 **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "输入 **Descriptor Label**（例如 `family-2of3`）。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "等待成功画面（`Multisig Descriptor Exported`）。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "在 **SeedKeeper v0.2** 卡上，描述符作为一个私密保存。在较旧的 v0.1 卡上，SeedSigner 会将其拆分为一个 `msig_desc_…` 模板和每个密钥一个 `xpub_…` 条目，载入时再重新组合。只会写入尚不存在的私密。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "第 3 部分 — 重新载入描述符"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "前往 **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "选择您的描述符。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "随后会显示描述符摘要。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "第 4 部分 — 在地址浏览器中使用"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "在描述符摘要中选择 **Address explorer**。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "选择 **Receive addresses** 或 **Change addresses**。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "将地址与协调软件对比。如果一致，说明描述符正确，且两边的钱包设置相同。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "载入的描述符会一直供地址浏览器使用，直到您用 **Tools → Clear Multisig Descriptor** 将其清除。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[多签描述符](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "快速入门 04 — 用助记词初始化 Satochip 卡"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Satochip 将助记词保存在卡上，并可用它签名。本指南将助记词写入 Satochip，并通过导出 xpub 来证明其正常工作。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "一张空白 Satochip 卡（已安装 `SatoChip-0.12-official.cap`），请参阅[快速入门 01](./01-install-applets-diy-javacard.md)。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "已启用 **Smartcard support** 和 **Satochip support**（两者默认启用）。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "要保存的助记词。Satochip 只能写入**一次**助记词；要更换，必须将卡恢复出厂设置或重新安装小程序。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "在 SeedSigner 中载入助记词（创建、扫描、从 SeedKeeper 载入或手动输入）。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "前往 **Tools → Smartcard Tools → Satochip Functions**。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Satochip 菜单"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "选择 **Initialise with Seed**。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "如果是空白卡，SeedSigner 会提示卡未初始化，并要求设置 **New Card PIN**。Satochip 的 PIN 只含数字，请牢记。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "在 **Seed to Import** 画面，从列表顶部选择已载入的助记词（也可以在此扫描或输入）。如果是 SLIP-39 助记词，请选择 **SLIP-39 Shares**。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "等待出现 **Seed Imported**。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "如果卡上已有助记词，则会显示 **Already Seeded**。如果确实想换用其他助记词，请重置卡（**Satochip Functions → Card Settings → Factory Reset Card**）。**恢复出厂设置会擦除卡上的密钥。**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "用 **Satochip Functions → View Master Fingerprint** 确认，结果应与助记词的指纹一致。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "为只读钱包导出 xpub"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "选择 **Single Sig** 或 **Multisig**。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "选择脚本类型。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "导出 xpub：脚本类型"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "选择协调软件或 QR 格式，接受警告，并核对派生详情。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "用您的钱包扫描 xpub 二维码。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "可选 — 检查卡片"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info** 会显示卡类型、版本、PIN 尝试次数、助记词状态和 NFC 策略。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "快速入门 05 — 生成密码并保存到 SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "本指南用密码生成器生成强密码，并保存到 SeedKeeper 卡，方便以后读取。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "一张已设置 PIN 的 SeedKeeper 卡（[快速入门 01](./01-install-applets-diy-javacard.md)）。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator** 在任何版本中都可用，无需特殊设置。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "第 1 部分 — 生成密码"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "前往 **Tools → Password Generator**。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "选择 **Password Type**。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "如果需要手动重新输入，**Diceware-BIP39** 是不错的选择；如果需要随机字符串，请选择 **Base64** 或 **Custom**。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "选择**强度**（64 / 128 / 256 位）；对于基于单词的类型，还要选择**分隔符**。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "选择**熵源**。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG** 最快。如果设备的 RNG 监测发现该来源异常，生成会以 **System RNG Error** 中止，而不会产生弱密码。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera** 使用相机噪声；请让相机扫过内容丰富的场景。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice** 需要您输入掷骰结果。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85** 从已载入的助记词确定性地派生密码。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "查看生成的密码。密码会显示在屏幕上；如果选择了适合二维码的类型，还可以选择 **Show as QR**。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "第 2 部分 — 保存到 SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "在查看/保存画面选择 **Save to Seedkeeper**。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "输入 **Password Name**（标签，例如 `exchange-login`）。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "等待出现 **Password saved to Seedkeeper**。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "第 3 部分 — 重新读取"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "选择密码的标签。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "以文本查看，或显示为二维码。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "重要"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "只存在卡上的密码会随卡丢失。所有重要内容都应另外保留一份恢复副本。SeedKeeper 提供的是便利，它本身并不是备份策略。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[密码生成器](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "快速入门 06 — DIY 卡首次设置（GlobalPlatform 密钥）"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "空白 JavaCard 由 GlobalPlatform 密钥保护。在您更改之前，卡使用众所周知的**默认开发密钥**，因此任何有读卡器的人都能重新安装或擦除您的小程序。本指南将设置您自己的密钥。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "请在安装好所需小程序**之后**再进行。一旦用您自己的密钥锁定卡片，安装或卸载小程序就需要这些密钥。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "一张已安装小程序的卡（[快速入门 01](./01-install-applets-diy-javacard.md)）。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. 生成密钥"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set**（或 **Generate Single Key**）。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "**密钥组**包含 ENC/MAC/DEK 密钥。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "**单一密钥**是一个 16 字节的密钥。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD** 会在卡的根目录写入 `javacard-keys.txt`。您也可以将密钥保存到 SeedKeeper（**To Seedkeeper**），它们会以 `jc_keys_` 为前缀保存。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**请备份这些密钥。** 如果用您无法重新得到的密钥锁定卡，就再也不能在卡上安装或移除小程序。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. 锁定卡片"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "确认。SeedSigner 用默认密钥认证，写入您的 ENC/MAC/DEK 密钥，卡随即被锁定。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "再次尝试 **Install Applet** 进行验证：未载入密钥时会失败。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. 解锁（恢复默认密钥）"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "如果需要重新访问，或想让卡恢复到已知状态："
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "先载入您的密钥（如果卡已锁定）：**Card Keys → Load Keys**，然后选择 **From MicroSD** 或 **From Seedkeeper**。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**。设备会用已载入的密钥认证，并将卡恢复为**默认开发密钥**（`404142434445464748494A4B4C4D4E4F`）。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "请记住，此时卡又处于未受保护状态。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**解锁会将卡恢复为默认开发密钥。** 仅对打算保持开放的卡执行，或立即重新锁定。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. 清除已载入的密钥"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys** 会清除内存中的密钥。完成后请执行，以免密钥留在 RAM 中。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[自带的 JavaCard 小程序](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[智能卡集成与安装](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "快速入门 07 — SLIP-39 备份"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "SLIP-39 将助记词拆分为多个分片；重建时需要达到最少数量（阈值）。本指南创建一个 3 选 2 的备份，并将分片保存到 SeedKeeper 卡。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "SLIP-39 **默认禁用**。请先在 **Settings → Advanced** 中启用 **SLIP39 seeds**。如果打算以后扩展备份，还要启用 **Extendable SLIP39 shares**。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "第 1 部分 — 创建分片"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "前往 **Tools**，选择 **SLIP39 seed**（相机）或 **SLIP39 seed**（骰子）。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "选择长度（20 或 33 个单词）和分片配置。对于简单的 `2 of 3`，选择 3 个分片、阈值为 2。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "生成熵并抄写分片，或继续操作以保存它们。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "第 2 部分 — 将分片保存到 SeedKeeper"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "有两种方式："
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**在生成过程中** — 分片生成后，依次将每个分片保存到卡上。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**从已载入的 SLIP-39 助记词** — 载入助记词（见下文），选择 **Backup seed → To SeedKeeper**，然后选择要保存的分片。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "SeedSigner 将每个分片作为带标签的单独私密保存（`SLIP39:<label>`）。单个分片本身没有用处；关键在于把它们分散到不同的卡和地点。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "第 3 部分 — 重新组合分片"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "输入分片，直到达到阈值。您可以任意组合以下方式："
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**文本** — 输入单词。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — 扫描分片的二维码。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — 载入已保存的分片。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "SeedSigner 会重建助记词并显示其指纹。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "第 4 部分 — 可选：将结果写入 Satochip"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "当重新组合的助记词在内存中时，使用 **Satochip Functions → Initialise with Seed** 并选择该助记词（或 **SLIP-39 Shares**）。请参阅[快速入门 04](./04-satochip-init-with-seed.md)。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[SLIP-39 分片](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "快速入门 08 — BIP85 子助记词"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) 从主助记词派生子助记词。只需备份一次主助记词，之后记住索引即可重现任意子助记词。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "在**助记词选项**画面选择 **BIP-85 child seed**。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "选择**索引**（0、1、2……）。请记下来：重现子助记词需要主助记词和这个索引。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "SeedSigner 派生并显示子助记词。您可以："
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "核对或抄写单词作为备份，或"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "选择 **Finalize child**，将其载入内存并立即使用。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "使用子助记词"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "完成的子助记词与其他助记词用法相同："
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "用 **Export xpub** 导出到只读钱包。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "用 **Backup seed** 备份为单词、SeedQR 或存到 SeedKeeper。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "**无需**单独备份每个子助记词：有主助记词和索引就足够了。请妥善保管主助记词：任何拥有它的人都能重现所有子助记词。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[BIP85 子助记词](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "快速入门 09 — SeedQR 备份"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "**SeedQR** 将助记词编码为二维码，可以立即扫描回 SeedSigner。有两种格式：**标准**（单词表示为十进制数字）和**紧凑**（十六进制）。标准格式可以手工抄写；紧凑格式更小。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "第 1 部分 — 选择格式并抄写"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "载入助记词并选择 **Backup seed → Export as SeedQR**。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "选择 SeedQR 格式（标准或紧凑）和尺寸。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "必须在 **Settings → Advanced** 中启用 **Compact SeedQR**，它才会出现。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "SeedSigner 以网格显示二维码。选项："
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**整个 QR** — 显示完整的码，供打印机或相机使用。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**放大** — 逐格浏览，方便手工抄写到打印好的模板上。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "请使用可打印的模板仔细抄写："
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "标准：12 个单词 = 25×25；24 个单词 = 29×29。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "紧凑：12 个单词 = 21×21；24 个单词 = 25×25。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "模板位于 [SeedQR 打印模板](../seed_qr/printable_templates/)，说明见 [SeedQR README](../seed_qr/README.md)。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "第 2 部分 — 验证 SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "SeedSigner 可以重新扫描 SeedQR，确认它对应同一助记词。在将手抄的码当作备份之前，请在流程最后用 **Confirm SeedQR** 扫描它。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "第 3 部分 — 从 SeedQR 载入"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR**（或 **Scan a seed**）。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "将相机对准 SeedQR。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "SeedSigner 载入助记词并显示其指纹。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "SeedQR 未加密。请像保管写下的单词一样保管它，最好离线存放在受保护的地方。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[SeedQR 格式](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[骰子验证](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "快速入门 10 — 刷写 MicroSD 卡"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools** 可以将自带的 SeedSigner 镜像写入 MicroSD 卡并进行验证，无需电脑。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "在许多开发板上，SeedSigner 本身就从 MicroSD 运行，因此您需要能在设备运行时接入**目标**卡。如果做不到，请在电脑上使用 Balena Etcher 或 Raspberry Pi Imager。在桌面模拟模式下，MicroSD 工具不可用。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "刷写镜像"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "前往 **Tools → MicroSD Tools → Flash Image**。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "选择要写入的镜像（会列出 SeedSigner OS 自带的官方镜像）。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "选择目标卡。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "确认并等待写入完成。刷写会**完全覆盖目标卡**。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "验证刚刷写的卡"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "阅读警告并继续。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "SeedSigner 会将卡与已知镜像比较，并报告是否一致。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "擦除卡片"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "在重复使用之前擦除卡片："
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — 用零覆盖。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — 用随机数据覆盖（更彻底）。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "选择要写入的量：**64MB**、**256MB** 或 **All**。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[MicroSD 工具](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[仓库与发行版配对](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[验证您下载的文件](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "在 Raspberry Pi OS 上本地构建"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "SeedSigner 恢复信息"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "仓库布局与发行版配对"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Satodime 支持"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "SeedQR 格式规范"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "购物清单"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "在智能卡上保存助记词"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "文本 QR 工具"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "通过 USB 为 Pi Zero 1.3 共享网络"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "使用 WIF 和 BIP38 密钥签名"
+

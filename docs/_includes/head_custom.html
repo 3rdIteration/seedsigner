@@ -1,0 +1,33 @@
+{%- if site.languages.size > 1 -%}
+{%- for language in site.languages %}
+<link rel="alternate" hreflang="{{ language.tag }}" href="{{ site.url }}{{ language.base }}{{ page.url }}">
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ site.i18n_root }}{{ page.url }}">
+<style>
+.site-title { font-size: 1.05rem !important; line-height: 1.3; }
+.language-menu { position: relative; align-self: center; flex-shrink: 0; margin: 0 1rem; }
+.language-menu summary { cursor: pointer; padding: .5rem; white-space: nowrap; }
+.language-menu summary svg { vertical-align: -4px; }
+.language-menu ul { position: absolute; inset-inline-end: 0; z-index: 110; width: 24rem; max-width: 80vw; max-height: 70vh; overflow: auto; margin: 0; padding: .5rem; columns: 2; list-style: none; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+.language-menu li { margin: 0; }
+.language-menu li::before { content: none; }
+.language-menu li a { display: block; padding: .35rem .5rem; overflow: hidden; }
+.language-menu li a[aria-current] { font-weight: bold; }
+</style>
+{%- endif %}
+{%- if site.text_direction == "rtl" %}
+<style>
+/* The text runs right to left; the theme's page frame stays as it is */
+.main-content, .breadcrumb-nav, .site-nav .nav-list, .search-results { direction: rtl; text-align: right; }
+.main-content pre, .main-content code { direction: ltr; unicode-bidi: isolate; text-align: left; }
+.main-content ul, .main-content ol { padding-left: 0; padding-right: 1.5em; }
+.main-content ul > li, .main-content ol > li { position: relative; }
+.main-content ul > li::before { left: auto; right: -1em; margin-left: 0; }
+.main-content ol > li::before { left: auto; right: -1.6em; }
+.main-content blockquote { border-left: 0; border-right: 4px solid #eeebee; margin-right: 0; padding: 0 1rem 0 0; }
+.main-content th, .main-content td { text-align: right; }
+.site-nav .nav-list .nav-list { padding-left: 0; padding-right: .75rem; }
+.site-nav .nav-list-item .nav-list-expander { left: 0; right: auto; }
+.site-nav .nav-list-link { padding-left: 3rem; padding-right: 1rem; }
+</style>
+{%- endif %}

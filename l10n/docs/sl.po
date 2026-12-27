@@ -1,0 +1,1493 @@
+# Slovenian translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: sl\n"
+"Language-Team: sl <LL@li.org>\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "Išči po dokumentaciji"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "Vsebina"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "Repozitorij na GitHubu"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "Ta stran še ni v celoti prevedena. Neprevedeni deli so prikazani v angleščini."
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "Dokumentacija SeedSigner + Satochip"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "Uporabniška dokumentacija forka SeedSigner + Satochip: apleti za pametne kartice, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, generator gesel, hitri vodniki za GPG in varnostno kopijo seeda ter dokumentacija SeedSigner OS."
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "Izdano pod licenco MIT. Razdelek SeedSigner OS je prevzet iz repozitorija seedsigner-os, iz commita, določenega za to izdajo."
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "Domov"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "Hitri vodniki"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "Vodniki po korakih, od namestitve apletov do varnostne kopije seeda."
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "Pametne kartice"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "Apleti JavaCard, čitalniki in podprte vrste kartic."
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "Seedi in varnostne kopije"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "Opisniki, SLIP-39, BIP85, SeedQR in obnovitev seeda."
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "Orodja"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "Generator gesel, besedilni QR, orodja MicroSD in orodja GPG."
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "Strojna oprema"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "Kaj kupiti, sestavljanje, podprte platforme in ožičenje."
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "Gradnja in razvoj"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "Gradnja aplikacije za Raspberry Pi OS, priprava naprave in nasveti za razvoj."
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "Dokumentacija SeedSigner OS, minimalne slike Linuxa, ki teče na napravi, prevzeta iz repozitorija seedsigner-os v določenem commitu. Gradnja in preverjanje slik sta za uporabnike; podrobnejše strani so za razvoj OS."
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "Gradnja slike za kartico SD"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Dokumentacija za gradnjo in razvoj za plošče Luckfox Pico, vključno s secure boot in preverjanjem izdaj."
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox: gradnja in razvoj"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "Tukaj so opisane funkcije, ki jih ta fork doda običajnemu SeedSignerju, predvsem pametne kartice, skupaj s hitrimi vodniki, ki jih potrebuje večina uporabnikov, in dokumentacijo za gradnjo, razvoj in sestavljanje lastne strojne opreme."
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "Prvič uporabljate pametne kartice? Začnite s [pregledom apletov](./javacard_applets.md), da se odločite, kaj namestiti, nato pa sledite ustreznemu hitremu vodniku spodaj."
+
+#: docs/README.md
+msgid "Guide"
+msgstr "Vodnik"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "Kaj razloži"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – Namestitev apletov na DIY JavaCard](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "Priprava kartice in namestitev SeedKeeperja (in drugih)"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – Mnemonik na SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "Ustvarjanje seeda, shranjevanje in ponovno nalaganje"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – Multisig opisnik na SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "Nalaganje, shranjevanje in ponovno nalaganje opisnika"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – Inicializacija Satochipa s seedom](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "Prenos seeda na Satochip in izvoz xpub"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – Ustvarjeno geslo na SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "Ustvarjanje gesla in shranjevanje na kartico"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – Prva nastavitev DIY kartice](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "Ključi GlobalPlatform in zaklepanje kartice"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – Varnostna kopija SLIP-39](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "Razdelitev in shranjevanje deležev SLIP-39"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – Podrejeni seed BIP85](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "Izpeljava podrejene denarnice iz glavne"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – Varnostna kopija SeedQR](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "Prepis seeda v SeedQR"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – Zapis kartice MicroSD](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "Zapis in preverjanje slike SeedSigner kar na napravi"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "Pregled funkcij"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[Priloženi apleti JavaCard](./javacard_applets.md) — kaj je kateri CAP in katerega namestiti"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[Integracija in namestitev pametnih kartic](./smartcard_support_installation.md) — čitalniki, ožičenje, zahteve za gradnjo"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "Seedi in varnostne kopije"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[Multisig opisniki](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[Deleži SLIP-39](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[Podrejeni seedi BIP85](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[Oblike SeedQR](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[Preverjanje kock](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Electrum seed-i](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[Podpisovanje z WIF in BIP38](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[Generator gesel](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[Orodje za besedilni QR](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[Orodja MicroSD](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[Orodja GPG](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[Zaupanja vredni podpisniki GPG](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[Zgodovina različic BIP85 GPG](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[Nakupovalni seznam](./shopping_list.md) — kaj kupiti, s povezavami do trgovin"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[Nakup in sestavljanje strojne opreme](./hardware.md) — platforme in plošče, ohišja in montaža"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[Podprte strojne platforme](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[Konfiguracija IO](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[Baterija](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[Starejša strojna oprema](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "Gradnja in razvoj"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[Gradnja slik SeedSigner OS](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[Gradnja na Raspberry Pi OS](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[Priprava razvojne naprave](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[Repozitoriji in izdaje](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[Simulacija na računalniku](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[Nasveti za razvijalce](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[Struktura kode](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "Dokumentacija SeedSigner OS"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "Operacijski sistem naprav SeedSigner je v ločenem repozitoriju [seedsigner-os](https://github.com/3rdIteration/seedsigner-os). Njegova dokumentacija se ob gradnji prenese na to spletno mesto iz istega commita, s katerim je zgrajena ta izdaja. Opisuje, kako se slike OS gradijo, preverjajo in utrjujejo: koristno za uporabnike, ki zapisujejo ali reproducirajo uradne slike, in šele nato za razvoj OS."
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[Gradnja slike za kartico SD](./os/building.md) — hitri vodnik za ponovljivo gradnjo in konfiguracije plošč"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[Profili gradnje](./os/build_profiles.md) — profili dev, brez dev in za pametne kartice"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[Ponovljivost](./os/reproducibility.md) — preverjanje, ali se gradnja ujema z objavljeno sliko"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[Orodja DIY](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[Strojni RNG (hwrng)](./os/hwrng.md) — kako strojna entropija pride do aplikacije"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[Struktura repozitorija](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[Potek razvoja](./os/dev_workflow.md) — hitrejši cikli docker, konfiguracije dev, SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[Gradnja brez Dockerja](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[Prilagajanje Buildroota](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico: gradnja in razvoj](./os/luckfox/README.md) — vključno s [secure boot](./os/luckfox/secure-boot.md), [preverjanjem izdaje](./os/luckfox/verifying-a-release.md) in [ločenim podpisovanjem](./os/luckfox/airgapped-signing.md)"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "Umerjanje baterije (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "Podrejeni seedi BIP85"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "Naložite **glavni** seed."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "Izberite število besed podrejenega seeda: **12**, **18** ali **24 besed**."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "**BIP-85 child seeds** mora biti omogočeno v **Settings → Advanced** (privzeto je)."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "Skenirajte PSBT, da ga podpišete."
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "Sorodno"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "Zgodovina različic BIP85 GPG"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "Opombe"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "Gradnja slik SeedSigner OS"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "Struktura kode"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "Odpravljanje sesutja (za napredne)"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "Način simulacije na računalniku"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "Priprava razvojne naprave"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "Nasveti za razvijalce"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "Preverjanje ustvarjanja seeda s kockami"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Podpora za seed fraze Electrum"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "Načrtovane funkcije"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "Zaupanja vredni podpisniki GPG po projektih"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "Nakup in sestavljanje strojne opreme"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "Podprte strojne platforme"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "Opis konfiguracije IO"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "Priloženi apleti JavaCard"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "Pojdite na **Tools → Smartcard Tools → DIY Tools**."
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "Izberite **Install Applet**."
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "Predelave starejše strojne opreme"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "Opozorilo pred preverjanjem"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "Multisig opisniki"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "Oblike QR"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "Hitri vodnik 01 — Namestitev apletov na DIY JavaCard"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "Ta vodnik na prazno kartico JavaCard (na primer J3H145) namesti aplet **SeedKeeper**, da lahko SeedSigner nanjo shranjuje seede. Z istimi koraki namestite Satochip, Satodime, Keycard, Specter-DIY in SmartPGP; spremeni se le datoteka `.cap`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "Če niste prepričani, kateri aplet namestiti, najprej preberite [Priložene aplete JavaCard](../javacard_applets.md). Za SeedKeeper skoraj zagotovo želite `SeedKeeper-0.2-official.cap` (navaden) ali `SeedKeeper-Ndef-v0.2-0.1.cap` (doda delovanje oznake NFC)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "Kaj potrebujete"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "Prazno ali izbrisano kartico JavaCard."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "Čitalnik pametnih kartic, povezan s SeedSignerjem. Za namestitev je najzanesljivejši **kontaktni čitalnik USB**; prek NFC (brezkontaktno) je lahko manj zanesljivo."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "Omogočena možnost **Smartcard support** (**Settings → Advanced**; privzeto omogočena)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "Koraki"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "Položite kartico na čitalnik."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "Izberite aplet:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — navaden SeedKeeper."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **in** NDEF (dotik odpre aplikacijo)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "Če ste izbrali različico SeedKeeper, izberite velikost pomnilnika. Privzeta vrednost **8 KB** večini uporabnikov povsem zadošča:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "Velikost"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "Samo če morate; zelo malo skrivnosti"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "Priporočena privzeta vrednost"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "Za veliko seedov ali opisnikov"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "Počakajte na zaslon o uspehu. Aplet je zdaj na kartici."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "Preverjanje apleta"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "Pojdite na **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "Preverite, da je **vrsta** `SeedKeeper` in **različica** `0.2-0.1`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "Apleta v0.1 in v0.2 oba javljata različico apleta 0.1. Zares ju loči podrazličica **protokola** (v0.1 → `0.1`, v0.2 → `0.2`). Če vidite `0.1`, ste namestili staro različico v0.1."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "Prva uporaba: nastavite PIN"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "Pri prvi uporabi SeedKeeperja nastavite **New Card PIN** (vnesete ga dvakrat). Dobro ga shranite: kode PIN ni mogoče obnoviti."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "Če gre kaj narobe"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**»Pametna kartica ni zaznana«** — znova položite kartico, preverite čitalnik ali poskusite drugo vrsto čitalnika. Pri NFC kartico premikajte počasneje ali bliže."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**Namestitev na brezkontaktnem čitalniku ne uspe** — poskusite kontaktni čitalnik USB."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**Kartico ste zaklenili z lastnimi ključi GlobalPlatform** — glejte [Hitri vodnik 06 — Prva nastavitev DIY kartice](./06-diy-card-first-time.md)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**Polnega SeedKeeperja v0.1 ni mogoče sprostiti z brisanjem skrivnosti** — znova namestite aplet v0.2. Glejte [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[Priloženi apleti JavaCard](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[Hitri vodnik 02 — Mnemonik na SeedKeeper](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "Hitri vodnik 02 — Ustvarjanje mnemonika in shranjevanje na SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "Ta vodnik na SeedSignerju ustvari nov seed BIP-39, ga shrani na kartico SeedKeeper in ga znova naloži."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Kartica SeedKeeper z nameščenim apletom in nastavljenim PIN ([Hitri vodnik 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "Ustvarjeni seed bo na kartici. SeedSigner ne hrani ničesar, zato je **kartica morda vaša edina kopija**. Tako z njo tudi ravnajte."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "1. del — Ustvarjanje seeda"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "Na začetnem zaslonu izberite **Tools**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "Izberite **New seed** (entropija kamere) ali **New seed** (entropija kock)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "Meni orodij"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "Izberite dolžino mnemonika (12/15/18/21/24 besed)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "Ustvarite entropijo (s kamero fotografirajte pester prizor ali vnesite mete kock)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "SeedSigner prikaže besede. Zapišite in preverite jih, nato seed dokončajte."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "Možnosti seeda"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "2. del — Shranjevanje seeda na SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "Na zaslonu z **možnostmi seeda** izberite **Backup seed**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "Izberite **To SeedKeeper**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "Če je zahtevano, vnesite PIN kartice (ali ga nastavite, če je kartica prazna)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "Vnesite **Seed Label**. Privzet je prstni odtis; ime, kot je `savings`, boste pozneje lažje prepoznali."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "Primer shranjevanja gesla"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "Počakajte na **Secret Saved**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "Seed (glavni seed, seznam besed in passphrase) je zdaj na kartici. Za večjo varnost lahko to ponovite z drugo kartico."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "3. del — Ponovno nalaganje seeda"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "Če je zahtevano, vnesite PIN kartice."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "Izberite skrivnost na seznamu **Select Secret**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "Seed se naloži v pomnilnik. Preverite, da se prstni odtis ujema s shranjenim seedom."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "Neobvezno — preverjanje vsebine kartice"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** ali **View Secrets on Card**, da potrdite, da je skrivnost zapisana."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "Prost prostor"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[Hitri vodnik 09 — Varnostna kopija SeedQR](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "Hitri vodnik 03 — Nalaganje multisig opisnika in shranjevanje na SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "Opisnik denarnice SeedSignerju natančno pove, kako je sestavljena multisig denarnica. Če ga hranite na SeedKeeperju, lahko prikaz denarnice (in njen raziskovalec naslovov) obnovite na katerem koli SeedSignerju, ne da bi opisnik vsakič znova skenirali z računalnika."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Kartica SeedKeeper z nameščenim apletom ([Hitri vodnik 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "Opisnik, izvožen iz vašega koordinatorja (Sparrow, Specter Desktop, Nunchuk, …) kot koda QR."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "1. del — Nalaganje opisnika"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "V koordinatorju izvozite opisnik denarnice kot kodo QR."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "Na SeedSignerju ga skenirajte prek **Scan** ali pojdite na **Tools → Address explorer → Scan wallet descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "Če ga nalagate s kartice, glejte 3. del."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "Preglejte **povzetek opisnika**: pravilo multisig (npr. `2 of 3`) in prstne odtise ključev."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "2. del — Shranjevanje opisnika na SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "Z naloženim opisnikom pojdite na **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "Vnesite **Descriptor Label** (npr. `family-2of3`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "Počakajte na zaslon o uspehu (`Multisig Descriptor Exported`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "Na kartici **SeedKeeper v0.2** se opisnik shrani kot ena skrivnost. Na starejši kartici v0.1 ga SeedSigner razdeli na predlogo `msig_desc_…` in vnos `xpub_…` za vsak ključ ter ga ob nalaganju znova sestavi. Zapiše le skrivnosti, ki jih še ni."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "3. del — Ponovno nalaganje opisnika"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "Pojdite na **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "Izberite svoj opisnik."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "Prikaže se povzetek opisnika."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "4. del — Uporaba v raziskovalcu naslovov"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "V povzetku opisnika izberite **Address explorer**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "Izberite **Receive addresses** ali **Change addresses**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "Primerjajte naslove s koordinatorjem. Če se ujemajo, je opisnik pravilen in denarnica na obeh straneh enako nastavljena."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "Naloženi opisnik ostane na voljo raziskovalcu naslovov, dokler ga ne počistite z **Tools → Clear Multisig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[Multisig opisniki](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "Hitri vodnik 04 — Inicializacija kartice Satochip s seedom"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Satochip hrani seed na kartici in lahko z njim podpisuje. Ta vodnik prenese seed na Satochip in z izvozom xpub pokaže, da deluje."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "Prazna kartica Satochip (z nameščenim `SatoChip-0.12-official.cap`) — glejte [Hitri vodnik 01](./01-install-applets-diy-javacard.md)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "Omogočeni možnosti **Smartcard support** in **Satochip support** (obe sta privzeto omogočeni)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "Seed, ki ga želite shraniti. Na Satochip lahko seed prenesete samo **enkrat**; za zamenjavo morate kartico ponastaviti na tovarniške nastavitve ali znova namestiti aplet."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "Naložite seed v SeedSigner (ustvarite, skenirajte, naložite s SeedKeeperja ali vtipkajte)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "Pojdite na **Tools → Smartcard Tools → Satochip Functions**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Meni Satochip"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "Izberite **Initialise with Seed**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "Če je kartica prazna, SeedSigner opozori, da ni inicializirana, in zahteva nastavitev **New Card PIN**. PIN za Satochip je številčen; zapomnite si ga."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "Na zaslonu **Seed to Import** izberite naloženi seed na vrhu seznama (tukaj lahko seed tudi skenirate ali vtipkate). Za seed SLIP-39 izberite **SLIP-39 Shares**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "Počakajte na **Seed Imported**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "Če kartica že vsebuje seed, se namesto tega prikaže **Already Seeded**. Če res želite drug seed, kartico ponastavite (**Satochip Functions → Card Settings → Factory Reset Card**). **Tovarniška ponastavitev izbriše ključe na kartici.**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "Potrdite z **Satochip Functions → View Master Fingerprint** — ujemati se mora s prstnim odtisom seeda."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "Izvoz xpub za denarnico samo za ogled"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "Izberite **Single Sig** ali **Multisig**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "Izberite vrsto skripte."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "Izvoz xpub: vrsta skripte"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "Izberite koordinatorja oziroma obliko QR, sprejmite opozorilo in preglejte podrobnosti izpeljave."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "Skenirajte kodo QR xpub v svojo denarnico."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "Neobvezno — preverjanje kartice"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info** prikaže vrsto kartice, različico, poskuse PIN, stanje seeda in pravilnik NFC."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "Hitri vodnik 05 — Ustvarjanje gesla in shranjevanje na SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "Ta vodnik z generatorjem gesel ustvari močno geslo in ga shrani na kartico SeedKeeper, da ga lahko pozneje preberete."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Kartica SeedKeeper z nastavljenim PIN ([Hitri vodnik 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator** je na voljo v vsaki različici, brez posebnih nastavitev."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "1. del — Ustvarjanje gesla"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "Pojdite na **Tools → Password Generator**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "Izberite **Password Type**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "Za frazo, ki jo boste pretipkavali, je dobra izbira **Diceware-BIP39**; za naključni niz izberite **Base64** ali **Custom**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "Izberite **moč** (64 / 128 / 256 bitov) in pri vrstah iz besed še **ločilo**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "Izberite **vir entropije**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG** je najhitrejši. Če je nadzor RNG v napravi vir označil za okvarjenega, se ustvarjanje ustavi z napako **System RNG Error**, namesto da bi nastalo šibko geslo."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera** uporablja šum kamere; premikajte jo nad pestrim prizorom."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice** zahteva vnos metov."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85** ga deterministično izpelje iz naloženega seeda."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "Preglejte ustvarjeno geslo. Prikazano je na zaslonu; pri možnosti, primerni za QR, lahko uporabite tudi **Show as QR**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "2. del — Shranjevanje na SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "Na zaslonu za pregled/shranjevanje izberite **Save to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "Vnesite **Password Name** (oznaka, npr. `exchange-login`)."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "Počakajte na **Password saved to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "3. del — Ponovno branje"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "Izberite oznako gesla."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "Prikažite ga kot besedilo ali kot kodo QR."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "Pomembno"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "Geslo, shranjeno samo na kartici, je izgubljeno skupaj s kartico. Za vse pomembno imejte ločeno kopijo za obnovitev. SeedKeeper je priročen, ni pa sam po sebi strategija varnostnega kopiranja."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[Generator gesel](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "Hitri vodnik 06 — Prva nastavitev DIY kartice (ključi GlobalPlatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "Prazno kartico JavaCard varujejo ključi GlobalPlatform. Dokler jih ne spremenite, kartica uporablja splošno znane **privzete razvojne ključe**, zato lahko vsakdo s čitalnikom znova namesti ali izbriše vaš aplet. Ta vodnik nastavi vaše lastne ključe."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "To storite **po** namestitvi želenih apletov. Ko je kartica zaklenjena z vašimi ključi, bosta namestitev in odstranitev apletov zahtevali te ključe."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Kartica z že nameščenimi apleti ([Hitri vodnik 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. Ustvarjanje ključev"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set** (ali **Generate Single Key**)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "**Nabor ključev** vsebuje ključe ENC/MAC/DEK."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "**Posamezni ključ** je en 16-bajtni ključ."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD** zapiše `javacard-keys.txt` v korensko mapo kartice. Shranite jih lahko tudi na SeedKeeper (**To Seedkeeper**), kjer imajo predpono `jc_keys_`."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**Te ključe varnostno kopirajte.** Če kartico zaklenete s ključi, ki jih ne morete obnoviti, nanjo ne boste mogli več nameščati ali z nje odstranjevati apletov."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. Zaklepanje kartice"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "Potrdite. SeedSigner se overi s privzetimi ključi in zapiše vaše ključe ENC/MAC/DEK; kartica je zdaj zaklenjena."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "Preverite tako, da znova poskusite **Install Applet** — brez naloženih ključev ne bo uspelo."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. Odklepanje (vrnitev na privzete ključe)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "Če morate znova dostopati ali želite kartico vrniti v znano stanje:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "Najprej naložite svoje ključe (če je kartica zaklenjena): **Card Keys → Load Keys**, nato izberite **From MicroSD** ali **From Seedkeeper**."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**. Naprava se overi z naloženimi ključi in kartico vrne na **privzete razvojne ključe** (`404142434445464748494A4B4C4D4E4F`)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "Ne pozabite, da je kartica zdaj spet nezaščitena."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**Odklepanje kartico vrne na privzete razvojne ključe.** To storite le s kartico, ki naj ostane odprta, ali pa jo takoj znova zaklenite."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. Brisanje naloženih ključev"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys** pozabi ključe v pomnilniku. Uporabite ob koncu, da ključi ne ostanejo v RAM-u."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[Priloženi apleti JavaCard](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[Integracija in namestitev pametnih kartic](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "Hitri vodnik 07 — Varnostna kopija SLIP-39"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "SLIP-39 razdeli seed na deleže; za obnovitev je potrebno najmanjše število deležev (prag). Ta vodnik ustvari varnostno kopijo 2 od 3 in deleže shrani na kartice SeedKeeper."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "SLIP-39 je **privzeto onemogočen**. Najprej omogočite **SLIP39 seeds** v **Settings → Advanced**. Če nameravate kopijo pozneje razširiti, omogočite **Extendable SLIP39 shares**."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "1. del — Ustvarjanje deležev"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "Pojdite na **Tools** in izberite **SLIP39 seed** (kamera) ali **SLIP39 seed** (kocke)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "Izberite dolžino (20 ali 33 besed) in razdelitev deležev. Za preprosto `2 of 3` izberite 3 deleže s pragom 2."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "Ustvarite entropijo in zapišite deleže ali nadaljujte s shranjevanjem."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "2. del — Shranjevanje deležev na SeedKeeper"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "Obstajata dva načina:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**Med ustvarjanjem** — ko so deleži ustvarjeni, jih enega za drugim shranite na kartice."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**Iz naloženega seeda SLIP-39** — naložite seed (glejte spodaj), izberite **Backup seed → To SeedKeeper** in nato delež, ki ga želite shraniti."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "SeedSigner vsak delež shrani kot ločeno skrivnost z oznako (`SLIP39:<label>`). En sam delež je neuporaben; bistvo je, da jih razporedite med kartice in lokacije."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "3. del — Ponovna združitev deležev"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "Vnašajte deleže, dokler ne dosežete praga. Načine lahko poljubno kombinirate:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**Besedilo** — vtipkajte besede."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — skenirajte QR deleža."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — naložite shranjen delež."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "SeedSigner obnovi seed in prikaže njegov prstni odtis."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "4. del — Neobvezno: prenos rezultata na Satochip"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "Z obnovljenim seedom v pomnilniku uporabite **Satochip Functions → Initialise with Seed** in izberite seed (ali **SLIP-39 Shares**). Glejte [Hitri vodnik 04](./04-satochip-init-with-seed.md)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[Deleži SLIP-39](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "Hitri vodnik 08 — Podrejeni seed BIP85"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) iz glavnega seeda izpelje podrejene seede. Glavnega varnostno kopirate enkrat, vsak podrejeni seed pa obnovite, če si zapomnite njegov indeks."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "Na zaslonu z **možnostmi seeda** izberite **BIP-85 child seed**."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "Izberite **indeks** (0, 1, 2, …). Zapišite si ga: skupaj z glavnim seedom ga potrebujete za obnovitev podrejenega."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "SeedSigner izpelje podrejeni seed in ga prikaže. Lahko:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "preverite ali prepišete besede kot varnostno kopijo ali"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "izberete **Finalize child**, da ga naložite v pomnilnik in takoj uporabite."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "Uporaba podrejenega seeda"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "Dokončan podrejeni seed deluje kot vsak drug:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "**Export xpub** v denarnico samo za ogled."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "**Backup seed** kot besede, SeedQR ali na SeedKeeper."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "Vsakega podrejenega seeda **ni** treba varnostno kopirati posebej: zadoščata glavni seed in indeks. Glavni seed dobro varujte: kdor ga ima, lahko obnovi vse podrejene."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[Podrejeni seedi BIP85](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "Hitri vodnik 09 — Varnostna kopija SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "**SeedQR** zapiše seed frazo kot QR, ki ga lahko takoj znova skenirate v SeedSigner. Obstajata dve obliki: **standardna** (besede kot desetiške številke) in **kompaktna** (šestnajstiška). Standardno lahko prepišete ročno; kompaktna je manjša."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "1. del — Izbira oblike in prepis"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "Naložite seed in izberite **Backup seed → Export as SeedQR**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "Izberite obliko SeedQR (standardna ali kompaktna) in velikost."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "**Compact SeedQR** mora biti omogočen v **Settings → Advanced**, da se prikaže."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "SeedSigner prikaže QR kot mrežo. Možnosti:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**Celoten QR** — prikaže celotno kodo za tiskalnik ali kamero."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**Povečano** — pomik po modulih, da jih ročno prepišete na natisnjeno predlogo."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "Skrbno prepišite s predlogami za tisk:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "Standardna: 12 besed = 25×25; 24 besed = 29×29."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "Kompaktna: 12 besed = 21×21; 24 besed = 25×25."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "Predloge so v [Predlogah SeedQR za tisk](../seed_qr/printable_templates/), opisane pa v [README za SeedQR](../seed_qr/README.md)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "2. del — Preverjanje SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "SeedSigner lahko SeedQR znova skenira in potrdi, da da isti seed. Preden se na ročno napisano kodo zanesete kot na varnostno kopijo, jo na koncu postopka skenirajte z **Confirm SeedQR**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "3. del — Nalaganje iz SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR** (ali **Scan a seed**)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "Kamero usmerite v SeedQR."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "SeedSigner naloži seed in prikaže njegov prstni odtis."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "SeedQR ni šifriran. Hranite ga kot zapisane besede: najbolje brez povezave in na varnem."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[Oblike SeedQR](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[Preverjanje kock](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "Hitri vodnik 10 — Zapis kartice MicroSD"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools** lahko priloženo sliko SeedSigner zapišejo na kartico MicroSD in jo preverijo, brez računalnika."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "Na številnih ploščah SeedSigner sam teče s kartice MicroSD, zato morate imeti možnost priključiti **ciljno** kartico, medtem ko naprava deluje. Če to ni mogoče, na računalniku uporabite Balena Etcher ali Raspberry Pi Imager. V simulaciji na računalniku orodja MicroSD niso na voljo."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "Zapis slike"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "Pojdite na **Tools → MicroSD Tools → Flash Image**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "Izberite sliko za zapis (na seznamu so uradne slike, priložene SeedSigner OS)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "Izberite ciljno kartico."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "Potrdite in počakajte na konec zapisa. Zapis **v celoti prepiše ciljno kartico**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "Preverjanje sveže zapisane kartice"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "Preberite opozorilo in nadaljujte."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "SeedSigner primerja kartico z znano sliko in sporoči, ali se ujemata."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "Brisanje kartice"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "Za izbris kartice pred ponovno uporabo:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — prepiše z ničlami."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — prepiše z naključnimi podatki (temeljiteje)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "Izberite, koliko naj se zapiše: **64MB**, **256MB** ali **All**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[Orodja MicroSD](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[Repozitoriji in povezane izdaje](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[Preverjanje prenosa](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "Lokalna gradnja na Raspberry Pi OS"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "Informacije o obnovitvi SeedSignerja"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "Razporeditev repozitorijev in povezane izdaje"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Podpora za Satodime"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "Specifikacija oblike SeedQR"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "Nakupovalni seznam"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "Shranjevanje seedov na pametne kartice"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "Orodje za besedilni QR"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "Deljenje interneta s Pi Zero 1.3 prek USB"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "Podpisovanje s ključi WIF in BIP38"
+

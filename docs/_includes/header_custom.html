@@ -1,0 +1,21 @@
+{%- comment -%}
+  Language menu. `languages`, `i18n` and `i18n_root` are written into each site's
+  config by tools/docs_i18n.py; without them (a plain Jekyll build) there is no menu.
+  Plain links in a <details>, so it works without JavaScript.
+{%- endcomment -%}
+{%- if site.languages.size > 1 -%}
+<details class="language-menu">
+  <summary aria-label="{{ site.i18n.language }}">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 4 6.5 4 10s-1 7-4 10c-3-3-4-6.5-4-10s1-7 4-10z"/></svg>
+    {%- for language in site.languages -%}
+      {%- if language.tag == site.lang %} {{ language.name }}{% endif -%}
+    {%- endfor -%}
+  </summary>
+  <ul>
+    {%- for language in site.languages %}
+    <li><a href="{{ language.base }}{{ page.url }}" lang="{{ language.tag }}" hreflang="{{ language.tag }}"
+      {%- if language.tag == site.lang %} aria-current="true"{% endif %}>{{ language.name }}</a></li>
+    {%- endfor %}
+  </ul>
+</details>
+{%- endif -%}

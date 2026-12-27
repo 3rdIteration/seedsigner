@@ -18,7 +18,7 @@ remembering its index.
    parent seed, to reproduce the child.
 5. SeedSigner derives the child and shows it. You can:
    - Verify/transcribe the words as a backup, or
-   - **Finalize** it into memory to use immediately.
+   - Choose **Finalize child** to load it into memory and use it immediately.
 
 ## Use the child seed
 

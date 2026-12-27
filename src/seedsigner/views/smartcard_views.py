@@ -784,7 +784,9 @@ class ToolsSmartcardInfoView(View):
 
         setup_done = status.get("setup_done")
         if setup_done is not None:
-            setup_str = _("Done") if setup_done else _("Not done")
+            # Not "Done": many languages translate that as the verb on a button
+            # TRANSLATOR_NOTE: State of a smartcard's initial setup, e.g. "Setup: Completed"
+            setup_str = _("Completed") if setup_done else _("Not done")
             if card_type == "Satochip" and "is_seeded" in status:
                 setup_str += _(" (seeded)") if status["is_seeded"] else _(" (unseeded)")
             info_lines.append(_("Setup: {}").format(setup_str))

@@ -41,7 +41,7 @@ To erase a card before recycling it:
 
   ![Wipe (Random)](../img/guide/microsd/ToolsMicroSDWipeRandomView.png)
 
-Choose how much to write: **64 MB**, **256 MB**, or **All**.
+Choose how much to write: **64MB**, **256MB**, or **All**.
 
 ## Related
 

@@ -1,0 +1,1493 @@
+# Swahili translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: sw\n"
+"Language-Team: sw <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "Tafuta kwenye nyaraka"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "Yaliyomo"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "Hazina kwenye GitHub"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "Ukurasa huu bado haujatafsiriwa wote. Sehemu ambazo hazijatafsiriwa zinaonyeshwa kwa Kiingereza."
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "Nyaraka za SeedSigner + Satochip"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "Nyaraka za watumiaji wa fork ya SeedSigner + Satochip: applet za kadi janja, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, kitengeneza nywila, miongozo ya haraka ya GPG na nakala rudufu ya seed, pamoja na nyaraka za SeedSigner OS."
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "Imetolewa chini ya leseni ya MIT. Sehemu ya SeedSigner OS imenakiliwa kutoka hazina ya seedsigner-os kwenye commit iliyowekwa kwa toleo hili."
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "Mwanzo"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "Miongozo ya haraka"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "Miongozo ya hatua kwa hatua, kuanzia kusakinisha applet hadi kuhifadhi nakala ya seed."
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "Kadi janja"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "Applet za JavaCard, visomaji na aina za kadi zinazotumika."
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "Seed na nakala rudufu"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "Vielelezo, SLIP-39, BIP85, SeedQR na urejeshaji wa seed."
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "Zana"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "Kitengeneza nywila, QR ya maandishi, zana za MicroSD na zana za GPG."
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "Maunzi"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "Cha kununua, kuunganisha, majukwaa yanayotumika na nyaya."
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "Kujenga na uundaji"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "Kujenga programu kwa Raspberry Pi OS, kuandaa kifaa na vidokezo vya wasanidi."
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "Nyaraka za SeedSigner OS, picha ndogo ya Linux inayoendesha kifaa, zilizonakiliwa kutoka hazina ya seedsigner-os kwenye commit iliyowekwa. Kujenga na kuthibitisha picha ni kwa watumiaji; kurasa za kina zaidi ni za uundaji wa OS."
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "Kujenga picha ya kadi ya SD"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Nyaraka za kujenga na uundaji kwa bodi za Luckfox Pico, pamoja na secure boot na uthibitishaji wa matoleo."
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox: kujenga na uundaji"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "Hapa kuna maelezo ya vipengele ambavyo fork hii inaongeza kwenye SeedSigner ya kawaida, hasa kadi janja, pamoja na miongozo ya haraka ambayo watumiaji wengi wanahitaji na nyaraka za kujenga, kuunda na kuunganisha maunzi yako mwenyewe."
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "Je, wewe ni mgeni kwa kadi janja? Anza na [rejea ya applet](./javacard_applets.md) ili kuamua cha kusakinisha, kisha fuata mwongozo unaofaa hapa chini."
+
+#: docs/README.md
+msgid "Guide"
+msgstr "Mwongozo"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "Unachokuelekeza"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – Kusakinisha applet kwenye JavaCard za DIY](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "Kuandaa kadi na kusakinisha SeedKeeper (na nyingine)"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – Mnemonic kwenye SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "Kutengeneza seed, kuihifadhi na kuipakia tena"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – Kielelezo cha multisig kwenye SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "Kupakia, kuhifadhi na kupakia tena kielelezo"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – Kuanzisha Satochip kwa seed](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "Kuweka seed kwenye Satochip na kuhamisha xpub"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – Nywila iliyotengenezwa kwenye SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "Kutengeneza nywila na kuihifadhi kwenye kadi"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – Usanidi wa kwanza wa kadi ya DIY](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "Funguo za GlobalPlatform na kufunga kadi"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – Nakala rudufu ya SLIP-39](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "Kugawanya na kuhifadhi vipande vya SLIP-39"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – Seed tanzu ya BIP85](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "Kutoa pochi tanzu kutoka kwa seed kuu"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – Nakala rudufu ya SeedQR](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "Kunakili seed kwenye SeedQR"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – Kuandika kadi ya MicroSD](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "Kuandika na kuthibitisha picha ya SeedSigner kwenye kifaa chenyewe"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "Rejea ya vipengele"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[Applet za JavaCard zilizojumuishwa](./javacard_applets.md) — kila CAP ni nini na ipi ya kusakinisha"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[Uunganishaji na usakinishaji wa kadi janja](./smartcard_support_installation.md) — visomaji, nyaya, mahitaji ya kujenga"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "Seed na nakala rudufu"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[Vielelezo vya multisig](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[Vipande vya SLIP-39](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[Seed tanzu za BIP85](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[Miundo ya SeedQR](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[Uthibitishaji wa dadu](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Electrum seeds](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[Kutia sahihi kwa WIF na BIP38](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[Kitengeneza nywila](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[Zana ya QR ya maandishi](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[Zana za MicroSD](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[Zana za GPG](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[Watia sahihi wa GPG wanaoaminika](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[Historia ya matoleo ya BIP85 GPG](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[Orodha ya ununuzi](./shopping_list.md) — cha kununua, pamoja na viungo vya maduka"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[Ununuzi na uunganishaji wa maunzi](./hardware.md) — majukwaa na bodi, makasha na uunganishaji"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[Majukwaa ya maunzi yanayotumika](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[Usanidi wa IO](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[Betri](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[Maunzi ya zamani](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "Kujenga na uundaji"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[Kujenga picha za SeedSigner OS](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[Kujenga kwenye Raspberry Pi OS](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[Kuandaa kifaa cha uundaji](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[Hazina na matoleo](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[Uigaji kwenye kompyuta](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[Vidokezo vya wasanidi](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[Muundo wa msimbo](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "Nyaraka za SeedSigner OS"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "Mfumo endeshi wa vifaa vya SeedSigner uko kwenye hazina tofauti, [seedsigner-os](https://github.com/3rdIteration/seedsigner-os). Nyaraka zake hunakiliwa kwenye tovuti hii inapojengwa, kutoka commit ileile ya OS inayotumika kujenga toleo hili. Zinaeleza jinsi picha za OS zinavyojengwa, kuthibitishwa na kuimarishwa: ni muhimu kwa watumiaji wanaoandika au kuzalisha upya picha rasmi, na pili kwa uundaji wa OS."
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[Kujenga picha ya kadi ya SD](./os/building.md) — mwongozo wa haraka wa ujenzi unaorudiwa na usanidi wa bodi"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[Wasifu wa ujenzi](./os/build_profiles.md) — wasifu wa dev, usio wa dev na wa kadi janja"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[Kurudiwa kwa ujenzi](./os/reproducibility.md) — kuthibitisha kwamba ujenzi unalingana na picha iliyochapishwa"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[Zana za DIY](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[RNG ya maunzi (hwrng)](./os/hwrng.md) — jinsi entropi ya maunzi inavyofika kwenye programu"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[Muundo wa hazina](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[Mtiririko wa uundaji](./os/dev_workflow.md) — mizunguko ya docker ya haraka zaidi, usanidi wa dev, SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[Kujenga bila Docker](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[Kubinafsisha Buildroot](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico: kujenga na uundaji](./os/luckfox/README.md) — pamoja na [secure boot](./os/luckfox/secure-boot.md), [kuthibitisha toleo](./os/luckfox/verifying-a-release.md) na [kutia sahihi bila mtandao](./os/luckfox/airgapped-signing.md)"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "Urekebishaji wa betri (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "Seed tanzu za BIP85"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "Pakia seed **kuu**."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "Chagua idadi ya maneno ya seed tanzu: **12**, **18** au **maneno 24**."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "**BIP-85 child seeds** lazima iwe imewashwa kwenye **Settings → Advanced** (huwashwa kwa chaguo-msingi)."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "Kuskani PSBT ili kuitia sahihi."
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "Kurasa zinazohusiana"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "Historia ya matoleo ya BIP85 GPG"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "Maelezo"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "Kujenga picha za SeedSigner OS"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "Muundo wa msimbo"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "Kuchunguza programu inapoanguka (kwa wataalamu)"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "Hali ya uigaji kwenye kompyuta"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "Kuandaa kifaa cha uundaji"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "Vidokezo vya wasanidi"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "Kuthibitisha utengenezaji wa seed kwa dadu"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Matumizi ya vifungu vya seed vya Electrum"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "Vipengele vinavyopangwa"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "Watia sahihi wa GPG wanaoaminika kwa mradi"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "Ununuzi na uunganishaji wa maunzi"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "Majukwaa ya maunzi yanayotumika"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "Rejea ya usanidi wa IO"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "Applet za JavaCard zilizojumuishwa"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "Nenda kwenye **Tools → Smartcard Tools → DIY Tools**."
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "Chagua **Install Applet**."
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "Marekebisho ya maunzi ya zamani"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "Onyo la uthibitishaji"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "Vielelezo vya multisig"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "Miundo ya QR"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "Mwongozo wa haraka 01 — Kusakinisha applet kwenye JavaCard za DIY"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "Mwongozo huu unachukua JavaCard tupu (kwa mfano J3H145) na kusakinisha applet ya **SeedKeeper** ili SeedSigner iweze kuhifadhi seed ndani yake. Hatua hizohizo husakinisha Satochip, Satodime, Keycard, Specter-DIY na SmartPGP; faili ya `.cap` tu ndiyo hubadilika."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "Soma kwanza [Applet za JavaCard zilizojumuishwa](../javacard_applets.md) ikiwa huna uhakika usakinishe applet ipi. Kwa SeedKeeper, karibu hakika unahitaji `SeedKeeper-0.2-official.cap` (ya kawaida) au `SeedKeeper-Ndef-v0.2-0.1.cap` (inaongeza tabia ya lebo ya NFC)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "Unachohitaji"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "JavaCard tupu au iliyofutwa."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "Kisomaji cha kadi janja kilichounganishwa na SeedSigner. **Kisomaji cha USB cha kugusa** ndicho cha kuaminika zaidi kwa kusakinisha; kupitia NFC (bila kugusa) kunaweza kuwa si kwa uhakika."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "**Smartcard support** iwe imewashwa (**Settings → Advanced**; huwashwa kwa chaguo-msingi)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "Hatua"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "Weka kadi kwenye kisomaji."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "Chagua applet:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — SeedKeeper ya kawaida."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **pamoja na** NDEF (gusa kufungua programu)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "Ukichagua toleo la SeedKeeper, chagua ukubwa wa hifadhi. **8 KB** ndio chaguo-msingi na unatosha kwa watumiaji wengi:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "Ukubwa"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "Ikiwa ni lazima tu; siri chache sana"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "Chaguo-msingi linalopendekezwa"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "Kwa seed au vielelezo vingi"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "Subiri skrini ya mafanikio. Sasa applet iko kwenye kadi."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "Kuthibitisha applet"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "Nenda kwenye **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "Hakikisha **aina** ni `SeedKeeper` na **toleo** ni `0.2-0.1`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "Applet za v0.1 na v0.2 zote huonyesha toleo la applet 0.1. Kinachozitofautisha kweli ni toleo dogo la **itifaki** (v0.1 → `0.1`, v0.2 → `0.2`). Ukiona `0.1`, ulisakinisha toleo la zamani la v0.1."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "Matumizi ya kwanza: weka PIN"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "Operesheni ya kwanza ya SeedKeeper hukuomba uweke **New Card PIN** (unaingiza mara mbili). Itunze vizuri: PIN haiwezi kurejeshwa."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "Kukitokea tatizo"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**\"Hakuna kadi janja iliyogunduliwa\"** — weka kadi upya, kagua kisomaji, au jaribu aina nyingine ya kisomaji. Kwenye NFC, sogeza kadi polepole au karibu zaidi."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**Usakinishaji unashindwa kwenye kisomaji kisichogusa** — jaribu kisomaji cha USB cha kugusa."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**Ulifunga kadi kwa funguo zako za GlobalPlatform** — tazama [Mwongozo wa haraka 06 — Usanidi wa kwanza wa kadi ya DIY](./06-diy-card-first-time.md)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**SeedKeeper v0.1 iliyojaa haipati nafasi kwa kufuta siri** — sakinisha upya applet ya v0.2. Tazama [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[Applet za JavaCard zilizojumuishwa](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[Mwongozo wa haraka 02 — Mnemonic kwenye SeedKeeper](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "Mwongozo wa haraka 02 — Kutengeneza mnemonic na kuihifadhi kwenye SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "Mwongozo huu unatengeneza seed mpya ya BIP-39 kwenye SeedSigner, unaihifadhi kwenye kadi ya SeedKeeper na kuipakia tena."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Kadi ya SeedKeeper yenye applet na PIN iliyowekwa ([Mwongozo wa haraka 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "Seed utakayotengeneza itakuwa kwenye kadi. SeedSigner haihifadhi chochote, hivyo **kadi inaweza kuwa nakala yako pekee**. Itunze ipasavyo."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "Sehemu ya 1 — Kutengeneza seed"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "Kwenye skrini ya mwanzo chagua **Tools**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "Chagua **New seed** (entropi ya kamera) au **New seed** (entropi ya dadu)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "Menyu ya zana"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "Chagua urefu wa mnemonic (maneno 12/15/18/21/24)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "Tengeneza entropi (piga picha ya mandhari yenye vitu tofauti kwa kamera, au ingiza matokeo ya dadu)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "SeedSigner huonyesha maneno. Yaandike na uyathibitishe, kisha kamilisha seed."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "Chaguo za seed"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "Sehemu ya 2 — Kuhifadhi seed kwenye SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "Kwenye skrini ya **chaguo za seed**, chagua **Backup seed**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "Chagua **To SeedKeeper**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "Ingiza PIN ya kadi ukiombwa (au weka mpya ikiwa kadi ni tupu)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "Ingiza **Seed Label**. Chaguo-msingi ni alama ya kidole; jina kama `savings` ni rahisi kulitambua baadaye."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "Mfano wa kuhifadhi nywila"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "Subiri **Secret Saved**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "Seed (seed kuu, orodha ya maneno na neno siri) sasa iko kwenye kadi. Unaweza kurudia kwa kadi ya pili kama nakala ya ziada."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "Sehemu ya 3 — Kupakia seed tena"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "Ingiza PIN ya kadi ukiombwa."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "Chagua siri kwenye orodha ya **Select Secret**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "Seed inapakiwa kwenye kumbukumbu. Hakikisha alama ya kidole inalingana na seed uliyohifadhi."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "Hiari — kukagua yaliyomo kwenye kadi"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** au **View Secrets on Card** ili kuthibitisha kwamba siri iliandikwa."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "Nafasi iliyobaki"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[Mwongozo wa haraka 09 — Nakala rudufu ya SeedQR](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "Mwongozo wa haraka 03 — Kupakia kielelezo cha multisig na kukihifadhi kwenye SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "Kielelezo cha pochi huiambia SeedSigner hasa jinsi pochi ya multisig ilivyo. Ukikihifadhi kwenye SeedKeeper, unaweza kujenga upya mwonekano wa pochi (na kichunguzi chake cha anwani) kwenye SeedSigner yoyote bila kuskani kielelezo kutoka kwenye kompyuta kila mara."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Kadi ya SeedKeeper yenye applet ([Mwongozo wa haraka 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "Kielelezo kilichohamishwa kutoka kwa mratibu wako (Sparrow, Specter Desktop, Nunchuk, …) kama msimbo wa QR."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "Sehemu ya 1 — Kupakia kielelezo"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "Kwenye mratibu wako, hamisha kielelezo cha pochi kama msimbo wa QR."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "Kwenye SeedSigner, kiskani kupitia **Scan**, au nenda kwenye **Tools → Address explorer → Scan wallet descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "Ikiwa unapakia kutoka kwenye kadi, tazama Sehemu ya 3."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "Kagua **muhtasari wa kielelezo**: kanuni ya multisig (mf. `2 of 3`) na alama za vidole za funguo."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "Sehemu ya 2 — Kuhifadhi kielelezo kwenye SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "Kielelezo kikiwa kimepakiwa, nenda kwenye **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "Ingiza **Descriptor Label** (mf. `family-2of3`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "Subiri skrini ya mafanikio (`Multisig Descriptor Exported`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "Kwenye kadi ya **SeedKeeper v0.2**, kielelezo huhifadhiwa kama siri moja. Kwenye kadi ya zamani ya v0.1, SeedSigner hukigawanya kuwa kiolezo cha `msig_desc_…` na kiingizo cha `xpub_…` kwa kila ufunguo, na kukiunganisha tena wakati wa kupakia. Huandika tu siri ambazo bado hazipo."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "Sehemu ya 3 — Kupakia kielelezo tena"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "Nenda kwenye **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "Chagua kielelezo chako."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "Utafika kwenye muhtasari wa kielelezo."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "Sehemu ya 4 — Kukitumia kwenye kichunguzi cha anwani"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "Kwenye muhtasari wa kielelezo chagua **Address explorer**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "Chagua **Receive addresses** au **Change addresses**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "Linganisha anwani na mratibu wako. Zikilingana, kielelezo ni sahihi na pochi imesanidiwa sawa pande zote mbili."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "Kielelezo kilichopakiwa hubaki kinapatikana kwa kichunguzi cha anwani hadi ukifute kwa **Tools → Clear Multisig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[Vielelezo vya multisig](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "Mwongozo wa haraka 04 — Kuanzisha kadi ya Satochip kwa seed"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Satochip huhifadhi seed kwenye kadi na inaweza kutia sahihi nayo. Mwongozo huu unaweka seed kwenye Satochip na kuonyesha inafanya kazi kwa kuhamisha xpub."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "Kadi tupu ya Satochip (yenye `SatoChip-0.12-official.cap`) — tazama [Mwongozo wa haraka 01](./01-install-applets-diy-javacard.md)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "**Smartcard support** na **Satochip support** ziwe zimewashwa (zote huwashwa kwa chaguo-msingi)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "Seed unayotaka kuhifadhi. Satochip inaweza kuwekewa seed **mara moja** tu; ili kuibadilisha ni lazima urejeshe kadi kwenye mipangilio ya kiwandani au usakinishe upya applet."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "Pakia seed kwenye SeedSigner (itengeneze, iskani, ipakie kutoka SeedKeeper, au iandike)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "Nenda kwenye **Tools → Smartcard Tools → Satochip Functions**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Menyu ya Satochip"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "Chagua **Initialise with Seed**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "Ikiwa kadi ni tupu, SeedSigner huonya kwamba haijaanzishwa na kukuomba uweke **New Card PIN**. PIN za Satochip ni za nambari; ikumbuke."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "Kwenye skrini ya **Seed to Import**, chagua seed iliyopakiwa juu ya orodha (hapa unaweza pia kuskani au kuandika seed). Kwa seed ya SLIP-39, chagua **SLIP-39 Shares**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "Subiri **Seed Imported**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "Ikiwa kadi tayari ina seed, utaona **Already Seeded**. Weka upya kadi (**Satochip Functions → Card Settings → Factory Reset Card**) ikiwa kweli unataka seed tofauti. **Kurejesha mipangilio ya kiwandani hufuta funguo za kadi.**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "Thibitisha kwa **Satochip Functions → View Master Fingerprint** — inapaswa kulingana na alama ya kidole ya seed."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "Kuhamisha xpub kwa pochi ya kutazama tu"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "Chagua **Single Sig** au **Multisig**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "Chagua aina ya hati."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "Kuhamisha xpub: aina ya hati"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "Chagua mratibu au muundo wa QR, kubali onyo, na kagua maelezo ya utoaji."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "Skani QR ya xpub kwenye pochi yako."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "Hiari — kukagua kadi"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info** huonyesha aina ya kadi, toleo, majaribio ya PIN, hali ya seed na sera ya NFC."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "Mwongozo wa haraka 05 — Kutengeneza nywila na kuihifadhi kwenye SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "Mwongozo huu unatengeneza nywila imara kwa kitengeneza nywila, kisha unaihifadhi kwenye kadi ya SeedKeeper ili uweze kuisoma baadaye."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Kadi ya SeedKeeper yenye PIN iliyowekwa ([Mwongozo wa haraka 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator** inapatikana kwenye kila toleo, bila mipangilio maalum."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "Sehemu ya 1 — Kutengeneza nywila"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "Nenda kwenye **Tools → Password Generator**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "Chagua **Password Type**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "Kwa sentensi utakayoandika tena, **Diceware-BIP39** ni chaguo zuri; kwa herufi za nasibu, chagua **Base64** au **Custom**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "Chagua **uimara** (biti 64 / 128 / 256) na, kwa aina zinazotumia maneno, **kitenganishi**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "Chagua **chanzo cha entropi**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG** ndicho cha haraka zaidi. Ikiwa kifuatiliaji cha RNG cha kifaa kimegundua tatizo kwenye chanzo, utengenezaji husimama kwa **System RNG Error** badala ya kutoa nywila dhaifu."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera** hutumia kelele ya kamera; isogeze juu ya mandhari yenye vitu tofauti."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice** hukuomba uingize matokeo."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85** huitoa kwa njia isiyobadilika kutoka kwa seed iliyopakiwa."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "Kagua nywila iliyotengenezwa. Inaonyeshwa kwenye skrini; ukichagua aina inayofaa kwa QR, unaweza pia kutumia **Show as QR**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "Sehemu ya 2 — Kuihifadhi kwenye SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "Kwenye skrini ya kukagua/kuhifadhi, chagua **Save to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "Ingiza **Password Name** (lebo, mf. `exchange-login`)."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "Subiri **Password saved to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "Sehemu ya 3 — Kuisoma tena"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "Chagua lebo ya nywila."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "Itazame kama maandishi, au ionyeshe kama msimbo wa QR."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "Muhimu"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "Nywila iliyohifadhiwa kwenye kadi pekee hupotea kadi ikipotea. Weka nakala tofauti ya urejeshaji ya kila kitu muhimu. SeedKeeper ni ya urahisi, si mkakati wa nakala rudufu peke yake."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[Kitengeneza nywila](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "Mwongozo wa haraka 06 — Usanidi wa kwanza wa kadi ya DIY (funguo za GlobalPlatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "JavaCard tupu hulindwa na funguo za GlobalPlatform. Hadi uzibadilishe, kadi hutumia **funguo-msingi za wasanidi** zinazojulikana na wote, hivyo yeyote mwenye kisomaji anaweza kusakinisha upya au kufuta applet yako. Mwongozo huu unaweka funguo zako mwenyewe."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "Fanya hivi **baada ya** kusakinisha applet unazotaka. Kadi ikishafungwa kwa funguo zako, kusakinisha au kuondoa applet kutahitaji funguo hizo."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Kadi ambayo tayari ina applet ([Mwongozo wa haraka 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. Kutengeneza funguo"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set** (au **Generate Single Key**)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "**Seti ya funguo** ina funguo za ENC/MAC/DEK."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "**Ufunguo mmoja** ni ufunguo mmoja wa baiti 16."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD** huandika `javacard-keys.txt` kwenye mzizi wa kadi. Unaweza pia kuzihifadhi kwenye SeedKeeper (**To Seedkeeper**), ambako huwekwa kwa kiambishi `jc_keys_`."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**Hifadhi nakala ya funguo hizi.** Ukifunga kadi kwa funguo ambazo huwezi kuzizalisha tena, hutaweza tena kusakinisha au kuondoa applet kwenye kadi hiyo."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. Kufunga kadi"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "Thibitisha. SeedSigner hujitambulisha kwa funguo-msingi, huandika funguo zako za ENC/MAC/DEK, na kadi inafungwa."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "Hakikisha kwa kujaribu **Install Applet** tena — itashindwa ikiwa funguo hazijapakiwa."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. Kufungua (kurudi kwenye funguo-msingi)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "Ukihitaji kuingia tena, au ukitaka kurudisha kadi kwenye hali inayojulikana:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "Pakia kwanza funguo zako (ikiwa kadi imefungwa): **Card Keys → Load Keys**, kisha chagua **From MicroSD** au **From Seedkeeper**."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**. Kifaa hujitambulisha kwa funguo zilizopakiwa na kurudisha kadi kwenye **funguo-msingi za wasanidi** (`404142434445464748494A4B4C4D4E4F`)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "Kumbuka kwamba sasa kadi haina ulinzi tena."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**Kufungua kadi huirudisha kwenye funguo-msingi za wasanidi.** Fanya hivyo tu kwa kadi unayotaka kuiacha wazi, au ifunge tena mara moja."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. Kufuta funguo zilizopakiwa"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys** husahau funguo zilizo kwenye kumbukumbu. Itumie ukimaliza ili funguo zisibaki kwenye RAM."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[Applet za JavaCard zilizojumuishwa](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[Uunganishaji na usakinishaji wa kadi janja](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "Mwongozo wa haraka 07 — Nakala rudufu ya SLIP-39"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "SLIP-39 hugawanya seed kuwa vipande; idadi ya chini (kizingiti) inahitajika ili kuijenga upya. Mwongozo huu unatengeneza nakala ya 2 kati ya 3 na kuhifadhi vipande kwenye kadi za SeedKeeper."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "SLIP-39 **imezimwa kwa chaguo-msingi**. Washa kwanza **SLIP39 seeds** kwenye **Settings → Advanced**. Washa **Extendable SLIP39 shares** ikiwa unapanga kupanua nakala baadaye."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "Sehemu ya 1 — Kutengeneza vipande"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "Nenda kwenye **Tools** na uchague **SLIP39 seed** (kamera) au **SLIP39 seed** (dadu)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "Chagua urefu (maneno 20 au 33) na mpangilio wa vipande. Kwa `2 of 3` rahisi, chagua vipande 3 vyenye kizingiti cha 2."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "Tengeneza entropi na uandike vipande, au endelea ili kuvihifadhi."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "Sehemu ya 2 — Kuhifadhi vipande kwenye SeedKeeper"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "Kuna njia mbili:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**Wakati wa kutengeneza** — vipande vikishatengenezwa, hifadhi kila kimoja kwenye kadi kwa zamu."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**Kutoka kwa seed ya SLIP-39 iliyopakiwa** — pakia seed (tazama hapa chini), chagua **Backup seed → To SeedKeeper** kisha kipande cha kuhifadhi."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "SeedSigner huhifadhi kila kipande kama siri yake yenye lebo (`SLIP39:<label>`). Kipande kimoja pekee hakina faida; lengo ni kuvisambaza kwenye kadi na mahali tofauti."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "Sehemu ya 3 — Kuunganisha vipande tena"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "Ingiza vipande hadi ufikie kizingiti. Unaweza kuchanganya njia hizi:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**Maandishi** — andika maneno."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — skani QR ya kipande."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — pakia kipande kilichohifadhiwa."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "SeedSigner hujenga upya seed na kuonyesha alama yake ya kidole."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "Sehemu ya 4 — Hiari: kuweka matokeo kwenye Satochip"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "Seed iliyounganishwa ikiwa kwenye kumbukumbu, tumia **Satochip Functions → Initialise with Seed** na uchague seed (au **SLIP-39 Shares**). Tazama [Mwongozo wa haraka 04](./04-satochip-init-with-seed.md)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[Vipande vya SLIP-39](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "Mwongozo wa haraka 08 — Seed tanzu ya BIP85"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) hutoa seed tanzu kutoka kwa seed kuu. Unahifadhi nakala ya seed kuu mara moja na unaweza kuzalisha tanzu yoyote kwa kukumbuka faharasa yake."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "Kwenye skrini ya **chaguo za seed**, chagua **BIP-85 child seed**."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "Chagua **faharasa** (0, 1, 2, …). Iandike: unaihitaji pamoja na seed kuu ili kuzalisha seed tanzu tena."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "SeedSigner hutoa seed tanzu na kuionyesha. Unaweza:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "Kuthibitisha au kunakili maneno kama nakala rudufu, au"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "Kuchagua **Finalize child** ili kuipakia kwenye kumbukumbu na kuitumia mara moja."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "Kutumia seed tanzu"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "Seed tanzu iliyokamilishwa hufanya kazi kama seed nyingine yoyote:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "**Export xpub** kwenye pochi ya kutazama tu."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "**Backup seed** kwa maneno, SeedQR, au kwenye SeedKeeper."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "**Huhitaji** kuhifadhi nakala ya kila seed tanzu: seed kuu na faharasa vinatosha. Linda seed kuu: yeyote aliye nayo anaweza kuzalisha tanzu zote."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[Seed tanzu za BIP85](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "Mwongozo wa haraka 09 — Nakala rudufu ya SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "**SeedQR** huweka kifungu cha seed kama QR unayoweza kuiskani tena kwenye SeedSigner papo hapo. Kuna miundo miwili: **ya kawaida** (maneno kama nambari za desimali) na **fupi** (heksadesimali). Ya kawaida inaweza kunakiliwa kwa mkono; fupi ni ndogo zaidi."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "Sehemu ya 1 — Kuchagua muundo na kunakili"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "Pakia seed na uchague **Backup seed → Export as SeedQR**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "Chagua muundo wa SeedQR (wa kawaida au fupi) na ukubwa."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "**Compact SeedQR** lazima iwe imewashwa kwenye **Settings → Advanced** ili ionekane."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "SeedSigner huonyesha QR kama gridi. Chaguo:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**QR nzima** — huonyesha msimbo wote kwa printa au kamera."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**Iliyokuzwa** — hupitia moduli moja moja ili uzinakili kwa mkono kwenye kiolezo kilichochapishwa."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "Nakili kwa uangalifu ukitumia violezo vya kuchapisha:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "Ya kawaida: maneno 12 = 25×25; maneno 24 = 29×29."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "Fupi: maneno 12 = 21×21; maneno 24 = 25×25."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "Violezo viko kwenye [Violezo vya SeedQR vya kuchapisha](../seed_qr/printable_templates/) na vimeelezwa kwenye [README ya SeedQR](../seed_qr/README.md)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "Sehemu ya 2 — Kuthibitisha SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "SeedSigner inaweza kuiskani SeedQR tena na kuthibitisha kwamba inatoa seed ileile. Tumia **Confirm SeedQR** mwishoni mwa mchakato kuskani msimbo wako ulioandikwa kwa mkono kabla ya kuutegemea kama nakala rudufu."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "Sehemu ya 3 — Kupakia kutoka kwa SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR** (au **Scan a seed**)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "Elekeza kamera kwenye SeedQR."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "SeedSigner hupakia seed na kuonyesha alama yake ya kidole."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "SeedQR hazijasimbwa. Zihifadhi kama maneno yaliyoandikwa: ikiwezekana nje ya mtandao na mahali palipolindwa."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[Miundo ya SeedQR](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[Uthibitishaji wa dadu](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "Mwongozo wa haraka 10 — Kuandika kadi ya MicroSD"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools** inaweza kuandika picha ya SeedSigner iliyojumuishwa kwenye kadi ya MicroSD na kuithibitisha, bila kompyuta."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "Kwenye bodi nyingi, SeedSigner yenyewe huendeshwa kutoka MicroSD, hivyo unahitaji njia ya kuunganisha kadi **lengwa** kifaa kikiwa kimewashwa. Isipowezekana, tumia Balena Etcher au Raspberry Pi Imager kwenye kompyuta. Kwenye uigaji wa kompyuta, zana za MicroSD hazipatikani."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "Kuandika picha"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "Nenda kwenye **Tools → MicroSD Tools → Flash Image**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "Chagua picha ya kuandika (picha rasmi zilizojumuishwa na SeedSigner OS zimeorodheshwa)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "Chagua kadi lengwa."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "Thibitisha na usubiri uandishi umalizike. Kuandika **hufuta na kuandika juu ya kadi lengwa yote**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "Kuthibitisha kadi iliyoandikwa hivi punde"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "Soma onyo na uendelee."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "SeedSigner hulinganisha kadi na picha inayojulikana na kuripoti kama zinalingana."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "Kufuta kadi"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "Kufuta kadi kabla ya kuitumia tena:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — andika sufuri juu yake."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — andika data ya nasibu juu yake (imara zaidi)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "Chagua kiasi cha kuandika: **64MB**, **256MB** au **All**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[Zana za MicroSD](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[Hazina na matoleo yanayoendana](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[Kuthibitisha ulichopakua](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "Kujenga kwenye Raspberry Pi OS"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "Taarifa za urejeshaji wa SeedSigner"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "Mpangilio wa hazina na matoleo yanayoendana"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Matumizi ya Satodime"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "Maelezo ya kiufundi ya muundo wa SeedQR"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "Orodha ya ununuzi"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "Kuhifadhi seed kwenye kadi janja"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "Zana ya QR ya maandishi"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "Kushiriki intaneti na Pi Zero 1.3 kwa USB"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "Kutia sahihi kwa funguo za WIF na BIP38"
+

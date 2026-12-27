@@ -1,0 +1,1493 @@
+# Japanese translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "ドキュメントを検索"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "目次"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "GitHub のリポジトリ"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "このページの翻訳はまだ完了していません。未翻訳の部分は英語で表示されます。"
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "SeedSigner + Satochip ドキュメント"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "SeedSigner + Satochip フォークのユーザー向けドキュメントです。スマートカード用アプレット、SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY、パスワード生成、GPG とシードバックアップのクイックスタート、SeedSigner OS のドキュメントを収録しています。"
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "MIT ライセンスで公開しています。SeedSigner OS のセクションは、このリリースに固定されたコミットの seedsigner-os リポジトリから取り込んでいます。"
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "ホーム"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "クイックスタート"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "アプレットのインストールからシードのバックアップまでの手順ガイドです。"
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "スマートカード"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "JavaCard アプレット、リーダー、対応カードの種類。"
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "シードとバックアップ"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "ディスクリプタ、SLIP-39、BIP85、SeedQR、シードの復元。"
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "ツール"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "パスワード生成、テキスト QR、MicroSD ツール、GPG ツール。"
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "ハードウェア"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "購入するもの、組み立て、対応プラットフォーム、配線。"
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "ビルドと開発"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "Raspberry Pi OS 向けのアプリのビルド、デバイスのセットアップ、開発のヒント。"
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "SeedSigner OS（デバイスで動作する最小構成の Linux イメージ）のドキュメントです。固定されたコミットの seedsigner-os リポジトリから取り込んでいます。イメージのビルドと検証は一般ユーザー向け、より詳しいページは OS 開発者向けです。"
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "SD カードイメージのビルド"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Luckfox Pico ボード向けのビルドと開発のドキュメント。セキュアブートとリリースの検証を含みます。"
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox のビルドと開発"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "このフォークが標準の SeedSigner に追加した機能を、スマートカードを中心に説明しています。多くの方に必要なクイックスタートと、ビルド、開発、ハードウェアの自作に関するドキュメントもあります。"
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "スマートカード機能が初めての方は、まず[アプレットの説明](./javacard_applets.md)を読んで何をインストールするかを決め、下の該当するクイックスタートに進んでください。"
+
+#: docs/README.md
+msgid "Guide"
+msgstr "ガイド"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "内容"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – 自作 JavaCard にアプレットをインストール](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "カードを準備して SeedKeeper などをインストールする"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – ニーモニックを SeedKeeper に保存](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "シードを作成し、保存して、読み込み直す"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – マルチシグのディスクリプタを SeedKeeper に保存](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "ディスクリプタを読み込み、保存して、再度読み込む"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – Satochip をシードで初期化](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "Satochip にシードを入れて xpub をエクスポートする"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – 生成したパスワードを SeedKeeper に保存](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "パスワードを生成してカードに保存する"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – 自作カードの初回セットアップ](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "GlobalPlatform 鍵とカードのロック"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – SLIP-39 バックアップ](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "SLIP-39 シェアの分割と保存"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – BIP85 子シード](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "親シードから子ウォレットを導出する"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – SeedQR バックアップ](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "シードを SeedQR に書き写す"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – MicroSD カードの書き込み](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "デバイス上で SeedSigner イメージを書き込み、検証する"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "機能リファレンス"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[付属の JavaCard アプレット](./javacard_applets.md) — 各 CAP の内容と、どれをインストールするか"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[スマートカードの統合とインストール](./smartcard_support_installation.md) — リーダー、配線、ビルドの前提条件"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "シードとバックアップ"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[マルチシグのディスクリプタ](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[SLIP-39ｼｪｱ](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[BIP85 子シード](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[SeedQR の形式](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[サイコロの検証](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Electrum用ｼｰﾄﾞ](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[WIF と BIP38 での署名](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[ﾊﾟｽﾜｰﾄﾞ生成](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[テキスト QR ツール](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[MicroSD道具箱](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[GPG道具箱](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[信頼できる GPG 署名者](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[BIP85 GPG のバージョン履歴](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[買い物リスト](./shopping_list.md) — 購入するものとショップへのリンク"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[ハードウェアの購入と組み立て](./hardware.md) — プラットフォームとボードの選択、ケース、組み立て"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[対応ハードウェアプラットフォーム](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[IO 設定](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[バッテリー](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[旧型ハードウェア](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "ビルドと開発"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[SeedSigner OS イメージのビルド](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[Raspberry Pi OS でのビルド](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[開発用デバイスのセットアップ](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[リポジトリとリリース](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[デスクトップシミュレーション](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[開発者向けのヒント](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[コードの構成](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "SeedSigner OS のドキュメント"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "SeedSigner デバイスで動作する OS は、別のリポジトリ [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) にあります。そのドキュメントは、このリリースのビルドに使われるものと同じ OS コミットから、サイト生成時に取り込まれます。OS イメージのビルド、検証、堅牢化の方法を説明しており、公式イメージを書き込む方や再現する方、そして OS の開発に役立ちます。"
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[SD カードイメージのビルド](./os/building.md) — 再現可能なビルドのクイックスタートとボード設定"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[ビルドプロファイル](./os/build_profiles.md) — dev、非 dev、スマートカードの各プロファイル"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[再現性](./os/reproducibility.md) — ビルド結果が公開イメージと一致するかの検証"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[DIY道具箱](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[ハードウェア RNG (hwrng)](./os/hwrng.md) — ハードウェアのエントロピーがアプリに届く仕組み"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[リポジトリの構成](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[開発の流れ](./os/dev_workflow.md) — docker サイクルの高速化、dev 設定、SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[Docker を使わないビルド](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[Buildroot のカスタマイズ](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico のビルドと開発](./os/luckfox/README.md) — [セキュアブート](./os/luckfox/secure-boot.md)、[リリースの検証](./os/luckfox/verifying-a-release.md)、[エアギャップ署名](./os/luckfox/airgapped-signing.md)を含む"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "バッテリーの校正 (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "BIP85 子シード"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "**親**シードを読み込みます。"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "子シードの単語数を選びます: **12**、**18**、**24 語**。"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "**Settings → Advanced** で **BIP-85 child seeds** が有効になっている必要があります（初期設定で有効）。"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "PSBT をスキャンして署名する。"
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "関連ページ"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "BIP85 GPG のバージョン履歴"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "備考"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "SeedSigner OS イメージのビルド"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "コードの構成"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "クラッシュのデバッグ（上級者向け）"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "デスクトップシミュレーションモード"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "開発用デバイスのセットアップ"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "開発者向けのヒント"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "サイコロによるシード生成の検証"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Electrum シードフレーズのサポート"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "機能ロードマップ"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "プロジェクト別の信頼できる GPG 署名者"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "ハードウェアの購入と組み立て"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "対応ハードウェアプラットフォーム"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "IO 設定リファレンス"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "付属の JavaCard アプレット"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "**Tools → Smartcard Tools → DIY Tools** に進みます。"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "**Install Applet** を選びます。"
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "旧型ハードウェアの改造"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "検証時の警告"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "マルチシグのディスクリプタ"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "QR の形式"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "クイックスタート 01 — 自作 JavaCard にアプレットをインストール"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "空の JavaCard（J3H145 など）に **SeedKeeper** アプレットをインストールし、SeedSigner がシードを保存できるようにします。Satochip、Satodime、Keycard、Specter-DIY、SmartPGP も同じ手順です。違うのは `.cap` ファイルだけです。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "どのアプレットを入れるか迷う場合は、先に[付属の JavaCard アプレット](../javacard_applets.md)をお読みください。SeedKeeper なら、ほとんどの場合 `SeedKeeper-0.2-official.cap`（通常版）か `SeedKeeper-Ndef-v0.2-0.1.cap`（NFC タグ機能を追加）です。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "必要なもの"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "空の、または消去済みの JavaCard。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "SeedSigner に接続したスマートカードリーダー。インストールには **USB 接触型リーダー**が最も確実です。NFC（非接触）では不安定なことがあります。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "**Smartcard support** が有効であること（**Settings → Advanced**、初期設定で有効）。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "手順"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "カードをリーダーに置きます。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "アプレットを選びます:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — 通常の SeedKeeper。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **に加えて** NDEF（タップでアプリを開く）。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "SeedKeeper のビルドを選んだ場合は、保存容量を選びます。初期値の **8 KB** で、ほとんどの方には十分です:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "サイズ"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "やむを得ない場合のみ。保存できるシークレットはごくわずか"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "推奨の初期値"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "多くのシードやディスクリプタ向け"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "成功画面が出るまで待ちます。これでカードにアプレットが入りました。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "アプレットの確認"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info** に進みます。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "**種類**が `SeedKeeper`、**バージョン**が `0.2-0.1` であることを確認します。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "アプレット v0.1 と v0.2 は、どちらもアプレットバージョンを 0.1 と表示します。実際に見分けられるのは**プロトコル**のマイナーバージョンです（v0.1 → `0.1`、v0.2 → `0.2`）。`0.1` と表示されたら、旧版の v0.1 をインストールしています。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "初回使用: PIN の設定"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "SeedKeeper を初めて操作すると、**New Card PIN** の設定を求められます（2 回入力）。PIN は復元できないので、大切に保管してください。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "うまくいかないとき"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**「スマートカードが検出されません」** — カードを置き直す、リーダーを確認する、別の種類のリーダーを試す、のいずれかを行ってください。NFC ではカードをゆっくり、または近づけて動かします。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**非接触型リーダーでインストールに失敗する** — USB 接触型リーダーを試してください。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**独自の GlobalPlatform 鍵でカードをロックした** — [クイックスタート 06 — 自作カードの初回セットアップ](./06-diy-card-first-time.md)をご覧ください。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**満杯の SeedKeeper v0.1 は、シークレットを削除しても空きが増えません** — v0.2 アプレットを再インストールしてください。[SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy) をご覧ください。"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[付属の JavaCard アプレット](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[クイックスタート 02 — ニーモニックを SeedKeeper に保存](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "クイックスタート 02 — ニーモニックを生成して SeedKeeper に保存"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "SeedSigner で新しい BIP-39 シードを作成し、SeedKeeper カードに保存して、読み込み直します。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "アプレットをインストールし、PIN を設定した SeedKeeper カード（[クイックスタート 01](./01-install-applets-diy-javacard.md)）。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "生成したシードはカードに入ります。SeedSigner は何も保存しないため、**カードが唯一のコピーになることがあります**。それに応じて扱ってください。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "パート 1 — シードの作成"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "ホーム画面で **Tools** を選びます。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "**New seed**（カメラのエントロピー）または **New seed**（サイコロのエントロピー）を選びます。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "ツールメニュー"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "ニーモニックの長さを選びます（12/15/18/21/24 語）。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "エントロピーを生成します（カメラで変化に富んだ景色を撮るか、サイコロの目を入力します）。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "SeedSigner に単語が表示されます。書き留めて確認し、シードを確定します。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "シードのオプション"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "パート 2 — シードを SeedKeeper に保存"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "**シードのオプション**画面で **Backup seed** を選びます。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "**To SeedKeeper** を選びます。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "求められたらカードの PIN を入力します（空のカードなら新しく設定します）。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "**Seed Label** を入力します。初期値はフィンガープリントですが、`savings` のような名前にすると後で見つけやすくなります。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "パスワード保存の例"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "**Secret Saved** と表示されるまで待ちます。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "これでシード（マスターシード、単語リスト、パスフレーズ）がカードに入りました。冗長性のために 2 枚目のカードで繰り返すこともできます。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "パート 3 — シードを読み込み直す"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "求められたらカードの PIN を入力します。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "**Select Secret** の一覧からシークレットを選びます。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "シードがメモリに読み込まれます。フィンガープリントが保存したシードと一致することを確認してください。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "任意 — カードの内容の確認"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** または **View Secrets on Card** で、シークレットが書き込まれたことを確認できます。"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "空き容量"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[クイックスタート 09 — SeedQR バックアップ](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "クイックスタート 03 — マルチシグのディスクリプタを読み込んで SeedKeeper に保存"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "ウォレットディスクリプタは、マルチシグウォレットの構成を SeedSigner に正確に伝えます。SeedKeeper に保存しておけば、毎回コンピューターからスキャンしなくても、どの SeedSigner でもウォレットの表示（とアドレス一覧）を再現できます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "アプレットをインストールした SeedKeeper カード（[クイックスタート 01](./01-install-applets-diy-javacard.md)）。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "コーディネーター（Sparrow、Specter Desktop、Nunchuk など）から QR コードとしてエクスポートしたディスクリプタ。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "パート 1 — ディスクリプタの読み込み"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "コーディネーターで、ウォレットディスクリプタを QR コードとしてエクスポートします。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "SeedSigner の **Scan** でスキャンするか、**Tools → Address explorer → Scan wallet descriptor** に進みます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "カードから読み込む場合はパート 3 をご覧ください。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "**ディスクリプタの概要**（マルチシグのポリシー（例: `2 of 3`）と各鍵のフィンガープリント）を確認します。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "パート 2 — ディスクリプタを SeedKeeper に保存"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "ディスクリプタを読み込んだ状態で **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor** に進みます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "**Descriptor Label** を入力します（例: `family-2of3`）。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "成功画面（`Multisig Descriptor Exported`）が出るまで待ちます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "**SeedKeeper v0.2** カードでは、ディスクリプタは 1 つのシークレットとして保存されます。旧版の v0.1 カードでは、`msig_desc_…` テンプレートと鍵ごとの `xpub_…` 項目に分けて保存され、読み込み時に組み立て直されます。まだカードにないシークレットだけが書き込まれます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "パート 3 — ディスクリプタを読み込み直す"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor** に進みます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "ディスクリプタを選びます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "ディスクリプタの概要が表示されます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "パート 4 — アドレス一覧で使う"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "ディスクリプタの概要で **Address explorer** を選びます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "**Receive addresses** または **Change addresses** を選びます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "アドレスをコーディネーターと比べます。一致すれば、ディスクリプタは正しく、ウォレットは両方で同じ設定になっています。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "読み込んだディスクリプタは、**Tools → Clear Multisig Descriptor** で消去するまでアドレス一覧で使えます。"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[マルチシグのディスクリプタ](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "クイックスタート 04 — Satochip カードをシードで初期化"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Satochip はカード内にシードを保持し、それで署名できます。このガイドでは Satochip にシードを入れ、xpub をエクスポートして動作を確かめます。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "空の Satochip カード（`SatoChip-0.12-official.cap` をインストール済み）。[クイックスタート 01](./01-install-applets-diy-javacard.md) をご覧ください。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "**Smartcard support** と **Satochip support** が有効であること（どちらも初期設定で有効）。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "保存したいシード。Satochip にシードを入れられるのは **1 回だけ**です。変更するには、カードを出荷時の状態に戻すか、アプレットを再インストールする必要があります。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "SeedSigner にシードを読み込みます（作成、スキャン、SeedKeeper からの読み込み、手入力）。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "**Tools → Smartcard Tools → Satochip Functions** に進みます。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Satochip メニュー"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "**Initialise with Seed** を選びます。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "空のカードの場合、未初期化の警告が出て、**New Card PIN** の設定を求められます。Satochip の PIN は数字だけです。忘れないようにしてください。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "**Seed to Import** 画面で、一覧の先頭にある読み込み済みのシードを選びます（ここでシードをスキャンまたは入力することもできます）。SLIP-39 シードの場合は **SLIP-39 Shares** を選びます。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "**Seed Imported** と表示されるまで待ちます。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "カードにすでにシードがある場合は **Already Seeded** と表示されます。本当に別のシードにしたい場合は、カードをリセットしてください（**Satochip Functions → Card Settings → Factory Reset Card**）。**出荷時リセットを行うと、カード内の鍵は消去されます。**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "**Satochip Functions → View Master Fingerprint** で確認します。シードのフィンガープリントと一致するはずです。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "閲覧専用ウォレット用に xpub をエクスポート"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "**Single Sig** または **Multisig** を選びます。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "スクリプトの種類を選びます。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "xpub のエクスポート: スクリプトの種類"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "コーディネーターまたは QR 形式を選び、警告に同意して、導出の詳細を確認します。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "xpub の QR コードをウォレットでスキャンします。"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "任意 — カードの確認"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info** で、カードの種類、バージョン、PIN の残り回数、シードの状態、NFC ポリシーを確認できます。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "クイックスタート 05 — パスワードを生成して SeedKeeper に保存"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "パスワード生成機能で強力なパスワードを作成し、後で読み出せるように SeedKeeper カードに保存します。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "PIN を設定した SeedKeeper カード（[クイックスタート 01](./01-install-applets-diy-javacard.md)）。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator** はどのビルドでも使えます。特別な設定は不要です。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "パート 1 — パスワードの生成"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "**Tools → Password Generator** に進みます。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "**Password Type** を選びます。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "手で入力し直すフレーズには **Diceware-BIP39**、ランダムな文字列には **Base64** または **Custom** が適しています。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "**強度**（64 / 128 / 256 ビット）と、単語形式の場合は**区切り文字**を選びます。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "**エントロピー源**を選びます。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG** が最も速い方法です。デバイスの RNG モニターが異常を検出している場合は、弱いパスワードを作らずに **System RNG Error** で停止します。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera** はカメラのノイズを使います。変化に富んだ景色に向けて動かしてください。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice** では出た目を入力します。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85** では、読み込んだシードから決定論的に導出します。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "生成されたパスワードを確認します。画面に表示されるほか、QR に適した形式なら **Show as QR** も選べます。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "パート 2 — SeedKeeper に保存"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "確認／保存画面で **Save to Seedkeeper** を選びます。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "**Password Name**（ラベル。例: `exchange-login`）を入力します。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "**Password saved to Seedkeeper** と表示されるまで待ちます。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "パート 3 — 読み出す"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "パスワードのラベルを選びます。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "テキストとして表示するか、QR コードで表示します。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "重要"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "カードだけに保存したパスワードは、カードを失うと失われます。重要なものは別に復旧用のコピーを保管してください。SeedKeeper は便利な道具ですが、それだけではバックアップ対策になりません。"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[ﾊﾟｽﾜｰﾄﾞ生成](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "クイックスタート 06 — 自作カードの初回セットアップ（GlobalPlatform 鍵）"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "空の JavaCard は GlobalPlatform 鍵で保護されています。変更するまでは広く知られた**既定の開発鍵**が使われているため、リーダーを持つ人なら誰でもアプレットを再インストールしたり消去したりできます。このガイドでは自分の鍵を設定します。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "必要なアプレットをインストールした**後**に行ってください。自分の鍵でカードをロックすると、アプレットのインストールと削除にその鍵が必要になります。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "アプレットをインストール済みのカード（[クイックスタート 01](./01-install-applets-diy-javacard.md)）。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. 鍵の生成"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set**（または **Generate Single Key**）。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "**鍵セット**には ENC/MAC/DEK 鍵が含まれます。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "**単一鍵**は 16 バイトの鍵 1 つです。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD** を選ぶと、カードのルートに `javacard-keys.txt` が書き込まれます。SeedKeeper にも保存でき（**To Seedkeeper**）、その場合は `jc_keys_` という接頭辞が付きます。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**これらの鍵を必ずバックアップしてください。** 再現できない鍵でカードをロックすると、アプレットのインストールも削除もできなくなります。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. カードのロック"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "確認すると、SeedSigner が既定の鍵で認証し、あなたの ENC/MAC/DEK 鍵を書き込み、カードがロックされます。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "もう一度 **Install Applet** を試して確認します。鍵を読み込んでいなければ失敗します。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. ロック解除（既定の鍵に戻す）"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "再びアクセスする必要があるときや、カードを既知の状態に戻したいとき:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "カードがロックされている場合は、先に鍵を読み込みます。**Card Keys → Load Keys** に進み、**From MicroSD** または **From Seedkeeper** を選びます。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**。読み込んだ鍵で認証し、カードを**既定の開発鍵**（`404142434445464748494A4B4C4D4E4F`）に戻します。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "カードが再び保護されていない状態になることに注意してください。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**ロックを解除すると、カードは既定の開発鍵に戻ります。** ロックしないままにするカードだけで行うか、すぐにロックし直してください。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. 読み込んだ鍵の消去"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys** でメモリ内の鍵を消去します。鍵が RAM に残らないように、作業が終わったら実行してください。"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[付属の JavaCard アプレット](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[スマートカードの統合とインストール](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "クイックスタート 07 — SLIP-39 バックアップ"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "SLIP-39 はシードを複数のシェアに分割します。復元には一定数（しきい値）のシェアが必要です。このガイドでは 3 つのうち 2 つで復元できるバックアップを作り、シェアを SeedKeeper カードに保存します。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "SLIP-39 は**初期設定では無効**です。先に **Settings → Advanced** で **SLIP39 seeds** を有効にしてください。後でバックアップを拡張する予定があれば **Extendable SLIP39 shares** も有効にします。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "パート 1 — シェアの作成"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "**Tools** に進み、**SLIP39 seed**（カメラ）または **SLIP39 seed**（サイコロ）を選びます。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "長さ（20 語または 33 語）とシェアの構成を選びます。シンプルな `2 of 3` なら、シェア 3 つ、しきい値 2 を選びます。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "エントロピーを生成し、シェアを書き留めるか、そのまま保存に進みます。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "パート 2 — シェアを SeedKeeper に保存"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "方法は 2 つあります:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**生成時に保存** — シェアの生成後、1 つずつ順番にカードに保存します。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**読み込み済みの SLIP-39 シードから** — シードを読み込み（下記参照）、**Backup seed → To SeedKeeper** を選んで、保存するシェアを選びます。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "SeedSigner は各シェアを、ラベル付きの個別のシークレット（`SLIP39:<label>`）として保存します。シェアは 1 つだけでは役に立ちません。複数のカードや場所に分散させることに意味があります。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "パート 3 — シェアの結合"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "しきい値に達するまでシェアを入力します。次の方法を自由に組み合わせられます:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**テキスト** — 単語を入力します。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — シェアの QR コードをスキャンします。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — 保存したシェアを読み込みます。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "SeedSigner がシードを復元し、フィンガープリントを表示します。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "パート 4 — 任意: 結果を Satochip に入れる"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "結合したシードがメモリにある状態で **Satochip Functions → Initialise with Seed** に進み、シード（または **SLIP-39 Shares**）を選びます。[クイックスタート 04](./04-satochip-init-with-seed.md) をご覧ください。"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[SLIP-39ｼｪｱ](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "クイックスタート 08 — BIP85 子シード"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) は親シードから子シードを導出します。親を一度バックアップすれば、インデックスを覚えておくだけでどの子シードも再現できます。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "**シードのオプション**画面で **BIP-85 child seed** を選びます。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "**インデックス**（0、1、2…）を選びます。子シードの再現には親シードとインデックスの両方が必要なので、書き留めてください。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "SeedSigner が子シードを導出して表示します。次のどちらかを行います:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "バックアップとして単語を確認または書き写す"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "**Finalize child** を選んでメモリに読み込み、すぐに使う"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "子シードの使い方"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "確定した子シードは、ほかのシードと同じように使えます:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "**Export xpub** で閲覧専用ウォレットに渡す。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "**Backup seed** で、単語、SeedQR、SeedKeeper に保存する。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "子シードを個別にバックアップする必要は**ありません**。親シードとインデックスがあれば十分です。親シードを持つ人はすべての子シードを再現できるので、安全に保管してください。"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[BIP85 子シード](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "クイックスタート 09 — SeedQR バックアップ"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "**SeedQR** はシードフレーズを QR コードにしたもので、SeedSigner ですぐに読み取れます。形式は 2 つあります。**標準**（単語を 10 進数で表現）と**コンパクト**（16 進数）です。標準は手で書き写せます。コンパクトはより小さくなります。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "パート 1 — 形式を選んで書き写す"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "シードを読み込み、**Backup seed → Export as SeedQR** を選びます。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "SeedQR の形式（標準またはコンパクト）とサイズを選びます。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "**Compact SeedQR** を表示するには、**Settings → Advanced** で有効にする必要があります。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "SeedSigner は QR コードをマス目で表示します。表示方法:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**QR 全体** — プリンターやカメラ用にコード全体を表示します。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**拡大表示** — マスを順に表示し、印刷したテンプレートに手で書き写せます。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "印刷用テンプレートを使って丁寧に書き写します:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "標準: 12 語 = 25×25、24 語 = 29×29。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "コンパクト: 12 語 = 21×21、24 語 = 25×25。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "テンプレートは[SeedQR 印刷用テンプレート](../seed_qr/printable_templates/)にあり、[SeedQR の README](../seed_qr/README.md) で説明しています。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "パート 2 — SeedQR の確認"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "SeedSigner は SeedQR をスキャンし直し、同じシードになることを確認できます。手書きのコードをバックアップとして信頼する前に、手順の最後で **Confirm SeedQR** を使ってスキャンしてください。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "パート 3 — SeedQR から読み込む"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR**（または **Scan a seed**）。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "カメラを SeedQR に向けます。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "SeedSigner がシードを読み込み、フィンガープリントを表示します。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "SeedQR は暗号化されていません。書き留めた単語と同じように、できればオフラインの安全な場所に保管してください。"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[SeedQR の形式](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[サイコロの検証](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "クイックスタート 10 — MicroSD カードの書き込み"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools** を使うと、コンピューターなしで付属の SeedSigner イメージを MicroSD カードに書き込み、検証できます。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "多くのボードでは SeedSigner 自体が MicroSD から動作するため、動作中に**書き込み先**のカードを接続する方法が必要です。それができない場合は、コンピューターで Balena Etcher または Raspberry Pi Imager を使ってください。デスクトップシミュレーションでは MicroSD ツールは使えません。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "イメージの書き込み"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "**Tools → MicroSD Tools → Flash Image** に進みます。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "書き込むイメージを選びます（SeedSigner OS に付属する公式イメージが表示されます）。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "書き込み先のカードを選びます。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "確認して、書き込みが終わるまで待ちます。**書き込み先のカードの内容はすべて上書きされます**。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "書き込んだばかりのカードの検証"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "警告を読んで続行します。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "SeedSigner がカードを既知のイメージと比較し、一致するかどうかを表示します。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "カードの消去"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "再利用する前にカードを消去するには:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — ゼロで上書きします。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — ランダムなデータで上書きします（より強力）。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "書き込む量を選びます: **64MB**、**256MB**、**All**。"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[MicroSD道具箱](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[リポジトリとリリースの対応](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[ダウンロードの検証](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "Raspberry Pi OS でのローカル開発ビルド"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "SeedSigner の復旧情報"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "リポジトリの構成とリリースの対応"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Satodime のサポート"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "SeedQR 形式の仕様"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "買い物リスト"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "スマートカードへのシード保存"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "テキスト QR ツール"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "USB 経由で Pi Zero 1.3 をインターネットに接続"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "WIF と BIP38 の鍵での署名"
+

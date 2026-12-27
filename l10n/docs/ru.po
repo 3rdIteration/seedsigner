@@ -1,0 +1,1493 @@
+# Russian translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ru\n"
+"Language-Team: ru <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "Поиск по документации"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "Содержание"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "Репозиторий на GitHub"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "Эта страница ещё не полностью переведена. Непереведённые части показаны на английском."
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "Документация SeedSigner + Satochip"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "Документация для пользователей форка SeedSigner + Satochip: апплеты для смарт-карт, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, генератор паролей, краткие руководства по GPG и резервному копированию сида, а также документация SeedSigner OS."
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "Выпущено под лицензией MIT. Раздел SeedSigner OS скопирован из репозитория seedsigner-os по коммиту, закреплённому за этим релизом."
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "Главная"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "Краткие руководства"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "Пошаговые руководства: от установки апплетов до резервного копирования сида."
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "Смарт-карты"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "Апплеты JavaCard, считыватели и поддерживаемые типы карт."
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "Сиды и резервные копии"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "Дескрипторы, SLIP-39, BIP85, SeedQR и восстановление сида."
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "Инструменты"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "Генератор паролей, текстовый QR, инструменты MicroSD и GPG."
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "Оборудование"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "Что купить, сборка, поддерживаемые платформы и подключение."
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "Сборка и разработка"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "Сборка приложения для Raspberry Pi OS, настройка устройства и советы разработчикам."
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "Документация SeedSigner OS, минимального образа Linux, который работает на устройстве; скопирована из репозитория seedsigner-os по закреплённому коммиту. Сборка и проверка образов нужны пользователям, более подробные страницы — для разработки ОС."
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "Сборка образа для SD-карты"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Документация по сборке и разработке для плат Luckfox Pico, включая secure boot и проверку релизов."
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox: сборка и разработка"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "Здесь описаны функции, которые этот форк добавляет к обычному SeedSigner, прежде всего смарт-карты, а также краткие руководства, нужные большинству пользователей, и документация по сборке, разработке и созданию собственного устройства."
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "Впервые работаете со смарт-картами? Начните с [обзора апплетов](./javacard_applets.md), чтобы решить, что установить, а затем перейдите к нужному руководству ниже."
+
+#: docs/README.md
+msgid "Guide"
+msgstr "Руководство"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "О чём оно"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – Установка апплетов на самодельные JavaCard](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "Подготовка карты и установка SeedKeeper (и других)"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – Мнемоника на SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "Создание сида, сохранение и обратная загрузка"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – Дескриптор мультиподписи на SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "Загрузка, сохранение и повторная загрузка дескриптора"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – Инициализация Satochip сидом](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "Запись сида на Satochip и экспорт xpub"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – Сгенерированный пароль на SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "Генерация пароля и сохранение на карту"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – Первая настройка самодельной карты](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "Ключи GlobalPlatform и блокировка карты"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – Резервная копия SLIP-39](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "Разделение и хранение долей SLIP-39"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – Дочерний сид BIP85](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "Получение дочернего кошелька из основного"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – Резервная копия SeedQR](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "Перенос сида в SeedQR"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – Запись карты MicroSD](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "Запись и проверка образа SeedSigner прямо на устройстве"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "Описание функций"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[Апплеты JavaCard в комплекте](./javacard_applets.md) — что такое каждый CAP и какой установить"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[Подключение и настройка смарт-карт](./smartcard_support_installation.md) — считыватели, подключение, требования для сборки"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "Сиды и резервные копии"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[Дескрипторы мультиподписи](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[Доли SLIP-39](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[Дочерние сиды BIP85](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[Форматы SeedQR](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[Проверка кубиков](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Сиды Electrum](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[Подпись ключами WIF и BIP38](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[Генератор паролей](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[Инструмент текстового QR](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[Инструменты MicroSD](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[Инструменты GPG](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[Доверенные подписанты GPG](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[История версий BIP85 GPG](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[Список покупок](./shopping_list.md) — что купить, со ссылками на магазины"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[Покупка и сборка оборудования](./hardware.md) — платформы и платы, корпуса и сборка"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[Поддерживаемые аппаратные платформы](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[Конфигурация ввода-вывода](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[Аккумулятор](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[Старое оборудование](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "Сборка и разработка"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[Сборка образов SeedSigner OS](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[Сборка на Raspberry Pi OS](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[Настройка устройства для разработки](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[Репозитории и релизы](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[Симуляция на компьютере](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[Советы разработчикам](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[Структура кода](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "Документация SeedSigner OS"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "Операционная система устройств SeedSigner находится в отдельном репозитории [seedsigner-os](https://github.com/3rdIteration/seedsigner-os). При сборке сайта её документация копируется сюда из того же коммита, с которым собран этот релиз. Она описывает сборку, проверку и усиление защиты образов ОС: это полезно тем, кто записывает или воспроизводит официальные образы, и во вторую очередь — для разработки ОС."
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[Сборка образа для SD-карты](./os/building.md) — краткое руководство по воспроизводимой сборке и конфигурации плат"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[Профили сборки](./os/build_profiles.md) — профили dev, без dev и для смарт-карт"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[Воспроизводимость](./os/reproducibility.md) — проверка, что сборка совпадает с опубликованным образом"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[Инструменты DIY](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[Аппаратный RNG (hwrng)](./os/hwrng.md) — как аппаратная энтропия попадает в приложение"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[Структура репозитория](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[Процесс разработки](./os/dev_workflow.md) — ускоренные циклы docker, конфигурации dev, SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[Сборка без Docker](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[Настройка Buildroot](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico: сборка и разработка](./os/luckfox/README.md) — включая [secure boot](./os/luckfox/secure-boot.md), [проверку релиза](./os/luckfox/verifying-a-release.md) и [изолированную подпись](./os/luckfox/airgapped-signing.md)"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "Калибровка аккумулятора (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "Дочерние сиды BIP85"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "Загрузите **основной** сид."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "Выберите число слов дочернего сида: **12**, **18** или **24 слова**."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "Параметр **BIP-85 child seeds** должен быть включён в **Settings → Advanced** (включён по умолчанию)."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "Отсканировать PSBT, чтобы подписать её."
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "См. также"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "История версий BIP85 GPG"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "Примечания"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "Сборка образов SeedSigner OS"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "Структура кода"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "Отладка сбоя (для опытных пользователей)"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "Режим симуляции на компьютере"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "Настройка устройства для разработки"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "Советы разработчикам"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "Проверка создания сида кубиками"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Поддержка сид-фраз Electrum"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "Планируемые функции"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "Доверенные подписанты GPG по проектам"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "Покупка и сборка оборудования"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "Поддерживаемые аппаратные платформы"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "Справочник по конфигурации ввода-вывода"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "Апплеты JavaCard в комплекте"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "Откройте **Tools → Smartcard Tools → DIY Tools**."
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "Выберите **Install Applet**."
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "Доработка старого оборудования"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "Предупреждение о проверке"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "Дескрипторы мультиподписи"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "Форматы QR"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "Краткое руководство 01 — Установка апплетов на самодельные JavaCard"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "В этом руководстве на пустую JavaCard (например, J3H145) устанавливается апплет **SeedKeeper**, чтобы SeedSigner мог хранить на ней сиды. Так же устанавливаются Satochip, Satodime, Keycard, Specter-DIY и SmartPGP: меняется только файл `.cap`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "Если вы не знаете, какой апплет нужен, сначала прочитайте [Апплеты JavaCard в комплекте](../javacard_applets.md). Для SeedKeeper почти наверняка подойдёт `SeedKeeper-0.2-official.cap` (обычный) или `SeedKeeper-Ndef-v0.2-0.1.cap` (добавляет работу как NFC-метка)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "Что понадобится"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "Пустая или очищенная JavaCard."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "Считыватель смарт-карт, подключённый к SeedSigner. Для установки надёжнее всего **контактный USB-считыватель**; через NFC (бесконтактно) возможны сбои."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "Включённый параметр **Smartcard support** (**Settings → Advanced**; включён по умолчанию)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "Шаги"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "Положите карту на считыватель."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "Выберите апплет:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — обычный SeedKeeper."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **и** NDEF (касание открывает приложение)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "Если вы выбрали версию SeedKeeper, выберите размер хранилища. По умолчанию это **8 KB**, и большинству пользователей этого достаточно:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "Размер"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "Только при необходимости; поместится очень мало секретов"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "Рекомендуется по умолчанию"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "Для большого числа сидов или дескрипторов"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "Дождитесь экрана успеха. Теперь апплет на карте."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "Проверка апплета"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "Откройте **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "Убедитесь, что **тип** — `SeedKeeper`, а **версия** — `0.2-0.1`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "Апплеты v0.1 и v0.2 оба сообщают версию апплета 0.1. На самом деле их различает младшая версия **протокола** (v0.1 → `0.1`, v0.2 → `0.2`). Если вы видите `0.1`, установлена старая версия v0.1."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "Первое использование: задайте PIN"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "При первой операции SeedKeeper попросит задать **New Card PIN** (вводится дважды). Храните его надёжно: восстановить PIN нельзя."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "Если что-то пошло не так"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**«Смарт-карта не обнаружена»** — переложите карту, проверьте считыватель или попробуйте другой тип считывателя. При работе по NFC двигайте карту медленнее или ближе."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**Установка на бесконтактном считывателе не удаётся** — попробуйте контактный USB-считыватель."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**Вы заблокировали карту своими ключами GlobalPlatform** — см. [Краткое руководство 06 — Первая настройка самодельной карты](./06-diy-card-first-time.md)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**Заполненный SeedKeeper v0.1 нельзя освободить удалением секретов** — переустановите апплет v0.2. См. [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[Апплеты JavaCard в комплекте](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[Краткое руководство 02 — Мнемоника на SeedKeeper](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "Краткое руководство 02 — Создание мнемоники и сохранение на SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "В этом руководстве на SeedSigner создаётся новый сид BIP-39, сохраняется на карту SeedKeeper и загружается обратно."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Карта SeedKeeper с установленным апплетом и заданным PIN ([Краткое руководство 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "Созданный сид будет на карте. SeedSigner ничего не хранит, поэтому **карта может быть вашей единственной копией**. Обращайтесь с ней соответственно."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "Часть 1 — Создание сида"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "На главном экране выберите **Tools**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "Выберите **New seed** (энтропия камеры) или **New seed** (энтропия кубиков)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "Меню инструментов"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "Выберите длину мнемоники (12/15/18/21/24 слова)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "Создайте энтропию (сфотографируйте камерой разнообразную сцену или введите броски кубиков)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "SeedSigner покажет слова. Запишите и проверьте их, затем завершите создание сида."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "Параметры сида"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "Часть 2 — Сохранение сида на SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "На экране **параметров сида** выберите **Backup seed**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "Выберите **To SeedKeeper**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "Введите PIN карты, если потребуется (или задайте его, если карта пустая)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "Введите **Seed Label**. По умолчанию это отпечаток; имя вроде `savings` потом легче узнать."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "Пример сохранения пароля"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "Дождитесь **Secret Saved**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "Сид (мастер-сид, список слов и кодовая фраза) теперь на карте. Для надёжности можно повторить со второй картой."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "Часть 3 — Обратная загрузка сида"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "Введите PIN карты, если потребуется."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "Выберите секрет в списке **Select Secret**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "Сид загружается в память. Проверьте, что отпечаток совпадает с сохранённым сидом."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "Необязательно — проверка содержимого карты"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** или **View Secrets on Card** — чтобы убедиться, что секрет записан."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "Свободное место"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[Краткое руководство 09 — Резервная копия SeedQR](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "Краткое руководство 03 — Загрузка дескриптора мультиподписи и сохранение на SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "Дескриптор кошелька точно сообщает SeedSigner, как устроен кошелёк с мультиподписью. Если хранить его на SeedKeeper, вид кошелька (и просмотр его адресов) можно восстановить на любом SeedSigner, не сканируя дескриптор с компьютера каждый раз."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Карта SeedKeeper с установленным апплетом ([Краткое руководство 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "Дескриптор, экспортированный из вашего координатора (Sparrow, Specter Desktop, Nunchuk, …) в виде QR-кода."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "Часть 1 — Загрузка дескриптора"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "В координаторе экспортируйте дескриптор кошелька в виде QR-кода."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "На SeedSigner отсканируйте его через **Scan** или откройте **Tools → Address explorer → Scan wallet descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "Если загружаете с карты, см. часть 3."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "Проверьте **сводку дескриптора**: правило мультиподписи (например, `2 of 3`) и отпечатки ключей."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "Часть 2 — Сохранение дескриптора на SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "Когда дескриптор загружен, откройте **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "Введите **Descriptor Label** (например, `family-2of3`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "Дождитесь экрана успеха (`Multisig Descriptor Exported`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "На карте **SeedKeeper v0.2** дескриптор хранится как один секрет. На более старой карте v0.1 SeedSigner разбивает его на шаблон `msig_desc_…` и запись `xpub_…` для каждого ключа, а при загрузке собирает обратно. Записываются только секреты, которых ещё нет."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "Часть 3 — Обратная загрузка дескриптора"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "Откройте **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "Выберите свой дескриптор."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "Откроется сводка дескриптора."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "Часть 4 — Использование при просмотре адресов"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "В сводке дескриптора выберите **Address explorer**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "Выберите **Receive addresses** или **Change addresses**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "Сравните адреса с координатором. Если они совпадают, дескриптор верен и кошелёк настроен одинаково с обеих сторон."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "Загруженный дескриптор остаётся доступным для просмотра адресов, пока вы не очистите его через **Tools → Clear Multisig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[Дескрипторы мультиподписи](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "Краткое руководство 04 — Инициализация карты Satochip сидом"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Satochip хранит сид на карте и может им подписывать. В этом руководстве сид записывается на Satochip, а экспорт xpub подтверждает, что всё работает."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "Пустая карта Satochip (с установленным `SatoChip-0.12-official.cap`) — см. [Краткое руководство 01](./01-install-applets-diy-javacard.md)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "Включённые параметры **Smartcard support** и **Satochip support** (оба включены по умолчанию)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "Сид, который вы хотите сохранить. Записать сид на Satochip можно только **один раз**; чтобы сменить его, нужно сбросить карту к заводским настройкам или переустановить апплет."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "Загрузите сид в SeedSigner (создайте, отсканируйте, загрузите с SeedKeeper или введите)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "Откройте **Tools → Smartcard Tools → Satochip Functions**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Меню Satochip"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "Выберите **Initialise with Seed**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "Если карта пустая, SeedSigner предупредит, что она не инициализирована, и попросит задать **New Card PIN**. PIN Satochip состоит из цифр; запомните его."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "На экране **Seed to Import** выберите загруженный сид вверху списка (здесь же можно отсканировать или ввести сид). Для сида SLIP-39 выберите **SLIP-39 Shares**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "Дождитесь **Seed Imported**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "Если на карте уже есть сид, вы увидите **Already Seeded**. Сбросьте карту (**Satochip Functions → Card Settings → Factory Reset Card**), если вам действительно нужен другой сид. **Сброс к заводским настройкам стирает ключи на карте.**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "Проверьте через **Satochip Functions → View Master Fingerprint** — результат должен совпадать с отпечатком сида."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "Экспорт xpub для кошелька только для просмотра"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "Выберите **Single Sig** или **Multisig**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "Выберите тип скрипта."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "Экспорт xpub: тип скрипта"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "Выберите координатор или формат QR, примите предупреждение и проверьте сведения о деривации."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "Отсканируйте QR-код xpub в свой кошелёк."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "Необязательно — проверка карты"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info** показывает тип карты, версию, попытки PIN, состояние сида и политику NFC."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "Краткое руководство 05 — Генерация пароля и сохранение на SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "В этом руководстве генератор паролей создаёт надёжный пароль, который сохраняется на карту SeedKeeper, чтобы его можно было прочитать позже."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Карта SeedKeeper с заданным PIN ([Краткое руководство 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator** — доступно в любой версии, без особых настроек."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "Часть 1 — Генерация пароля"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "Откройте **Tools → Password Generator**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "Выберите **Password Type**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "Для фразы, которую придётся вводить вручную, хорошо подходит **Diceware-BIP39**; для случайной строки выберите **Base64** или **Custom**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "Выберите **стойкость** (64 / 128 / 256 бит) и, для типов на основе слов, **разделитель**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "Выберите **источник энтропии**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG** — самый быстрый. Если контроль RNG устройства счёл источник неисправным, генерация остановится с сообщением **System RNG Error**, а не создаст слабый пароль."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera** — использует шум камеры; водите ею по разнообразной сцене."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice** — нужно ввести броски."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85** — пароль детерминированно выводится из загруженного сида."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "Проверьте созданный пароль. Он показан на экране; если выбран вариант, подходящий для QR, можно также выбрать **Show as QR**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "Часть 2 — Сохранение на SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "На экране проверки/сохранения выберите **Save to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "Введите **Password Name** (метка, например, `exchange-login`)."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "Дождитесь **Password saved to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "Часть 3 — Чтение пароля"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "Выберите метку пароля."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "Просмотрите его как текст или покажите в виде QR-кода."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "Важно"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "Пароль, который хранится только на карте, пропадёт вместе с картой. Держите отдельную копию всего важного для восстановления. SeedKeeper удобен, но сам по себе не заменяет резервное копирование."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[Генератор паролей](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "Краткое руководство 06 — Первая настройка самодельной карты (ключи GlobalPlatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "Пустая JavaCard защищена ключами GlobalPlatform. Пока вы их не сменили, карта использует общеизвестные **стандартные ключи разработчика**, поэтому любой, у кого есть считыватель, может переустановить или стереть ваш апплет. В этом руководстве вы зададите собственные ключи."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "Делайте это **после** установки нужных апплетов. Когда карта заблокирована вашими ключами, они нужны для установки и удаления апплетов."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Карта с уже установленными апплетами ([Краткое руководство 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. Создание ключей"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set** (или **Generate Single Key**)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "**Набор ключей** содержит ключи ENC/MAC/DEK."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "**Одиночный ключ** — это один 16-байтный ключ."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD** записывает `javacard-keys.txt` в корень карты. Ключи можно сохранить и на SeedKeeper (**To Seedkeeper**), где они хранятся с префиксом `jc_keys_`."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**Сделайте резервную копию этих ключей.** Если заблокировать карту ключами, которые вы не сможете восстановить, установить или удалить апплеты на ней больше не получится."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. Блокировка карты"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "Подтвердите. SeedSigner проходит проверку стандартными ключами, записывает ваши ключи ENC/MAC/DEK, и карта блокируется."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "Проверьте, снова попробовав **Install Applet** — без загруженных ключей это не получится."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. Разблокировка (возврат к стандартным ключам)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "Если нужно снова получить доступ или вернуть карту в известное состояние:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "Сначала загрузите свои ключи (если карта заблокирована): **Card Keys → Load Keys**, затем выберите **From MicroSD** или **From Seedkeeper**."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**. Устройство проходит проверку загруженными ключами и возвращает карте **стандартные ключи разработчика** (`404142434445464748494A4B4C4D4E4F`)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "Помните, что теперь карта снова не защищена."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**Разблокировка возвращает карте стандартные ключи разработчика.** Делайте это только с картой, которую хотите оставить открытой, или сразу заблокируйте её снова."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. Очистка загруженных ключей"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys** удаляет ключи из памяти. Используйте в конце работы, чтобы ключи не оставались в RAM."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[Апплеты JavaCard в комплекте](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[Подключение и настройка смарт-карт](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "Краткое руководство 07 — Резервная копия SLIP-39"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "SLIP-39 делит сид на доли; для восстановления нужно минимальное их число (порог). В этом руководстве создаётся копия «2 из 3», а доли сохраняются на карты SeedKeeper."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "SLIP-39 **отключён по умолчанию**. Сначала включите **SLIP39 seeds** в **Settings → Advanced**. Включите **Extendable SLIP39 shares**, если планируете позже расширить копию."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "Часть 1 — Создание долей"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "Откройте **Tools** и выберите **SLIP39 seed** (камера) или **SLIP39 seed** (кубики)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "Выберите длину (20 или 33 слова) и схему долей. Для простого `2 of 3` выберите 3 доли с порогом 2."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "Создайте энтропию и запишите доли или продолжите, чтобы сохранить их."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "Часть 2 — Сохранение долей на SeedKeeper"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "Есть два способа:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**При создании** — когда доли созданы, сохраните каждую по очереди на карту."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**Из загруженного сида SLIP-39** — загрузите сид (см. ниже), выберите **Backup seed → To SeedKeeper** и укажите, какую долю сохранить."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "SeedSigner хранит каждую долю как отдельный секрет со своей меткой (`SLIP39:<label>`). Одна доля сама по себе бесполезна: смысл в том, чтобы разложить их по разным картам и местам."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "Часть 3 — Восстановление из долей"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "Вводите доли, пока не наберётся порог. Способы можно сочетать:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**Текст** — введите слова."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — отсканируйте QR-код доли."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — загрузите сохранённую долю."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "SeedSigner восстановит сид и покажет его отпечаток."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "Часть 4 — Необязательно: запись результата на Satochip"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "Когда восстановленный сид в памяти, выберите **Satochip Functions → Initialise with Seed** и укажите сид (или **SLIP-39 Shares**). См. [Краткое руководство 04](./04-satochip-init-with-seed.md)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[Доли SLIP-39](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "Краткое руководство 08 — Дочерний сид BIP85"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) выводит дочерние сиды из основного. Основной сид копируется один раз, а любой дочерний можно восстановить, помня его индекс."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "На экране **параметров сида** выберите **BIP-85 child seed**."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "Выберите **индекс** (0, 1, 2, …). Запишите его: вместе с основным сидом он нужен для восстановления дочернего."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "SeedSigner выведет дочерний сид и покажет его. Вы можете:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "проверить или переписать слова как резервную копию либо"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "выбрать **Finalize child**, чтобы загрузить его в память и сразу использовать."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "Использование дочернего сида"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "Готовый дочерний сид работает как любой другой:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "**Export xpub** в кошелёк только для просмотра."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "**Backup seed** — в виде слов, SeedQR или на SeedKeeper."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "Копировать каждый дочерний сид отдельно **не** нужно: достаточно основного сида и индекса. Берегите основной сид: тот, у кого он есть, может восстановить все дочерние."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[Дочерние сиды BIP85](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "Краткое руководство 09 — Резервная копия SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "**SeedQR** кодирует сид-фразу в виде QR-кода, который можно мгновенно отсканировать обратно в SeedSigner. Есть два формата: **стандартный** (слова как десятичные числа) и **компактный** (шестнадцатеричный). Стандартный можно перенести вручную; компактный меньше."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "Часть 1 — Выбор формата и перенос"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "Загрузите сид и выберите **Backup seed → Export as SeedQR**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "Выберите формат SeedQR (стандартный или компактный) и размер."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "Чтобы появился **Compact SeedQR**, он должен быть включён в **Settings → Advanced**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "SeedSigner показывает QR-код в виде сетки. Варианты:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**QR целиком** — весь код для принтера или камеры."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**Увеличенный** — поочерёдный просмотр модулей для переноса вручную на распечатанный шаблон."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "Аккуратно перенесите код, используя шаблоны для печати:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "Стандартный: 12 слов = 25×25; 24 слова = 29×29."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "Компактный: 12 слов = 21×21; 24 слова = 25×25."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "Шаблоны находятся в [Шаблонах SeedQR для печати](../seed_qr/printable_templates/), а описание — в [README по SeedQR](../seed_qr/README.md)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "Часть 2 — Проверка SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "SeedSigner может отсканировать SeedQR и подтвердить, что он даёт тот же сид. Прежде чем полагаться на написанный от руки код, отсканируйте его в конце процесса через **Confirm SeedQR**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "Часть 3 — Загрузка из SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR** (или **Scan a seed**)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "Наведите камеру на SeedQR."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "SeedSigner загрузит сид и покажет его отпечаток."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "SeedQR не зашифрован. Храните его как записанные слова: лучше всего офлайн и в защищённом месте."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[Форматы SeedQR](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[Проверка кубиков](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "Краткое руководство 10 — Запись карты MicroSD"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools** — здесь можно без компьютера записать прилагаемый образ SeedSigner на карту MicroSD и проверить его."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "На многих платах сам SeedSigner работает с MicroSD, поэтому нужна возможность подключить **целевую** карту при включённом устройстве. Если это невозможно, используйте на компьютере Balena Etcher или Raspberry Pi Imager. В режиме симуляции на компьютере инструменты MicroSD недоступны."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "Запись образа"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "Откройте **Tools → MicroSD Tools → Flash Image**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "Выберите образ для записи (в списке официальные образы, входящие в SeedSigner OS)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "Выберите целевую карту."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "Подтвердите и дождитесь окончания записи. Запись **полностью перезаписывает целевую карту**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "Проверка только что записанной карты"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "Прочитайте предупреждение и продолжите."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "SeedSigner сравнит карту с известным образом и сообщит, совпадают ли они."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "Очистка карты"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "Чтобы стереть карту перед повторным использованием:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — перезапись нулями."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — перезапись случайными данными (надёжнее)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "Выберите, сколько записать: **64MB**, **256MB** или **All**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[Инструменты MicroSD](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[Репозитории и парные релизы](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[Проверка загруженного файла](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "Локальная сборка на Raspberry Pi OS"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "Сведения о восстановлении SeedSigner"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "Структура репозиториев и парные релизы"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Поддержка Satodime"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "Спецификация формата SeedQR"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "Список покупок"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "Хранение сидов на смарт-картах"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "Инструмент текстового QR"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "Доступ в интернет для Pi Zero 1.3 через USB"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "Подпись ключами WIF и BIP38"
+

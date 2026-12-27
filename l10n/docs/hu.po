@@ -1,0 +1,1493 @@
+# Hungarian translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: hu\n"
+"Language-Team: hu <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "Keresés a dokumentációban"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "Tartalom"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "Tároló a GitHubon"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "Ez az oldal még nincs teljesen lefordítva. A le nem fordított részek angolul jelennek meg."
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "SeedSigner + Satochip dokumentáció"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "A SeedSigner + Satochip fork felhasználói dokumentációja: okoskártya-appletek, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, jelszógenerátor, gyors útmutatók a GPG-hez és a seed biztonsági mentéséhez, valamint a SeedSigner OS dokumentációja."
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "MIT licenc alatt kiadva. A SeedSigner OS szakasz a seedsigner-os tárolóból származik, az ehhez a kiadáshoz rögzített commitból."
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "Kezdőlap"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "Gyors útmutatók"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "Lépésről lépésre vezető útmutatók, az appletek telepítésétől a seed mentéséig."
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "Okoskártyák"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "JavaCard appletek, olvasók és támogatott kártyatípusok."
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "Seedek és biztonsági mentések"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "Leírók, SLIP-39, BIP85, SeedQR és a seed helyreállítása."
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "Eszközök"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "Jelszógenerátor, szöveges QR, MicroSD-eszközök és GPG-eszközök."
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "Hardver"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "Mit érdemes venni, összeszerelés, támogatott platformok és bekötés."
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "Fordítás és fejlesztés"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "Az alkalmazás fordítása Raspberry Pi OS-re, az eszköz beállítása és fejlesztői tippek."
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "A SeedSigner OS, az eszközön futó minimális Linux-lemezkép dokumentációja, a seedsigner-os tároló rögzített commitjából. A lemezképek fordítása és ellenőrzése a felhasználóknak szól; a mélyebb oldalak az OS fejlesztéséhez valók."
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "SD-kártya lemezkép fordítása"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Fordítási és fejlesztői dokumentáció a Luckfox Pico lapokhoz, a secure boottal és a kiadások ellenőrzésével együtt."
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox: fordítás és fejlesztés"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "Itt találja azokat a funkciókat, amelyekkel ez a fork kiegészíti az eredeti SeedSignert, főként az okoskártyákat, a legtöbb felhasználónak szükséges gyors útmutatókat, valamint a fordításhoz, fejlesztéshez és saját hardver összeszereléséhez szükséges leírásokat."
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "Most ismerkedik az okoskártyákkal? Az [appletek áttekintése](./javacard_applets.md) segít eldönteni, mit telepítsen, utána kövesse a megfelelő gyors útmutatót."
+
+#: docs/README.md
+msgid "Guide"
+msgstr "Útmutató"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "Miről szól"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – Appletek telepítése DIY JavaCardra](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "Kártya előkészítése és a SeedKeeper (és mások) telepítése"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – Mnemonik mentése SeedKeeperre](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "Seed létrehozása, mentése és visszatöltése"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – Multisig leíró mentése SeedKeeperre](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "Leíró betöltése, mentése és újbóli betöltése"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – Satochip inicializálása seeddel](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "Seed felvitele a Satochipre és xpub exportálása"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – Generált jelszó mentése SeedKeeperre](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "Jelszó generálása és tárolása kártyán"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – DIY kártya első beállítása](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "GlobalPlatform kulcsok és a kártya zárolása"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – SLIP-39 biztonsági mentés](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "SLIP-39 részek létrehozása és tárolása"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – BIP85 gyermek seed](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "Gyermek tárca származtatása egy fő seedből"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – SeedQR biztonsági mentés](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "Seed átmásolása SeedQR-be"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – MicroSD-kártya írása](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "SeedSigner lemezkép írása és ellenőrzése magán az eszközön"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "Funkciók áttekintése"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[Mellékelt JavaCard appletek](./javacard_applets.md) — mi micsoda, és melyik CAP-ot telepítse"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[Okoskártyák integrálása és telepítése](./smartcard_support_installation.md) — olvasók, bekötés, fordítási előfeltételek"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "Seedek és biztonsági mentések"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[Multisig leírók](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[SLIP-39 részek](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[BIP85 gyermek seedek](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[SeedQR-formátumok](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[Dobókockák ellenőrzése](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Electrum seed-ek](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[Aláírás WIF és BIP38 kulccsal](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[Jelszógenerátor](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[Szöveges QR eszköz](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[MicroSD eszközök](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[GPG eszközök](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[Megbízható GPG-aláírók](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[A BIP85 GPG verziótörténete](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[Bevásárlólista](./shopping_list.md) — mit érdemes venni, boltok linkjeivel"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[Hardver beszerzése és összeszerelése](./hardware.md) — platformok és lapok, házak és szerelés"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[Támogatott hardverplatformok](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[IO-beállítások](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[Akkumulátor](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[Régebbi hardver](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "Fordítás és fejlesztés"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[SeedSigner OS lemezképek fordítása](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[Fordítás Raspberry Pi OS-en](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[Fejlesztői eszköz beállítása](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[Tárolók és kiadások](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[Asztali szimuláció](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[Tippek fejlesztőknek](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[A kód felépítése](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "SeedSigner OS dokumentáció"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "A SeedSigner eszközök operációs rendszere külön tárolóban, a [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) tárolóban található. Dokumentációja a webhely készítésekor kerül ide, ugyanabból a commitból, amellyel ez a kiadás is készül. Leírja, hogyan készülnek, ellenőrizhetők és erősíthetők meg az OS-lemezképek: hasznos a hivatalos lemezképek írásához vagy újraelőállításához, másodsorban az OS fejlesztéséhez."
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[SD-kártya lemezkép fordítása](./os/building.md) — gyors útmutató a reprodukálható fordításhoz és a lapok beállításaihoz"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[Fordítási profilok](./os/build_profiles.md) — dev, nem dev és okoskártyás profilok"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[Reprodukálhatóság](./os/reproducibility.md) — annak ellenőrzése, hogy a fordítás egyezik a közzétett lemezképpel"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[DIY eszközök](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[Hardveres RNG (hwrng)](./os/hwrng.md) — hogyan jut el a hardveres entrópia az alkalmazásig"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[A tároló felépítése](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[Fejlesztési folyamat](./os/dev_workflow.md) — gyorsabb docker-ciklusok, dev beállítások, SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[Fordítás Docker nélkül](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[A Buildroot testreszabása](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico: fordítás és fejlesztés](./os/luckfox/README.md) — benne: [secure boot](./os/luckfox/secure-boot.md), [kiadás ellenőrzése](./os/luckfox/verifying-a-release.md) és [elszigetelt aláírás](./os/luckfox/airgapped-signing.md)"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "Akkumulátor kalibrálása (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "BIP85 gyermek seedek"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "Töltse be a **fő** seedet."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "Válassza ki a gyermek seed szavainak számát: **12**, **18** vagy **24 szó**."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "**BIP-85 child seeds**: legyen bekapcsolva itt: **Settings → Advanced** (alapból be van kapcsolva)."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "PSBT beolvasása az aláíráshoz."
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "Kapcsolódó oldalak"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "A BIP85 GPG verziótörténete"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "Megjegyzés"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "SeedSigner OS lemezképek fordítása"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "A kód felépítése"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "Összeomlás hibakeresése (haladóknak)"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "Asztali szimulációs mód"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "Fejlesztői eszköz beállítása"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "Tippek fejlesztőknek"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "Kockával készült seed ellenőrzése"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Electrum seed-kifejezések támogatása"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "Tervezett funkciók"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "Megbízható GPG-aláírók projektenként"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "Hardver beszerzése és összeszerelése"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "Támogatott hardverplatformok"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "Az IO-beállítások leírása"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "Mellékelt JavaCard appletek"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "Lépjen ide: **Tools → Smartcard Tools → DIY Tools**."
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "Válassza ezt: **Install Applet**."
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "Régebbi hardver módosításai"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "Ellenőrzési figyelmeztetés"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "Multisig leírók"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "QR-formátumok"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "Gyors útmutató 01 — Appletek telepítése DIY JavaCardra"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "Ez az útmutató egy üres JavaCardra (például egy J3H145-re) telepíti a **SeedKeeper** appletet, hogy a SeedSigner seedeket tárolhasson rajta. Ugyanígy telepíthető a Satochip, a Satodime, a Keycard, a Specter-DIY és a SmartPGP; csak a `.cap` fájl más."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "Ha nem biztos benne, melyik appletre van szüksége, először olvassa el a [Mellékelt JavaCard appletek](../javacard_applets.md) oldalt. A SeedKeeperhez szinte biztosan a `SeedKeeper-0.2-official.cap` (sima) vagy a `SeedKeeper-Ndef-v0.2-0.1.cap` (NFC-címkeként is működik) kell."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "Amire szüksége lesz"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "Üres vagy törölt JavaCard."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "A SeedSignerhez csatlakoztatott okoskártya-olvasó. Telepítéshez az **érintkezős USB-olvasó** a legmegbízhatóbb; NFC-vel (érintés nélkül) kevésbé megbízható."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "Bekapcsolt **Smartcard support** (**Settings → Advanced**; alapból be van kapcsolva)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "Lépések"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "Tegye a kártyát az olvasóra."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "Válassza ki az appletet:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — normál SeedKeeper."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **és** NDEF (érintésre megnyitja az alkalmazást)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "Ha SeedKeeper változatot választott, válassza ki a tárhely méretét. Az alapértelmezett **8 KB** a legtöbb felhasználónak bőven elég:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "Méret"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "Csak ha muszáj; nagyon kevés titok fér el"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "Ajánlott alapértelmezés"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "Sok seedhez vagy leíróhoz"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "Várja meg a sikert jelző képernyőt. Az applet már a kártyán van."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "Az applet ellenőrzése"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "Lépjen ide: **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "Ellenőrizze, hogy a **típus** `SeedKeeper`, a **verzió** pedig `0.2-0.1`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "A v0.1 és a v0.2 applet is 0.1-es appletverziót jelez. A valódi különbség a **protokoll** alverziója (v0.1 → `0.1`, v0.2 → `0.2`). Ha `0.1` látható, a régi v0.1 változatot telepítette."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "Első használat: állítson be PIN-kódot"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "Az első SeedKeeper művelet egy **New Card PIN** beállítását kéri (kétszer kell megadni). Őrizze meg jól: a PIN nem állítható helyre."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "Ha valami nem sikerül"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**„Nem található okoskártya”** — helyezze vissza a kártyát, ellenőrizze az olvasót, vagy próbáljon másik típusú olvasót. NFC-nél lassabban vagy közelebb mozgassa a kártyát."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**Az érintés nélküli olvasón nem sikerül a telepítés** — próbáljon érintkezős USB-olvasót."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**Saját GlobalPlatform kulcsokkal zárolta a kártyát** — lásd: [Gyors útmutató 06 — DIY kártya első beállítása](./06-diy-card-first-time.md)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**A megtelt SeedKeeper v0.1 nem szabadul fel titkok törlésével** — telepítse újra a v0.2 appletet. Lásd: [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[Mellékelt JavaCard appletek](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[Gyors útmutató 02 — Mnemonik mentése SeedKeeperre](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "Gyors útmutató 02 — Mnemonik generálása és mentése SeedKeeperre"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "Ez az útmutató új BIP-39 seedet hoz létre a SeedSigneren, elmenti egy SeedKeeper kártyára, majd visszatölti."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "SeedKeeper kártya telepített applettel és beállított PIN-kóddal ([Gyors útmutató 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "A generált seed a kártyára kerül. A SeedSigner semmit sem tárol, így **lehet, hogy a kártya az egyetlen példány**. Kezelje ennek megfelelően."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "1. rész — Seed létrehozása"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "A kezdőképernyőn válassza ezt: **Tools**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "Válassza ezt: **New seed** (kamera entrópiája) vagy **New seed** (dobókocka entrópiája)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "Eszközök menü"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "Válassza ki a mnemonik hosszát (12/15/18/21/24 szó)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "Hozzon létre entrópiát (fényképezzen le egy változatos jelenetet a kamerával, vagy írja be a kockadobásokat)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "A SeedSigner megjeleníti a szavakat. Írja le és ellenőrizze őket, majd véglegesítse a seedet."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "Seed beállításai"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "2. rész — A seed mentése a SeedKeeperre"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "A **seed beállításainak** képernyőjén válassza ezt: **Backup seed**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "Válassza ezt: **To SeedKeeper**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "Ha kéri, adja meg a kártya PIN-kódját (vagy állítson be egyet, ha a kártya üres)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "Adjon meg egy nevet (**Seed Label**). Alapból ez az ujjlenyomat; egy `savings`-szerű nevet később könnyebb felismerni."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "Példa jelszó mentésére"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "Várja meg ezt: **Secret Saved**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "A seed (fő seed, szólista és jelszó) már a kártyán van. A biztonság kedvéért megismételheti egy második kártyával."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "3. rész — A seed visszatöltése"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "Ha kéri, adja meg a kártya PIN-kódját."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "Válassza ki a titkot a listából (**Select Secret**)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "A seed betöltődik a memóriába. Ellenőrizze, hogy az ujjlenyomat egyezik a mentett seedével."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "Nem kötelező — a kártya tartalmának ellenőrzése"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** vagy **View Secrets on Card**: így ellenőrizheti, hogy a titok a kártyára került."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "Szabad hely"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[Gyors útmutató 09 — SeedQR biztonsági mentés](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "Gyors útmutató 03 — Multisig leíró betöltése és mentése SeedKeeperre"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "A tárcaleíró pontosan megmondja a SeedSignernek, hogyan épül fel egy multisig tárca. Ha SeedKeeperen tárolja, bármelyik SeedSigneren helyreállíthatja a tárca nézetét (és a címböngészőjét) anélkül, hogy a leírót mindig újra beolvasná a számítógépről."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "SeedKeeper kártya telepített applettel ([Gyors útmutató 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "A koordinátorból (Sparrow, Specter Desktop, Nunchuk, …) QR-kódként exportált leíró."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "1. rész — A leíró betöltése"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "A koordinátorban exportálja a tárcaleírót QR-kódként."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "A SeedSigneren olvassa be innen: **Scan**, vagy lépjen ide: **Tools → Address explorer → Scan wallet descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "Ha kártyáról tölti be, lásd a 3. részt."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "Nézze át a **leíró összegzését**: a multisig szabályt (pl. `2 of 3`) és a kulcsok ujjlenyomatait."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "2. rész — A leíró mentése a SeedKeeperre"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "A betöltött leíróval lépjen ide: **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "Adjon meg egy nevet (**Descriptor Label**, pl. `family-2of3`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "Várja meg a sikert jelző képernyőt (`Multisig Descriptor Exported`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "**SeedKeeper v0.2** kártyán a leíró egyetlen titokként tárolódik. Régebbi, v0.1-es kártyán a SeedSigner egy `msig_desc_…` sablonra és kulcsonként egy `xpub_…` bejegyzésre bontja, majd betöltéskor újra összerakja. Csak azokat a titkokat írja ki, amelyek még nincsenek a kártyán."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "3. rész — A leíró visszatöltése"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "Lépjen ide: **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "Válassza ki a leíróját."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "Megjelenik a leíró összegzése."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "4. rész — Használat a címböngészőben"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "A leíró összegzésénél válassza ezt: **Address explorer**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "Válassza ezt: **Receive addresses** vagy **Change addresses**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "Hasonlítsa össze a címeket a koordinátorral. Ha egyeznek, a leíró helyes, és a tárca mindkét helyen azonosan van beállítva."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "A betöltött leíró a címböngésző számára elérhető marad, amíg ki nem törli itt: **Tools → Clear Multisig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[Multisig leírók](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "Gyors útmutató 04 — Satochip kártya inicializálása seeddel"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "A Satochip a kártyán tárol egy seedet, és alá tud vele írni. Ez az útmutató seedet visz fel egy Satochipre, és egy xpub exportálásával megmutatja, hogy működik."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "Üres Satochip kártya (telepített `SatoChip-0.12-official.cap` applettel) — lásd: [Gyors útmutató 01](./01-install-applets-diy-javacard.md)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "Bekapcsolt **Smartcard support** és **Satochip support** (alapból mindkettő be van kapcsolva)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "A tárolni kívánt seed. A Satochipre csak **egyszer** vihető fel seed; cseréhez vissza kell állítani a kártya gyári beállításait, vagy újra kell telepíteni az appletet."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "Töltse be a seedet a SeedSignerbe (hozza létre, olvassa be, töltse be SeedKeeperről vagy gépelje be)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "Lépjen ide: **Tools → Smartcard Tools → Satochip Functions**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Satochip menü"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "Válassza ezt: **Initialise with Seed**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "Ha a kártya üres, a SeedSigner jelzi, hogy nincs inicializálva, és kéri egy **New Card PIN** beállítását. A Satochip PIN számokból áll; jegyezze meg."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "A **Seed to Import** képernyőn válassza a betöltött seedet a lista tetejéről (itt be is olvashat vagy begépelhet egy seedet). SLIP-39 seedhez válassza ezt: **SLIP-39 Shares**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "Várja meg ezt: **Seed Imported**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "Ha a kártyán már van seed, ezt látja: **Already Seeded**. Ha valóban másik seedet szeretne, állítsa alaphelyzetbe a kártyát (**Satochip Functions → Card Settings → Factory Reset Card**). **A gyári visszaállítás törli a kártya kulcsait.**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "Ellenőrizze itt: **Satochip Functions → View Master Fingerprint** — egyeznie kell a seed ujjlenyomatával."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "Xpub exportálása csak megfigyelő tárcához"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "Válassza ezt: **Single Sig** vagy **Multisig**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "Válassza ki a script típusát."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "Xpub exportálása: script típusa"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "Válassza ki a koordinátort vagy a QR-formátumot, fogadja el a figyelmeztetést, és nézze át a származtatás adatait."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "Olvassa be az xpub QR-kódját a tárcájába."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "Nem kötelező — a kártya ellenőrzése"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info**: megmutatja a kártya típusát, verzióját, a PIN-próbálkozásokat, a seed állapotát és az NFC-szabályt."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "Gyors útmutató 05 — Jelszó generálása és mentése SeedKeeperre"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "Ez az útmutató erős jelszót készít a jelszógenerátorral, és egy SeedKeeper kártyára menti, hogy később vissza tudja olvasni."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "SeedKeeper kártya beállított PIN-kóddal ([Gyors útmutató 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator**: minden változatban elérhető, külön beállítás nélkül."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "1. rész — A jelszó generálása"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "Lépjen ide: **Tools → Password Generator**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "Válasszon típust (**Password Type**)."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "Begépelhető kifejezéshez jó választás a **Diceware-BIP39**; véletlen karaktersorhoz válassza a **Base64** vagy a **Custom** lehetőséget."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "Válasszon **erősséget** (64 / 128 / 256 bit), szavas típusoknál pedig **elválasztót** is."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "Válasszon **entrópiaforrást**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG**: a leggyorsabb. Ha az eszköz RNG-ellenőrzése hibásnak jelezte a forrást, a generálás **System RNG Error** üzenettel leáll, és nem készít gyenge jelszót."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera**: a kamera zaját használja; mozgassa változatos jelenet fölött."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice**: a dobások beírását kéri."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85**: determinisztikusan származtatja egy betöltött seedből."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "Nézze át a generált jelszót. A képernyőn látható; QR-hez alkalmas típusnál ezt is választhatja: **Show as QR**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "2. rész — Mentés a SeedKeeperre"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "Az ellenőrző/mentő képernyőn válassza ezt: **Save to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "Adjon meg egy nevet (**Password Name**, pl. `exchange-login`)."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "Várja meg ezt: **Password saved to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "3. rész — Visszaolvasás"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "Válassza ki a jelszó nevét."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "Jelenítse meg szövegként vagy QR-kódként."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "Fontos"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "A csak kártyán tárolt jelszó a kártyával együtt elvész. Minden fontos dologról tartson külön helyreállítási másolatot. A SeedKeeper kényelmes, de önmagában nem biztonsági mentési stratégia."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[Jelszógenerátor](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "Gyors útmutató 06 — DIY kártya első beállítása (GlobalPlatform kulcsok)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "Az üres JavaCardot GlobalPlatform kulcsok védik. Amíg nem változtatja meg őket, a kártya a közismert **alapértelmezett fejlesztői kulcsokat** használja, így bárki, akinek olvasója van, újratelepítheti vagy törölheti az appletjét. Ez az útmutató saját kulcsokat állít be."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "Ezt a kívánt appletek telepítése **után** tegye. Ha a kártya a saját kulcsaival van zárolva, az appletek telepítéséhez és eltávolításához ezek a kulcsok kellenek."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Kártya, amelyen már telepítve vannak az appletek ([Gyors útmutató 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. Kulcsok generálása"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set** (vagy **Generate Single Key**)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "A **kulcskészlet** ENC/MAC/DEK kulcsokat tartalmaz."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "Az **egyetlen kulcs** egy 16 bájtos kulcs."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD**: a `javacard-keys.txt` fájlt a kártya gyökerébe írja. SeedKeeperre is mentheti őket (**To Seedkeeper**), ott `jc_keys_` előtaggal tárolódnak."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**Készítsen biztonsági másolatot ezekről a kulcsokról.** Ha olyan kulcsokkal zárolja a kártyát, amelyeket nem tud újra előállítani, többé nem telepíthet rá és nem távolíthat el róla appleteket."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. A kártya zárolása"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "Erősítse meg. A SeedSigner az alapértelmezett kulcsokkal hitelesít, felírja az ENC/MAC/DEK kulcsait, és a kártya zárolva van."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "Ellenőrizze úgy, hogy újra megpróbálja ezt: **Install Applet** — a kulcsok betöltése nélkül nem sikerül."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. Feloldás (vissza az alapértelmezett kulcsokra)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "Ha újra hozzá kell férnie, vagy ismert állapotba szeretné hozni a kártyát:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "Először töltse be a kulcsait (ha a kártya zárolva van): **Card Keys → Load Keys**, majd válassza ezt: **From MicroSD** vagy **From Seedkeeper**."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**. Az eszköz a betöltött kulcsokkal hitelesít, és visszaállítja a kártyát az **alapértelmezett fejlesztői kulcsokra** (`404142434445464748494A4B4C4D4E4F`)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "Ne feledje, hogy a kártya most ismét védtelen."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**A feloldás visszaállítja a kártyát az alapértelmezett fejlesztői kulcsokra.** Csak olyan kártyával tegye, amelyet nyitva akar hagyni, vagy azonnal zárolja újra."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. A betöltött kulcsok törlése"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys**: elfelejti a memóriában tartott kulcsokat. Használja, ha végzett, hogy ne maradjanak kulcsok a RAM-ban."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[Mellékelt JavaCard appletek](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[Okoskártyák integrálása és telepítése](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "Gyors útmutató 07 — SLIP-39 biztonsági mentés"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "A SLIP-39 részekre osztja a seedet; a helyreállításhoz a részek egy minimális száma (a küszöb) szükséges. Ez az útmutató 3-ból 2-es mentést készít, és a részeket SeedKeeper kártyákon tárolja."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "A SLIP-39 **alapból ki van kapcsolva**. Először kapcsolja be ezt: **SLIP39 seeds**, itt: **Settings → Advanced**. Ha később bővíteni szeretné a mentést, kapcsolja be ezt is: **Extendable SLIP39 shares**."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "1. rész — A részek létrehozása"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "Lépjen ide: **Tools**, és válassza ezt: **SLIP39 seed** (kamera) vagy **SLIP39 seed** (dobókocka)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "Válassza ki a hosszt (20 vagy 33 szó) és a részek beállítását. Egy egyszerű `2 of 3` mentéshez 3 részt válasszon 2-es küszöbbel."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "Hozzon létre entrópiát, és írja le a részeket, vagy folytassa a mentésükkel."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "2. rész — A részek mentése SeedKeeperre"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "Két módja van:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**Generáláskor** — a részek elkészülte után mentse őket egyenként kártyára."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**Betöltött SLIP-39 seedből** — töltse be a seedet (lásd alább), válassza ezt: **Backup seed → To SeedKeeper**, majd a tárolandó részt."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "A SeedSigner minden részt külön, saját nevű titokként tárol (`SLIP39:<label>`). Egyetlen rész önmagában semmit sem ér; a lényeg, hogy több kártyán és helyen ossza szét őket."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "3. rész — A részek egyesítése"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "Adjon meg részeket, amíg el nem éri a küszöböt. A módok szabadon keverhetők:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**Szöveg** — gépelje be a szavakat."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — olvassa be egy rész QR-kódját."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — töltsön be egy mentett részt."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "A SeedSigner helyreállítja a seedet, és megjeleníti az ujjlenyomatát."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "4. rész — Nem kötelező: az eredmény felvitele Satochipre"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "A memóriában lévő helyreállított seeddel válassza ezt: **Satochip Functions → Initialise with Seed**, majd a seedet (vagy: **SLIP-39 Shares**). Lásd: [Gyors útmutató 04](./04-satochip-init-with-seed.md)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[SLIP-39 részek](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "Gyors útmutató 08 — BIP85 gyermek seed"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "A [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) gyermek seedeket származtat egy fő seedből. A fő seedet egyszer kell menteni, bármelyik gyermek pedig az indexe ismeretében újra előállítható."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "A **seed beállításainak** képernyőjén válassza ezt: **BIP-85 child seed**."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "Válassza ki az **indexet** (0, 1, 2, …). Írja le: a fő seeddel együtt erre van szükség a gyermek újbóli előállításához."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "A SeedSigner származtatja és megjeleníti a gyermek seedet. Ezután:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "ellenőrizheti vagy leírhatja a szavakat biztonsági mentésként, vagy"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "ezzel betöltheti a memóriába és azonnal használhatja: **Finalize child**."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "A gyermek seed használata"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "A véglegesített gyermek seed ugyanúgy működik, mint bármelyik másik:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "**Export xpub** egy csak megfigyelő tárcába."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "**Backup seed** szavakként, SeedQR-ként vagy SeedKeeperre."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "**Nem** kell minden gyermek seedet külön menteni: elég a fő seed és az index. Őrizze jól a fő seedet: aki megszerzi, minden gyermeket elő tud állítani."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[BIP85 gyermek seedek](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "Gyors útmutató 09 — SeedQR biztonsági mentés"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "A **SeedQR** egy seed-kifejezést kódol QR-ként, amelyet azonnal vissza tud olvasni a SeedSignerbe. Két formátuma van: **normál** (a szavak decimális számként) és **kompakt** (hexadecimális). A normál kézzel is átmásolható; a kompakt kisebb."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "1. rész — Formátum kiválasztása és átmásolás"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "Töltse be a seedet, és válassza ezt: **Backup seed → Export as SeedQR**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "Válassza ki a SeedQR formátumát (normál vagy kompakt) és méretét."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "**Compact SeedQR**: csak akkor jelenik meg, ha be van kapcsolva itt: **Settings → Advanced**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "A SeedSigner rácsként jeleníti meg a QR-t. Lehetőségek:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**Teljes QR** — a teljes kódot mutatja nyomtatóhoz vagy kamerához."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**Nagyított** — modulonként végiglépked, hogy kézzel átmásolhassa egy kinyomtatott sablonra."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "Másolja át gondosan a nyomtatható sablonok segítségével:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "Normál: 12 szó = 25×25; 24 szó = 29×29."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "Kompakt: 12 szó = 21×21; 24 szó = 25×25."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "A sablonok itt találhatók: [Nyomtatható SeedQR-sablonok](../seed_qr/printable_templates/), leírásuk pedig itt: [SeedQR README](../seed_qr/README.md)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "2. rész — A SeedQR ellenőrzése"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "A SeedSigner vissza tudja olvasni a SeedQR-t, és megerősíti, hogy ugyanazt a seedet adja. Mielőtt biztonsági mentésként megbízna a kézzel írt kódban, olvassa be a folyamat végén ezzel: **Confirm SeedQR**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "3. rész — Betöltés SeedQR-ből"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR** (vagy **Scan a seed**)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "Irányítsa a kamerát a SeedQR-re."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "A SeedSigner betölti a seedet, és megjeleníti az ujjlenyomatát."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "A SeedQR nincs titkosítva. Úgy tárolja, mint a leírt szavakat: lehetőleg offline és védett helyen."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[SeedQR-formátumok](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[Dobókockák ellenőrzése](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "Gyors útmutató 10 — MicroSD-kártya írása"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools**: egy mellékelt SeedSigner lemezképet tud MicroSD-kártyára írni és ellenőrizni, számítógép nélkül."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "Sok lapon maga a SeedSigner is MicroSD-ről fut, ezért a **célkártyát** működés közben kell tudnia csatlakoztatni. Ha ez nem lehetséges, használja a Balena Etchert vagy a Raspberry Pi Imagert egy számítógépen. Asztali szimulációban a MicroSD-eszközök nem érhetők el."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "Lemezkép írása"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "Lépjen ide: **Tools → MicroSD Tools → Flash Image**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "Válassza ki a kiírandó lemezképet (a SeedSigner OS-hez mellékelt hivatalos lemezképek jelennek meg)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "Válassza ki a célkártyát."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "Erősítse meg, és várja meg, amíg az írás befejeződik. Az írás **teljesen felülírja a célkártyát**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "Frissen írt kártya ellenőrzése"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "Olvassa el a figyelmeztetést, és lépjen tovább."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "A SeedSigner összehasonlítja a kártyát az ismert lemezképpel, és jelzi, hogy egyeznek-e."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "Kártya törlése"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "Kártya törlése újbóli felhasználás előtt:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — felülírás nullákkal."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — felülírás véletlen adatokkal (alaposabb)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "Válassza ki, mennyit írjon: **64MB**, **256MB** vagy **All**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[MicroSD eszközök](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[Tárolók és összetartozó kiadások](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[A letöltés ellenőrzése](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "Helyi fordítás Raspberry Pi OS-en"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "A SeedSigner helyreállítási tudnivalói"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "Tárolók felépítése és összetartozó kiadások"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Satodime-támogatás"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "A SeedQR formátum specifikációja"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "Bevásárlólista"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "Seedek tárolása okoskártyán"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "Szöveges QR eszköz"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "Internet megosztása a Pi Zero 1.3-mal USB-n"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "Aláírás WIF és BIP38 kulcsokkal"
+

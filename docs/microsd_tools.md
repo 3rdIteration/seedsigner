@@ -44,8 +44,8 @@ to be run on a card you are holding aside, before trusting it.
 The two wipe options overwrite the card with zeros or with random data. For each you
 choose how much to write:
 
-- **64 MB** – enough to overwrite the metadata/partition table on most cards.
-- **256 MB** – a deeper wipe.
+- **64MB** – enough to overwrite the metadata/partition table on most cards.
+- **256MB** – a deeper wipe.
 - **All** – overwrite the whole card (slow).
 
 Secure erasure is about removing data you no longer want recoverable. **Wipe (Random)**

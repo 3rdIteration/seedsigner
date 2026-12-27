@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 14:36+0000\n"
+"POT-Creation-Date: 2026-12-27 15:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: vi\n"
@@ -6455,6 +6455,12 @@ msgstr "Phiên bản: {}"
 #: src/seedsigner/views/smartcard_views.py
 msgid "Remaining PIN tries: {}"
 msgstr "Số lần thử PIN còn lại: {}"
+
+#. FORK: translated by Claude 2026-12-27
+#. State of a smartcard's initial setup, e.g. "Setup: Completed"
+#: src/seedsigner/views/smartcard_views.py
+msgid "Completed"
+msgstr "hoàn tất"
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/smartcard_views.py

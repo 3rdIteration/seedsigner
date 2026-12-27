@@ -40,3 +40,9 @@ Images are written to `docs/img/guide/<topic>/NN_<ScreenClassName>.png`. Each to
 directory is cleared once per run, so re-running regenerates a stable set. Without
 `SEEDSIGNER_DOCS_OUT` the directory is ignored entirely; without Java/applet sources
 each test skips with a reason.
+
+## Other languages
+
+`SEEDSIGNER_DOCS_LOCALE=<locale>` renders the screens in another language.
+`python tools/localize_docs_screenshots.py [locale ...]` uses it, together with the
+screenshot generator, to refresh `docs/img/guide-i18n/`.

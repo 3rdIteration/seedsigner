@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner 0.8.8\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 14:41+0000\n"
+"POT-Creation-Date: 2026-12-27 15:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6615,6 +6615,11 @@ msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
 msgid "Remaining PIN tries: {}"
+msgstr ""
+
+#. State of a smartcard's initial setup, e.g. "Setup: Completed"
+#: src/seedsigner/views/smartcard_views.py
+msgid "Completed"
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py

@@ -1,0 +1,1493 @@
+# Thai translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: th\n"
+"Language-Team: th <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "ค้นหาในเอกสาร"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "สารบัญ"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "Repository บน GitHub"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "หน้านี้ยังแปลไม่ครบ ส่วนที่ยังไม่ได้แปลจะแสดงเป็นภาษาอังกฤษ"
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "เอกสาร SeedSigner + Satochip"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "เอกสารสำหรับผู้ใช้ของ fork SeedSigner + Satochip ได้แก่ แอปเพล็ตสำหรับสมาร์ตการ์ด SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY เครื่องมือสร้างรหัสผ่าน คู่มือเริ่มต้นสำหรับ GPG และการสำรอง Seed รวมถึงเอกสารของ SeedSigner OS"
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "เผยแพร่ภายใต้สัญญาอนุญาต MIT ส่วนของ SeedSigner OS คัดลอกมาจาก repository seedsigner-os ณ commit ที่กำหนดไว้สำหรับรุ่นนี้"
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "หน้าแรก"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "คู่มือเริ่มต้น"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "คู่มือทีละขั้นตอน ตั้งแต่ติดตั้งแอปเพล็ตจนถึงสำรอง Seed"
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "สมาร์ตการ์ด"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "แอปเพล็ต JavaCard เครื่องอ่าน และชนิดการ์ดที่รองรับ"
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "Seed และการสำรอง"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "คำอธิบายกระเป๋าเงิน SLIP-39, BIP85, SeedQR และการกู้คืน Seed"
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "เครื่องมือ"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "เครื่องมือสร้างรหัสผ่าน QR ข้อความ เครื่องมือ MicroSD และเครื่องมือ GPG"
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "ฮาร์ดแวร์"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "สิ่งที่ต้องซื้อ การประกอบ แพลตฟอร์มที่รองรับ และการต่อสาย"
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "การสร้างและพัฒนา"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "การสร้างแอปสำหรับ Raspberry Pi OS การตั้งค่าอุปกรณ์ และเคล็ดลับการพัฒนา"
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "เอกสารของ SeedSigner OS ซึ่งเป็นอิมเมจ Linux ขนาดเล็กที่ทำงานบนอุปกรณ์ คัดลอกมาจาก repository seedsigner-os ณ commit ที่กำหนดไว้ การสร้างและตรวจสอบอิมเมจเป็นเรื่องของผู้ใช้ ส่วนหน้าที่ลึกกว่านั้นสำหรับการพัฒนา OS"
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "การสร้างอิมเมจสำหรับการ์ด SD"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "เอกสารการสร้างและพัฒนาสำหรับบอร์ด Luckfox Pico รวมถึง secure boot และการตรวจสอบรีลีส"
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox: การสร้างและพัฒนา"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "ที่นี่อธิบายฟีเจอร์ที่ fork นี้เพิ่มเข้ามาจาก SeedSigner ปกติ โดยเน้นเรื่องสมาร์ตการ์ด พร้อมคู่มือเริ่มต้นที่ผู้ใช้ส่วนใหญ่ต้องใช้ และเอกสารสำหรับการสร้าง พัฒนา และประกอบฮาร์ดแวร์ด้วยตนเอง"
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "เพิ่งเริ่มใช้สมาร์ตการ์ด? เริ่มจาก[ข้อมูลแอปเพล็ต](./javacard_applets.md) เพื่อตัดสินใจว่าจะติดตั้งอะไร แล้วทำตามคู่มือเริ่มต้นที่เกี่ยวข้องด้านล่าง"
+
+#: docs/README.md
+msgid "Guide"
+msgstr "คู่มือ"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "เนื้อหา"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – ติดตั้งแอปเพล็ตบน JavaCard แบบ DIY](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "เตรียมการ์ดและติดตั้ง SeedKeeper (และตัวอื่น ๆ)"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – บันทึก Mnemonic ลง SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "สร้าง Seed บันทึก แล้วโหลดกลับ"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – บันทึกคำอธิบายกระเป๋าหลายลายเซ็นลง SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "โหลด บันทึก และโหลดคำอธิบายกลับมาใหม่"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – ตั้งค่า Satochip ด้วย Seed](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "ใส่ Seed ลงใน Satochip แล้วส่งออก xpub"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – บันทึกรหัสผ่านที่สร้างลง SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "สร้างรหัสผ่านแล้วเก็บไว้ในการ์ด"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – ตั้งค่าการ์ด DIY ครั้งแรก](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "กุญแจ GlobalPlatform และการล็อกการ์ด"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – สำรองแบบ SLIP-39](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "แบ่งและจัดเก็บส่วน SLIP-39"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – Seed ลูกแบบ BIP85](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "สร้างกระเป๋าลูกจาก Seed หลัก"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – สำรองแบบ SeedQR](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "คัดลอก Seed เป็น SeedQR"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – เขียนการ์ด MicroSD](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "เขียนและตรวจสอบอิมเมจ SeedSigner บนตัวอุปกรณ์เอง"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "ข้อมูลอ้างอิงฟีเจอร์"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[แอปเพล็ต JavaCard ที่มาพร้อมกัน](./javacard_applets.md) — CAP แต่ละไฟล์คืออะไร และควรติดตั้งไฟล์ไหน"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[การเชื่อมต่อและติดตั้งสมาร์ตการ์ด](./smartcard_support_installation.md) — เครื่องอ่าน การต่อสาย และสิ่งที่ต้องมีก่อนสร้าง"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "Seed และการสำรอง"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[คำอธิบายกระเป๋าหลายลายเซ็น](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[ส่วน SLIP-39](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[Seed ลูกแบบ BIP85](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[รูปแบบ SeedQR](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[การตรวจสอบลูกเต๋า](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Seeds ของ Electrum](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[การเซ็นด้วย WIF และ BIP38](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[ตัวสร้างรหัสผ่าน](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[เครื่องมือ QR ข้อความ](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[เครื่องมือ MicroSD](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[เครื่องมือ GPG](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[ผู้เซ็น GPG ที่เชื่อถือได้](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[ประวัติเวอร์ชันของ BIP85 GPG](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[รายการซื้อของ](./shopping_list.md) — สิ่งที่ต้องซื้อ พร้อมลิงก์ร้านค้า"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[การเลือกซื้อและประกอบฮาร์ดแวร์](./hardware.md) — ตัวเลือกแพลตฟอร์มและบอร์ด เคส และการประกอบ"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[แพลตฟอร์มฮาร์ดแวร์ที่รองรับ](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[การกำหนดค่า IO](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[แบตเตอรี่](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[ฮาร์ดแวร์รุ่นเก่า](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "การสร้างและพัฒนา"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[การสร้างอิมเมจ SeedSigner OS](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[การสร้างบน Raspberry Pi OS](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[การตั้งค่าอุปกรณ์สำหรับพัฒนา](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[Repository และรีลีส](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[การจำลองบนเดสก์ท็อป](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[เคล็ดลับสำหรับนักพัฒนา](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[โครงสร้างโค้ด](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "เอกสาร SeedSigner OS"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "ระบบปฏิบัติการของอุปกรณ์ SeedSigner อยู่ใน repository แยกต่างหากชื่อ [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) เอกสารของระบบจะถูกคัดลอกมาไว้ในเว็บไซต์นี้ตอนสร้างเว็บ จาก commit เดียวกับที่ใช้สร้างรุ่นนี้ เนื้อหาอธิบายวิธีสร้าง ตรวจสอบ และเสริมความปลอดภัยให้อิมเมจ OS ซึ่งมีประโยชน์กับผู้ที่เขียนหรือสร้างอิมเมจทางการซ้ำ และรองลงมาคือการพัฒนา OS"
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[การสร้างอิมเมจสำหรับการ์ด SD](./os/building.md) — คู่มือเริ่มต้นสำหรับการสร้างแบบทำซ้ำได้ และการกำหนดค่าบอร์ด"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[โปรไฟล์การสร้าง](./os/build_profiles.md) — โปรไฟล์ dev, ไม่ใช่ dev และสมาร์ตการ์ด"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[การทำซ้ำได้](./os/reproducibility.md) — ตรวจสอบว่าผลลัพธ์ตรงกับอิมเมจที่เผยแพร่"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[เครื่องมือ DIY](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[RNG ฮาร์ดแวร์ (hwrng)](./os/hwrng.md) — เอนโทรปีจากฮาร์ดแวร์ไปถึงแอปได้อย่างไร"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[โครงสร้าง repository](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[ขั้นตอนการพัฒนา](./os/dev_workflow.md) — รอบ docker ที่เร็วขึ้น การกำหนดค่า dev และ SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[การสร้างโดยไม่ใช้ Docker](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[การปรับแต่ง Buildroot](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico: การสร้างและพัฒนา](./os/luckfox/README.md) — รวมถึง [secure boot](./os/luckfox/secure-boot.md), [การตรวจสอบรีลีส](./os/luckfox/verifying-a-release.md) และ [การเซ็นแบบ air-gap](./os/luckfox/airgapped-signing.md)"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "การปรับเทียบแบตเตอรี่ (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "Seed ลูกแบบ BIP85"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "โหลด Seed **หลัก**"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "เลือกจำนวนคำของ Seed ลูก: **12**, **18** หรือ **24 คำ**"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "ต้องเปิด **BIP-85 child seeds** ใน **Settings → Advanced** (เปิดไว้เป็นค่าเริ่มต้น)"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "สแกน PSBT เพื่อเซ็น"
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "ที่เกี่ยวข้อง"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "ประวัติเวอร์ชันของ BIP85 GPG"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "หมายเหตุ"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "การสร้างอิมเมจ SeedSigner OS"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "โครงสร้างโค้ด"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "การดีบักเมื่อแอปล่ม (ผู้ใช้ขั้นสูง)"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "โหมดจำลองบนเดสก์ท็อป"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "การตั้งค่าอุปกรณ์สำหรับพัฒนา"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "เคล็ดลับสำหรับนักพัฒนา"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "การตรวจสอบการสร้าง Seed ด้วยลูกเต๋า"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "การรองรับวลี Seed ของ Electrum"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "แผนฟีเจอร์"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "ผู้เซ็น GPG ที่เชื่อถือได้ แยกตามโครงการ"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "การเลือกซื้อและประกอบฮาร์ดแวร์"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "แพลตฟอร์มฮาร์ดแวร์ที่รองรับ"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "ข้อมูลอ้างอิงการกำหนดค่า IO"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "แอปเพล็ต JavaCard ที่มาพร้อมกัน"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "ไปที่ **Tools → Smartcard Tools → DIY Tools**"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "เลือก **Install Applet**"
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "การดัดแปลงฮาร์ดแวร์รุ่นเก่า"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "คำเตือนการตรวจสอบ"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "คำอธิบายกระเป๋าหลายลายเซ็น"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "รูปแบบ QR"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "คู่มือเริ่มต้น 01 — ติดตั้งแอปเพล็ตบน JavaCard แบบ DIY"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "คู่มือนี้ใช้ JavaCard เปล่า (เช่น J3H145) แล้วติดตั้งแอปเพล็ต **SeedKeeper** เพื่อให้ SeedSigner เก็บ Seed ไว้ในการ์ดได้ ขั้นตอนเดียวกันนี้ใช้ติดตั้ง Satochip, Satodime, Keycard, Specter-DIY และ SmartPGP ได้ด้วย ต่างกันเพียงไฟล์ `.cap`"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "อ่าน[แอปเพล็ต JavaCard ที่มาพร้อมกัน](../javacard_applets.md) ก่อน หากไม่แน่ใจว่าควรติดตั้งแอปเพล็ตใด สำหรับ SeedKeeper แทบจะแน่นอนว่าต้องใช้ `SeedKeeper-0.2-official.cap` (ปกติ) หรือ `SeedKeeper-Ndef-v0.2-0.1.cap` (เพิ่มการทำงานแบบแท็ก NFC)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "สิ่งที่ต้องมี"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "JavaCard เปล่าหรือที่ล้างแล้ว"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "เครื่องอ่านสมาร์ตการ์ดที่ต่อกับ SeedSigner โดย **เครื่องอ่าน USB แบบสัมผัส** เชื่อถือได้ที่สุดสำหรับการติดตั้ง ส่วน NFC (ไร้สัมผัส) อาจเชื่อถือได้น้อยกว่า"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "เปิดใช้ **Smartcard support** (**Settings → Advanced** เปิดไว้เป็นค่าเริ่มต้น)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "ขั้นตอน"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "วางการ์ดบนเครื่องอ่าน"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "เลือกแอปเพล็ต:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — SeedKeeper ปกติ"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **พร้อม** NDEF (แตะเพื่อเปิดแอป)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "หากเลือกรุ่นของ SeedKeeper ให้เลือกขนาดพื้นที่จัดเก็บ ค่าเริ่มต้นคือ **8 KB** ซึ่งเพียงพอสำหรับผู้ใช้ส่วนใหญ่:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "ขนาด"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "ใช้เมื่อจำเป็นเท่านั้น เก็บความลับได้น้อยมาก"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "ค่าเริ่มต้นที่แนะนำ"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "สำหรับ Seed หรือคำอธิบายจำนวนมาก"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "รอจนหน้าจอแจ้งว่าสำเร็จ ตอนนี้การ์ดมีแอปเพล็ตแล้ว"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "ตรวจสอบแอปเพล็ต"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "ไปที่ **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "ตรวจว่า **ชนิด** คือ `SeedKeeper` และ **เวอร์ชัน** คือ `0.2-0.1`"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "แอปเพล็ต v0.1 และ v0.2 รายงานเวอร์ชันแอปเพล็ตเป็น 0.1 เหมือนกัน สิ่งที่แยกความแตกต่างได้จริงคือเลขเวอร์ชันย่อยของ **โปรโตคอล** (v0.1 → `0.1`, v0.2 → `0.2`) หากเห็น `0.1` แสดงว่าติดตั้งรุ่นเก่า v0.1"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "ใช้งานครั้งแรก: ตั้ง PIN"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "การใช้งาน SeedKeeper ครั้งแรกจะให้คุณตั้ง **New Card PIN** (ใส่สองครั้ง) เก็บไว้ให้ดี เพราะกู้คืน PIN ไม่ได้"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "หากเกิดปัญหา"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**\"ไม่พบสมาร์ตการ์ด\"** — วางการ์ดใหม่ ตรวจเครื่องอ่าน หรือลองเครื่องอ่านชนิดอื่น หากใช้ NFC ให้ขยับการ์ดช้าลงหรือใกล้ขึ้น"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**ติดตั้งไม่สำเร็จบนเครื่องอ่านไร้สัมผัส** — ลองใช้เครื่องอ่าน USB แบบสัมผัส"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**คุณล็อกการ์ดด้วยกุญแจ GlobalPlatform ของตัวเอง** — ดู [คู่มือเริ่มต้น 06 — ตั้งค่าการ์ด DIY ครั้งแรก](./06-diy-card-first-time.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**SeedKeeper v0.1 ที่เต็มแล้วเพิ่มพื้นที่ด้วยการลบความลับไม่ได้** — ติดตั้งแอปเพล็ต v0.2 ใหม่ ดู [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[แอปเพล็ต JavaCard ที่มาพร้อมกัน](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[คู่มือเริ่มต้น 02 — บันทึก Mnemonic ลง SeedKeeper](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "คู่มือเริ่มต้น 02 — สร้าง Mnemonic แล้วบันทึกลง SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "คู่มือนี้สร้าง Seed แบบ BIP-39 ใหม่บน SeedSigner บันทึกลงการ์ด SeedKeeper แล้วโหลดกลับมา"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "การ์ด SeedKeeper ที่ติดตั้งแอปเพล็ตและตั้ง PIN แล้ว ([คู่มือเริ่มต้น 01](./01-install-applets-diy-javacard.md))"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "Seed ที่คุณสร้างจะอยู่ในการ์ด SeedSigner ไม่เก็บข้อมูลใดไว้เลย ดังนั้น **การ์ดอาจเป็นสำเนาเพียงชุดเดียวของคุณ** โปรดดูแลให้เหมาะสม"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "ส่วนที่ 1 — สร้าง Seed"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "จากหน้าหลัก เลือก **Tools**"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "เลือก **New seed** (เอนโทรปีจากกล้อง) หรือ **New seed** (เอนโทรปีจากลูกเต๋า)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "เมนูเครื่องมือ"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "เลือกความยาวของ Mnemonic (12/15/18/21/24 คำ)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "สร้างเอนโทรปี (ถ่ายภาพที่มีรายละเอียดหลากหลายด้วยกล้อง หรือใส่ผลการทอยลูกเต๋า)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "SeedSigner จะแสดงคำต่าง ๆ ให้จดและตรวจทาน แล้วจึงยืนยัน Seed ให้เสร็จสิ้น"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "ตัวเลือก Seed"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "ส่วนที่ 2 — บันทึก Seed ลง SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "ในหน้า **ตัวเลือก Seed** เลือก **Backup seed**"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "เลือก **To SeedKeeper**"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "ใส่ PIN ของการ์ดหากมีการถาม (หรือตั้งใหม่หากเป็นการ์ดเปล่า)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "ใส่ **Seed Label** ค่าเริ่มต้นคือรหัสย่อกระเป๋า แต่ชื่ออย่าง `savings` จะจำได้ง่ายกว่าในภายหลัง"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "ตัวอย่างการบันทึกรหัสผ่าน"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "รอจนขึ้น **Secret Saved**"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "ตอนนี้ Seed (Seed หลัก รายการคำ และรหัสเสริม) อยู่ในการ์ดแล้ว คุณอาจทำซ้ำกับการ์ดใบที่สองเพื่อสำรองไว้"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "ส่วนที่ 3 — โหลด Seed กลับมา"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "ใส่ PIN ของการ์ดหากมีการถาม"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "เลือกความลับจากรายการ **Select Secret**"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "Seed จะถูกโหลดเข้าหน่วยความจำ ตรวจว่ารหัสย่อกระเป๋าตรงกับ Seed ที่บันทึกไว้"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "ไม่บังคับ — ตรวจสอบเนื้อหาในการ์ด"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** หรือ **View Secrets on Card** เพื่อยืนยันว่าความลับถูกเขียนแล้ว"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "พื้นที่ว่าง"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[คู่มือเริ่มต้น 09 — สำรองแบบ SeedQR](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "คู่มือเริ่มต้น 03 — โหลดคำอธิบายกระเป๋าหลายลายเซ็นแล้วบันทึกลง SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "คำอธิบายกระเป๋าเงินบอก SeedSigner อย่างแม่นยำว่ากระเป๋าแบบหลายลายเซ็นมีหน้าตาอย่างไร เมื่อเก็บไว้ใน SeedKeeper คุณจะสร้างมุมมองของกระเป๋า (และตัวสำรวจที่อยู่) ขึ้นใหม่บน SeedSigner เครื่องใดก็ได้ โดยไม่ต้องสแกนคำอธิบายจากคอมพิวเตอร์ทุกครั้ง"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "การ์ด SeedKeeper ที่ติดตั้งแอปเพล็ตแล้ว ([คู่มือเริ่มต้น 01](./01-install-applets-diy-javacard.md))"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "คำอธิบายที่ส่งออกจากโปรแกรมประสานงานของคุณ (Sparrow, Specter Desktop, Nunchuk ฯลฯ) เป็น QR code"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "ส่วนที่ 1 — โหลดคำอธิบาย"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "ในโปรแกรมประสานงาน ให้ส่งออกคำอธิบายกระเป๋าเงินเป็น QR code"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "บน SeedSigner ให้สแกนผ่าน **Scan** หรือไปที่ **Tools → Address explorer → Scan wallet descriptor**"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "หากโหลดจากการ์ด ดูส่วนที่ 3"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "ตรวจทาน **สรุปคำอธิบาย** ได้แก่ นโยบายหลายลายเซ็น (เช่น `2 of 3`) และรหัสย่อของกุญแจ"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "ส่วนที่ 2 — บันทึกคำอธิบายลง SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "เมื่อโหลดคำอธิบายแล้ว ไปที่ **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "ใส่ **Descriptor Label** (เช่น `family-2of3`)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "รอหน้าจอสำเร็จ (`Multisig Descriptor Exported`)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "ในการ์ด **SeedKeeper v0.2** คำอธิบายจะเก็บเป็นความลับรายการเดียว ส่วนการ์ด v0.1 รุ่นเก่า SeedSigner จะแยกเป็นแม่แบบ `msig_desc_…` กับรายการ `xpub_…` ต่อกุญแจหนึ่งดอก แล้วประกอบกลับตอนโหลด โดยจะเขียนเฉพาะความลับที่ยังไม่มี"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "ส่วนที่ 3 — โหลดคำอธิบายกลับมา"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "ไปที่ **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "เลือกคำอธิบายของคุณ"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "คุณจะมาถึงหน้าสรุปคำอธิบาย"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "ส่วนที่ 4 — ใช้ในตัวสำรวจที่อยู่"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "จากหน้าสรุปคำอธิบาย เลือก **Address explorer**"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "เลือก **Receive addresses** หรือ **Change addresses**"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "เปรียบเทียบที่อยู่กับโปรแกรมประสานงาน หากตรงกัน แสดงว่าคำอธิบายถูกต้องและกระเป๋าตั้งค่าไว้ตรงกันทั้งสองฝั่ง"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "คำอธิบายที่โหลดไว้จะใช้ในตัวสำรวจที่อยู่ได้ต่อไป จนกว่าคุณจะล้างด้วย **Tools → Clear Multisig Descriptor**"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[คำอธิบายกระเป๋าหลายลายเซ็น](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "คู่มือเริ่มต้น 04 — ตั้งค่าการ์ด Satochip ด้วย Seed"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Satochip เก็บ Seed ไว้ในการ์ดและใช้เซ็นได้ คู่มือนี้จะใส่ Seed ลงใน Satochip และพิสูจน์ว่าใช้งานได้ด้วยการส่งออก xpub"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "การ์ด Satochip เปล่า (ติดตั้ง `SatoChip-0.12-official.cap` แล้ว) — ดู [คู่มือเริ่มต้น 01](./01-install-applets-diy-javacard.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "เปิดใช้ **Smartcard support** และ **Satochip support** (ทั้งสองเปิดไว้เป็นค่าเริ่มต้น)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "Seed ที่ต้องการเก็บ Satochip ใส่ Seed ได้เพียง **ครั้งเดียว** หากต้องการเปลี่ยน ต้องรีเซ็ตการ์ดเป็นค่าโรงงานหรือติดตั้งแอปเพล็ตใหม่"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "โหลด Seed ใน SeedSigner (สร้าง สแกน โหลดจาก SeedKeeper หรือพิมพ์)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "ไปที่ **Tools → Smartcard Tools → Satochip Functions**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "เมนู Satochip"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "เลือก **Initialise with Seed**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "หากเป็นการ์ดเปล่า SeedSigner จะเตือนว่ายังไม่ได้ตั้งค่า และให้คุณตั้ง **New Card PIN** PIN ของ Satochip เป็นตัวเลข โปรดจำให้ได้"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "ในหน้า **Seed to Import** เลือก Seed ที่โหลดไว้จากด้านบนของรายการ (สแกนหรือพิมพ์ Seed ที่นี่ก็ได้) หากเป็น Seed แบบ SLIP-39 ให้เลือก **SLIP-39 Shares**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "รอจนขึ้น **Seed Imported**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "หากการ์ดมี Seed อยู่แล้ว จะแสดง **Already Seeded** แทน ให้รีเซ็ตการ์ด (**Satochip Functions → Card Settings → Factory Reset Card**) หากต้องการใช้ Seed อื่นจริง ๆ **การรีเซ็ตเป็นค่าโรงงานจะลบกุญแจในการ์ด**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "ยืนยันด้วย **Satochip Functions → View Master Fingerprint** ซึ่งควรตรงกับรหัสย่อของ Seed"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "ส่งออก xpub สำหรับกระเป๋าแบบดูอย่างเดียว"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "เลือก **Single Sig** หรือ **Multisig**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "เลือกชนิดของสคริปต์"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "ส่งออก xpub: ชนิดของสคริปต์"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "เลือกโปรแกรมประสานงานหรือรูปแบบ QR ยอมรับคำเตือน แล้วตรวจทานรายละเอียดเส้นทางกุญแจ"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "สแกน QR ของ xpub เข้ากระเป๋าของคุณ"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "ไม่บังคับ — ตรวจสอบการ์ด"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info** แสดงชนิดการ์ด เวอร์ชัน จำนวนครั้งที่ลอง PIN ได้ สถานะ Seed และนโยบาย NFC"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "คู่มือเริ่มต้น 05 — สร้างรหัสผ่านแล้วบันทึกลง SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "คู่มือนี้สร้างรหัสผ่านที่แข็งแรงด้วยเครื่องมือสร้างรหัสผ่าน แล้วเก็บไว้ในการ์ด SeedKeeper เพื่อให้อ่านกลับได้ในภายหลัง"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "การ์ด SeedKeeper ที่ตั้ง PIN แล้ว ([คู่มือเริ่มต้น 01](./01-install-applets-diy-javacard.md))"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator** มีในทุกรุ่น ไม่ต้องตั้งค่าพิเศษ"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "ส่วนที่ 1 — สร้างรหัสผ่าน"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "ไปที่ **Tools → Password Generator**"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "เลือก **Password Type**"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "สำหรับวลีที่ต้องพิมพ์เอง **Diceware-BIP39** เป็นตัวเลือกที่ดี ส่วนสตริงแบบสุ่ม ให้เลือก **Base64** หรือ **Custom**"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "เลือก **ความแข็งแรง** (64 / 128 / 256 บิต) และสำหรับแบบที่ใช้คำ ให้เลือก **ตัวคั่น** ด้วย"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "เลือก **แหล่งเอนโทรปี**"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG** เร็วที่สุด หากระบบตรวจ RNG ของอุปกรณ์พบว่าแหล่งนี้ผิดปกติ การสร้างจะหยุดพร้อม **System RNG Error** แทนที่จะให้รหัสผ่านที่อ่อนแอ"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera** ใช้สัญญาณรบกวนจากกล้อง ให้เลื่อนกล้องผ่านฉากที่หลากหลาย"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice** จะให้คุณใส่ผลการทอย"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85** สร้างจาก Seed ที่โหลดไว้ โดยได้ผลลัพธ์เดิมทุกครั้ง"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "ตรวจทานรหัสผ่านที่สร้าง ซึ่งแสดงบนหน้าจอ หากเลือกแบบที่เหมาะกับ QR จะใช้ **Show as QR** ได้ด้วย"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "ส่วนที่ 2 — บันทึกลง SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "ในหน้าตรวจทาน/บันทึก เลือก **Save to Seedkeeper**"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "ใส่ **Password Name** (ป้ายชื่อ เช่น `exchange-login`)"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "รอจนขึ้น **Password saved to Seedkeeper**"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "ส่วนที่ 3 — อ่านกลับ"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "เลือกป้ายชื่อของรหัสผ่าน"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "ดูเป็นข้อความ หรือแสดงเป็น QR code"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "สำคัญ"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "รหัสผ่านที่เก็บไว้ในการ์ดเท่านั้นจะหายไปหากการ์ดหาย ควรเก็บสำเนากู้คืนของทุกสิ่งที่สำคัญแยกไว้ต่างหาก SeedKeeper ช่วยให้สะดวก แต่ไม่ใช่แผนการสำรองข้อมูลด้วยตัวมันเอง"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[ตัวสร้างรหัสผ่าน](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "คู่มือเริ่มต้น 06 — ตั้งค่าการ์ด DIY ครั้งแรก (กุญแจ GlobalPlatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "JavaCard เปล่าได้รับการป้องกันด้วยกุญแจ GlobalPlatform ก่อนที่คุณจะเปลี่ยน การ์ดจะใช้ **กุญแจนักพัฒนาเริ่มต้น** ที่ทุกคนรู้จัก ดังนั้นใครก็ตามที่มีเครื่องอ่านจะติดตั้งแอปเพล็ตทับหรือลบได้ คู่มือนี้จะตั้งกุญแจของคุณเอง"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "ทำขั้นตอนนี้ **หลังจาก** ติดตั้งแอปเพล็ตที่ต้องการแล้ว เมื่อล็อกการ์ดด้วยกุญแจของคุณ การติดตั้งหรือถอนแอปเพล็ตจะต้องใช้กุญแจเหล่านั้น"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "การ์ดที่ติดตั้งแอปเพล็ตไว้แล้ว ([คู่มือเริ่มต้น 01](./01-install-applets-diy-javacard.md))"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. สร้างกุญแจ"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set** (หรือ **Generate Single Key**)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "**ชุดกุญแจ** ประกอบด้วยกุญแจ ENC/MAC/DEK"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "**กุญแจเดี่ยว** คือกุญแจขนาด 16 ไบต์หนึ่งดอก"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD** จะเขียน `javacard-keys.txt` ไว้ที่รากของการ์ด คุณยังบันทึกลง SeedKeeper ได้ด้วย (**To Seedkeeper**) โดยจะเก็บภายใต้คำนำหน้า `jc_keys_`"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**สำรองกุญแจเหล่านี้ไว้** หากล็อกการ์ดด้วยกุญแจที่คุณสร้างซ้ำไม่ได้ คุณจะติดตั้งหรือถอนแอปเพล็ตในการ์ดนั้นไม่ได้อีก"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. ล็อกการ์ด"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "ยืนยัน SeedSigner จะยืนยันตัวตนด้วยกุญแจเริ่มต้น เขียนกุญแจ ENC/MAC/DEK ของคุณ แล้วการ์ดจะถูกล็อก"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "ตรวจสอบโดยลอง **Install Applet** อีกครั้ง ซึ่งจะไม่สำเร็จหากยังไม่ได้โหลดกุญแจ"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. ปลดล็อก (กลับไปใช้กุญแจเริ่มต้น)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "หากต้องการเข้าถึงอีกครั้ง หรือต้องการให้การ์ดกลับสู่สถานะที่รู้แน่ชัด:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "โหลดกุญแจของคุณก่อน (หากการ์ดถูกล็อก): **Card Keys → Load Keys** แล้วเลือก **From MicroSD** หรือ **From Seedkeeper**"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card** ระบบจะยืนยันตัวตนด้วยกุญแจที่โหลดไว้ และคืนการ์ดเป็น **กุญแจนักพัฒนาเริ่มต้น** (`404142434445464748494A4B4C4D4E4F`)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "โปรดจำไว้ว่าตอนนี้การ์ดไม่มีการป้องกันอีกแล้ว"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**การปลดล็อกจะคืนการ์ดเป็นกุญแจนักพัฒนาเริ่มต้น** ทำเฉพาะกับการ์ดที่ตั้งใจจะเปิดทิ้งไว้ หรือล็อกใหม่ทันที"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. ล้างกุญแจที่โหลดไว้"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys** จะลบกุญแจที่อยู่ในหน่วยความจำ ใช้เมื่อเสร็จงานแล้ว เพื่อไม่ให้กุญแจค้างอยู่ใน RAM"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[แอปเพล็ต JavaCard ที่มาพร้อมกัน](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[การเชื่อมต่อและติดตั้งสมาร์ตการ์ด](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "คู่มือเริ่มต้น 07 — สำรองแบบ SLIP-39"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "SLIP-39 แบ่ง Seed ออกเป็นหลายส่วน และต้องใช้จำนวนขั้นต่ำ (เกณฑ์) จึงจะประกอบกลับได้ คู่มือนี้สร้างการสำรองแบบ 2 จาก 3 และเก็บแต่ละส่วนไว้ในการ์ด SeedKeeper"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "SLIP-39 **ปิดไว้เป็นค่าเริ่มต้น** ให้เปิด **SLIP39 seeds** ใน **Settings → Advanced** ก่อน และเปิด **Extendable SLIP39 shares** หากวางแผนจะขยายการสำรองในภายหลัง"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "ส่วนที่ 1 — สร้างส่วน SLIP-39"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "ไปที่ **Tools** แล้วเลือก **SLIP39 seed** (กล้อง) หรือ **SLIP39 seed** (ลูกเต๋า)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "เลือกความยาว (20 หรือ 33 คำ) และรูปแบบการแบ่ง สำหรับ `2 of 3` อย่างง่าย ให้เลือก 3 ส่วนและเกณฑ์ 2"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "สร้างเอนโทรปีแล้วจดแต่ละส่วนไว้ หรือดำเนินการต่อเพื่อจัดเก็บ"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "ส่วนที่ 2 — เก็บส่วน SLIP-39 ไว้ใน SeedKeeper"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "ทำได้สองวิธี:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**ระหว่างการสร้าง** — เมื่อสร้างเสร็จ ให้บันทึกแต่ละส่วนลงการ์ดทีละส่วน"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**จาก Seed แบบ SLIP-39 ที่โหลดไว้** — โหลด Seed (ดูด้านล่าง) เลือก **Backup seed → To SeedKeeper** แล้วเลือกส่วนที่จะเก็บ"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "SeedSigner เก็บแต่ละส่วนเป็นความลับแยกกันพร้อมป้ายชื่อ (`SLIP39:<label>`) ส่วนเดียวใช้ประโยชน์ไม่ได้ จุดสำคัญคือการกระจายไว้หลายการ์ดและหลายสถานที่"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "ส่วนที่ 3 — ประกอบกลับ"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "ใส่แต่ละส่วนจนครบเกณฑ์ ใช้วิธีเหล่านี้ผสมกันได้:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**ข้อความ** — พิมพ์คำ"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — สแกน QR ของส่วนนั้น"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — โหลดส่วนที่เก็บไว้"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "SeedSigner จะประกอบ Seed กลับและแสดงรหัสย่อกระเป๋า"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "ส่วนที่ 4 — ไม่บังคับ: ใส่ผลลัพธ์ลงใน Satochip"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "เมื่อ Seed ที่ประกอบแล้วอยู่ในหน่วยความจำ ให้ใช้ **Satochip Functions → Initialise with Seed** แล้วเลือก Seed (หรือ **SLIP-39 Shares**) ดู [คู่มือเริ่มต้น 04](./04-satochip-init-with-seed.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[ส่วน SLIP-39](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "คู่มือเริ่มต้น 08 — Seed ลูกแบบ BIP85"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) สร้าง Seed ลูกจาก Seed หลัก คุณสำรอง Seed หลักเพียงครั้งเดียว และสร้าง Seed ลูกใดก็ได้ซ้ำโดยจำดัชนีของมัน"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "ในหน้า **ตัวเลือก Seed** เลือก **BIP-85 child seed**"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "เลือก **ดัชนี** (0, 1, 2, …) จดไว้ เพราะต้องใช้ร่วมกับ Seed หลักในการสร้าง Seed ลูกซ้ำ"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "SeedSigner จะสร้าง Seed ลูกและแสดงผล คุณสามารถ:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "ตรวจทานหรือคัดลอกคำไว้เป็นข้อมูลสำรอง หรือ"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "เลือก **Finalize child** เพื่อโหลดเข้าหน่วยความจำและใช้งานทันที"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "การใช้ Seed ลูก"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "Seed ลูกที่ยืนยันแล้วใช้งานได้เหมือน Seed อื่น:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "**Export xpub** ไปยังกระเป๋าแบบดูอย่างเดียว"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "**Backup seed** เป็นคำ SeedQR หรือลงใน SeedKeeper"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "**ไม่** จำเป็นต้องสำรอง Seed ลูกแต่ละชุดแยกกัน แค่มี Seed หลักกับดัชนีก็พอ เก็บ Seed หลักให้ปลอดภัย เพราะใครที่มีมันจะสร้าง Seed ลูกได้ทั้งหมด"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[Seed ลูกแบบ BIP85](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "คู่มือเริ่มต้น 09 — สำรองแบบ SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "**SeedQR** เข้ารหัสวลี Seed เป็น QR ที่สแกนกลับเข้า SeedSigner ได้ทันที มีสองรูปแบบ คือ **มาตรฐาน** (คำเป็นเลขฐานสิบ) และ **กะทัดรัด** (เลขฐานสิบหก) แบบมาตรฐานคัดลอกด้วยมือได้ ส่วนแบบกะทัดรัดมีขนาดเล็กกว่า"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "ส่วนที่ 1 — เลือกรูปแบบแล้วคัดลอก"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "โหลด Seed แล้วเลือก **Backup seed → Export as SeedQR**"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "เลือกรูปแบบ SeedQR (มาตรฐานหรือกะทัดรัด) และขนาด"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "ต้องเปิด **Compact SeedQR** ใน **Settings → Advanced** จึงจะปรากฏ"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "SeedSigner แสดง QR เป็นตาราง ตัวเลือก:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**QR ทั้งหมด** — แสดงโค้ดทั้งหมดสำหรับเครื่องพิมพ์หรือกล้อง"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**ซูมเข้า** — ไล่ดูทีละส่วนเพื่อคัดลอกด้วยมือลงในแบบฟอร์มที่พิมพ์ไว้"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "คัดลอกอย่างระมัดระวังโดยใช้แบบฟอร์มสำหรับพิมพ์:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "มาตรฐาน: 12 คำ = 25×25; 24 คำ = 29×29"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "กะทัดรัด: 12 คำ = 21×21; 24 คำ = 25×25"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "แบบฟอร์มอยู่ที่ [แบบฟอร์ม SeedQR สำหรับพิมพ์](../seed_qr/printable_templates/) และมีคำอธิบายใน [README ของ SeedQR](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "ส่วนที่ 2 — ตรวจสอบ SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "SeedSigner สแกน SeedQR กลับและยืนยันว่าได้ Seed เดิมได้ ก่อนจะเชื่อถือโค้ดที่เขียนด้วยมือเป็นข้อมูลสำรอง ให้ใช้ **Confirm SeedQR** ในขั้นตอนสุดท้ายเพื่อสแกนตรวจ"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "ส่วนที่ 3 — โหลดจาก SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR** (หรือ **Scan a seed**)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "เล็งกล้องไปที่ SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "SeedSigner จะโหลด Seed และแสดงรหัสย่อกระเป๋า"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "SeedQR ไม่ได้เข้ารหัสลับ ให้เก็บรักษาเหมือนคำที่จดไว้ ทางที่ดีควรเก็บแบบออฟไลน์และในที่ปลอดภัย"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[รูปแบบ SeedQR](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[การตรวจสอบลูกเต๋า](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "คู่มือเริ่มต้น 10 — เขียนการ์ด MicroSD"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools** เขียนอิมเมจ SeedSigner ที่มาพร้อมกันลงการ์ด MicroSD และตรวจสอบได้ โดยไม่ต้องใช้คอมพิวเตอร์"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "ในหลายบอร์ด SeedSigner เองก็ทำงานจาก MicroSD จึงต้องมีวิธีต่อการ์ด **ปลายทาง** ขณะอุปกรณ์ทำงานอยู่ หากทำไม่ได้ ให้ใช้ Balena Etcher หรือ Raspberry Pi Imager บนคอมพิวเตอร์แทน ในโหมดจำลองบนเดสก์ท็อปจะใช้เครื่องมือ MicroSD ไม่ได้"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "เขียนอิมเมจ"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "ไปที่ **Tools → MicroSD Tools → Flash Image**"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "เลือกอิมเมจที่จะเขียน (มีรายการอิมเมจทางการที่มาพร้อม SeedSigner OS)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "เลือกการ์ดปลายทาง"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "ยืนยันแล้วรอจนเขียนเสร็จ การเขียนจะ **ทับข้อมูลทั้งหมดในการ์ดปลายทาง**"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "ตรวจสอบการ์ดที่เพิ่งเขียน"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "อ่านคำเตือนแล้วดำเนินการต่อ"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "SeedSigner จะเปรียบเทียบการ์ดกับอิมเมจที่รู้จัก แล้วแจ้งว่าตรงกันหรือไม่"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "ล้างการ์ด"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "หากต้องการลบการ์ดก่อนนำกลับมาใช้ใหม่:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — เขียนทับด้วยศูนย์"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — เขียนทับด้วยข้อมูลสุ่ม (แข็งแรงกว่า)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "เลือกปริมาณที่จะเขียน: **64MB**, **256MB** หรือ **All**"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[เครื่องมือ MicroSD](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[Repository และการจับคู่รีลีส](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[การตรวจสอบไฟล์ที่ดาวน์โหลด](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "การสร้างบน Raspberry Pi OS ในเครื่อง"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "ข้อมูลการกู้คืน SeedSigner"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "โครงสร้าง repository และการจับคู่รีลีส"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "การรองรับ Satodime"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "ข้อกำหนดรูปแบบ SeedQR"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "รายการซื้อของ"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "การเก็บ Seed ในสมาร์ตการ์ด"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "เครื่องมือ QR ข้อความ"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "การแชร์อินเทอร์เน็ตให้ Pi Zero 1.3 ผ่าน USB"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "การเซ็นด้วยกุญแจ WIF และ BIP38"
+

@@ -1,0 +1,6 @@
+# Same Jekyll and plugins that actions/jekyll-build-pages runs. The theme is a
+# remote_theme, see docs/_config.yml.
+source "https://rubygems.org"
+
+gem "github-pages", "~> 232", group: :jekyll_plugins
+gem "rake"  # the theme requires it at load time

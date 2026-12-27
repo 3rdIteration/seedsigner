@@ -80,6 +80,11 @@ jobs:
           export SEEDSIGNER_DOCS_OUT="docs/img/guide"
           python -m pytest tests/docs_screenshots -q
 
+      - name: Generate the screenshots in every other language
+        run: |
+          export SEEDSIGNER_APPLET_ROOT="$HOME/applet-repos"
+          python tools/localize_docs_screenshots.py
+
       - name: Open a pull request with any updated screenshots
         uses: peter-evans/create-pull-request@v7
         with:
@@ -93,7 +98,9 @@ jobs:
 
             - Static screens: `tests/screenshot_generator`
             - Smartcard screens: `tests/docs_screenshots` (real JavaCard applets in jcardsim)
+            - Other languages: `tools/localize_docs_screenshots.py` (`docs/img/guide-i18n/`)
 
             Review the changed images and merge to republish the documentation site.
           add-paths: |
             docs/img/guide
+            docs/img/guide-i18n

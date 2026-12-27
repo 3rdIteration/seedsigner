@@ -4,6 +4,7 @@ Opt-in: set ``SEEDSIGNER_DOCS_OUT`` (e.g. ``docs/img/guide``) to write the PNGs.
 Without it pytest ignores this directory; without Java/applet sources each test skips.
 """
 
+import os
 import sys
 from unittest.mock import MagicMock
 
@@ -35,6 +36,14 @@ pytestmark = pytest.mark.skipif(
     why_unavailable() is not None, reason=f"jcardsim unavailable: {why_unavailable()}"
 )
 
+# The simulator makes up a new UID on every run, which would change the Card Info images
+# every time the screenshots are refreshed.
+SEEDKEEPER_UID = "e99567a64b211484fa8f874af3d534a6cf67107e"
+SATOCHIP_UID = "c9e973981d921ea48c1d4ef34d3afa4366e026e5"
+
+# Device locale to capture (e.g. "es"); see tools/localize_docs_screenshots.py
+LOCALE = os.environ.get("SEEDSIGNER_DOCS_LOCALE", SettingsConstants.LOCALE__ENGLISH)
+
 # A deterministic 64-byte seed used to seed the simulated Satochip.
 TEST_SEED_HEX = "00" * 32 + "11" * 32
 
@@ -48,6 +57,7 @@ class DocsBase(BaseTest):
             SettingsConstants.SETTING__SPECTER_DIY_SUPPORT,
         ):
             self.settings.set_value(setting, SettingsConstants.OPTION__ENABLED)
+        self.settings.set_value(SettingsConstants.SETTING__LOCALE, LOCALE)
 
     @staticmethod
     def import_secret(connector, label: str, secret: bytes = b"doc-secret", secret_type: str = "Password"):
@@ -76,6 +86,7 @@ class TestSeedKeeperDocs(DocsBase):
                 smartcard_views.ToolsSeedkeeperFreeSpaceView().run()
             assert cap.saved
 
+            conn.UID_SHA1 = SEEDKEEPER_UID
             with DocsCaptureSession("seedkeeper", script=[Back()]) as cap:
                 smartcard_views.ToolsSmartcardInfoView(card_filter=["seedkeeper"]).run()
             assert cap.saved
@@ -111,6 +122,7 @@ class TestSatochipDocs(DocsBase):
                 smartcard_views.ToolsSatochipView().run()
             assert cap.saved
 
+            conn.UID_SHA1 = SATOCHIP_UID
             with DocsCaptureSession("satochip", script=[Back()]) as cap:
                 smartcard_views.ToolsSmartcardInfoView(card_filter=["satochip"]).run()
             assert cap.saved

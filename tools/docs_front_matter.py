@@ -108,7 +108,7 @@ class NavBuilder:
                 continue
             # section is a group: generate its landing page, then process children
             self.docs.joinpath("nav").mkdir(exist_ok=True)
-            stub = stub_dir / (slugify(title) + ".md")
+            stub = stub_dir / ((section.get("slug") or slugify(title)) + ".md")
             lines = []
             for child_order, child in enumerate(section.get("pages", []), start=1):
                 lines.append(self.build_page(child, child_order, title, None, stub, ""))
@@ -124,7 +124,7 @@ class NavBuilder:
         """Inject a (sub)page and return its markdown bullet for the stub page."""
         entry = {"path": child} if isinstance(child, str) else child
         if entry.get("pages"):  # nested subgroup -> another stub, one level down
-            sub_stub = stub.with_name(stub.stem + "-" + slugify(entry["title"]) + ".md")
+            sub_stub = stub.with_name(stub.stem + "-" + (entry.get("slug") or slugify(entry["title"])) + ".md")
             sub_lines = [self.build_page(sub, i, entry["title"], parent, sub_stub, "  ")
                          for i, sub in enumerate(entry["pages"], start=1)]
             sub_meta = self.section_meta(entry["title"], order)

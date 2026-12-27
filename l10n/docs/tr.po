@@ -1,0 +1,1493 @@
+# Turkish translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: tr\n"
+"Language-Team: tr <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "Belgelerde ara"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "İçindekiler"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "GitHub'daki depo"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "Bu sayfa henüz tamamen çevrilmedi. Çevrilmeyen bölümler İngilizce gösterilir."
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "SeedSigner + Satochip Belgeleri"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "SeedSigner + Satochip çatalının kullanıcı belgeleri: akıllı kart appletleri, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, parola üreteci, GPG ve tohum yedekleme için hızlı başlangıçlar ve SeedSigner OS belgeleri."
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "MIT lisansı altında yayımlanmıştır. SeedSigner OS bölümü, bu sürüm için sabitlenen commit'teki seedsigner-os deposundan alınır."
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "Ana sayfa"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "Hızlı başlangıç"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "Applet yüklemekten tohum yedeklemeye kadar adım adım kılavuzlar."
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "Akıllı kartlar"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "JavaCard appletleri, okuyucular ve desteklenen kart türleri."
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "Tohumlar ve yedekler"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "Tanımlayıcılar, SLIP-39, BIP85, SeedQR ve tohum kurtarma."
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "Araçlar"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "Parola üreteci, metin QR, MicroSD araçları ve GPG araçları."
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "Donanım"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "Ne almalı, montaj, desteklenen platformlar ve kablolama."
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "Derleme ve geliştirme"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "Uygulamayı Raspberry Pi OS için derleme, cihaz kurulumu ve geliştirme ipuçları."
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "Cihazda çalışan minimal Linux imajı SeedSigner OS'un belgeleri; seedsigner-os deposunun sabitlenen commit'inden alınır. İmaj derlemek ve doğrulamak kullanıcılar içindir; daha teknik sayfalar OS geliştirmeye yöneliktir."
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "SD kart imajı derleme"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Luckfox Pico kart ailesi için derleme ve geliştirme belgeleri; secure boot ve sürüm doğrulama dahil."
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox: derleme ve geliştirme"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "Burada bu çatalın standart SeedSigner'a eklediği özellikler, özellikle akıllı kartlar anlatılır. Çoğu kullanıcının ihtiyaç duyduğu hızlı başlangıç kılavuzları ile derleme, geliştirme ve kendi donanımınızı kurma belgeleri de buradadır."
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "Akıllı kartlarda yeni misiniz? Ne yükleyeceğinize karar vermek için [applet başvurusundan](./javacard_applets.md) başlayın, ardından aşağıdaki ilgili kılavuzu izleyin."
+
+#: docs/README.md
+msgid "Guide"
+msgstr "Kılavuz"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "Ne anlatır"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – DIY JavaCard'lara applet yükleme](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "Kart hazırlama ve SeedKeeper'ı (ve diğerlerini) yükleme"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – Mnemoniği SeedKeeper'a kaydetme](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "Tohum oluşturma, kaydetme ve geri yükleme"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – Çoklu imza tanımlayıcısını SeedKeeper'a kaydetme](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "Tanımlayıcı yükleme, kaydetme ve yeniden yükleme"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – Satochip'i bir tohumla başlatma](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "Satochip'e tohum koyma ve xpub dışa aktarma"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – Üretilen parolayı SeedKeeper'a kaydetme](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "Parola üretme ve karta kaydetme"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – DIY kartın ilk kurulumu](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "GlobalPlatform anahtarları ve kartı kilitleme"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – SLIP-39 yedeği](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "SLIP-39 paylarını bölme ve saklama"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – BIP85 alt tohumu](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "Ana tohumdan alt cüzdan türetme"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – SeedQR yedeği](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "Tohumu SeedQR'a elle aktarma"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – MicroSD kart yazma](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "SeedSigner imajını cihazın kendisinde yazma ve doğrulama"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "Özellik başvurusu"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[Birlikte gelen JavaCard appletleri](./javacard_applets.md) — her CAP nedir, hangisi yüklenmeli"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[Akıllı kart entegrasyonu ve kurulumu](./smartcard_support_installation.md) — okuyucular, kablolama, derleme gereksinimleri"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "Tohumlar ve yedekler"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[Çoklu imza tanımlayıcıları](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[SLIP-39 payları](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[BIP85 alt tohumları](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[SeedQR biçimleri](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[Zar doğrulaması](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Electrum tohumları](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[WIF ve BIP38 ile imzalama](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[Şifre üretici](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[Metin QR aracı](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[MicroSD Araçları](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[GPG Araçları](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[Güvenilir GPG imzalayıcıları](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[BIP85 GPG sürüm geçmişi](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[Alışveriş listesi](./shopping_list.md) — ne almalı, mağaza bağlantılarıyla"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[Donanım alışverişi ve montajı](./hardware.md) — platform ve kart seçenekleri, kasalar ve montaj"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[Desteklenen donanım platformları](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[IO yapılandırması](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[Pil](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[Eski donanım](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "Derleme ve geliştirme"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[SeedSigner OS imajlarını derleme](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[Raspberry Pi OS'ta derleme](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[Geliştirme cihazı kurulumu](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[Depolar ve sürümler](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[Masaüstü simülasyonu](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[Geliştirici ipuçları](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[Kod yapısı](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "SeedSigner OS belgeleri"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "SeedSigner cihazlarında çalışan işletim sistemi ayrı bir depodadır: [seedsigner-os](https://github.com/3rdIteration/seedsigner-os). Belgeleri, site oluşturulurken bu sürümün derlendiği aynı commit'ten buraya kopyalanır. OS imajlarının nasıl derlendiğini, doğrulandığını ve sağlamlaştırıldığını anlatır: öncelikle resmi imajları yazan veya yeniden üreten kullanıcılar, ikinci olarak da OS geliştirme için yararlıdır."
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[SD kart imajı derleme](./os/building.md) — tekrarlanabilir derleme için hızlı başlangıç ve kart yapılandırmaları"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[Derleme profilleri](./os/build_profiles.md) — dev, dev olmayan ve akıllı kart profilleri"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[Tekrarlanabilirlik](./os/reproducibility.md) — derlemenin yayımlanan imajla aynı olduğunu doğrulama"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[DIY Araçları](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[Donanım RNG'si (hwrng)](./os/hwrng.md) — donanım entropisi uygulamaya nasıl ulaşır"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[Depo yapısı](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[Geliştirme akışı](./os/dev_workflow.md) — daha hızlı docker döngüleri, dev yapılandırmaları, SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[Docker'sız derleme](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[Buildroot'u özelleştirme](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico: derleme ve geliştirme](./os/luckfox/README.md) — [secure boot](./os/luckfox/secure-boot.md), [sürüm doğrulama](./os/luckfox/verifying-a-release.md) ve [çevrimdışı imzalama](./os/luckfox/airgapped-signing.md) dahil"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "Pil kalibrasyonu (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "BIP85 alt tohumları"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "**Ana** tohumu yükleyin."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "Alt tohumun kelime sayısını seçin: **12**, **18** veya **24 kelime**."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "**BIP-85 child seeds**, **Settings → Advanced** içinde etkin olmalıdır (varsayılan olarak etkindir)."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "İmzalamak için PSBT tarama."
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "İlgili sayfalar"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "BIP85 GPG sürüm geçmişi"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "Notlar"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "SeedSigner OS imajlarını derleme"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "Kod yapısı"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "Çökme ayıklama (ileri düzey)"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "Masaüstü simülasyon modu"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "Geliştirme cihazı kurulumu"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "Geliştirici ipuçları"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "Zarla tohum üretimini doğrulama"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Electrum tohum ifadesi desteği"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "Planlanan özellikler"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "Projeye göre güvenilir GPG imzalayıcıları"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "Donanım alışverişi ve montajı"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "Desteklenen donanım platformları"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "IO yapılandırma başvurusu"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "Birlikte gelen JavaCard appletleri"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "Şuraya gidin: **Tools → Smartcard Tools → DIY Tools**."
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "**Install Applet** seçin."
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "Eski donanım değişiklikleri"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "Doğrulama uyarısı"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "Çoklu imza tanımlayıcıları"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "QR biçimleri"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "Hızlı başlangıç 01 — DIY JavaCard'lara applet yükleme"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "Bu kılavuz boş bir JavaCard'a (örneğin J3H145) **SeedKeeper** appletini yükler; böylece SeedSigner üzerinde tohum saklayabilir. Aynı adımlar Satochip, Satodime, Keycard, Specter-DIY ve SmartPGP için de geçerlidir; yalnızca `.cap` dosyası değişir."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "Hangi appleti yükleyeceğinizden emin değilseniz önce [Birlikte gelen JavaCard appletleri](../javacard_applets.md) sayfasını okuyun. SeedKeeper için neredeyse kesinlikle `SeedKeeper-0.2-official.cap` (sade) veya `SeedKeeper-Ndef-v0.2-0.1.cap` (NFC etiketi özelliği ekler) gerekir."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "Gerekenler"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "Boş veya silinmiş bir JavaCard."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "SeedSigner'a bağlı bir akıllı kart okuyucu. Yükleme için en güvenilir seçenek **temaslı USB okuyucudur**; NFC ile (temassız) yükleme daha az güvenilir olabilir."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "**Smartcard support** etkin olmalı (**Settings → Advanced**; varsayılan olarak etkindir)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "Adımlar"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "Kartı okuyucuya yerleştirin."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "Appleti seçin:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **artı** NDEF (dokununca uygulama açılır)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "Bir SeedKeeper sürümü seçtiyseniz depolama boyutunu seçin. Varsayılan **8 KB** çoğu kullanıcı için fazlasıyla yeterlidir:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "Boyut"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "Yalnızca zorunluysa; çok az gizli bilgi sığar"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "Önerilen varsayılan"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "Çok sayıda tohum veya tanımlayıcı için"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "Başarı ekranını bekleyin. Applet artık kartta."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "Appleti doğrulama"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "Şuraya gidin: **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "**Türün** `SeedKeeper`, **sürümün** `0.2-0.1` olduğunu kontrol edin."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "v0.1 ve v0.2 appletlerinin ikisi de applet sürümünü 0.1 olarak bildirir. Asıl fark **protokolün** alt sürümüdür (v0.1 → `0.1`, v0.2 → `0.2`). `0.1` görüyorsanız eski v0.1 sürümünü yüklemişsinizdir."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "İlk kullanım: PIN belirleyin"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "İlk SeedKeeper işleminde bir **New Card PIN** belirlemeniz istenir (iki kez girilir). İyi saklayın: PIN kurtarılamaz."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "Bir şeyler ters giderse"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**\"Akıllı kart algılanmadı\"** — kartı yeniden yerleştirin, okuyucuyu kontrol edin veya başka tür bir okuyucu deneyin. NFC'de kartı daha yavaş veya daha yakından hareket ettirin."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**Temassız okuyucuda yükleme başarısız oluyor** — temaslı bir USB okuyucu deneyin."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**Kartı özel GlobalPlatform anahtarlarıyla kilitlediniz** — bkz. [Hızlı başlangıç 06 — DIY kartın ilk kurulumu](./06-diy-card-first-time.md)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**Dolu bir SeedKeeper v0.1, gizli bilgiler silinerek boşaltılamaz** — v0.2 appletini yeniden yükleyin. Bkz. [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[Birlikte gelen JavaCard appletleri](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[Hızlı başlangıç 02 — Mnemoniği SeedKeeper'a kaydetme](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "Hızlı başlangıç 02 — Mnemonik üretme ve SeedKeeper'a kaydetme"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "Bu kılavuz SeedSigner'da yeni bir BIP-39 tohumu oluşturur, SeedKeeper kartına kaydeder ve geri yükler."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Applet yüklü ve PIN'i belirlenmiş bir SeedKeeper kartı ([Hızlı başlangıç 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "Ürettiğiniz tohum kartta olacak. SeedSigner hiçbir şey saklamaz; bu yüzden **kart tek kopyanız olabilir**. Buna göre davranın."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "Bölüm 1 — Tohum oluşturma"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "Ana ekranda **Tools** seçin."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "**New seed** (kamera entropisi) veya **New seed** (zar entropisi) seçin."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "Araçlar menüsü"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "Mnemonik uzunluğunu seçin (12/15/18/21/24 kelime)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "Entropi üretin (kamerayla çeşitli bir sahnenin fotoğrafını çekin veya zar atışlarını girin)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "SeedSigner kelimeleri gösterir. Yazıp doğrulayın, ardından tohumu tamamlayın."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "Tohum seçenekleri"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "Bölüm 2 — Tohumu SeedKeeper'a kaydetme"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "**Tohum seçenekleri** ekranında **Backup seed** seçin."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "**To SeedKeeper** seçin."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "İstenirse kart PIN'ini girin (kart boşsa bir tane belirleyin)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "Bir **Seed Label** girin. Varsayılan parmak izidir; `savings` gibi bir adı sonradan tanımak daha kolaydır."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "Parola kaydetme örneği"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "**Secret Saved** ekranını bekleyin."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "Tohum (ana tohum, kelime listesi ve parola) artık kartta. Yedeklilik için isterseniz ikinci bir kartla tekrarlayın."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "Bölüm 3 — Tohumu geri yükleme"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "İstenirse kart PIN'ini girin."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "**Select Secret** listesinden gizli bilgiyi seçin."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "Tohum belleğe yüklenir. Parmak izinin kaydettiğiniz tohumla aynı olduğunu kontrol edin."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "İsteğe bağlı — kartın içeriğini doğrulama"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "Gizli bilginin yazıldığını doğrulamak için: **Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** veya **View Secrets on Card**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "Boş alan"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[Hızlı başlangıç 09 — SeedQR yedeği](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "Hızlı başlangıç 03 — Çoklu imza tanımlayıcısını yükleme ve SeedKeeper'a kaydetme"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "Cüzdan tanımlayıcısı, SeedSigner'a çoklu imzalı bir cüzdanın tam yapısını bildirir. Onu SeedKeeper'da saklarsanız, tanımlayıcıyı her seferinde bilgisayarınızdan taramadan cüzdan görünümünü (ve adres gezginini) herhangi bir SeedSigner'da yeniden oluşturabilirsiniz."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Applet yüklü bir SeedKeeper kartı ([Hızlı başlangıç 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "Koordinatörünüzden (Sparrow, Specter Desktop, Nunchuk, …) QR kodu olarak dışa aktarılmış bir tanımlayıcı."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "Bölüm 1 — Tanımlayıcıyı yükleme"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "Koordinatörünüzde cüzdan tanımlayıcısını QR kodu olarak dışa aktarın."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "SeedSigner'da **Scan** ile tarayın veya şuraya gidin: **Tools → Address explorer → Scan wallet descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "Karttan yüklüyorsanız Bölüm 3'e bakın."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "**Tanımlayıcı özetini** inceleyin: çoklu imza kuralı (ör. `2 of 3`) ve anahtar parmak izleri."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "Bölüm 2 — Tanımlayıcıyı SeedKeeper'a kaydetme"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "Tanımlayıcı yüklüyken şuraya gidin: **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "Bir **Descriptor Label** girin (ör. `family-2of3`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "Başarı ekranını bekleyin (`Multisig Descriptor Exported`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "**SeedKeeper v0.2** kartında tanımlayıcı tek bir gizli bilgi olarak saklanır. Daha eski v0.1 kartında SeedSigner onu `msig_desc_…` şablonuna ve her anahtar için bir `xpub_…` girdisine böler, yüklerken yeniden birleştirir. Yalnızca henüz kartta olmayanları yazar."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "Bölüm 3 — Tanımlayıcıyı geri yükleme"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "Şuraya gidin: **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "Tanımlayıcınızı seçin."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "Tanımlayıcı özetine ulaşırsınız."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "Bölüm 4 — Adres gezgininde kullanma"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "Tanımlayıcı özetinde **Address explorer** seçin."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "**Receive addresses** veya **Change addresses** seçin."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "Adresleri koordinatörünüzle karşılaştırın. Eşleşiyorsa tanımlayıcı doğrudur ve cüzdan iki tarafta da aynı şekilde kuruludur."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "Yüklenen tanımlayıcı, **Tools → Clear Multisig Descriptor** ile temizleyene kadar adres gezgininde kullanılabilir."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[Çoklu imza tanımlayıcıları](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "Hızlı başlangıç 04 — Satochip kartını bir tohumla başlatma"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Satochip kartta bir tohum tutar ve onunla imzalayabilir. Bu kılavuz Satochip'e bir tohum koyar ve xpub dışa aktararak çalıştığını gösterir."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "Boş bir Satochip kartı (`SatoChip-0.12-official.cap` yüklü) — bkz. [Hızlı başlangıç 01](./01-install-applets-diy-javacard.md)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "**Smartcard support** ve **Satochip support** etkin olmalı (ikisi de varsayılan olarak etkindir)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "Saklamak istediğiniz tohum. Satochip'e yalnızca **bir kez** tohum konabilir; değiştirmek için kartı fabrika ayarlarına döndürmeniz veya appleti yeniden yüklemeniz gerekir."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "Tohumu SeedSigner'a yükleyin (oluşturun, tarayın, SeedKeeper'dan yükleyin veya yazın)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "Şuraya gidin: **Tools → Smartcard Tools → Satochip Functions**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Satochip menüsü"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "**Initialise with Seed** seçin."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "Kart boşsa SeedSigner başlatılmamış olduğunu bildirir ve bir **New Card PIN** belirlemenizi ister. Satochip PIN'i rakamlardan oluşur; unutmayın."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "**Seed to Import** ekranında listenin başındaki yüklü tohumu seçin (burada tohum tarayabilir veya yazabilirsiniz de). SLIP-39 tohumu için **SLIP-39 Shares** seçin."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "**Seed Imported** ekranını bekleyin."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "Kartta zaten tohum varsa bunun yerine **Already Seeded** görürsünüz. Gerçekten farklı bir tohum istiyorsanız kartı sıfırlayın (**Satochip Functions → Card Settings → Factory Reset Card**). **Fabrika sıfırlaması kartın anahtarlarını siler.**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "**Satochip Functions → View Master Fingerprint** ile doğrulayın — tohumun parmak iziyle eşleşmelidir."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "Yalnızca izleme cüzdanı için xpub dışa aktarma"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "**Single Sig** veya **Multisig** seçin."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "Betik türünü seçin."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "Xpub dışa aktarma: betik türü"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "Koordinatörü veya QR biçimini seçin, uyarıyı kabul edin ve türetme ayrıntılarını inceleyin."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "Xpub QR kodunu cüzdanınıza tarayın."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "İsteğe bağlı — kartı kontrol etme"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info** kart türünü, sürümü, PIN denemelerini, tohum durumunu ve NFC ilkesini gösterir."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "Hızlı başlangıç 05 — Parola üretme ve SeedKeeper'a kaydetme"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "Bu kılavuz parola üreteciyle güçlü bir parola üretir ve daha sonra okuyabilmeniz için SeedKeeper kartına kaydeder."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "PIN'i belirlenmiş bir SeedKeeper kartı ([Hızlı başlangıç 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator** her sürümde vardır, özel ayar gerekmez."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "Bölüm 1 — Parolayı üretme"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "Şuraya gidin: **Tools → Password Generator**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "Bir **Password Type** seçin."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "Elle yazacağınız bir ifade için **Diceware-BIP39** iyi bir seçimdir; rastgele bir dizi için **Base64** veya **Custom** seçin."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "Bir **güç** (64 / 128 / 256 bit) ve kelime tabanlı türlerde bir **ayırıcı** seçin."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "Bir **entropi kaynağı** seçin."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG** en hızlısıdır. Cihazın RNG denetimi kaynağı sorunlu bulduysa zayıf parola üretmek yerine işlem **System RNG Error** ile durur."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera** kameranın gürültüsünü kullanır; çeşitli bir sahne üzerinde gezdirin."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice** atışları girmenizi ister."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85** parolayı yüklü bir tohumdan deterministik olarak türetir."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "Üretilen parolayı inceleyin. Ekranda gösterilir; QR'a uygun bir seçenek kullandıysanız **Show as QR** de seçebilirsiniz."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "Bölüm 2 — SeedKeeper'a kaydetme"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "İnceleme/kaydetme ekranında **Save to Seedkeeper** seçin."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "Bir **Password Name** girin (etiket, ör. `exchange-login`)."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "**Password saved to Seedkeeper** ekranını bekleyin."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "Bölüm 3 — Geri okuma"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "Parolanın etiketini seçin."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "Metin olarak görüntüleyin veya QR kodu olarak gösterin."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "Önemli"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "Yalnızca kartta saklanan parola, kart kaybolursa kaybolur. Önemli her şeyin ayrı bir kurtarma kopyasını tutun. SeedKeeper kolaylık sağlar; tek başına bir yedekleme stratejisi değildir."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[Şifre üretici](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "Hızlı başlangıç 06 — DIY kartın ilk kurulumu (GlobalPlatform anahtarları)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "Boş bir JavaCard GlobalPlatform anahtarlarıyla korunur. Siz değiştirene kadar kart herkesçe bilinen **varsayılan geliştirici anahtarlarını** kullanır; yani okuyucusu olan herkes appletinizi yeniden yükleyebilir veya silebilir. Bu kılavuz kendi anahtarlarınızı belirler."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "Bunu istediğiniz appletleri yükledikten **sonra** yapın. Kart kendi anahtarlarınızla kilitlendiğinde applet yüklemek veya kaldırmak için bu anahtarlar gerekir."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Appletleri zaten yüklü bir kart ([Hızlı başlangıç 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. Anahtar üretme"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set** (veya **Generate Single Key**)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "**Anahtar seti** ENC/MAC/DEK anahtarlarını içerir."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "**Tek anahtar**, 16 baytlık bir anahtardır."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD**, `javacard-keys.txt` dosyasını kartın kök dizinine yazar. SeedKeeper'a da kaydedebilirsiniz (**To Seedkeeper**); orada `jc_keys_` önekiyle saklanırlar."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**Bu anahtarları yedekleyin.** Kartı yeniden üretemeyeceğiniz anahtarlarla kilitlerseniz artık ona applet yükleyemez veya kaldıramazsınız."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. Kartı kilitleme"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "Onaylayın. SeedSigner varsayılan anahtarlarla kimlik doğrular, ENC/MAC/DEK anahtarlarınızı yazar ve kart kilitlenir."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "**Install Applet** işlemini yeniden deneyerek doğrulayın — anahtarlar yüklü değilse başarısız olur."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. Kilidi açma (varsayılan anahtarlara dönme)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "Yeniden erişmeniz gerekirse veya kartı bilinen bir duruma döndürmek isterseniz:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "Önce anahtarlarınızı yükleyin (kart kilitliyse): **Card Keys → Load Keys**, ardından **From MicroSD** veya **From Seedkeeper** seçin."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**. Yüklü anahtarlarla kimlik doğrulanır ve kart **varsayılan geliştirici anahtarlarına** (`404142434445464748494A4B4C4D4E4F`) döner."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "Kartın artık yeniden korumasız olduğunu unutmayın."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**Kilidi açmak kartı varsayılan geliştirici anahtarlarına döndürür.** Bunu yalnızca açık bırakacağınız bir kartta yapın veya hemen yeniden kilitleyin."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. Yüklü anahtarları temizleme"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys** bellekteki anahtarları unutur. İşiniz bitince kullanın; anahtarlar RAM'de kalmasın."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[Birlikte gelen JavaCard appletleri](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[Akıllı kart entegrasyonu ve kurulumu](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "Hızlı başlangıç 07 — SLIP-39 yedeği"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "SLIP-39 bir tohumu paylara böler; yeniden oluşturmak için en az belirli sayıda pay (eşik) gerekir. Bu kılavuz 3'te 2'lik bir yedek oluşturur ve payları SeedKeeper kartlarında saklar."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "SLIP-39 **varsayılan olarak kapalıdır**. Önce **Settings → Advanced** içinde **SLIP39 seeds** seçeneğini etkinleştirin. Yedeği sonradan genişletmeyi planlıyorsanız **Extendable SLIP39 shares** seçeneğini de etkinleştirin."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "Bölüm 1 — Payları oluşturma"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "**Tools** menüsüne gidin ve **SLIP39 seed** (kamera) veya **SLIP39 seed** (zar) seçin."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "Uzunluğu (20 veya 33 kelime) ve pay yapılandırmasını seçin. Basit bir `2 of 3` için eşiği 2 olan 3 pay seçin."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "Entropi üretin ve payları yazın veya saklamak için devam edin."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "Bölüm 2 — Payları SeedKeeper'da saklama"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "İki yol vardır:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**Üretim sırasında** — paylar üretildikten sonra her birini sırayla bir karta kaydedin."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**Yüklü bir SLIP-39 tohumundan** — tohumu yükleyin (aşağıya bakın), **Backup seed → To SeedKeeper** seçin ve saklanacak payı belirleyin."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "SeedSigner her payı kendi etiketiyle ayrı bir gizli bilgi olarak saklar (`SLIP39:<label>`). Tek bir pay işe yaramaz; amaç payları farklı kartlara ve yerlere dağıtmaktır."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "Bölüm 3 — Payları yeniden birleştirme"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "Eşiğe ulaşana kadar pay girin. Yöntemleri istediğiniz gibi karıştırabilirsiniz:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**Metin** — kelimeleri yazın."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — bir payın QR kodunu tarayın."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — kayıtlı bir payı yükleyin."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "SeedSigner tohumu yeniden oluşturur ve parmak izini gösterir."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "Bölüm 4 — İsteğe bağlı: sonucu Satochip'e koyma"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "Birleştirilen tohum bellekteyken **Satochip Functions → Initialise with Seed** seçin ve tohumu (veya **SLIP-39 Shares**) belirleyin. Bkz. [Hızlı başlangıç 04](./04-satochip-init-with-seed.md)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[SLIP-39 payları](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "Hızlı başlangıç 08 — BIP85 alt tohumu"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) bir ana tohumdan alt tohumlar türetir. Ana tohumu bir kez yedeklersiniz; herhangi bir alt tohumu dizinini hatırlayarak yeniden üretirsiniz."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "**Tohum seçenekleri** ekranında **BIP-85 child seed** seçin."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "**Dizini** seçin (0, 1, 2, …). Yazın: alt tohumu yeniden üretmek için ana tohumla birlikte gerekir."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "SeedSigner alt tohumu türetir ve gösterir. Şunları yapabilirsiniz:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "Kelimeleri yedek olarak doğrulayıp yazmak veya"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "**Finalize child** seçerek belleğe yükleyip hemen kullanmak."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "Alt tohumu kullanma"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "Tamamlanan alt tohum diğer tohumlar gibi çalışır:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "Yalnızca izleme cüzdanı için **Export xpub**."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "Kelimeler, SeedQR veya SeedKeeper olarak **Backup seed**."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "Her alt tohumu ayrıca yedeklemeniz **gerekmez**: ana tohum ve dizin yeterlidir. Ana tohumu iyi koruyun: ona sahip olan herkes tüm alt tohumları yeniden üretebilir."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[BIP85 alt tohumları](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "Hızlı başlangıç 09 — SeedQR yedeği"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "**SeedQR**, tohum ifadesini SeedSigner'a anında geri tarayabileceğiniz bir QR olarak kodlar. İki biçimi vardır: **standart** (kelimeler ondalık sayılar olarak) ve **kompakt** (onaltılık). Standart elle aktarılabilir; kompakt daha küçüktür."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "Bölüm 1 — Biçimi seçme ve aktarma"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "Tohumu yükleyin ve **Backup seed → Export as SeedQR** seçin."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "SeedQR biçimini (standart veya kompakt) ve boyutunu seçin."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "**Compact SeedQR** seçeneğinin görünmesi için **Settings → Advanced** içinde etkin olması gerekir."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "SeedSigner QR'ı ızgara olarak gösterir. Seçenekler:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**Tüm QR** — yazıcı veya kamera için kodun tamamını gösterir."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**Yakınlaştırılmış** — basılı bir şablona elle aktarmak için modüller arasında ilerler."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "Yazdırılabilir şablonları kullanarak dikkatle aktarın:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "Standart: 12 kelime = 25×25; 24 kelime = 29×29."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "Kompakt: 12 kelime = 21×21; 24 kelime = 25×25."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "Şablonlar [Yazdırılabilir SeedQR şablonları](../seed_qr/printable_templates/) klasöründedir ve [SeedQR README](../seed_qr/README.md) belgesinde açıklanır."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "Bölüm 2 — SeedQR'ı doğrulama"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "SeedSigner SeedQR'ı geri tarayıp aynı tohumu verdiğini doğrulayabilir. Elle yazdığınız koda yedek olarak güvenmeden önce, işlemin sonunda **Confirm SeedQR** ile tarayın."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "Bölüm 3 — SeedQR'dan yükleme"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR** (veya **Scan a seed**)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "Kamerayı SeedQR'a doğrultun."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "SeedSigner tohumu yükler ve parmak izini gösterir."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "SeedQR'lar şifreli değildir. Yazılı kelimeler gibi saklayın: tercihen çevrimdışı ve korunaklı bir yerde."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[SeedQR biçimleri](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[Zar doğrulaması](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "Hızlı başlangıç 10 — MicroSD kart yazma"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools**, birlikte gelen bir SeedSigner imajını bilgisayar olmadan MicroSD karta yazıp doğrulayabilir."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "Birçok kartta SeedSigner'ın kendisi MicroSD'den çalışır; bu yüzden cihaz açıkken **hedef** kartı bağlamanın bir yolu gerekir. Bu mümkün değilse bilgisayarda Balena Etcher veya Raspberry Pi Imager kullanın. Masaüstü simülasyonunda MicroSD araçları kullanılamaz."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "İmaj yazma"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "Şuraya gidin: **Tools → MicroSD Tools → Flash Image**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "Yazılacak imajı seçin (SeedSigner OS ile gelen resmi imajlar listelenir)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "Hedef kartı seçin."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "Onaylayın ve yazmanın bitmesini bekleyin. Yazma işlemi **hedef kartın tamamının üzerine yazar**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "Yeni yazılmış kartı doğrulama"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "Uyarıyı okuyun ve devam edin."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "SeedSigner kartı bilinen imajla karşılaştırır ve eşleşip eşleşmediğini bildirir."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "Kartı silme"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "Kartı yeniden kullanmadan önce silmek için:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — sıfırlarla üzerine yazar."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — rastgele verilerle üzerine yazar (daha güçlü)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "Ne kadar yazılacağını seçin: **64MB**, **256MB** veya **All**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[MicroSD Araçları](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[Depolar ve eşleşen sürümler](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[İndirdiğiniz dosyayı doğrulama](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "Raspberry Pi OS'ta yerel derleme"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "SeedSigner kurtarma bilgileri"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "Depo düzeni ve eşleşen sürümler"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Satodime desteği"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "SeedQR biçimi belirtimi"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "Alışveriş listesi"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "Akıllı kartta tohum saklama"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "Metin QR aracı"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "USB üzerinden Pi Zero 1.3'e internet paylaşma"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "WIF ve BIP38 anahtarlarıyla imzalama"
+

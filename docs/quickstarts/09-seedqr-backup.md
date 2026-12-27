@@ -25,7 +25,7 @@ There are two formats: **Standard** (words as decimal numbers) and **Compact**
 ## Part 2 — Verify the SeedQR
 
 SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use
-**Seed Transcribe → Confirm** from the flow to scan your handwritten code before
+**Confirm SeedQR** from the flow to scan your handwritten code before
 trusting it as a backup.
 
 ## Part 3 — Load from a SeedQR

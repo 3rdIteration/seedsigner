@@ -1,0 +1,1493 @@
+# Hindi translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: hi\n"
+"Language-Team: hi <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "दस्तावेज़ों में खोजें"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "विषय-सूची"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "GitHub पर रिपॉज़िटरी"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "यह पृष्ठ अभी पूरी तरह अनूदित नहीं है। जो भाग अनूदित नहीं हैं, वे अंग्रेज़ी में दिखाए गए हैं।"
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "SeedSigner + Satochip दस्तावेज़"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "SeedSigner + Satochip fork के उपयोगकर्ता दस्तावेज़: स्मार्टकार्ड ऐपलेट, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, पासवर्ड जनरेटर, GPG और सीड बैकअप की त्वरित मार्गदर्शिकाएँ, और SeedSigner OS के दस्तावेज़।"
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "MIT लाइसेंस के अंतर्गत जारी। SeedSigner OS अनुभाग seedsigner-os रिपॉज़िटरी से, इस रिलीज़ के लिए तय commit से लिया गया है।"
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "मुखपृष्ठ"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "त्वरित मार्गदर्शिकाएँ"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "ऐपलेट इंस्टॉल करने से लेकर सीड का बैकअप लेने तक, चरण-दर-चरण मार्गदर्शन।"
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "स्मार्टकार्ड"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "JavaCard ऐपलेट, रीडर और समर्थित कार्ड प्रकार।"
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "सीड और बैकअप"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "डिस्क्रिप्टर, SLIP-39, BIP85, SeedQR और सीड रिकवरी।"
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "टूल"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "पासवर्ड जनरेटर, टेक्स्ट QR, MicroSD टूल और GPG टूल।"
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "हार्डवेयर"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "क्या ख़रीदें, जोड़ना, समर्थित प्लेटफ़ॉर्म और वायरिंग।"
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "बिल्ड और विकास"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "Raspberry Pi OS के लिए ऐप बनाना, डिवाइस तैयार करना और विकास के सुझाव।"
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "SeedSigner OS, यानी डिवाइस पर चलने वाली न्यूनतम Linux इमेज, के दस्तावेज़, जो seedsigner-os रिपॉज़िटरी के तय commit से लिए गए हैं। इमेज बनाना और सत्यापित करना उपयोगकर्ताओं के लिए है; गहरे पृष्ठ OS विकास के लिए हैं।"
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "SD कार्ड इमेज बनाना"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Luckfox Pico बोर्ड के लिए बिल्ड और विकास दस्तावेज़, जिनमें secure boot और रिलीज़ सत्यापन शामिल हैं।"
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox: बिल्ड और विकास"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "यहाँ उन सुविधाओं का वर्णन है जो यह fork मूल SeedSigner में जोड़ता है, ख़ासकर स्मार्टकार्ड। साथ में वे त्वरित मार्गदर्शिकाएँ हैं जिनकी अधिकतर उपयोगकर्ताओं को ज़रूरत होती है, और बिल्ड, विकास तथा अपना हार्डवेयर जोड़ने के दस्तावेज़ भी।"
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "स्मार्टकार्ड सुविधाओं में नए हैं? पहले [ऐपलेट संदर्भ](./javacard_applets.md) देखकर तय करें कि क्या इंस्टॉल करना है, फिर नीचे दी गई संबंधित मार्गदर्शिका पर जाएँ।"
+
+#: docs/README.md
+msgid "Guide"
+msgstr "मार्गदर्शिका"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "इसमें क्या है"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – DIY JavaCard पर ऐपलेट इंस्टॉल करना](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "कार्ड तैयार करना और SeedKeeper (व अन्य) इंस्टॉल करना"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – मेमोनिक को SeedKeeper में सहेजना](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "सीड बनाना, सहेजना और वापस लोड करना"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – मल्टीसिग डिस्क्रिप्टर को SeedKeeper में सहेजना](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "डिस्क्रिप्टर लोड करना, सहेजना और फिर से लोड करना"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – Satochip को सीड से आरंभ करना](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "Satochip में सीड डालना और xpub निर्यात करना"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – बनाए गए पासवर्ड को SeedKeeper में सहेजना](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "पासवर्ड बनाना और कार्ड पर सहेजना"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – DIY कार्ड का पहला सेटअप](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "GlobalPlatform कुंजियाँ और कार्ड लॉक करना"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – SLIP-39 बैकअप](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "SLIP-39 शेयर बाँटना और सहेजना"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – BIP85 चाइल्ड सीड](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "मूल सीड से चाइल्ड वॉलेट बनाना"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – SeedQR बैकअप](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "सीड को SeedQR में उतारना"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – MicroSD कार्ड लिखना](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "SeedSigner इमेज को डिवाइस पर ही लिखना और सत्यापित करना"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "सुविधा संदर्भ"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[साथ आने वाले JavaCard ऐपलेट](./javacard_applets.md) — हर CAP क्या है और कौन-सा इंस्टॉल करें"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[स्मार्टकार्ड जोड़ना और इंस्टॉल करना](./smartcard_support_installation.md) — रीडर, वायरिंग, बिल्ड की ज़रूरतें"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "सीड और बैकअप"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[मल्टीसिग डिस्क्रिप्टर](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[SLIP-39 शेयर](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[BIP85 चाइल्ड सीड](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[SeedQR प्रारूप](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[पासा सत्यापन](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[इलेक्ट्रम सीड्स](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[WIF और BIP38 से हस्ताक्षर](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[पासवर्ड जनरेटर](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[टेक्स्ट QR टूल](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[MicroSD टूल्स](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[GPG टूल्स](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[विश्वसनीय GPG हस्ताक्षरकर्ता](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[BIP85 GPG संस्करण इतिहास](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[ख़रीदारी सूची](./shopping_list.md) — क्या ख़रीदें, दुकानों के लिंक सहित"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[हार्डवेयर ख़रीदना और जोड़ना](./hardware.md) — प्लेटफ़ॉर्म और बोर्ड के विकल्प, केस और जोड़ना"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[समर्थित हार्डवेयर प्लेटफ़ॉर्म](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[IO कॉन्फ़िगरेशन](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[बैटरी](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[पुराना हार्डवेयर](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "बिल्ड और विकास"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[SeedSigner OS इमेज बनाना](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[Raspberry Pi OS पर बिल्ड](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[विकास डिवाइस तैयार करना](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[रिपॉज़िटरी और रिलीज़](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[डेस्कटॉप सिमुलेशन](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[डेवलपर सुझाव](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[कोड संरचना](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "SeedSigner OS के दस्तावेज़"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "SeedSigner डिवाइस पर चलने वाला ऑपरेटिंग सिस्टम एक अलग रिपॉज़िटरी [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) में है। साइट बनते समय उसके दस्तावेज़ यहाँ लाए जाते हैं, उसी OS commit से जिससे यह रिलीज़ बनी है। इनमें बताया गया है कि OS इमेज कैसे बनती, सत्यापित और सुरक्षित की जाती हैं: आधिकारिक इमेज लिखने या दोबारा बनाने वालों के लिए उपयोगी, और उसके बाद OS विकास के लिए।"
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[SD कार्ड इमेज बनाना](./os/building.md) — दोहराए जा सकने वाले बिल्ड की त्वरित शुरुआत और बोर्ड कॉन्फ़िगरेशन"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[बिल्ड प्रोफ़ाइल](./os/build_profiles.md) — dev, गैर-dev और स्मार्टकार्ड प्रोफ़ाइल"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[पुनरुत्पादन](./os/reproducibility.md) — जाँचना कि बिल्ड प्रकाशित इमेज से मेल खाता है"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[DIY टूल्स](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[हार्डवेयर RNG (hwrng)](./os/hwrng.md) — हार्डवेयर एंट्रॉपी ऐप तक कैसे पहुँचती है"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[रिपॉज़िटरी की संरचना](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[विकास प्रक्रिया](./os/dev_workflow.md) — तेज़ docker चक्र, dev कॉन्फ़िगरेशन, SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[Docker के बिना बिल्ड](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[Buildroot को अनुकूलित करना](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico: बिल्ड और विकास](./os/luckfox/README.md) — [secure boot](./os/luckfox/secure-boot.md), [रिलीज़ सत्यापन](./os/luckfox/verifying-a-release.md) और [एयर-गैप हस्ताक्षर](./os/luckfox/airgapped-signing.md) सहित"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "बैटरी कैलिब्रेशन (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "BIP85 चाइल्ड सीड"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "**मूल** सीड लोड करें।"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "चाइल्ड सीड के शब्दों की संख्या चुनें: **12**, **18** या **24 शब्द**।"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "**BIP-85 child seeds**, **Settings → Advanced** में चालू होना चाहिए (शुरू से चालू रहता है)।"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "हस्ताक्षर के लिए PSBT स्कैन करना।"
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "संबंधित पृष्ठ"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "BIP85 GPG संस्करण इतिहास"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "टिप्पणी"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "SeedSigner OS इमेज बनाना"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "कोड संरचना"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "क्रैश की जाँच (उन्नत उपयोगकर्ता)"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "डेस्कटॉप सिमुलेशन मोड"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "विकास डिवाइस तैयार करना"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "डेवलपर सुझाव"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "पासों से सीड बनाने की जाँच"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Electrum सीड वाक्यांश समर्थन"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "सुविधाओं की योजना"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "परियोजना के अनुसार विश्वसनीय GPG हस्ताक्षरकर्ता"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "हार्डवेयर ख़रीदना और जोड़ना"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "समर्थित हार्डवेयर प्लेटफ़ॉर्म"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "IO कॉन्फ़िगरेशन संदर्भ"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "साथ आने वाले JavaCard ऐपलेट"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "**Tools → Smartcard Tools → DIY Tools** पर जाएँ।"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "**Install Applet** चुनें।"
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "पुराने हार्डवेयर में बदलाव"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "सत्यापन की चेतावनी"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "मल्टीसिग डिस्क्रिप्टर"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "QR प्रारूप"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "त्वरित मार्गदर्शिका 01 — DIY JavaCard पर ऐपलेट इंस्टॉल करना"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "इस मार्गदर्शिका में एक खाली JavaCard (जैसे J3H145) पर **SeedKeeper** ऐपलेट इंस्टॉल किया जाता है ताकि SeedSigner उस पर सीड सहेज सके। Satochip, Satodime, Keycard, Specter-DIY और SmartPGP भी इन्हीं चरणों से इंस्टॉल होते हैं; केवल `.cap` फ़ाइल बदलती है।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "अगर तय न हो कि कौन-सा ऐपलेट चाहिए, तो पहले [साथ आने वाले JavaCard ऐपलेट](../javacard_applets.md) पढ़ें। SeedKeeper के लिए लगभग निश्चित रूप से आपको `SeedKeeper-0.2-official.cap` (सामान्य) या `SeedKeeper-Ndef-v0.2-0.1.cap` (NFC टैग सुविधा सहित) चाहिए।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "आपको क्या चाहिए"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "एक खाली या मिटाया हुआ JavaCard।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "SeedSigner से जुड़ा स्मार्टकार्ड रीडर। इंस्टॉल करने के लिए **USB संपर्क रीडर** सबसे भरोसेमंद है; NFC (बिना संपर्क) कम भरोसेमंद हो सकता है।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "**Smartcard support** चालू हो (**Settings → Advanced**; शुरू से चालू रहता है)।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "चरण"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "कार्ड को रीडर पर रखें।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "ऐपलेट चुनें:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — सामान्य SeedKeeper।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **के साथ** NDEF (टैप करके ऐप खोलना)।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "अगर आपने SeedKeeper का कोई बिल्ड चुना है, तो स्टोरेज आकार चुनें। **8 KB** डिफ़ॉल्ट है और अधिकतर उपयोगकर्ताओं के लिए काफ़ी है:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "आकार"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "केवल मजबूरी में; बहुत कम रहस्य आते हैं"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "सुझाया गया डिफ़ॉल्ट"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "बहुत-से सीड या डिस्क्रिप्टर के लिए"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "सफलता की स्क्रीन की प्रतीक्षा करें। अब ऐपलेट कार्ड पर है।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "ऐपलेट जाँचना"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info** पर जाएँ।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "जाँचें कि **प्रकार** `SeedKeeper` है और **संस्करण** `0.2-0.1` है।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "ऐपलेट v0.1 और v0.2 दोनों ऐपलेट संस्करण 0.1 बताते हैं। असली अंतर **प्रोटोकॉल** के उप-संस्करण में है (v0.1 → `0.1`, v0.2 → `0.2`)। अगर `0.1` दिखे, तो आपने पुराना v0.1 बिल्ड इंस्टॉल किया है।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "पहला उपयोग: PIN सेट करें"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "SeedKeeper का पहला काम आपसे **New Card PIN** सेट करने को कहता है (दो बार दर्ज करना होता है)। इसे सुरक्षित रखें, क्योंकि PIN वापस नहीं पाया जा सकता।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "अगर कुछ गड़बड़ हो"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**\"कोई स्मार्टकार्ड नहीं मिला\"** — कार्ड दोबारा रखें, रीडर जाँचें, या दूसरे प्रकार का रीडर आज़माएँ। NFC में कार्ड को धीरे या और पास लाएँ।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**बिना संपर्क वाले रीडर पर इंस्टॉल विफल** — USB संपर्क रीडर आज़माएँ।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**आपने कार्ड को अपनी GlobalPlatform कुंजियों से लॉक किया है** — [त्वरित मार्गदर्शिका 06 — DIY कार्ड का पहला सेटअप](./06-diy-card-first-time.md) देखें।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**भरा हुआ SeedKeeper v0.1 रहस्य हटाने से खाली नहीं होता** — v0.2 ऐपलेट दोबारा इंस्टॉल करें। [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy) देखें।"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[साथ आने वाले JavaCard ऐपलेट](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[त्वरित मार्गदर्शिका 02 — मेमोनिक को SeedKeeper में सहेजना](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "त्वरित मार्गदर्शिका 02 — मेमोनिक बनाना और SeedKeeper में सहेजना"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "इसमें SeedSigner पर नया BIP-39 सीड बनाकर SeedKeeper कार्ड में सहेजा जाता है और फिर वापस लोड किया जाता है।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "SeedKeeper कार्ड, जिस पर ऐपलेट इंस्टॉल हो और PIN सेट हो ([त्वरित मार्गदर्शिका 01](./01-install-applets-diy-javacard.md))।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "आपका बनाया सीड कार्ड पर रहेगा। SeedSigner कुछ भी सहेजकर नहीं रखता, इसलिए **हो सकता है कार्ड ही आपकी इकलौती प्रति हो**। उसी हिसाब से उसे सँभालें।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "भाग 1 — सीड बनाना"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "होम स्क्रीन से **Tools** चुनें।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "**New seed** (कैमरा एंट्रॉपी) या **New seed** (पासा एंट्रॉपी) चुनें।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "टूल मेनू"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "मेमोनिक की लंबाई चुनें (12/15/18/21/24 शब्द)।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "एंट्रॉपी बनाएँ (कैमरे से किसी विविध दृश्य की तस्वीर लें, या पासों के नतीजे दर्ज करें)।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "SeedSigner शब्द दिखाता है। उन्हें लिखें और जाँचें, फिर सीड को अंतिम रूप दें।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "सीड विकल्प"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "भाग 2 — सीड को SeedKeeper में सहेजना"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "**सीड विकल्प** स्क्रीन पर **Backup seed** चुनें।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "**To SeedKeeper** चुनें।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "पूछे जाने पर कार्ड का PIN दर्ज करें (खाली कार्ड हो तो नया सेट करें)।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "**Seed Label** दर्ज करें। डिफ़ॉल्ट फ़िंगरप्रिंट होता है; `savings` जैसा नाम बाद में पहचानना आसान होता है।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "पासवर्ड सहेजने का उदाहरण"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "**Secret Saved** दिखने की प्रतीक्षा करें।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "सीड (मास्टर सीड, शब्द-सूची और पासफ़्रेज़) अब कार्ड पर है। अतिरिक्त सुरक्षा के लिए दूसरे कार्ड पर भी यही दोहरा सकते हैं।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "भाग 3 — सीड वापस लोड करना"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "पूछे जाने पर कार्ड का PIN दर्ज करें।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "**Select Secret** सूची से रहस्य चुनें।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "सीड मेमोरी में लोड हो जाता है। जाँचें कि फ़िंगरप्रिंट सहेजे गए सीड से मेल खाता है।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "वैकल्पिक — कार्ड की सामग्री जाँचना"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** या **View Secrets on Card** से पुष्टि करें कि रहस्य लिखा गया है।"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "खाली जगह"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[त्वरित मार्गदर्शिका 09 — SeedQR बैकअप](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "त्वरित मार्गदर्शिका 03 — मल्टीसिग डिस्क्रिप्टर लोड करना और SeedKeeper में सहेजना"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "वॉलेट डिस्क्रिप्टर SeedSigner को ठीक-ठीक बताता है कि मल्टीसिग वॉलेट कैसा है। इसे SeedKeeper में सहेजकर आप किसी भी SeedSigner पर वॉलेट का दृश्य (और उसका पता एक्सप्लोरर) फिर से बना सकते हैं, हर बार कंप्यूटर से डिस्क्रिप्टर स्कैन किए बिना।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "SeedKeeper कार्ड, जिस पर ऐपलेट इंस्टॉल हो ([त्वरित मार्गदर्शिका 01](./01-install-applets-diy-javacard.md))।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "आपके कोऑर्डिनेटर (Sparrow, Specter Desktop, Nunchuk, …) से QR कोड के रूप में निर्यात किया गया डिस्क्रिप्टर।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "भाग 1 — डिस्क्रिप्टर लोड करना"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "अपने कोऑर्डिनेटर में वॉलेट डिस्क्रिप्टर को QR कोड के रूप में निर्यात करें।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "SeedSigner पर इसे **Scan** से स्कैन करें, या **Tools → Address explorer → Scan wallet descriptor** पर जाएँ।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "कार्ड से लोड करना हो तो भाग 3 देखें।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "**डिस्क्रिप्टर सारांश** देखें: मल्टीसिग नीति (जैसे `2 of 3`) और कुंजियों के फ़िंगरप्रिंट।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "भाग 2 — डिस्क्रिप्टर को SeedKeeper में सहेजना"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "डिस्क्रिप्टर लोड होने पर **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor** पर जाएँ।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "**Descriptor Label** दर्ज करें (जैसे `family-2of3`)।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "सफलता की स्क्रीन (`Multisig Descriptor Exported`) की प्रतीक्षा करें।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "**SeedKeeper v0.2** कार्ड पर डिस्क्रिप्टर एक ही रहस्य के रूप में सहेजा जाता है। पुराने v0.1 कार्ड पर SeedSigner इसे एक `msig_desc_…` टेम्पलेट और हर कुंजी के लिए एक `xpub_…` प्रविष्टि में बाँटता है और लोड करते समय फिर जोड़ता है। केवल वही रहस्य लिखे जाते हैं जो पहले से मौजूद नहीं हैं।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "भाग 3 — डिस्क्रिप्टर वापस लोड करना"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor** पर जाएँ।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "अपना डिस्क्रिप्टर चुनें।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "आप डिस्क्रिप्टर सारांश पर पहुँच जाते हैं।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "भाग 4 — पता एक्सप्लोरर में उपयोग"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "डिस्क्रिप्टर सारांश से **Address explorer** चुनें।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "**Receive addresses** या **Change addresses** चुनें।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "पतों की तुलना अपने कोऑर्डिनेटर से करें। अगर वे मेल खाते हैं, तो डिस्क्रिप्टर सही है और वॉलेट दोनों जगह एक जैसा सेट है।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "लोड किया गया डिस्क्रिप्टर पता एक्सप्लोरर के लिए तब तक उपलब्ध रहता है जब तक आप उसे **Tools → Clear Multisig Descriptor** से नहीं हटाते।"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[मल्टीसिग डिस्क्रिप्टर](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "त्वरित मार्गदर्शिका 04 — Satochip कार्ड को सीड से आरंभ करना"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Satochip सीड को कार्ड पर रखता है और उससे हस्ताक्षर कर सकता है। इसमें Satochip में सीड डालकर xpub निर्यात किया जाता है, जिससे पता चलता है कि वह काम कर रहा है।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "एक खाली Satochip कार्ड (`SatoChip-0.12-official.cap` इंस्टॉल हो) — [त्वरित मार्गदर्शिका 01](./01-install-applets-diy-javacard.md) देखें।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "**Smartcard support** और **Satochip support** चालू हों (दोनों शुरू से चालू रहते हैं)।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "वह सीड जिसे सहेजना है। Satochip में सीड केवल **एक बार** डाला जा सकता है; बदलने के लिए कार्ड को फ़ैक्टरी रीसेट करना या ऐपलेट दोबारा इंस्टॉल करना होगा।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "SeedSigner में सीड लोड करें (बनाएँ, स्कैन करें, SeedKeeper से लोड करें, या टाइप करें)।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "**Tools → Smartcard Tools → Satochip Functions** पर जाएँ।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Satochip मेनू"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "**Initialise with Seed** चुनें।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "कार्ड खाली हो तो SeedSigner चेतावनी देता है कि वह आरंभ नहीं हुआ है और **New Card PIN** सेट करने को कहता है। Satochip का PIN केवल अंकों का होता है; इसे याद रखें।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "**Seed to Import** स्क्रीन पर सूची में सबसे ऊपर से लोड किया हुआ सीड चुनें (यहाँ सीड स्कैन या टाइप भी कर सकते हैं)। SLIP-39 सीड के लिए **SLIP-39 Shares** चुनें।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "**Seed Imported** दिखने की प्रतीक्षा करें।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "अगर कार्ड में पहले से सीड है, तो उसकी जगह **Already Seeded** दिखेगा। अगर सच में दूसरा सीड चाहिए, तो कार्ड रीसेट करें (**Satochip Functions → Card Settings → Factory Reset Card**)। **फ़ैक्टरी रीसेट से कार्ड की कुंजियाँ मिट जाती हैं।**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "**Satochip Functions → View Master Fingerprint** से पुष्टि करें; यह सीड के फ़िंगरप्रिंट से मेल खाना चाहिए।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "केवल देखने वाले वॉलेट के लिए xpub निर्यात करना"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "**Single Sig** या **Multisig** चुनें।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "स्क्रिप्ट का प्रकार चुनें।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "xpub निर्यात: स्क्रिप्ट का प्रकार"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "कोऑर्डिनेटर या QR प्रारूप चुनें, चेतावनी स्वीकार करें, और व्युत्पत्ति का विवरण देखें।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "xpub का QR अपने वॉलेट में स्कैन करें।"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "वैकल्पिक — कार्ड जाँचना"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "**Satochip Functions → Card Settings → Card Info** में कार्ड का प्रकार, संस्करण, PIN प्रयास, सीड की स्थिति और NFC नीति दिखती है।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "त्वरित मार्गदर्शिका 05 — पासवर्ड बनाना और SeedKeeper में सहेजना"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "इसमें पासवर्ड जनरेटर से मज़बूत पासवर्ड बनाकर SeedKeeper कार्ड में सहेजा जाता है, ताकि आप उसे बाद में पढ़ सकें।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "SeedKeeper कार्ड, जिस पर PIN सेट हो ([त्वरित मार्गदर्शिका 01](./01-install-applets-diy-javacard.md))।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "**Tools → Password Generator** हर बिल्ड में उपलब्ध है; किसी ख़ास सेटिंग की ज़रूरत नहीं।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "भाग 1 — पासवर्ड बनाना"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "**Tools → Password Generator** पर जाएँ।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "**Password Type** चुनें।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "दोबारा टाइप करने लायक वाक्यांश के लिए **Diceware-BIP39** अच्छा विकल्प है; रैंडम स्ट्रिंग के लिए **Base64** या **Custom** चुनें।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "**मज़बूती** (64 / 128 / 256 बिट) चुनें, और शब्दों वाले प्रकारों के लिए **विभाजक** भी।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "**एंट्रॉपी स्रोत** चुनें।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "**System RNG** सबसे तेज़ है। अगर डिवाइस के RNG मॉनिटर ने स्रोत को ख़राब पाया हो, तो कमज़ोर पासवर्ड बनाने के बजाय प्रक्रिया **System RNG Error** के साथ रुक जाती है।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "**Camera** कैमरे के शोर का उपयोग करता है; उसे किसी विविध दृश्य पर घुमाएँ।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "**Dice** में आपको पासों के नतीजे दर्ज करने होते हैं।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "**BIP85** इसे लोड किए गए सीड से निश्चित तरीके से निकालता है।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "बनाया गया पासवर्ड देखें। वह स्क्रीन पर दिखता है; अगर आपने QR के अनुकूल विकल्प चुना है, तो **Show as QR** भी चुन सकते हैं।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "भाग 2 — SeedKeeper में सहेजना"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "समीक्षा/सहेजने की स्क्रीन पर **Save to Seedkeeper** चुनें।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "**Password Name** दर्ज करें (लेबल, जैसे `exchange-login`)।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "**Password saved to Seedkeeper** दिखने की प्रतीक्षा करें।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "भाग 3 — वापस पढ़ना"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "पासवर्ड का लेबल चुनें।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "इसे टेक्स्ट के रूप में देखें, या QR कोड के रूप में दिखाएँ।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "महत्वपूर्ण"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "केवल कार्ड पर सहेजा गया पासवर्ड कार्ड खोने पर खो जाता है। हर ज़रूरी चीज़ की एक अलग रिकवरी प्रति रखें। SeedKeeper सुविधा के लिए है, अपने आप में बैकअप की रणनीति नहीं।"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[पासवर्ड जनरेटर](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "त्वरित मार्गदर्शिका 06 — DIY कार्ड का पहला सेटअप (GlobalPlatform कुंजियाँ)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "खाली JavaCard GlobalPlatform कुंजियों से सुरक्षित होता है। जब तक आप उन्हें नहीं बदलते, कार्ड सबको मालूम **डिफ़ॉल्ट डेवलपमेंट कुंजियों** का उपयोग करता है, इसलिए रीडर वाला कोई भी व्यक्ति आपका ऐपलेट दोबारा इंस्टॉल कर सकता है या मिटा सकता है। इस मार्गदर्शिका में आप अपनी कुंजियाँ सेट करते हैं।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "यह काम मनचाहे ऐपलेट इंस्टॉल करने के **बाद** करें। कार्ड आपकी कुंजियों से लॉक होने पर ऐपलेट इंस्टॉल या अनइंस्टॉल करने के लिए वही कुंजियाँ चाहिए होंगी।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "ऐसा कार्ड जिस पर ऐपलेट पहले से इंस्टॉल हों ([त्वरित मार्गदर्शिका 01](./01-install-applets-diy-javacard.md))।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. कुंजियाँ बनाना"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set** (या **Generate Single Key**)।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "**कुंजी सेट** में ENC/MAC/DEK कुंजियाँ होती हैं।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "**एकल कुंजी** 16 बाइट की एक कुंजी होती है।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "**Card Keys → Save Keys → To MicroSD** कार्ड की मुख्य डायरेक्टरी में `javacard-keys.txt` लिखता है। आप इन्हें SeedKeeper में भी सहेज सकते हैं (**To Seedkeeper**), जहाँ ये `jc_keys_` उपसर्ग के साथ रहती हैं।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**इन कुंजियों का बैकअप लें।** अगर आप कार्ड को ऐसी कुंजियों से लॉक करते हैं जिन्हें दोबारा नहीं पा सकते, तो उस पर ऐपलेट न इंस्टॉल कर पाएँगे, न हटा पाएँगे।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. कार्ड लॉक करना"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "पुष्टि करें। SeedSigner डिफ़ॉल्ट कुंजियों से प्रमाणित होकर आपकी ENC/MAC/DEK कुंजियाँ लिखता है और कार्ड लॉक हो जाता है।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "**Install Applet** दोबारा आज़माकर जाँचें; कुंजियाँ लोड किए बिना यह विफल होगा।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. अनलॉक करना (डिफ़ॉल्ट कुंजियों पर लौटना)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "अगर फिर से पहुँच चाहिए, या कार्ड को किसी जानी-पहचानी स्थिति में लौटाना हो:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "पहले अपनी कुंजियाँ लोड करें (अगर कार्ड लॉक है): **Card Keys → Load Keys**, फिर **From MicroSD** या **From Seedkeeper** चुनें।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**। डिवाइस लोड की गई कुंजियों से प्रमाणित होकर कार्ड को **डिफ़ॉल्ट डेवलपमेंट कुंजियों** (`404142434445464748494A4B4C4D4E4F`) पर लौटा देता है।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "याद रखें, कार्ड अब फिर से असुरक्षित है।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**अनलॉक करने से कार्ड डिफ़ॉल्ट डेवलपमेंट कुंजियों पर लौट जाता है।** यह केवल उस कार्ड पर करें जिसे खुला छोड़ना है, या तुरंत दोबारा लॉक करें।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. लोड की गई कुंजियाँ हटाना"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "**Card Keys → Clear Loaded Keys** मेमोरी में रखी कुंजियाँ हटा देता है। काम पूरा होने पर इसका उपयोग करें, ताकि कुंजियाँ RAM में न रहें।"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[साथ आने वाले JavaCard ऐपलेट](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[स्मार्टकार्ड जोड़ना और इंस्टॉल करना](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "त्वरित मार्गदर्शिका 07 — SLIP-39 बैकअप"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "SLIP-39 सीड को कई शेयरों में बाँटता है; उसे फिर बनाने के लिए न्यूनतम संख्या (सीमा) में शेयर चाहिए। इसमें 3 में से 2 वाला बैकअप बनाकर शेयर SeedKeeper कार्डों पर सहेजे जाते हैं।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "SLIP-39 **शुरू में बंद रहता है**। पहले **Settings → Advanced** में **SLIP39 seeds** चालू करें। अगर बाद में बैकअप बढ़ाना हो, तो **Extendable SLIP39 shares** भी चालू करें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "भाग 1 — शेयर बनाना"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "**Tools** पर जाएँ और **SLIP39 seed** (कैमरा) या **SLIP39 seed** (पासा) चुनें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "लंबाई (20 या 33 शब्द) और शेयरों की व्यवस्था चुनें। साधारण `2 of 3` के लिए 3 शेयर और सीमा 2 चुनें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "एंट्रॉपी बनाएँ और शेयर लिख लें, या उन्हें सहेजने के लिए आगे बढ़ें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "भाग 2 — शेयर SeedKeeper में सहेजना"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "दो तरीके हैं:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**बनाते समय** — शेयर बनने के बाद हर शेयर को बारी-बारी से कार्ड पर सहेजें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**लोड किए गए SLIP-39 सीड से** — सीड लोड करें (नीचे देखें), **Backup seed → To SeedKeeper** चुनें, और सहेजने के लिए शेयर चुनें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "SeedSigner हर शेयर को उसके लेबल के साथ अलग रहस्य के रूप में सहेजता है (`SLIP39:<label>`)। अकेला शेयर किसी काम का नहीं; असली मक़सद उन्हें अलग-अलग कार्डों और जगहों पर बाँटना है।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "भाग 3 — शेयर फिर जोड़ना"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "सीमा पूरी होने तक शेयर दर्ज करें। ये तरीके आपस में मिलाए जा सकते हैं:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**टेक्स्ट** — शब्द टाइप करें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — शेयर का QR स्कैन करें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — सहेजा हुआ शेयर लोड करें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "SeedSigner सीड को फिर से बनाता है और उसका फ़िंगरप्रिंट दिखाता है।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "भाग 4 — वैकल्पिक: नतीजे को Satochip में डालना"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "फिर से बना सीड मेमोरी में हो, तब **Satochip Functions → Initialise with Seed** का उपयोग करें और सीड (या **SLIP-39 Shares**) चुनें। [त्वरित मार्गदर्शिका 04](./04-satochip-init-with-seed.md) देखें।"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[SLIP-39 शेयर](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "त्वरित मार्गदर्शिका 08 — BIP85 चाइल्ड सीड"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) मूल सीड से चाइल्ड सीड निकालता है। मूल का बैकअप एक बार लें, फिर इंडेक्स याद रखकर कोई भी चाइल्ड सीड दोबारा बनाएँ।"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "**सीड विकल्प** स्क्रीन पर **BIP-85 child seed** चुनें।"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "**इंडेक्स** (0, 1, 2, …) चुनें। इसे लिख लें; चाइल्ड सीड दोबारा बनाने के लिए मूल सीड के साथ यह भी चाहिए।"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "SeedSigner चाइल्ड सीड निकालकर दिखाता है। आप:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "बैकअप के लिए शब्द जाँच या उतार सकते हैं, या"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "**Finalize child** चुनकर उसे मेमोरी में लोड करके तुरंत उपयोग कर सकते हैं।"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "चाइल्ड सीड का उपयोग"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "अंतिम रूप दिया गया चाइल्ड सीड किसी भी दूसरे सीड की तरह काम करता है:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "केवल देखने वाले वॉलेट के लिए **Export xpub**।"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "शब्दों, SeedQR या SeedKeeper में **Backup seed**।"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "हर चाइल्ड सीड का अलग बैकअप लेने की ज़रूरत **नहीं** है; मूल सीड और इंडेक्स काफ़ी हैं। मूल सीड को सुरक्षित रखें: जिसके पास वह है, वह सभी चाइल्ड सीड बना सकता है।"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[BIP85 चाइल्ड सीड](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "त्वरित मार्गदर्शिका 09 — SeedQR बैकअप"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "**SeedQR** सीड वाक्यांश को ऐसे QR में बदलता है जिसे आप SeedSigner में तुरंत वापस स्कैन कर सकते हैं। इसके दो प्रारूप हैं: **मानक** (शब्द दशमलव संख्याओं के रूप में) और **संक्षिप्त** (हेक्साडेसिमल)। मानक को हाथ से उतारा जा सकता है; संक्षिप्त छोटा होता है।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "भाग 1 — प्रारूप चुनना और उतारना"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "सीड लोड करें और **Backup seed → Export as SeedQR** चुनें।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "SeedQR का प्रारूप (मानक या संक्षिप्त) और आकार चुनें।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "**Compact SeedQR** दिखे, इसके लिए उसे **Settings → Advanced** में चालू करना होगा।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "SeedSigner QR को ग्रिड के रूप में दिखाता है। विकल्प:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**पूरा QR** — प्रिंटर या कैमरे के लिए पूरा कोड दिखाता है।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**ज़ूम किया हुआ** — एक-एक खाने पर जाता है, ताकि आप छपे हुए टेम्पलेट पर हाथ से उतार सकें।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "छापने योग्य टेम्पलेट की मदद से ध्यान से उतारें:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "मानक: 12 शब्द = 25×25; 24 शब्द = 29×29।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "संक्षिप्त: 12 शब्द = 21×21; 24 शब्द = 25×25।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "टेम्पलेट [SeedQR के छापने योग्य टेम्पलेट](../seed_qr/printable_templates/) में हैं और [SeedQR README](../seed_qr/README.md) में समझाए गए हैं।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "भाग 2 — SeedQR जाँचना"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "SeedSigner SeedQR को वापस स्कैन करके पुष्टि कर सकता है कि उससे वही सीड मिलता है। हाथ से लिखे कोड पर बैकअप के रूप में भरोसा करने से पहले, अंत में **Confirm SeedQR** से उसे स्कैन करें।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "भाग 3 — SeedQR से लोड करना"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR** (या **Scan a seed**)।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "कैमरे को SeedQR की ओर करें।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "SeedSigner सीड लोड करता है और उसका फ़िंगरप्रिंट दिखाता है।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "SeedQR एन्क्रिप्टेड नहीं होते। इन्हें लिखे हुए शब्दों की तरह रखें: बेहतर हो कि ऑफ़लाइन और सुरक्षित जगह पर।"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[SeedQR प्रारूप](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[पासा सत्यापन](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "त्वरित मार्गदर्शिका 10 — MicroSD कार्ड लिखना"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "**Tools → MicroSD Tools** साथ आई SeedSigner इमेज को बिना कंप्यूटर के MicroSD कार्ड पर लिख और सत्यापित कर सकते हैं।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "कई बोर्ड पर SeedSigner ख़ुद MicroSD से चलता है, इसलिए डिवाइस चलते समय **लक्ष्य** कार्ड जोड़ने का तरीका चाहिए। जहाँ यह संभव न हो, वहाँ कंप्यूटर पर Balena Etcher या Raspberry Pi Imager का उपयोग करें। डेस्कटॉप सिमुलेशन में MicroSD टूल उपलब्ध नहीं होते।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "इमेज लिखना"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "**Tools → MicroSD Tools → Flash Image** पर जाएँ।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "लिखने के लिए इमेज चुनें (SeedSigner OS के साथ आने वाली आधिकारिक इमेज सूची में हैं)।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "लक्ष्य कार्ड चुनें।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "पुष्टि करें और लिखना पूरा होने तक प्रतीक्षा करें। इससे **लक्ष्य कार्ड पूरी तरह ओवरराइट हो जाता है**।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "अभी लिखे गए कार्ड को सत्यापित करना"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "चेतावनी पढ़ें और आगे बढ़ें।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "SeedSigner कार्ड की तुलना ज्ञात इमेज से करता है और बताता है कि वे मेल खाते हैं या नहीं।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "कार्ड मिटाना"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "दोबारा उपयोग से पहले कार्ड मिटाने के लिए:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — शून्य से ओवरराइट करता है।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — रैंडम डेटा से ओवरराइट करता है (ज़्यादा मज़बूत)।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "कितना लिखना है, चुनें: **64MB**, **256MB** या **All**।"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[MicroSD टूल्स](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[रिपॉज़िटरी और रिलीज़ का मेल](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[अपना डाउनलोड सत्यापित करना](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "Raspberry Pi OS पर स्थानीय बिल्ड"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "SeedSigner रिकवरी जानकारी"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "रिपॉज़िटरी की व्यवस्था और रिलीज़ का मेल"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Satodime समर्थन"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "SeedQR प्रारूप विनिर्देश"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "ख़रीदारी सूची"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "स्मार्टकार्ड पर सीड सहेजना"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "टेक्स्ट QR टूल"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "USB से Pi Zero 1.3 को इंटरनेट देना"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "WIF और BIP38 कुंजियों से हस्ताक्षर"
+

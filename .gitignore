@@ -13,6 +13,7 @@ src/seedsigner/models/settings_definition.json
 # Fork translation overlay catalogs ARE tracked (see l10n/README.md);
 # the blanket *.po rule above is for the seedsigner-translations submodule.
 !l10n/fork/**/*.po
+!l10n/docs/*.po
 # Working files used by translation sessions
 l10n/_*.py
 l10n/_*.json
@@ -30,3 +31,7 @@ docs/nav/
 /electronics/SeedSigner-Plus-smartcard-luckfoxpicozero/SeedSigner-Plus-smartcard-pico-backups
 /electronics/SeedSigner-Plus-smartcard-luckfoxpicozero/.history
 /electronics/SmartcardHat/kicad/Smartcard_Hat-backups
+
+# Local bundler settings for the documentation site
+tools/docs_site/.bundle/
+.sass-cache/

@@ -1,0 +1,1493 @@
+# Greek translations for seedsigner docs.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the seedsigner docs project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: seedsigner docs VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-27 15:52+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: el\n"
+"Language-Team: el <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+#: tools/docs_i18n.py
+msgid "Search the documentation"
+msgstr "Αναζήτηση στην τεκμηρίωση"
+
+#: tools/docs_i18n.py
+msgid "Table of contents"
+msgstr "Περιεχόμενα"
+
+#: tools/docs_i18n.py
+msgid "Repository on GitHub"
+msgstr "Αποθετήριο στο GitHub"
+
+#: tools/docs_i18n.py
+msgid "This page is not fully translated yet. Untranslated parts are shown in English."
+msgstr "Αυτή η σελίδα δεν έχει μεταφραστεί ακόμη πλήρως. Τα αμετάφραστα τμήματα εμφανίζονται στα αγγλικά."
+
+#: docs/README.md docs/_config.yml
+msgid "SeedSigner + Satochip Documentation"
+msgstr "Τεκμηρίωση SeedSigner + Satochip"
+
+#: docs/_config.yml
+msgid "User documentation for the SeedSigner + Satochip fork: smartcard applets, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, password generator, GPG and seed-backup quick starts, plus the mirrored SeedSigner OS docs."
+msgstr "Τεκμηρίωση χρήστη για το fork SeedSigner + Satochip: applets για έξυπνες κάρτες, SeedKeeper/Satochip/Satodime/Keycard/Specter-DIY, γεννήτρια κωδικών, γρήγοροι οδηγοί για GPG και αντίγραφα seed, καθώς και η τεκμηρίωση του SeedSigner OS."
+
+#: docs/_config.yml
+msgid "Released under the MIT License. The SeedSigner OS section is mirrored from the seedsigner-os repository at the pinned release commit."
+msgstr "Διατίθεται με άδεια MIT. Η ενότητα SeedSigner OS αντιγράφεται από το αποθετήριο seedsigner-os, στο commit που έχει οριστεί για αυτή την έκδοση."
+
+#: docs/nav.yml
+msgid "Home"
+msgstr "Αρχική"
+
+#: docs/README.md docs/nav.yml
+msgid "Quick starts"
+msgstr "Γρήγοροι οδηγοί"
+
+#: docs/nav.yml
+msgid "Task walkthroughs, from flashing applets to backing up a seed."
+msgstr "Οδηγοί βήμα προς βήμα, από την εγκατάσταση applets έως το αντίγραφο ασφαλείας ενός seed."
+
+#: docs/README.md docs/nav.yml
+msgid "Smartcards"
+msgstr "Έξυπνες κάρτες"
+
+#: docs/nav.yml
+msgid "JavaCard applets, readers and supported card types."
+msgstr "Applets JavaCard, αναγνώστες και υποστηριζόμενοι τύποι καρτών."
+
+#: docs/nav.yml
+msgid "Seeds & backups"
+msgstr "Seeds και αντίγραφα ασφαλείας"
+
+#: docs/nav.yml
+msgid "Descriptors, SLIP-39, BIP85, SeedQR and seed recovery."
+msgstr "Περιγραφείς, SLIP-39, BIP85, SeedQR και ανάκτηση seed."
+
+#: docs/README.md docs/nav.yml
+msgid "Tools"
+msgstr "Εργαλεία"
+
+#: docs/nav.yml
+msgid "Password generator, Text QR, MicroSD tools and GPG tools."
+msgstr "Γεννήτρια κωδικών, QR κειμένου, εργαλεία MicroSD και εργαλεία GPG."
+
+#: docs/README.md docs/battery.md docs/nav.yml
+msgid "Hardware"
+msgstr "Υλικό"
+
+#: docs/nav.yml
+msgid "What to buy, assembly, platform support and wiring."
+msgstr "Τι να αγοράσετε, συναρμολόγηση, υποστηριζόμενες πλατφόρμες και καλωδίωση."
+
+#: docs/nav.yml
+msgid "Building & development"
+msgstr "Μεταγλώττιση και ανάπτυξη"
+
+#: docs/nav.yml
+msgid "Building the app for Raspberry Pi OS, device setup and dev tips."
+msgstr "Μεταγλώττιση της εφαρμογής για Raspberry Pi OS, ρύθμιση συσκευής και συμβουλές ανάπτυξης."
+
+#: docs/nav.yml
+msgid "Documentation for SeedSigner OS — the minimal Linux image that runs on the device — mirrored from the seedsigner-os repository at the pinned release commit. Building and verifying images is user-facing; the deeper pages are for OS development."
+msgstr "Τεκμηρίωση για το SeedSigner OS, την ελάχιστη εικόνα Linux που τρέχει στη συσκευή, από το αποθετήριο seedsigner-os στο ορισμένο commit. Η δημιουργία και η επαλήθευση εικόνων αφορούν τους χρήστες· οι πιο τεχνικές σελίδες αφορούν την ανάπτυξη του OS."
+
+#: docs/nav.yml
+msgid "Building an SD card image"
+msgstr "Δημιουργία εικόνας κάρτας SD"
+
+#: docs/nav.yml
+msgid "Build & development docs for the Luckfox Pico board family, including secure boot and release verification."
+msgstr "Τεκμηρίωση μεταγλώττισης και ανάπτυξης για τις πλακέτες Luckfox Pico, με secure boot και επαλήθευση εκδόσεων."
+
+#: docs/nav.yml
+msgid "Luckfox build & development"
+msgstr "Luckfox: μεταγλώττιση και ανάπτυξη"
+
+#: docs/README.md
+msgid "This directory documents the extra features this fork adds on top of stock SeedSigner, with a focus on smartcards, plus the quick-start guides most users need and documentation for building, developing and assembling your own hardware."
+msgstr "Εδώ τεκμηριώνονται οι λειτουργίες που προσθέτει αυτό το fork στο βασικό SeedSigner, κυρίως οι έξυπνες κάρτες, μαζί με τους γρήγορους οδηγούς που χρειάζονται οι περισσότεροι χρήστες και οδηγίες για μεταγλώττιση, ανάπτυξη και συναρμολόγηση δικού σας υλικού."
+
+#: docs/README.md
+msgid "New to the smartcard features? Start with the [applet reference](./javacard_applets.md) to decide what to install, then the relevant quick start below."
+msgstr "Πρώτη φορά με έξυπνες κάρτες; Ξεκινήστε από την [αναφορά των applets](./javacard_applets.md) για να αποφασίσετε τι θα εγκαταστήσετε και συνεχίστε με τον κατάλληλο γρήγορο οδηγό παρακάτω."
+
+#: docs/README.md
+msgid "Guide"
+msgstr "Οδηγός"
+
+#: docs/README.md
+msgid "What it walks you through"
+msgstr "Τι περιγράφει"
+
+#: docs/README.md
+msgid "[01 – Install applets on DIY JavaCards](./quickstarts/01-install-applets-diy-javacard.md)"
+msgstr "[01 – Εγκατάσταση applets σε JavaCard DIY](./quickstarts/01-install-applets-diy-javacard.md)"
+
+#: docs/README.md
+msgid "Preparing a card and flashing SeedKeeper (and friends)"
+msgstr "Προετοιμασία κάρτας και εγκατάσταση του SeedKeeper (και άλλων)"
+
+#: docs/README.md
+msgid "[02 – Mnemonic to a SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+msgstr "[02 – Mnemonic σε SeedKeeper](./quickstarts/02-mnemonic-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Create a seed, save it, load it back"
+msgstr "Δημιουργία seed, αποθήκευση και επαναφόρτωση"
+
+#: docs/README.md
+msgid "[03 – Multisig descriptor to a SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+msgstr "[03 – Περιγραφέας multisig σε SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Load, save and reload a descriptor"
+msgstr "Φόρτωση, αποθήκευση και επαναφόρτωση περιγραφέα"
+
+#: docs/README.md
+msgid "[04 – Initialise a Satochip with a seed](./quickstarts/04-satochip-init-with-seed.md)"
+msgstr "[04 – Αρχικοποίηση Satochip με seed](./quickstarts/04-satochip-init-with-seed.md)"
+
+#: docs/README.md
+msgid "Seed a Satochip and export an xpub"
+msgstr "Τοποθέτηση seed σε Satochip και εξαγωγή xpub"
+
+#: docs/README.md
+msgid "[05 – Password generator to a SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+msgstr "[05 – Κωδικός από τη γεννήτρια σε SeedKeeper](./quickstarts/05-password-generator-seedkeeper.md)"
+
+#: docs/README.md
+msgid "Generate a password and store it on a card"
+msgstr "Δημιουργία κωδικού και αποθήκευση σε κάρτα"
+
+#: docs/README.md
+msgid "[06 – First-time DIY card setup](./quickstarts/06-diy-card-first-time.md)"
+msgstr "[06 – Πρώτη ρύθμιση κάρτας DIY](./quickstarts/06-diy-card-first-time.md)"
+
+#: docs/README.md
+msgid "GlobalPlatform keys and locking a card"
+msgstr "Κλειδιά GlobalPlatform και κλείδωμα κάρτας"
+
+#: docs/README.md
+msgid "[07 – SLIP-39 backup](./quickstarts/07-slip39-backup.md)"
+msgstr "[07 – Αντίγραφο ασφαλείας SLIP-39](./quickstarts/07-slip39-backup.md)"
+
+#: docs/README.md
+msgid "Split and store SLIP-39 shares"
+msgstr "Διαχωρισμός και αποθήκευση μεριδίων SLIP-39"
+
+#: docs/README.md
+msgid "[08 – BIP85 child seed](./quickstarts/08-bip85-child-seed.md)"
+msgstr "[08 – Θυγατρικό seed BIP85](./quickstarts/08-bip85-child-seed.md)"
+
+#: docs/README.md
+msgid "Derive a child wallet from a parent"
+msgstr "Παραγωγή θυγατρικού πορτοφολιού από το κύριο"
+
+#: docs/README.md
+msgid "[09 – SeedQR backup](./quickstarts/09-seedqr-backup.md)"
+msgstr "[09 – Αντίγραφο ασφαλείας SeedQR](./quickstarts/09-seedqr-backup.md)"
+
+#: docs/README.md
+msgid "Transcribe a seed to a SeedQR"
+msgstr "Αντιγραφή ενός seed σε SeedQR"
+
+#: docs/README.md
+msgid "[10 – Flash a MicroSD card](./quickstarts/10-flash-microsd.md)"
+msgstr "[10 – Εγγραφή κάρτας MicroSD](./quickstarts/10-flash-microsd.md)"
+
+#: docs/README.md
+msgid "Flash and verify a SeedSigner image in-app"
+msgstr "Εγγραφή και επαλήθευση εικόνας SeedSigner στην ίδια τη συσκευή"
+
+#: docs/README.md
+msgid "Feature reference"
+msgstr "Αναφορά λειτουργιών"
+
+#: docs/README.md
+msgid "[Bundled JavaCard applets](./javacard_applets.md) — what each CAP is, which to install"
+msgstr "[Applets JavaCard που περιλαμβάνονται](./javacard_applets.md) — τι είναι κάθε CAP και ποιο να εγκαταστήσετε"
+
+#: docs/README.md
+msgid "[Smartcard integration and installation](./smartcard_support_installation.md) — readers, wiring, build prerequisites"
+msgstr "[Ενσωμάτωση και εγκατάσταση έξυπνων καρτών](./smartcard_support_installation.md) — αναγνώστες, καλωδίωση, απαιτήσεις μεταγλώττισης"
+
+#: docs/README.md
+msgid "Seeds and backups"
+msgstr "Seeds και αντίγραφα ασφαλείας"
+
+#: docs/README.md docs/satochip.md docs/seedkeeper.md
+msgid "[Multisig descriptors](./multisig_descriptors.md)"
+msgstr "[Περιγραφείς multisig](./multisig_descriptors.md)"
+
+#: docs/README.md
+msgid "[SLIP-39 shares](./slip39.md)"
+msgstr "[Μερίδια SLIP-39](./slip39.md)"
+
+#: docs/README.md
+msgid "[BIP85 child seeds](./bip85.md)"
+msgstr "[Θυγατρικά seeds BIP85](./bip85.md)"
+
+#: docs/README.md docs/microsd_tools.md docs/slip39.md
+msgid "[Seed QR formats](./seed_qr/README.md)"
+msgstr "[Μορφές SeedQR](./seed_qr/README.md)"
+
+#: docs/README.md
+msgid "[Dice verification](./dice_verification.md)"
+msgstr "[Επαλήθευση ζαριών](./dice_verification.md)"
+
+#: docs/README.md
+msgid "[Electrum seeds](./electrum.md)"
+msgstr "[Electrum seeds](./electrum.md)"
+
+#: docs/README.md
+msgid "[WIF and BIP38 signing](./wif_bip38.md)"
+msgstr "[Υπογραφή με WIF και BIP38](./wif_bip38.md)"
+
+#: docs/README.md docs/bip85.md docs/text_qr.md
+msgid "[Password Generator](./password_generator.md)"
+msgstr "[Γεννήτρια κωδικών](./password_generator.md)"
+
+#: docs/README.md
+msgid "[Text QR Code tool](./text_qr.md)"
+msgstr "[Εργαλείο QR κειμένου](./text_qr.md)"
+
+#: docs/README.md
+msgid "[MicroSD Tools](./microsd_tools.md)"
+msgstr "[Εργαλεία MicroSD](./microsd_tools.md)"
+
+#: docs/README.md docs/bip85.md
+msgid "[GPG Tools](./gpg_tools.md)"
+msgstr "[Εργαλεία GPG](./gpg_tools.md)"
+
+#: docs/README.md
+msgid "[GPG trusted signers](./gpg_trusted_signers.md)"
+msgstr "[Έμπιστοι υπογράφοντες GPG](./gpg_trusted_signers.md)"
+
+#: docs/README.md
+msgid "[BIP85 GPG version history](./bip85_gpg_version_history.md)"
+msgstr "[Ιστορικό εκδόσεων BIP85 GPG](./bip85_gpg_version_history.md)"
+
+#: docs/README.md
+msgid "[Shopping list](./shopping_list.md) — what to buy, including store links"
+msgstr "[Λίστα αγορών](./shopping_list.md) — τι να αγοράσετε, με συνδέσμους καταστημάτων"
+
+#: docs/README.md
+msgid "[Hardware shopping and assembly](./hardware.md) — platform/board options, cases and assembly"
+msgstr "[Αγορά και συναρμολόγηση υλικού](./hardware.md) — πλατφόρμες και πλακέτες, θήκες και συναρμολόγηση"
+
+#: docs/README.md
+msgid "[Hardware platform support](./hardware_platform_support.md)"
+msgstr "[Υποστηριζόμενες πλατφόρμες υλικού](./hardware_platform_support.md)"
+
+#: docs/README.md
+msgid "[IO config](./io_config.md)"
+msgstr "[Ρυθμίσεις IO](./io_config.md)"
+
+#: docs/README.md
+msgid "[Battery](./battery.md)"
+msgstr "[Μπαταρία](./battery.md)"
+
+#: docs/README.md
+msgid "[Legacy hardware](./legacy_hardware.md)"
+msgstr "[Παλαιότερο υλικό](./legacy_hardware.md)"
+
+#: docs/README.md
+msgid "Building and development"
+msgstr "Μεταγλώττιση και ανάπτυξη"
+
+#: docs/README.md
+msgid "[Building SeedSigner OS images](./building.md)"
+msgstr "[Δημιουργία εικόνων SeedSigner OS](./building.md)"
+
+#: docs/README.md
+msgid "[Raspberry Pi OS build instructions](./raspberry_pi_os_build_instructions.md)"
+msgstr "[Μεταγλώττιση σε Raspberry Pi OS](./raspberry_pi_os_build_instructions.md)"
+
+#: docs/README.md docs/building.md
+msgid "[Development device setup](./dev_device_setup_instructions.md)"
+msgstr "[Ρύθμιση συσκευής ανάπτυξης](./dev_device_setup_instructions.md)"
+
+#: docs/README.md
+msgid "[Repositories and releases](./repositories.md)"
+msgstr "[Αποθετήρια και εκδόσεις](./repositories.md)"
+
+#: docs/README.md
+msgid "[Desktop simulation](./desktop_simulation.md)"
+msgstr "[Προσομοίωση σε υπολογιστή](./desktop_simulation.md)"
+
+#: docs/README.md
+msgid "[Developer tips](./developer_tips.md)"
+msgstr "[Συμβουλές για προγραμματιστές](./developer_tips.md)"
+
+#: docs/README.md
+msgid "[Code structure](./code_structure.md)"
+msgstr "[Δομή κώδικα](./code_structure.md)"
+
+#: docs/README.md
+msgid "SeedSigner OS documentation"
+msgstr "Τεκμηρίωση SeedSigner OS"
+
+#: docs/README.md
+msgid "The operating system that runs on SeedSigner devices lives in the separate [seedsigner-os](https://github.com/3rdIteration/seedsigner-os) repository. Its docs are mirrored into this site at build time, pinned to the same OS commit this release is built against. They cover how OS images are built, verified and hardened — useful for users flashing or reproducing official images, and for OS development as a secondary focus."
+msgstr "Το λειτουργικό σύστημα των συσκευών SeedSigner βρίσκεται σε ξεχωριστό αποθετήριο, το [seedsigner-os](https://github.com/3rdIteration/seedsigner-os). Η τεκμηρίωσή του αντιγράφεται σε αυτόν τον ιστότοπο κατά τη δημιουργία του, από το ίδιο commit με το οποίο δημιουργείται αυτή η έκδοση. Εξηγεί πώς δημιουργούνται, επαληθεύονται και θωρακίζονται οι εικόνες του OS: χρήσιμο για όσους εγγράφουν ή αναπαράγουν τις επίσημες εικόνες και, δευτερευόντως, για την ανάπτυξη του OS."
+
+#: docs/README.md
+msgid "[Building an SD card image](./os/building.md) — reproducible-build quickstart and board configs"
+msgstr "[Δημιουργία εικόνας κάρτας SD](./os/building.md) — γρήγορος οδηγός αναπαραγώγιμης μεταγλώττισης και ρυθμίσεις πλακετών"
+
+#: docs/README.md
+msgid "[Build profiles](./os/build_profiles.md) — dev vs non-dev and smartcard profiles"
+msgstr "[Προφίλ μεταγλώττισης](./os/build_profiles.md) — προφίλ dev, μη dev και έξυπνων καρτών"
+
+#: docs/README.md
+msgid "[Reproducibility](./os/reproducibility.md) — verifying a build matches the published image"
+msgstr "[Αναπαραγωγιμότητα](./os/reproducibility.md) — επαλήθευση ότι το αποτέλεσμα ταυτίζεται με τη δημοσιευμένη εικόνα"
+
+#: docs/README.md
+msgid "[DIY tools](./os/diy_tools.md)"
+msgstr "[Εργαλεία DIY](./os/diy_tools.md)"
+
+#: docs/README.md
+msgid "[Hardware RNG (hwrng)](./os/hwrng.md) — how hardware entropy reaches the app"
+msgstr "[RNG υλικού (hwrng)](./os/hwrng.md) — πώς φτάνει η εντροπία του υλικού στην εφαρμογή"
+
+#: docs/README.md
+msgid "[Repository structure](./os/structure.md)"
+msgstr "[Δομή αποθετηρίου](./os/structure.md)"
+
+#: docs/README.md
+msgid "[Development workflow](./os/dev_workflow.md) — faster docker cycles, dev configs, SSH"
+msgstr "[Ροή ανάπτυξης](./os/dev_workflow.md) — ταχύτεροι κύκλοι docker, ρυθμίσεις dev, SSH"
+
+#: docs/README.md
+msgid "[Building without Docker](./os/without_docker.md)"
+msgstr "[Μεταγλώττιση χωρίς Docker](./os/without_docker.md)"
+
+#: docs/README.md
+msgid "[Customizing Buildroot](./os/customize_buildroot.md)"
+msgstr "[Προσαρμογή του Buildroot](./os/customize_buildroot.md)"
+
+#: docs/README.md
+msgid "[Luckfox Pico build & development](./os/luckfox/README.md) — including [secure boot](./os/luckfox/secure-boot.md), [verifying a release](./os/luckfox/verifying-a-release.md) and [airgapped signing](./os/luckfox/airgapped-signing.md)"
+msgstr "[Luckfox Pico: μεταγλώττιση και ανάπτυξη](./os/luckfox/README.md) — με [secure boot](./os/luckfox/secure-boot.md), [επαλήθευση έκδοσης](./os/luckfox/verifying-a-release.md) και [απομονωμένη υπογραφή](./os/luckfox/airgapped-signing.md)"
+
+#: docs/battery.md
+msgid "Battery calibration (UPS HAT)"
+msgstr "Βαθμονόμηση μπαταρίας (UPS HAT)"
+
+#: docs/bip85.md
+msgid "BIP85 Child Seeds"
+msgstr "Θυγατρικά seeds BIP85"
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Load the **parent** seed."
+msgstr "Φορτώστε το **κύριο** seed."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the child's word count: **12**, **18** or **24 words**."
+msgstr "Επιλέξτε πλήθος λέξεων για το θυγατρικό: **12**, **18** ή **24 λέξεις**."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "**BIP-85 child seeds** must be enabled in Settings → Advanced (enabled by default)."
+msgstr "Το **BIP-85 child seeds** πρέπει να είναι ενεργό στο **Settings → Advanced** (ενεργό από προεπιλογή)."
+
+#: docs/bip85.md docs/quickstarts/08-bip85-child-seed.md
+msgid "Scan a PSBT to sign with it."
+msgstr "Σάρωση ενός PSBT για υπογραφή."
+
+#: docs/bip85.md docs/javacard_applets.md docs/keycard.md docs/microsd_tools.md
+#: docs/multisig_descriptors.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+#: docs/quickstarts/07-slip39-backup.md docs/quickstarts/08-bip85-child-seed.md
+#: docs/quickstarts/09-seedqr-backup.md docs/quickstarts/10-flash-microsd.md
+#: docs/satochip.md docs/seedkeeper.md docs/slip39.md docs/specter_diy.md
+#: docs/text_qr.md docs/wif_bip38.md
+msgid "Related"
+msgstr "Σχετικά"
+
+#: docs/bip85_gpg_version_history.md
+msgid "BIP85 GPG Version History"
+msgstr "Ιστορικό εκδόσεων BIP85 GPG"
+
+#: docs/bip85_gpg_version_history.md docs/hardware_platform_support.md
+#: docs/io_config.md docs/password_generator.md
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Notes"
+msgstr "Σημειώσεις"
+
+#: docs/building.md
+msgid "Building SeedSigner OS Images"
+msgstr "Δημιουργία εικόνων SeedSigner OS"
+
+#: docs/code_structure.md
+msgid "Code Structure"
+msgstr "Δομή κώδικα"
+
+#: docs/debug_crash.md
+msgid "Debugging a Crash for Advanced (Technical) Users"
+msgstr "Διερεύνηση κατάρρευσης (για προχωρημένους)"
+
+#: docs/desktop_simulation.md
+msgid "Desktop Simulation Mode"
+msgstr "Λειτουργία προσομοίωσης σε υπολογιστή"
+
+#: docs/dev_device_setup_instructions.md
+msgid "Dev Device Setup Instructions"
+msgstr "Ρύθμιση συσκευής ανάπτυξης"
+
+#: docs/developer_tips.md
+msgid "Developer Tips"
+msgstr "Συμβουλές για προγραμματιστές"
+
+#: docs/dice_verification.md
+msgid "Verifying dice seed generation"
+msgstr "Επαλήθευση δημιουργίας seed με ζάρια"
+
+#: docs/electrum.md
+msgid "SeedSigner Electrum Seed Phrase Support"
+msgstr "Υποστήριξη φράσεων seed του Electrum"
+
+#: docs/feature_roadmap.md
+msgid "Feature Roadmap"
+msgstr "Προγραμματισμένες λειτουργίες"
+
+#: docs/gpg_trusted_signers.md
+msgid "GPG Trusted Signers by Project"
+msgstr "Έμπιστοι υπογράφοντες GPG ανά έργο"
+
+#: docs/hardware.md
+msgid "Hardware Shopping and Assembly"
+msgstr "Αγορά και συναρμολόγηση υλικού"
+
+#: docs/hardware_platform_support.md
+msgid "Hardware Platform Support"
+msgstr "Υποστηριζόμενες πλατφόρμες υλικού"
+
+#: docs/io_config.md
+msgid "IO Config Reference"
+msgstr "Αναφορά ρυθμίσεων IO"
+
+#: docs/javacard_applets.md
+msgid "Bundled JavaCard Applets"
+msgstr "Applets JavaCard που περιλαμβάνονται"
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → DIY Tools**."
+msgstr "Μεταβείτε στο **Tools → Smartcard Tools → DIY Tools**."
+
+#: docs/javacard_applets.md docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Choose **Install Applet**."
+msgstr "Επιλέξτε **Install Applet**."
+
+#: docs/legacy_hardware.md
+msgid "Legacy Hardware Modifications"
+msgstr "Τροποποιήσεις παλαιότερου υλικού"
+
+#: docs/microsd_tools.md docs/quickstarts/10-flash-microsd.md
+msgid "Verify warning"
+msgstr "Προειδοποίηση επαλήθευσης"
+
+#: docs/multisig_descriptors.md
+msgid "Multisig Descriptors"
+msgstr "Περιγραφείς multisig"
+
+#: docs/qr_formats.md
+msgid "QR Formats"
+msgstr "Μορφές QR"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Quick start 01 — Install applets on DIY JavaCards"
+msgstr "Γρήγορος οδηγός 01 — Εγκατάσταση applets σε JavaCard DIY"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "This guide takes a blank JavaCard (for example a J3H145) and flashes the **SeedKeeper** applet so SeedSigner can store seeds on it. The same steps install Satochip, Satodime, Keycard, Specter-DIY and SmartPGP — only the `.cap` file changes."
+msgstr "Ο οδηγός παίρνει μια κενή JavaCard (για παράδειγμα J3H145) και εγκαθιστά το applet **SeedKeeper**, ώστε το SeedSigner να μπορεί να αποθηκεύει seeds σε αυτήν. Με τα ίδια βήματα εγκαθιστάτε Satochip, Satodime, Keycard, Specter-DIY και SmartPGP· αλλάζει μόνο το αρχείο `.cap`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Read [Bundled JavaCard Applets](../javacard_applets.md) first if you are unsure which applet to install. For SeedKeeper you almost certainly want `SeedKeeper-0.2-official.cap` (plain) or `SeedKeeper-Ndef-v0.2-0.1.cap` (adds NFC tag behaviour)."
+msgstr "Αν δεν είστε βέβαιοι ποιο applet χρειάζεστε, διαβάστε πρώτα το [Applets JavaCard που περιλαμβάνονται](../javacard_applets.md). Για SeedKeeper θέλετε σχεδόν σίγουρα το `SeedKeeper-0.2-official.cap` (απλό) ή το `SeedKeeper-Ndef-v0.2-0.1.cap` (προσθέτει λειτουργία ετικέτας NFC)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "What you need"
+msgstr "Τι χρειάζεστε"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A blank or wiped JavaCard."
+msgstr "Μια κενή ή διαγραμμένη JavaCard."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "A smart card reader connected to SeedSigner. A **USB contact reader** is the most reliable choice for flashing; NFC/contactless flashing can be less reliable."
+msgstr "Έναν αναγνώστη έξυπνων καρτών συνδεδεμένο στο SeedSigner. Ο **αναγνώστης USB επαφής** είναι η πιο αξιόπιστη επιλογή για εγκατάσταση· μέσω NFC (χωρίς επαφή) μπορεί να είναι λιγότερο αξιόπιστη."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Smartcard support** enabled (Settings → Advanced; enabled by default)."
+msgstr "Ενεργοποιημένη την επιλογή **Smartcard support** (**Settings → Advanced**· ενεργή από προεπιλογή)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Steps"
+msgstr "Βήματα"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Put the card on the reader."
+msgstr "Τοποθετήστε την κάρτα στον αναγνώστη."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Pick the applet:"
+msgstr "Επιλέξτε το applet:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-0.2-official.cap** — normal SeedKeeper."
+msgstr "**SeedKeeper-0.2-official.cap** — κανονικό SeedKeeper."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **plus** NDEF (tap-to-open-app)."
+msgstr "**SeedKeeper-Ndef-v0.2-0.1.cap** — SeedKeeper **και** NDEF (ανοίγει την εφαρμογή με ένα άγγιγμα)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If you picked a SeedKeeper build, choose the storage size. **8 KB** is the default and is plenty for most users:"
+msgstr "Αν επιλέξατε έκδοση SeedKeeper, επιλέξτε μέγεθος αποθήκευσης. Τα **8 KB** είναι η προεπιλογή και επαρκούν για τους περισσότερους:"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Size"
+msgstr "Μέγεθος"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Only if you must; very few secrets"
+msgstr "Μόνο αν είναι απαραίτητο· χωρούν ελάχιστα μυστικά"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**8 KB**"
+msgstr "**8 KB**"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Recommended default"
+msgstr "Προτεινόμενη προεπιλογή"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "16 / 32 / 64 KB"
+msgstr "16 / 32 / 64 KB"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "For many seeds/descriptors"
+msgstr "Για πολλά seeds ή περιγραφείς"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Wait for the success screen. The card now has the applet."
+msgstr "Περιμένετε την οθόνη επιτυχίας. Το applet βρίσκεται πλέον στην κάρτα."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Verify the applet"
+msgstr "Επαλήθευση του applet"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+msgstr "Μεταβείτε στο **Tools → Smartcard Tools → SeedKeeper Functions → Card Settings → Card Info**."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Confirm the **Type** is `SeedKeeper` and the **Version** is `0.2-0.1`."
+msgstr "Βεβαιωθείτε ότι ο **τύπος** είναι `SeedKeeper` και η **έκδοση** είναι `0.2-0.1`."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "Both applet v0.1 and v0.2 report applet version 0.1. The **protocol** minor version is the real discriminator (v0.1 → `0.1`, v0.2 → `0.2`). If you see `0.1`, you flashed the legacy v0.1 build."
+msgstr "Τα applets v0.1 και v0.2 αναφέρουν και τα δύο έκδοση 0.1. Αυτό που πραγματικά τα διακρίνει είναι η δευτερεύουσα έκδοση του **πρωτοκόλλου** (v0.1 → `0.1`, v0.2 → `0.2`). Αν βλέπετε `0.1`, εγκαταστήσατε την παλιά έκδοση v0.1."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md docs/seedkeeper.md
+msgid "First use: set a PIN"
+msgstr "Πρώτη χρήση: ορισμός PIN"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "The first SeedKeeper operation asks you to set a **New Card PIN** (entered twice). Keep it safe — there is no PIN recovery."
+msgstr "Στην πρώτη ενέργεια με SeedKeeper σας ζητείται να ορίσετε **New Card PIN** (το εισάγετε δύο φορές). Φυλάξτε το καλά: το PIN δεν ανακτάται."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "If something goes wrong"
+msgstr "Αν κάτι πάει στραβά"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**\"No smartcard detected\"** — re-seat the card, check the reader, or try the other reader type. On NFC, move the card slower/closer."
+msgstr "**«Δεν εντοπίστηκε έξυπνη κάρτα»** — τοποθετήστε ξανά την κάρτα, ελέγξτε τον αναγνώστη ή δοκιμάστε άλλο τύπο αναγνώστη. Στο NFC, κινήστε την κάρτα πιο αργά ή πιο κοντά."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**Install fails on a contactless reader** — try a USB contact reader."
+msgstr "**Η εγκατάσταση αποτυγχάνει σε αναγνώστη χωρίς επαφή** — δοκιμάστε αναγνώστη USB επαφής."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**You locked the card with custom GlobalPlatform keys** — see [Quick start 06 — First-time DIY card setup](./06-diy-card-first-time.md)."
+msgstr "**Κλειδώσατε την κάρτα με δικά σας κλειδιά GlobalPlatform** — δείτε το [Γρήγορος οδηγός 06 — Πρώτη ρύθμιση κάρτας DIY](./06-diy-card-first-time.md)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+msgid "**A full SeedKeeper v0.1 cannot be freed by deleting secrets** — re-flash the v0.2 applet. See [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+msgstr "**Ένα γεμάτο SeedKeeper v0.1 δεν ελευθερώνεται με διαγραφή μυστικών** — εγκαταστήστε ξανά το applet v0.2. Δείτε το [SeedKeeper v0.1](../javacard_applets.md#seedkeeper-v01-legacy)."
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md)"
+msgstr "[Applets JavaCard που περιλαμβάνονται](../javacard_applets.md)"
+
+#: docs/quickstarts/01-install-applets-diy-javacard.md
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Quick start 02 — Mnemonic to a SeedKeeper](./02-mnemonic-seedkeeper.md)"
+msgstr "[Γρήγορος οδηγός 02 — Mnemonic σε SeedKeeper](./02-mnemonic-seedkeeper.md)"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Quick start 02 — Generate a mnemonic and save it to a SeedKeeper"
+msgstr "Γρήγορος οδηγός 02 — Δημιουργία mnemonic και αποθήκευση σε SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "This guide creates a new BIP-39 seed on the SeedSigner, saves it to a SeedKeeper card, and loads it back."
+msgstr "Ο οδηγός δημιουργεί ένα νέο seed BIP-39 στο SeedSigner, το αποθηκεύει σε κάρτα SeedKeeper και το φορτώνει ξανά."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed and a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Μια κάρτα SeedKeeper με εγκατεστημένο το applet και ορισμένο PIN ([Γρήγορος οδηγός 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed you generate will be on the card. Depending on how you generate it, the SeedSigner is stateless — **the card may be your only copy**, so treat it accordingly."
+msgstr "Το seed που θα δημιουργήσετε θα βρίσκεται στην κάρτα. Το SeedSigner δεν αποθηκεύει τίποτα, άρα **η κάρτα μπορεί να είναι το μοναδικό σας αντίγραφο**. Χειριστείτε την ανάλογα."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 1 — Create a seed"
+msgstr "Μέρος 1 — Δημιουργία seed"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "From Home choose **Tools**."
+msgstr "Από την αρχική οθόνη επιλέξτε **Tools**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose **New seed** (camera entropy) or **New seed** (dice entropy)."
+msgstr "Επιλέξτε **New seed** (εντροπία κάμερας) ή **New seed** (εντροπία ζαριών)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+#: docs/quickstarts/07-slip39-backup.md docs/text_qr.md
+msgid "Tools menu"
+msgstr "Μενού εργαλείων"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Choose the mnemonic length (12/15/18/21/24 words)."
+msgstr "Επιλέξτε το μήκος του mnemonic (12/15/18/21/24 λέξεις)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Generate entropy (photograph a varied scene for the camera, or enter dice rolls)."
+msgstr "Δημιουργήστε εντροπία (φωτογραφίστε μια σκηνή με ποικιλία ή εισαγάγετε ρίψεις ζαριών)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "SeedSigner shows the words. Write them down / verify them, then finalize the seed."
+msgstr "Το SeedSigner εμφανίζει τις λέξεις. Γράψτε τις και ελέγξτε τις, και μετά οριστικοποιήστε το seed."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Seed Options"
+msgstr "Επιλογές seed"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 2 — Save the seed to the SeedKeeper"
+msgstr "Μέρος 2 — Αποθήκευση του seed στο SeedKeeper"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "On the **Seed Options** screen choose **Backup seed**."
+msgstr "Στην οθόνη **επιλογών του seed** επιλέξτε **Backup seed**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Choose **To SeedKeeper**."
+msgstr "Επιλέξτε **To SeedKeeper**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter the card PIN if prompted (or set one if the card is blank)."
+msgstr "Εισαγάγετε το PIN της κάρτας αν ζητηθεί (ή ορίστε ένα αν η κάρτα είναι κενή)."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Enter a **Seed Label** — the default is the fingerprint; a friendly name like `savings` is easier to spot later."
+msgstr "Εισαγάγετε **Seed Label**. Προεπιλογή είναι το αποτύπωμα· ένα όνομα όπως `savings` αναγνωρίζεται πιο εύκολα αργότερα."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Save Password example"
+msgstr "Παράδειγμα αποθήκευσης κωδικού"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Wait for **Secret Saved**."
+msgstr "Περιμένετε το **Secret Saved**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed (master seed, wordlist and passphrase) is now on the card. You can optionally repeat on a second card for redundancy."
+msgstr "Το seed (κύριο seed, λίστα λέξεων και συνθηματική φράση) βρίσκεται πλέον στην κάρτα. Αν θέλετε, επαναλάβετε με δεύτερη κάρτα για εφεδρεία."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Part 3 — Load the seed back"
+msgstr "Μέρος 3 — Επαναφόρτωση του seed"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Enter the card PIN if prompted."
+msgstr "Εισαγάγετε το PIN της κάρτας αν ζητηθεί."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Pick the secret from the **Select Secret** list."
+msgstr "Επιλέξτε το μυστικό από τη λίστα **Select Secret**."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "The seed loads into memory. Check the fingerprint matches the seed you saved."
+msgstr "Το seed φορτώνεται στη μνήμη. Ελέγξτε ότι το αποτύπωμα ταιριάζει με το seed που αποθηκεύσατε."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "Optional — verify the card's contents"
+msgstr "Προαιρετικά — έλεγχος του περιεχομένου της κάρτας"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+msgid "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** or **View Secrets on Card** to confirm the secret was written."
+msgstr "**Tools → Smartcard Tools → SeedKeeper Functions → View Free Space** ή **View Secrets on Card** για να επιβεβαιώσετε ότι το μυστικό γράφτηκε."
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md docs/seedkeeper.md
+msgid "Free space"
+msgstr "Ελεύθερος χώρος"
+
+#: docs/quickstarts/02-mnemonic-seedkeeper.md
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[Quick start 09 — SeedQR backup](./09-seedqr-backup.md)"
+msgstr "[Γρήγορος οδηγός 09 — Αντίγραφο ασφαλείας SeedQR](./09-seedqr-backup.md)"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Quick start 03 — Load a multisig descriptor and save it to a SeedKeeper"
+msgstr "Γρήγορος οδηγός 03 — Φόρτωση περιγραφέα multisig και αποθήκευση σε SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A wallet descriptor tells SeedSigner exactly what a multisig wallet looks like. Being able to store it on a SeedKeeper means you can rebuild the wallet's view (and its Address Explorer) on any SeedSigner without re-scanning the descriptor from your computer every time."
+msgstr "Ο περιγραφέας πορτοφολιού λέει στο SeedSigner ακριβώς πώς είναι ένα πορτοφόλι multisig. Αν τον φυλάτε σε SeedKeeper, μπορείτε να ανασυνθέσετε την προβολή του πορτοφολιού (και την εξερεύνηση διευθύνσεών του) σε οποιοδήποτε SeedSigner, χωρίς να σαρώνετε κάθε φορά τον περιγραφέα από τον υπολογιστή."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A SeedKeeper card with the applet installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Μια κάρτα SeedKeeper με εγκατεστημένο το applet ([Γρήγορος οδηγός 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "A descriptor exported from your coordinator (Sparrow, Specter Desktop, Nunchuk, …) as a QR code."
+msgstr "Έναν περιγραφέα που έχετε εξαγάγει από τον συντονιστή σας (Sparrow, Specter Desktop, Nunchuk, …) ως κωδικό QR."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 1 — Load the descriptor"
+msgstr "Μέρος 1 — Φόρτωση του περιγραφέα"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "In your coordinator, export the wallet descriptor as a QR code."
+msgstr "Στον συντονιστή σας, εξαγάγετε τον περιγραφέα του πορτοφολιού ως κωδικό QR."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On SeedSigner, either scan it from the **Scan** flow, or go to **Tools → Address explorer → Scan wallet descriptor**."
+msgstr "Στο SeedSigner, σαρώστε τον μέσω **Scan** ή μεταβείτε στο **Tools → Address explorer → Scan wallet descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "If loading from a card instead, see Part 3."
+msgstr "Αν τον φορτώνετε από κάρτα, δείτε το Μέρος 3."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Review the **descriptor summary**: the multisig policy (e.g. `2 of 3`) and the key fingerprints."
+msgstr "Ελέγξτε τη **σύνοψη του περιγραφέα**: τον κανόνα multisig (π.χ. `2 of 3`) και τα αποτυπώματα των κλειδιών."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 2 — Save the descriptor to the SeedKeeper"
+msgstr "Μέρος 2 — Αποθήκευση του περιγραφέα στο SeedKeeper"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "With the descriptor loaded, go to **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+msgstr "Με φορτωμένο τον περιγραφέα, μεταβείτε στο **Tools → Smartcard Tools → SeedKeeper Functions → Save MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Enter a **Descriptor Label** (e.g. `family-2of3`)."
+msgstr "Εισαγάγετε **Descriptor Label** (π.χ. `family-2of3`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Wait for the success screen (`Multisig Descriptor Exported`)."
+msgstr "Περιμένετε την οθόνη επιτυχίας (`Multisig Descriptor Exported`)."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "On a **SeedKeeper v0.2** card the descriptor is stored as one secret. On an older v0.1 card SeedSigner splits it into an `msig_desc_…` template plus an `xpub_…` entry per key and reassembles it on load. It only writes secrets that are not already present."
+msgstr "Σε κάρτα **SeedKeeper v0.2** ο περιγραφέας αποθηκεύεται ως ένα μυστικό. Σε παλαιότερη κάρτα v0.1 το SeedSigner τον χωρίζει σε ένα πρότυπο `msig_desc_…` και μια εγγραφή `xpub_…` ανά κλειδί, και τον συνθέτει ξανά κατά τη φόρτωση. Γράφει μόνο όσα μυστικά δεν υπάρχουν ήδη."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 3 — Load the descriptor back"
+msgstr "Μέρος 3 — Επαναφόρτωση του περιγραφέα"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Go to **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+msgstr "Μεταβείτε στο **Tools → Smartcard Tools → SeedKeeper Functions → Load MultiSig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Pick your descriptor."
+msgstr "Επιλέξτε τον περιγραφέα σας."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "You land on the descriptor summary."
+msgstr "Θα δείτε τη σύνοψη του περιγραφέα."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Part 4 — Use it in the Address Explorer"
+msgstr "Μέρος 4 — Χρήση στην εξερεύνηση διευθύνσεων"
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "From the descriptor summary choose **Address explorer**."
+msgstr "Στη σύνοψη του περιγραφέα επιλέξτε **Address explorer**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Choose **Receive addresses** or **Change addresses**."
+msgstr "Επιλέξτε **Receive addresses** ή **Change addresses**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "Compare the addresses to your coordinator. If they match, the descriptor is correct and the wallet is set up consistently."
+msgstr "Συγκρίνετε τις διευθύνσεις με τον συντονιστή σας. Αν ταιριάζουν, ο περιγραφέας είναι σωστός και το πορτοφόλι έχει ρυθμιστεί ίδια και στις δύο πλευρές."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+msgid "The loaded descriptor also stays available to the Address Explorer until you clear it with **Tools → Clear Multisig Descriptor**."
+msgstr "Ο φορτωμένος περιγραφέας μένει διαθέσιμος για την εξερεύνηση διευθύνσεων μέχρι να τον καθαρίσετε με **Tools → Clear Multisig Descriptor**."
+
+#: docs/quickstarts/03-multisig-descriptor-seedkeeper.md
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "[Multisig descriptors](../multisig_descriptors.md)"
+msgstr "[Περιγραφείς multisig](../multisig_descriptors.md)"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Quick start 04 — Initialise a Satochip card with a seed"
+msgstr "Γρήγορος οδηγός 04 — Αρχικοποίηση κάρτας Satochip με seed"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A Satochip holds a seed on the card and can sign with it. This guide seeds a Satochip and proves it works by exporting an xpub."
+msgstr "Το Satochip κρατά ένα seed στην κάρτα και μπορεί να υπογράφει με αυτό. Ο οδηγός βάζει ένα seed σε Satochip και δείχνει ότι λειτουργεί, εξάγοντας ένα xpub."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "A blank Satochip card (`SatoChip-0.12-official.cap` installed) — see [Quick start 01](./01-install-applets-diy-javacard.md)."
+msgstr "Μια κενή κάρτα Satochip (με εγκατεστημένο το `SatoChip-0.12-official.cap`) — δείτε τον [Γρήγορο οδηγό 01](./01-install-applets-diy-javacard.md)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Smartcard support** and **Satochip support** enabled (both default Enabled)."
+msgstr "Ενεργοποιημένα τα **Smartcard support** και **Satochip support** (και τα δύο ενεργά από προεπιλογή)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "The seed you want to store. A Satochip can only be seeded **once**; to change the seed you must factory-reset or re-flash the card."
+msgstr "Το seed που θέλετε να αποθηκεύσετε. Ένα Satochip δέχεται seed μόνο **μία φορά**· για να το αλλάξετε πρέπει να κάνετε εργοστασιακή επαναφορά της κάρτας ή να εγκαταστήσετε ξανά το applet."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Load the seed in SeedSigner (create, scan, load from a SeedKeeper, or type it)."
+msgstr "Φορτώστε το seed στο SeedSigner (δημιουργία, σάρωση, φόρτωση από SeedKeeper ή πληκτρολόγηση)."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Go to **Tools → Smartcard Tools → Satochip Functions**."
+msgstr "Μεταβείτε στο **Tools → Smartcard Tools → Satochip Functions**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Satochip menu"
+msgstr "Μενού Satochip"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose **Initialise with Seed**."
+msgstr "Επιλέξτε **Initialise with Seed**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card is blank, SeedSigner shows an uninitialised warning and asks you to set a **New Card PIN**. Satochip PINs are numeric; remember it."
+msgstr "Αν η κάρτα είναι κενή, το SeedSigner προειδοποιεί ότι δεν έχει αρχικοποιηθεί και ζητά να ορίσετε **New Card PIN**. Τα PIN του Satochip είναι αριθμητικά· θυμηθείτε το."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "On the **Seed to Import** screen, choose the loaded seed from the top of the list (you can also scan or type a seed here). If you are moving a SLIP-39 seed, choose **SLIP-39 Shares**."
+msgstr "Στην οθόνη **Seed to Import** επιλέξτε το φορτωμένο seed από την κορυφή της λίστας (εδώ μπορείτε επίσης να σαρώσετε ή να πληκτρολογήσετε seed). Για seed SLIP-39 επιλέξτε **SLIP-39 Shares**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Wait for **Seed Imported**."
+msgstr "Περιμένετε το **Seed Imported**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "If the card already contains a seed, you will see **Already Seeded** instead. Reset the card (Satochip Functions → Card Settings → Factory Reset Card) if you really want a different seed. **A factory reset erases the card's key material.**"
+msgstr "Αν η κάρτα περιέχει ήδη seed, θα δείτε **Already Seeded**. Επαναφέρετε την κάρτα (**Satochip Functions → Card Settings → Factory Reset Card**) αν θέλετε πραγματικά άλλο seed. **Η εργοστασιακή επαναφορά διαγράφει τα κλειδιά της κάρτας.**"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Confirm with **Satochip Functions → View Master Fingerprint** — it should match the seed's fingerprint."
+msgstr "Επιβεβαιώστε με **Satochip Functions → View Master Fingerprint** — πρέπει να ταιριάζει με το αποτύπωμα του seed."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export an xpub for a watch-only wallet"
+msgstr "Εξαγωγή xpub για πορτοφόλι μόνο παρακολούθησης"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md docs/satochip.md
+msgid "Choose **Single Sig** or **Multisig**."
+msgstr "Επιλέξτε **Single Sig** ή **Multisig**."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the script type."
+msgstr "Επιλέξτε τύπο script."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Export xpub — script type"
+msgstr "Εξαγωγή xpub: τύπος script"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Choose the coordinator/QR format, accept the warning, and review the derivation details."
+msgstr "Επιλέξτε συντονιστή ή μορφή QR, αποδεχτείτε την προειδοποίηση και ελέγξτε τα στοιχεία παραγωγής."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Scan the xpub QR into your wallet."
+msgstr "Σαρώστε το QR του xpub στο πορτοφόλι σας."
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "Optional — check the card"
+msgstr "Προαιρετικά — έλεγχος της κάρτας"
+
+#: docs/quickstarts/04-satochip-init-with-seed.md
+msgid "**Satochip Functions → Card Settings → Card Info** shows the card type, version, PIN tries, seed state and NFC policy."
+msgstr "Το **Satochip Functions → Card Settings → Card Info** δείχνει τον τύπο κάρτας, την έκδοση, τις προσπάθειες PIN, την κατάσταση του seed και την πολιτική NFC."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Quick start 05 — Generate a password and save it to a SeedKeeper"
+msgstr "Γρήγορος οδηγός 05 — Δημιουργία κωδικού και αποθήκευση σε SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "This guide generates a strong password with the Password Generator, then stores it on a SeedKeeper card so you can read it back later."
+msgstr "Ο οδηγός δημιουργεί έναν ισχυρό κωδικό με τη γεννήτρια κωδικών και τον αποθηκεύει σε κάρτα SeedKeeper, ώστε να τον διαβάσετε αργότερα."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A SeedKeeper card with a PIN set ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Μια κάρτα SeedKeeper με ορισμένο PIN ([Γρήγορος οδηγός 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Tools → Password Generator** is available on any build; no special settings."
+msgstr "Το **Tools → Password Generator** υπάρχει σε κάθε έκδοση, χωρίς ειδικές ρυθμίσεις."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 1 — Generate the password"
+msgstr "Μέρος 1 — Δημιουργία του κωδικού"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Go to **Tools → Password Generator**."
+msgstr "Μεταβείτε στο **Tools → Password Generator**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **Password Type**."
+msgstr "Επιλέξτε **Password Type**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "For a passphrase you can retype, **Diceware-BIP39** is a good default; for a random string, choose **Base64** or **Custom**."
+msgstr "Για φράση που θα πληκτρολογείτε, το **Diceware-BIP39** είναι καλή επιλογή· για τυχαία συμβολοσειρά επιλέξτε **Base64** ή **Custom**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose a **strength** (64 / 128 / 256 bits) and, for word-based types, a **separator**."
+msgstr "Επιλέξτε **ισχύ** (64 / 128 / 256 bit) και, για τύπους με λέξεις, **διαχωριστικό**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose an **entropy source**."
+msgstr "Επιλέξτε **πηγή εντροπίας**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**System RNG** is fastest. If the device's RNG monitor has flagged the source as unhealthy, generation fails closed with a **System RNG Error** rather than making a weak password."
+msgstr "Το **System RNG** είναι το ταχύτερο. Αν ο έλεγχος RNG της συσκευής έχει κρίνει την πηγή προβληματική, η δημιουργία σταματά με **System RNG Error** αντί να παράγει αδύναμο κωδικό."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Camera** samples noise from the camera; move it over a varied scene."
+msgstr "Το **Camera** χρησιμοποιεί τον θόρυβο της κάμερας· κινήστε την πάνω από μια σκηνή με ποικιλία."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**Dice** asks you to enter rolls."
+msgstr "Τα **Dice** σας ζητούν να εισαγάγετε ρίψεις."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "**BIP85** derives it deterministically from a loaded seed."
+msgstr "Το **BIP85** τον παράγει ντετερμινιστικά από ένα φορτωμένο seed."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Review the generated password. It is shown on screen; if you chose a QR-friendly option you can also **Show as QR**."
+msgstr "Ελέγξτε τον κωδικό. Εμφανίζεται στην οθόνη· αν επιλέξατε τύπο κατάλληλο για QR, μπορείτε επίσης να επιλέξετε **Show as QR**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 2 — Save it to the SeedKeeper"
+msgstr "Μέρος 2 — Αποθήκευση στο SeedKeeper"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "On the review/save screen, choose **Save to Seedkeeper**."
+msgstr "Στην οθόνη ελέγχου/αποθήκευσης επιλέξτε **Save to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Enter a **Password Name** (the label, e.g. `exchange-login`)."
+msgstr "Εισαγάγετε **Password Name** (η ετικέτα, π.χ. `exchange-login`)."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Wait for **Password saved to Seedkeeper**."
+msgstr "Περιμένετε το **Password saved to Seedkeeper**."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Part 3 — Read it back"
+msgstr "Μέρος 3 — Ανάγνωση"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Choose the password's label."
+msgstr "Επιλέξτε την ετικέτα του κωδικού."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "View it as text, or show it as a QR code."
+msgstr "Δείτε τον ως κείμενο ή εμφανίστε τον ως κωδικό QR."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "Important"
+msgstr "Σημαντικό"
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "A password stored only on a card is lost if the card is lost. Keep a separate recovery copy of anything critical. The SeedKeeper is a convenience, not a backup strategy on its own."
+msgstr "Ένας κωδικός που υπάρχει μόνο σε κάρτα χάνεται αν χαθεί η κάρτα. Κρατήστε ξεχωριστό αντίγραφο ανάκτησης για ό,τι είναι κρίσιμο. Το SeedKeeper είναι ευκολία, όχι από μόνο του στρατηγική αντιγράφων ασφαλείας."
+
+#: docs/quickstarts/05-password-generator-seedkeeper.md
+msgid "[Password Generator](../password_generator.md)"
+msgstr "[Γεννήτρια κωδικών](../password_generator.md)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Quick start 06 — First-time DIY card setup (GlobalPlatform keys)"
+msgstr "Γρήγορος οδηγός 06 — Πρώτη ρύθμιση κάρτας DIY (κλειδιά GlobalPlatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A blank JavaCard is protected by GlobalPlatform keys. Until you change them, the card uses the well-known **default development keys**, so anyone with a reader can reinstall or wipe your applet. This guide sets your own keys."
+msgstr "Μια κενή JavaCard προστατεύεται από κλειδιά GlobalPlatform. Μέχρι να τα αλλάξετε, η κάρτα χρησιμοποιεί τα γνωστά σε όλους **προεπιλεγμένα κλειδιά ανάπτυξης**, οπότε όποιος έχει αναγνώστη μπορεί να εγκαταστήσει ξανά ή να διαγράψει το applet σας. Ο οδηγός ορίζει δικά σας κλειδιά."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Do this **after** installing the applet(s) you want. Once the card is locked with your own keys, applet installation/uninstallation requires those keys."
+msgstr "Κάντε το **μετά** την εγκατάσταση των applets που θέλετε. Όταν η κάρτα κλειδωθεί με τα δικά σας κλειδιά, η εγκατάσταση και η απεγκατάσταση applets θα τα απαιτούν."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A card with the applet(s) already installed ([Quick start 01](./01-install-applets-diy-javacard.md))."
+msgstr "Μια κάρτα με ήδη εγκατεστημένα τα applets ([Γρήγορος οδηγός 01](./01-install-applets-diy-javacard.md))."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "1. Generate keys"
+msgstr "1. Δημιουργία κλειδιών"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Generate Key Set** (or **Generate Single Key**)."
+msgstr "**Card Keys → Generate Key Set** (ή **Generate Single Key**)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **key set** contains ENC/MAC/DEK keys."
+msgstr "Ένα **σετ κλειδιών** περιέχει κλειδιά ENC/MAC/DEK."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "A **single key** is one 16-byte key."
+msgstr "Ένα **μεμονωμένο κλειδί** είναι ένα κλειδί 16 byte."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Save Keys → To MicroSD** to write `javacard-keys.txt` at the card root. You can also save to a SeedKeeper (**To Seedkeeper**), which stores them under the `jc_keys_` prefix."
+msgstr "Το **Card Keys → Save Keys → To MicroSD** γράφει το `javacard-keys.txt` στον ριζικό φάκελο της κάρτας. Μπορείτε επίσης να τα αποθηκεύσετε σε SeedKeeper (**To Seedkeeper**), όπου φυλάσσονται με το πρόθεμα `jc_keys_`."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Back these keys up.** If you lock the card with keys you cannot reproduce, you can no longer install or remove applets on it."
+msgstr "**Κρατήστε αντίγραφο αυτών των κλειδιών.** Αν κλειδώσετε την κάρτα με κλειδιά που δεν μπορείτε να αναπαραγάγετε, δεν θα μπορείτε πια να εγκαταστήσετε ή να αφαιρέσετε applets."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "2. Lock the card"
+msgstr "2. Κλείδωμα της κάρτας"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Confirm. SeedSigner authenticates with the default keys, writes your ENC/MAC/DEK keys, and the card is now locked."
+msgstr "Επιβεβαιώστε. Το SeedSigner ταυτοποιείται με τα προεπιλεγμένα κλειδιά, γράφει τα κλειδιά σας ENC/MAC/DEK και η κάρτα κλειδώνει."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Verify by trying to **Install Applet** again — it will fail without the keys loaded."
+msgstr "Ελέγξτε το δοκιμάζοντας ξανά **Install Applet** — θα αποτύχει χωρίς φορτωμένα κλειδιά."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "3. Unlock (reset to default keys)"
+msgstr "3. Ξεκλείδωμα (επιστροφή στα προεπιλεγμένα κλειδιά)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "If you need to get back in — or want to return a card to a known state:"
+msgstr "Αν χρειαστεί να αποκτήσετε ξανά πρόσβαση ή θέλετε να επαναφέρετε μια κάρτα σε γνωστή κατάσταση:"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Load your keys first (if the card is locked): **Card Keys → Load Keys**, choose **From MicroSD** or **From Seedkeeper**."
+msgstr "Φορτώστε πρώτα τα κλειδιά σας (αν η κάρτα είναι κλειδωμένη): **Card Keys → Load Keys**, και επιλέξτε **From MicroSD** ή **From Seedkeeper**."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Unlock Card**. This authenticates with the loaded keys and resets the card to the **default development keys** (`404142434445464748494A4B4C4D4E4F`)."
+msgstr "**Card Keys → Unlock Card**. Η συσκευή ταυτοποιείται με τα φορτωμένα κλειδιά και επαναφέρει την κάρτα στα **προεπιλεγμένα κλειδιά ανάπτυξης** (`404142434445464748494A4B4C4D4E4F`)."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "Remember the card is now unprotected again."
+msgstr "Θυμηθείτε ότι η κάρτα είναι πάλι απροστάτευτη."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Unlock Card resets the card to the default dev keys.** Only use it on a card you intend to leave open, or immediately re-lock it."
+msgstr "**Το ξεκλείδωμα επαναφέρει την κάρτα στα προεπιλεγμένα κλειδιά ανάπτυξης.** Κάντε το μόνο σε κάρτα που θέλετε να μείνει ανοιχτή ή κλειδώστε την ξανά αμέσως."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "4. Clear loaded keys"
+msgstr "4. Εκκαθάριση φορτωμένων κλειδιών"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "**Card Keys → Clear Loaded Keys** forgets the keys held in memory. Use it when you are done so keys do not linger in RAM."
+msgstr "Το **Card Keys → Clear Loaded Keys** διαγράφει τα κλειδιά από τη μνήμη. Χρησιμοποιήστε το όταν τελειώσετε, ώστε να μη μένουν κλειδιά στη RAM."
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Bundled JavaCard applets](../javacard_applets.md#javacard-keys-globalplatform)"
+msgstr "[Applets JavaCard που περιλαμβάνονται](../javacard_applets.md#javacard-keys-globalplatform)"
+
+#: docs/quickstarts/06-diy-card-first-time.md
+msgid "[Smartcard integration and installation](../smartcard_support_installation.md)"
+msgstr "[Ενσωμάτωση και εγκατάσταση έξυπνων καρτών](../smartcard_support_installation.md)"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Quick start 07 — SLIP-39 backup"
+msgstr "Γρήγορος οδηγός 07 — Αντίγραφο ασφαλείας SLIP-39"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
+msgstr "Το SLIP-39 χωρίζει ένα seed σε μερίδια· για την ανασύνθεσή του απαιτείται ένας ελάχιστος αριθμός (το όριο). Ο οδηγός δημιουργεί αντίγραφο 2 από 3 και αποθηκεύει τα μερίδια σε κάρτες SeedKeeper."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. Enable **Extendable SLIP39 shares** if you plan to extend the backup later."
+msgstr "Το SLIP-39 είναι **απενεργοποιημένο από προεπιλογή**. Ενεργοποιήστε πρώτα το **SLIP39 seeds** στο **Settings → Advanced**. Ενεργοποιήστε το **Extendable SLIP39 shares** αν σκοπεύετε να επεκτείνετε το αντίγραφο αργότερα."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 1 — Create the shares"
+msgstr "Μέρος 1 — Δημιουργία των μεριδίων"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Go to **Tools** and choose **SLIP39 seed** (camera) or **SLIP39 seed** (dice)."
+msgstr "Μεταβείτε στο **Tools** και επιλέξτε **SLIP39 seed** (κάμερα) ή **SLIP39 seed** (ζάρια)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Choose the word length (20 or 33 words) and the share configuration. For a simple `2 of 3`, choose 3 shares with a threshold of 2."
+msgstr "Επιλέξτε το μήκος (20 ή 33 λέξεις) και τη διάταξη των μεριδίων. Για ένα απλό `2 of 3`, επιλέξτε 3 μερίδια με όριο 2."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Generate entropy and write down the shares, or continue to store them."
+msgstr "Δημιουργήστε εντροπία και γράψτε τα μερίδια ή συνεχίστε για να τα αποθηκεύσετε."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 2 — Store shares on a SeedKeeper"
+msgstr "Μέρος 2 — Αποθήκευση μεριδίων σε SeedKeeper"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "There are two ways:"
+msgstr "Υπάρχουν δύο τρόποι:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From the generation flow** — after the shares are generated, save each one to a card in turn."
+msgstr "**Κατά τη δημιουργία** — αφού δημιουργηθούν τα μερίδια, αποθηκεύστε τα ένα ένα σε κάρτα."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**From a loaded SLIP-39 seed** — load the seed (see below), then **Seed Options → Backup seed → To SeedKeeper** and pick which share to store."
+msgstr "**Από φορτωμένο seed SLIP-39** — φορτώστε το seed (δείτε παρακάτω), επιλέξτε **Backup seed → To SeedKeeper** και μετά το μερίδιο που θα αποθηκευτεί."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner stores each share as its own labelled secret (`SLIP39:<label>`). A single share is useless on its own, so distributing shares across cards/locations is the point."
+msgstr "Το SeedSigner αποθηκεύει κάθε μερίδιο ως ξεχωριστό μυστικό με δική του ετικέτα (`SLIP39:<label>`). Ένα μόνο μερίδιο είναι άχρηστο· το νόημα είναι να τα μοιράσετε σε διαφορετικές κάρτες και τοποθεσίες."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 3 — Recombine the shares"
+msgstr "Μέρος 3 — Επανένωση των μεριδίων"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Enter shares until the threshold is met. You can enter them from any mix of:"
+msgstr "Εισαγάγετε μερίδια μέχρι να συμπληρωθεί το όριο. Μπορείτε να συνδυάσετε ελεύθερα:"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**Text** — type the words."
+msgstr "**Κείμενο** — πληκτρολογήστε τις λέξεις."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**QR** — scan a share QR."
+msgstr "**QR** — σαρώστε το QR ενός μεριδίου."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "**SeedKeeper** — load a stored share."
+msgstr "**SeedKeeper** — φορτώστε ένα αποθηκευμένο μερίδιο."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SeedSigner reconstructs the seed and shows its fingerprint."
+msgstr "Το SeedSigner ανασυνθέτει το seed και δείχνει το αποτύπωμά του."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "Part 4 — Optional: seed a Satochip from the result"
+msgstr "Μέρος 4 — Προαιρετικά: μεταφορά του αποτελέσματος σε Satochip"
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "With the recombined seed in memory, use **Satochip Functions → Initialise with Seed** and pick the seed (or **SLIP-39 Shares**). See [Quick start 04](./04-satochip-init-with-seed.md)."
+msgstr "Με το seed στη μνήμη, χρησιμοποιήστε **Satochip Functions → Initialise with Seed** και επιλέξτε το seed (ή **SLIP-39 Shares**). Δείτε τον [Γρήγορο οδηγό 04](./04-satochip-init-with-seed.md)."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "[SLIP-39 shares](../slip39.md)"
+msgstr "[Μερίδια SLIP-39](../slip39.md)"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Quick start 08 — BIP85 child seed"
+msgstr "Γρήγορος οδηγός 08 — Θυγατρικό seed BIP85"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) derives child seeds from a parent seed. You back up the parent once and reproduce any child by remembering its index."
+msgstr "Το [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) παράγει θυγατρικά seeds από ένα κύριο seed. Κρατάτε αντίγραφο του κύριου μία φορά και αναπαράγετε οποιοδήποτε θυγατρικό αν θυμάστε τον δείκτη του."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "On the **Seed Options** screen choose **BIP-85 child seed**."
+msgstr "Στην οθόνη **επιλογών του seed** επιλέξτε **BIP-85 child seed**."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose the **index** (0, 1, 2, …). Write the index down — you need it, with the parent seed, to reproduce the child."
+msgstr "Επιλέξτε τον **δείκτη** (0, 1, 2, …). Γράψτε τον: τον χρειάζεστε μαζί με το κύριο seed για να αναπαραγάγετε το θυγατρικό."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "SeedSigner derives the child and shows it. You can:"
+msgstr "Το SeedSigner παράγει το θυγατρικό seed και το εμφανίζει. Μπορείτε:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Verify/transcribe the words as a backup, or"
+msgstr "Να ελέγξετε ή να αντιγράψετε τις λέξεις ως αντίγραφο ασφαλείας, ή"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Choose **Finalize child** to load it into memory and use it immediately."
+msgstr "Να επιλέξετε **Finalize child** για να το φορτώσετε στη μνήμη και να το χρησιμοποιήσετε αμέσως."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "Use the child seed"
+msgstr "Χρήση του θυγατρικού seed"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "A finalized child seed works like any other seed:"
+msgstr "Ένα οριστικοποιημένο θυγατρικό seed λειτουργεί όπως κάθε άλλο:"
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Export xpub** into a watch-only wallet."
+msgstr "**Export xpub** σε πορτοφόλι μόνο παρακολούθησης."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "**Backup seed** to words, SeedQR, or a SeedKeeper."
+msgstr "**Backup seed** σε λέξεις, SeedQR ή SeedKeeper."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "You do **not** need to back up each child separately — the parent seed plus the index is sufficient. Keep the parent seed safe: anyone who has it can reproduce every child."
+msgstr "**Δεν** χρειάζεται ξεχωριστό αντίγραφο για κάθε θυγατρικό: αρκούν το κύριο seed και ο δείκτης. Προστατέψτε το κύριο seed: όποιος το έχει μπορεί να αναπαραγάγει όλα τα θυγατρικά."
+
+#: docs/quickstarts/08-bip85-child-seed.md
+msgid "[BIP85 child seeds](../bip85.md)"
+msgstr "[Θυγατρικά seeds BIP85](../bip85.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Quick start 09 — SeedQR backup"
+msgstr "Γρήγορος οδηγός 09 — Αντίγραφο ασφαλείας SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "A **SeedQR** encodes a seed phrase as a QR you can scan back into SeedSigner instantly. There are two formats: **Standard** (words as decimal numbers) and **Compact** (hexadecimal). Standard is human-transcribable; Compact is smaller."
+msgstr "Το **SeedQR** κωδικοποιεί μια φράση seed ως QR που μπορείτε να σαρώσετε αμέσως ξανά στο SeedSigner. Υπάρχουν δύο μορφές: **τυπική** (οι λέξεις ως δεκαδικοί αριθμοί) και **συμπαγής** (δεκαεξαδική). Η τυπική αντιγράφεται με το χέρι· η συμπαγής είναι μικρότερη."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 1 — Choose the format and transcribe"
+msgstr "Μέρος 1 — Επιλογή μορφής και αντιγραφή"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Load the seed and choose **Backup seed → Export as SeedQR**."
+msgstr "Φορτώστε το seed και επιλέξτε **Backup seed → Export as SeedQR**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Choose the SeedQR format (Standard or Compact) and size."
+msgstr "Επιλέξτε μορφή SeedQR (τυπική ή συμπαγή) και μέγεθος."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Compact SeedQR** must be enabled in Settings → Advanced to appear."
+msgstr "Για να εμφανίζεται το **Compact SeedQR**, πρέπει να είναι ενεργό στο **Settings → Advanced**."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner shows the QR as a grid. Options:"
+msgstr "Το SeedSigner εμφανίζει το QR ως πλέγμα. Επιλογές:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Whole QR** — show the entire code for a printer or camera."
+msgstr "**Ολόκληρο το QR** — εμφανίζει όλο τον κωδικό για εκτυπωτή ή κάμερα."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Zoomed in** — step through the modules to hand-transcribe onto a printed template."
+msgstr "**Μεγέθυνση** — περνά από τα τετράγωνα ένα ένα, ώστε να τα αντιγράψετε με το χέρι σε τυπωμένο πρότυπο."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Transcribe carefully using the printable templates:"
+msgstr "Αντιγράψτε προσεκτικά με τα εκτυπώσιμα πρότυπα:"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Standard: 12-word = 25×25; 24-word = 29×29."
+msgstr "Τυπική: 12 λέξεις = 25×25· 24 λέξεις = 29×29."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Compact: 12-word = 21×21; 24-word = 25×25."
+msgstr "Συμπαγής: 12 λέξεις = 21×21· 24 λέξεις = 25×25."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Templates live in [Seed QR printable templates](../seed_qr/printable_templates/) and are described in the [Seed QR README](../seed_qr/README.md)."
+msgstr "Τα πρότυπα βρίσκονται στα [Εκτυπώσιμα πρότυπα SeedQR](../seed_qr/printable_templates/) και περιγράφονται στο [README του SeedQR](../seed_qr/README.md)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 2 — Verify the SeedQR"
+msgstr "Μέρος 2 — Επαλήθευση του SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner can scan the SeedQR back and confirm it decodes to the same seed. Use **Confirm SeedQR** from the flow to scan your handwritten code before trusting it as a backup."
+msgstr "Το SeedSigner μπορεί να σαρώσει ξανά το SeedQR και να επιβεβαιώσει ότι δίνει το ίδιο seed. Στο τέλος της διαδικασίας χρησιμοποιήστε **Confirm SeedQR** για να σαρώσετε τον χειρόγραφο κωδικό πριν τον εμπιστευτείτε ως αντίγραφο ασφαλείας."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Part 3 — Load from a SeedQR"
+msgstr "Μέρος 3 — Φόρτωση από SeedQR"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "**Seeds → Load a seed → Scan a SeedQR** (or **Scan a seed**)."
+msgstr "**Seeds → Load a seed → Scan a SeedQR** (ή **Scan a seed**)."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "Point the camera at the SeedQR."
+msgstr "Στρέψτε την κάμερα στο SeedQR."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedSigner loads the seed and shows its fingerprint."
+msgstr "Το SeedSigner φορτώνει το seed και δείχνει το αποτύπωμά του."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "SeedQRs are plaintext. Store them like you would the written words — preferably somewhere offline and protected."
+msgstr "Τα SeedQR δεν είναι κρυπτογραφημένα. Φυλάξτε τα όπως τις γραμμένες λέξεις: κατά προτίμηση εκτός σύνδεσης και σε προστατευμένο μέρος."
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Seed QR formats](../seed_qr/README.md)"
+msgstr "[Μορφές SeedQR](../seed_qr/README.md)"
+
+#: docs/quickstarts/09-seedqr-backup.md
+msgid "[Dice verification](../dice_verification.md)"
+msgstr "[Επαλήθευση ζαριών](../dice_verification.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Quick start 10 — Flash a MicroSD card"
+msgstr "Γρήγορος οδηγός 10 — Εγγραφή κάρτας MicroSD"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Tools → MicroSD Tools** can write a bundled SeedSigner image to a MicroSD card and verify it, without a computer."
+msgstr "Τα **Tools → MicroSD Tools** μπορούν να γράψουν μια εικόνα SeedSigner που περιλαμβάνεται σε κάρτα MicroSD και να την επαληθεύσουν, χωρίς υπολογιστή."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "On many boards SeedSigner itself runs from MicroSD, so you need a way to attach the **target** card while the device is running. Where that is not possible, use Balena Etcher or Raspberry Pi Imager on a computer instead. In desktop simulation mode the MicroSD tools are unavailable."
+msgstr "Σε πολλές πλακέτες το ίδιο το SeedSigner τρέχει από MicroSD, οπότε χρειάζεστε τρόπο να συνδέσετε την κάρτα **προορισμού** ενώ λειτουργεί η συσκευή. Όπου δεν γίνεται, χρησιμοποιήστε το Balena Etcher ή το Raspberry Pi Imager σε υπολογιστή. Στην προσομοίωση σε υπολογιστή τα εργαλεία MicroSD δεν είναι διαθέσιμα."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Flash an image"
+msgstr "Εγγραφή εικόνας"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Go to **Tools → MicroSD Tools → Flash Image**."
+msgstr "Μεταβείτε στο **Tools → MicroSD Tools → Flash Image**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the image to write (the official images bundled with SeedSigner OS are listed)."
+msgstr "Επιλέξτε την εικόνα προς εγγραφή (εμφανίζονται οι επίσημες εικόνες που περιλαμβάνει το SeedSigner OS)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose the target card."
+msgstr "Επιλέξτε την κάρτα προορισμού."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Confirm and wait for the write to finish. Flashing **overwrites the target card completely**."
+msgstr "Επιβεβαιώστε και περιμένετε να ολοκληρωθεί η εγγραφή. Η εγγραφή **αντικαθιστά πλήρως το περιεχόμενο της κάρτας προορισμού**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Verify a freshly flashed card"
+msgstr "Επαλήθευση κάρτας που μόλις γράφτηκε"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Read the warning and continue."
+msgstr "Διαβάστε την προειδοποίηση και συνεχίστε."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "SeedSigner compares the card against the known image and reports whether it matches."
+msgstr "Το SeedSigner συγκρίνει την κάρτα με τη γνωστή εικόνα και αναφέρει αν ταιριάζουν."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Wipe a card"
+msgstr "Διαγραφή κάρτας"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "To erase a card before recycling it:"
+msgstr "Για να διαγράψετε μια κάρτα πριν την ξαναχρησιμοποιήσετε:"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Zero)** — overwrite with zeros."
+msgstr "**Wipe (Zero)** — εγγραφή με μηδενικά."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "**Wipe (Random)** — overwrite with random data (stronger)."
+msgstr "**Wipe (Random)** — εγγραφή με τυχαία δεδομένα (ισχυρότερο)."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "Choose how much to write: **64MB**, **256MB**, or **All**."
+msgstr "Επιλέξτε πόσα θα γραφτούν: **64MB**, **256MB** ή **All**."
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[MicroSD Tools](../microsd_tools.md)"
+msgstr "[Εργαλεία MicroSD](../microsd_tools.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Repositories and release pairing](../repositories.md)"
+msgstr "[Αποθετήρια και αντιστοίχιση εκδόσεων](../repositories.md)"
+
+#: docs/quickstarts/10-flash-microsd.md
+msgid "[Verifying your download](../README.md)"
+msgstr "[Επαλήθευση της λήψης σας](../README.md)"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "Raspberry Pi OS Local Dev Build Instructions"
+msgstr "Τοπική μεταγλώττιση σε Raspberry Pi OS"
+
+#: docs/recovery.md
+msgid "SeedSigner Recovery Information"
+msgstr "Πληροφορίες ανάκτησης SeedSigner"
+
+#: docs/repositories.md
+msgid "Repository Layout & Release Pairing"
+msgstr "Διάταξη αποθετηρίων και αντιστοίχιση εκδόσεων"
+
+#: docs/satodime.md
+msgid "Satodime Support"
+msgstr "Υποστήριξη Satodime"
+
+#: docs/seed_qr/README.md
+msgid "SeedQR Format Specification"
+msgstr "Προδιαγραφή της μορφής SeedQR"
+
+#: docs/shopping_list.md
+msgid "Shopping List"
+msgstr "Λίστα αγορών"
+
+#: docs/smartcard_support_installation.md
+msgid "Smartcard Seed Storage Support"
+msgstr "Αποθήκευση seeds σε έξυπνες κάρτες"
+
+#: docs/specter_diy.md
+msgid "Specter-DIY (MemoryCard)"
+msgstr "Specter-DIY (MemoryCard)"
+
+#: docs/text_qr.md
+msgid "Text QR Code Tool"
+msgstr "Εργαλείο QR κειμένου"
+
+#: docs/usb_relay.md
+msgid "Relaying internet access to the Pi Zero 1.3 over USB"
+msgstr "Κοινή χρήση ίντερνετ με το Pi Zero 1.3 μέσω USB"
+
+#: docs/wif_bip38.md
+msgid "WIF and BIP38 Key Signing"
+msgstr "Υπογραφή με κλειδιά WIF και BIP38"
+

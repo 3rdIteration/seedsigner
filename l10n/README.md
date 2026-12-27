@@ -49,6 +49,32 @@ that upstream's Transifex translators never see. Their translations live in
   `IconTextLine` already do this.
 
 
+## Translated documentation
+The [documentation site](https://3rditeration.github.io/seedsigner/) is published in every
+language the device supports, with a language menu at the top of each page. English is the
+default, at the root; the others are in a folder each (`/es/`, `/ja/`, ...).
+
+* The markdown in `docs/` is English and is the only copy to edit. Each paragraph, heading,
+  list item and table cell is one gettext message in `l10n/docs/<locale>.po`. If the
+  English changes, that paragraph is published in English until it is translated again, so
+  a translated page can't show outdated instructions. A page that isn't fully translated
+  says so at the top.
+* After editing `docs/`, run `python tools/docs_i18n.py extract`. It updates
+  `l10n/docs/docs.pot` and drops outdated entries. `status` shows the coverage and `check`
+  validates the catalogs.
+* **On-screen labels:** in a translation, write them in bold and in English, exactly as the
+  source does (`**Tools → Smartcard Tools**`). The build replaces them with the device's
+  own translation, so they always match the screenshots.
+* **BIP-39/SLIP-39 words are never translated.** Example mnemonics in code blocks are never
+  extracted, and `check` fails if a run of words in ordinary text is changed.
+* **Screenshots:** `python tools/localize_docs_screenshots.py` regenerates
+  `docs/img/guide-i18n/<locale>/`. The weekly "Refresh documentation screenshots" workflow
+  does the same.
+* **Building locally:** see `tools/build_docs_site.sh`.
+
+To translate more pages, copy the `msgid`s from `docs.pot` into the locale's `.po` file.
+
+
 ## "Wrapping" text for translation
 Any text that we want to be presented in multiple languages needs to "wrapped".
 
