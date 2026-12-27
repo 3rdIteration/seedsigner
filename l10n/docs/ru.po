@@ -2291,8 +2291,8 @@ msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signature
 msgstr "Артефакты: установщики `Electrum-*` / `electrum-*` с отсоединёнными подписями. Релизы подписывают несколько сборщиков; доверенным является **любой** из ключей ниже."
 
 #: docs/gpg_trusted_signers.md
-msgid "Axel Gembe (SomberNight)"
-msgstr "Axel Gembe (SomberNight)"
+msgid "SomberNight (ghost43)"
+msgstr "SomberNight (ghost43)"
 
 #: docs/gpg_trusted_signers.md
 msgid "Thomas Voegtlin (ThomasV)"
@@ -2335,16 +2335,16 @@ msgid "Andrew \"Ava\" Chow (achow101)"
 msgstr "Andrew \"Ava\" Chow (achow101)"
 
 #: docs/gpg_trusted_signers.md
-msgid "Michael Ford (CoinForensics)"
-msgstr "Michael Ford (CoinForensics)"
+msgid "CoinForensics"
+msgstr "CoinForensics"
 
 #: docs/gpg_trusted_signers.md
-msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
-msgstr "Michael Ford (fanquake) — второй ключ, отличный от указанного выше ключа CoinForensics"
+msgid "Michael Ford (fanquake)"
+msgstr "Michael Ford (fanquake)"
 
 #: docs/gpg_trusted_signers.md
-msgid "Dmitry Kalinkin (Dimitri)"
-msgstr "Dmitry Kalinkin (Dimitri)"
+msgid "Dimitri"
+msgstr "Dimitri"
 
 #: docs/gpg_trusted_signers.md
 msgid "Gloria Zhao"
@@ -2387,8 +2387,8 @@ msgid "Ben Carman (benthecarman)"
 msgstr "Ben Carman (benthecarman)"
 
 #: docs/gpg_trusted_signers.md
-msgid "Marcel Fornasier (marleo)"
-msgstr "Marcel Fornasier (marleo)"
+msgid "marcofleon"
+msgstr "marcofleon"
 
 #: docs/gpg_trusted_signers.md
 msgid "Sjors Provoost"
@@ -4237,10 +4237,6 @@ msgid "[Quick start: multisig descriptor to a SeedKeeper](./quickstarts/03-multi
 msgstr "[Краткое руководство: дескриптор мультиподписи на SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
 
 #: docs/password_generator.md
-msgid "The Password Generator produces **deterministic-length, high-entropy passwords and passphrases**, optionally using physical entropy (camera or dice). It is under **Tools → Password Generator**."
-msgstr "Генератор паролей создаёт **пароли и кодовые фразы заранее определённой длины с высокой энтропией**, при желании используя физическую энтропию (камеру или кубики). Он находится в **Tools → Password Generator**."
-
-#: docs/password_generator.md
 msgid "The generator never stores anything by itself. You can write a result down, show it as a QR code, or save it to a **SeedKeeper** smartcard."
 msgstr "Сам по себе генератор ничего не сохраняет. Результат можно записать, показать в виде QR-кода или сохранить на смарт-карту **SeedKeeper**."
 
@@ -5534,10 +5530,6 @@ msgstr "_Примечание: если на вашем компьютере н�
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Disable wifi/Bluetooth when using other Raspi boards"
 msgstr "Отключение wifi/Bluetooth на других платах Raspi"
-
-#: docs/raspberry_pi_os_build_instructions.md
-msgid "If you plan to use your installation on a Raspberry Pi that is not a Zero version 1.3, but rather on a Raspberry Pi that has WiFi and Bluetooth capabilities, it is a good idea to disable the following WiFi & Bluetooth, as well as other relevant services (assuming you are not creating this installation for testing/development purposes). Enter the followiing commands to disable WiFi, Bluetooth, & other relevant services:"
-msgstr "Если вы планируете использовать установку не на Raspberry Pi Zero версии 1.3, а на Raspberry Pi с поддержкой WiFi и Bluetooth, рекомендуется отключить WiFi и Bluetooth, а также другие связанные службы (если только установка не создаётся для тестирования или разработки). Введите следующие команды, чтобы отключить WiFi, Bluetooth и другие связанные службы:"
 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Please note that if you are using WiFi to connect/interact with your Raspberry Pi, the last command will sever that connection."
@@ -7174,8 +7166,8 @@ msgid "It's important to note here that QR codes can encode data in a number of 
 msgstr "Здесь важно отметить, что QR-коды могут кодировать данные несколькими разными способами:"
 
 #: docs/seed_qr/README.md
-msgid "If you have a long url like `https://ohnoihavealongurl.com` (29 characters), the chart shows that it would not fit in a 21x21 QR code; its max capacity is 25 alphanumeric chars. But it's within the 47-char capacity of the 25x25 size."
-msgstr "Если у вас длинный URL вроде `https://ohnoihavealongurl.com` (29 символов), таблица показывает, что он не поместится в QR-код 21x21: его максимальная ёмкость — 25 буквенно-цифровых символов. Но он укладывается в ёмкость 47 символов у размера 25x25."
+msgid "If you have a long url like `HTTPS://OHNOIHAVEALONGURL.COM` (29 characters), the chart shows that it would not fit in a 21x21 QR code; its max capacity is 25 alphanumeric chars. But it's within the 47-char capacity of the 25x25 size."
+msgstr "Если у вас длинный URL вроде `HTTPS://OHNOIHAVEALONGURL.COM` (29 символов), таблица показывает, что он не поместится в QR-код 21x21: его максимальная ёмкость — 25 буквенно-цифровых символов. Но он укладывается в ёмкость 47 символов у размера 25x25."
 
 #: docs/seed_qr/README.md
 msgid "Bit efficiency matters"
@@ -7688,10 +7680,6 @@ msgid "Capacity and failures"
 msgstr "Ёмкость и сбои"
 
 #: docs/seedkeeper.md
-msgid "SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret or reset a slot to free space. On a **v0.1** card secrets cannot be deleted, so only a factory reset or re-flash will recover it — SeedSigner detects the version and tells you which is which."
-msgstr "Ёмкость SeedKeeper выбирается при установке (4/8/16/32/64 KB). Импорт на заполненную карту завершается ошибкой `SW_NO_MEMORY_LEFT` (0x9C01). На карте **v0.2** удалите секрет или сбросьте слот, чтобы освободить место. На карте **v0.1** секреты удалить нельзя, поэтому поможет только сброс к заводским настройкам или переустановка апплета — SeedSigner определяет версию и сообщает, какой это случай."
-
-#: docs/seedkeeper.md
 msgid "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 msgstr "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 
@@ -8160,10 +8148,6 @@ msgid "There are a number of ways to connect to the I2C pins, either by adding s
 msgstr "Подключиться к контактам I2C можно несколькими способами: припаять угловые (90 градусов) штыревые разъёмы сверху или снизу платы либо использовать разветвитель GPIO."
 
 #: docs/smartcard_support_installation.md
-msgid "You can see examples of how each in the image below, with wire colours being consistent across the three images for clarity. "
-msgstr "Примеры каждого способа показаны на изображении ниже; для наглядности цвета проводов на всех трёх изображениях одинаковы."
-
-#: docs/smartcard_support_installation.md
 msgid "Software Installation"
 msgstr "Установка программного обеспечения"
 
@@ -8336,8 +8320,8 @@ msgid "Javacard Build Environment (Optional: Needed to build SeedKeeper from Sou
 msgstr "Среда сборки Javacard (необязательно: нужна для сборки SeedKeeper из исходного кода)"
 
 #: docs/smartcard_support_installation.md
-msgid "Building Applets from the SeedSigner Menu (Javacard DIY → Build Applets)"
-msgstr "Сборка апплетов из меню SeedSigner (Javacard DIY → Build Applets)"
+msgid "Building Applets from the SeedSigner Menu (DIY Tools → Build Applets)"
+msgstr "Сборка апплетов из меню SeedSigner (DIY Tools → Build Applets)"
 
 #: docs/smartcard_support_installation.md
 msgid "The **Build Applets** menu generates the JavaCard applet `.cap` files and writes them to `javacard-cap/` on the microSD, where **Install Applet** can then flash them to a card."
@@ -8366,10 +8350,6 @@ msgstr "OpenCT и обычные/старые синие «Sim Readers» (нео
 #: docs/smartcard_support_installation.md
 msgid "**Included only for Reference/Education/Backup, as these can be built from Scratch...**"
 msgstr "**Приведено только для справки, обучения и на запасной случай, поскольку их можно собрать с нуля...**"
-
-#: docs/smartcard_support_installation.md
-msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build on using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) "
-msgstr "Очень дешёвые USB-считыватели «Sim Readers» (часто синие), через которые можно работать с Seedkeeper, продаются дешевле $5 USD. (Или можно собрать такой по этой схеме: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/)"
 
 #: docs/smartcard_support_installation.md
 msgid "To Install and configure OpenCT"
@@ -8476,8 +8456,8 @@ msgid "Javacard DIY Key Files"
 msgstr "Файлы ключей Javacard DIY"
 
 #: docs/smartcard_support_installation.md
-msgid "The **Smartcard Tools → Javacard DIY → Card Keys** menu can load/save GlobalPlatform keys as plaintext. The key file can include either a single key or an ENC/MAC/DEK key set. When saving to microSD, the file is stored at the card root as `javacard-keys.txt`. You can also save/load the same plaintext format on a Seedkeeper card; the entries are labeled with the `jc_keys` prefix so the same parser can be used for both locations."
-msgstr "Меню **Smartcard Tools → Javacard DIY → Card Keys** позволяет загружать и сохранять ключи GlobalPlatform в открытом виде. Файл ключей может содержать либо один ключ, либо набор ключей ENC/MAC/DEK. При сохранении на microSD файл записывается в корень карты как `javacard-keys.txt`. Данные в том же открытом формате можно также сохранять на карту Seedkeeper и загружать с неё; записи помечаются префиксом `jc_keys`, чтобы для обоих мест можно было использовать один и тот же парсер."
+msgid "The **Smartcard Tools → DIY Tools → Card Keys** menu can load/save GlobalPlatform keys as plaintext. The key file can include either a single key or an ENC/MAC/DEK key set. When saving to microSD, the file is stored at the card root as `javacard-keys.txt`. You can also save/load the same plaintext format on a Seedkeeper card; the entries are labeled with the `jc_keys` prefix so the same parser can be used for both locations."
+msgstr "Меню **Smartcard Tools → DIY Tools → Card Keys** позволяет загружать и сохранять ключи GlobalPlatform в открытом виде. Файл ключей может содержать либо один ключ, либо набор ключей ENC/MAC/DEK. При сохранении на microSD файл записывается в корень карты как `javacard-keys.txt`. Данные в том же открытом формате можно также сохранять на карту Seedkeeper и загружать с неё; записи помечаются префиксом `jc_keys`, чтобы для обоих мест можно было использовать один и тот же парсер."
 
 #: docs/smartcard_support_installation.md
 msgid "Javacard DIY BIP39 Mnemonics (Specter JavaCard)"
@@ -8884,8 +8864,8 @@ msgid "Reboot your computer."
 msgstr "Перезагрузите компьютер."
 
 #: docs/usb_relay.md
-msgid "To see if everything is set up correctly, type `ifconfig` and look for the `seedsigner0` interface. It should have the <host_ip> assigned to it. "
-msgstr "Чтобы проверить, всё ли настроено правильно, введите `ifconfig` и найдите интерфейс `seedsigner0`. Ему должен быть назначен <host_ip>."
+msgid "To see if everything is set up correctly, type `ifconfig` and look for the `seedsigner0` interface. It should have the `<host_ip>` assigned to it. "
+msgstr "Чтобы проверить, всё ли настроено правильно, введите `ifconfig` и найдите интерфейс `seedsigner0`. Ему должен быть назначен `<host_ip>`."
 
 #: docs/usb_relay.md
 msgid "Continue by configuring your host computer to [share internet access](#linux) with your Pi Zero."

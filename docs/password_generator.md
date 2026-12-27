@@ -1,7 +1,7 @@
 # Password Generator
 
-The Password Generator produces **deterministic-length, high-entropy passwords and
-passphrases**, optionally using physical entropy (camera or dice). It is under
+The Password Generator produces **high-entropy passwords and passphrases of a chosen
+strength**, optionally using physical entropy (camera or dice). It is under
 **Tools → Password Generator**.
 
 The generator never stores anything by itself. You can write a result down, show it as a

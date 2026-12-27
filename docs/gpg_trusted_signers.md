@@ -92,7 +92,7 @@ Note: Stepan Snigirev's last signed release (v2.1.0-pre1, June 2024) predates th
 
 | Signer | Fingerprint | Bundled key |
 |--------|-------------|-------------|
-| Axel Gembe (SomberNight) | `0EEDCFD5 CAFB4590 67349B23 CA9EEEC4 3DF911DC` | `gpg_keys/Electrum_sombernight_releasekey.asc` |
+| SomberNight (ghost43) | `0EEDCFD5 CAFB4590 67349B23 CA9EEEC4 3DF911DC` | `gpg_keys/Electrum_sombernight_releasekey.asc` |
 | Thomas Voegtlin (ThomasV) | `6694D8DE 7BE8EE56 31BED950 2BD5824B 7F9470E6` | `gpg_keys/Electrum_ThomasV.asc` |
 | Emzy | `9EDAFF80 E0806596 04F4A76B 2EBB056F D847F8A7` | `gpg_keys/Electrum_Emzy.asc` |
 | Felix B. (felixb_f321x) | `AA0BC682 4B397BBA 99776E15 7ED8D82B 37192688` | `gpg_keys/Electrum_felixb_f321x.asc` |
@@ -109,9 +109,9 @@ Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f
 | Signer | Fingerprint | Bundled key |
 |--------|-------------|-------------|
 | Andrew "Ava" Chow (achow101) | `15281230 0785C964 44D3334D 17565732 E08E5E41` | `gpg_keys/BitcoinCore_AvaChow.asc` |
-| Michael Ford (CoinForensics) | `101598DC 823C1B5F 9A6624AB A5E0907A 0380E6C3` | `gpg_keys/BitcoinCore_CoinForensicsc.asc` |
-| Michael Ford (fanquake) — second key, distinct from the CoinForensics one above | `E777299F C265DD04 793070EB 944D35F9 AC3DB76A` | `gpg_keys/BitcoinCore_Fanquake.asc` |
-| Dmitry Kalinkin (Dimitri) | `C388F696 1FB972A9 5678E327 F62711DB DCA8AE56` | `gpg_keys/BitcoinCore_Dimitri.asc` |
+| CoinForensics | `101598DC 823C1B5F 9A6624AB A5E0907A 0380E6C3` | `gpg_keys/BitcoinCore_CoinForensicsc.asc` |
+| Michael Ford (fanquake) | `E777299F C265DD04 793070EB 944D35F9 AC3DB76A` | `gpg_keys/BitcoinCore_Fanquake.asc` |
+| Dimitri | `C388F696 1FB972A9 5678E327 F62711DB DCA8AE56` | `gpg_keys/BitcoinCore_Dimitri.asc` |
 | Gloria Zhao | `6B002C6E A3F91B1B 0DF0C9BC 8F617F12 00A6D25C` | `gpg_keys/BitcoinCore_GloriaZhao.asc` |
 | Matthew Zipkin | `E61773CD 6E01040E 2F1BD78C E7E2984B 6289C93A` | `gpg_keys/BitcoinCore_MatthewZipkin.asc` |
 | Oliver Gugger | `F4FC70F0 73100284 24EFC20A 8E425659 3F177720` | `gpg_keys/BitcoinCore_Oliver_Gugger.asc` |
@@ -122,7 +122,7 @@ Emzy also signs Bitcoin Core releases (listed under both projects). The felixb_f
 | 0xB10C | `982A193E 3CE0EED5 35E09023 188CBB26 48416AD5` | `gpg_keys/Bitcoin_Core_0xB10C.asc` |
 | Hennadii Stepanov (hebasto) | `D1DBF2C4 B96F2DEB F4C16654 41010811 2E7EA81F` | `gpg_keys/BitcoinCore_Hebasto.asc` |
 | Ben Carman (benthecarman) | `0AD83877 C1F0CD1E E9BD660A D7CC770B 81FD22A8` | `gpg_keys/BitcoinCore_Benthecarman.asc` |
-| Marcel Fornasier (marleo) | `5B286407 E1EA6FE0 1CF9AF48 BF131C2D 0536F8AC` | `gpg_keys/BitcoinCore_Marleo.asc` |
+| marcofleon | `5B286407 E1EA6FE0 1CF9AF48 BF131C2D 0536F8AC` | `gpg_keys/BitcoinCore_Marleo.asc` |
 | Sjors Provoost | `ED9BDF7A D6A55E23 2E845242 57FF9BDB CC301009` | `gpg_keys/BitcoinCore_SjorsProvoost.asc` |
 | Emzy | `9EDAFF80 E0806596 04F4A76B 2EBB056F D847F8A7` | `gpg_keys/Electrum_Emzy.asc` |
 

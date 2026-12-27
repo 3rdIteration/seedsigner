@@ -184,8 +184,8 @@ present the source and destination cards in turn.
 ## Capacity and failures
 
 SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full
-card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret or
-reset a slot to free space. On a **v0.1** card secrets cannot be deleted, so only a
+card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a
+secret to free space. On a **v0.1** card secrets cannot be deleted, so only a
 factory reset or re-flash will recover it — SeedSigner detects the version and tells you
 which is which.
 

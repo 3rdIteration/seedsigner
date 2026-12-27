@@ -2509,7 +2509,7 @@ msgstr ""
 
 #. cell
 #: docs/gpg_trusted_signers.md
-msgid "Axel Gembe (SomberNight)"
+msgid "SomberNight (ghost43)"
 msgstr ""
 
 #. cell
@@ -2560,17 +2560,17 @@ msgstr ""
 
 #. cell
 #: docs/gpg_trusted_signers.md
-msgid "Michael Ford (CoinForensics)"
+msgid "CoinForensics"
 msgstr ""
 
 #. cell
 #: docs/gpg_trusted_signers.md
-msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
+msgid "Michael Ford (fanquake)"
 msgstr ""
 
 #. cell
 #: docs/gpg_trusted_signers.md
-msgid "Dmitry Kalinkin (Dimitri)"
+msgid "Dimitri"
 msgstr ""
 
 #. cell
@@ -2625,7 +2625,7 @@ msgstr ""
 
 #. cell
 #: docs/gpg_trusted_signers.md
-msgid "Marcel Fornasier (marleo)"
+msgid "marcofleon"
 msgstr ""
 
 #. cell
@@ -4685,7 +4685,7 @@ msgid "[Quick start: multisig descriptor to a SeedKeeper](./quickstarts/03-multi
 msgstr ""
 
 #: docs/password_generator.md
-msgid "The Password Generator produces **deterministic-length, high-entropy passwords and passphrases**, optionally using physical entropy (camera or dice). It is under **Tools → Password Generator**."
+msgid "The Password Generator produces **high-entropy passwords and passphrases of a chosen strength**, optionally using physical entropy (camera or dice). It is under **Tools → Password Generator**."
 msgstr ""
 
 #: docs/password_generator.md
@@ -6107,7 +6107,7 @@ msgid "Disable wifi/Bluetooth when using other Raspi boards"
 msgstr ""
 
 #: docs/raspberry_pi_os_build_instructions.md
-msgid "If you plan to use your installation on a Raspberry Pi that is not a Zero version 1.3, but rather on a Raspberry Pi that has WiFi and Bluetooth capabilities, it is a good idea to disable the following WiFi & Bluetooth, as well as other relevant services (assuming you are not creating this installation for testing/development purposes). Enter the followiing commands to disable WiFi, Bluetooth, & other relevant services:"
+msgid "If you plan to use your installation on a Raspberry Pi that is not a Zero version 1.3, but rather on a Raspberry Pi that has WiFi and Bluetooth capabilities, it is a good idea to disable WiFi, Bluetooth and other relevant services (assuming you are not creating this installation for testing/development purposes). Enter the following commands:"
 msgstr ""
 
 #: docs/raspberry_pi_os_build_instructions.md
@@ -7932,7 +7932,7 @@ msgid "QR codes are typically used to encode a website url, in which case the \"
 msgstr ""
 
 #: docs/seed_qr/README.md
-msgid "If you have a long url like `https://ohnoihavealongurl.com` (29 characters), the chart shows that it would not fit in a 21x21 QR code; its max capacity is 25 alphanumeric chars. But it's within the 47-char capacity of the 25x25 size."
+msgid "If you have a long url like `HTTPS://OHNOIHAVEALONGURL.COM` (29 characters), the chart shows that it would not fit in a 21x21 QR code; its max capacity is 25 alphanumeric chars. But it's within the 47-char capacity of the 25x25 size."
 msgstr ""
 
 #. heading
@@ -8498,7 +8498,7 @@ msgid "Capacity and failures"
 msgstr ""
 
 #: docs/seedkeeper.md
-msgid "SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret or reset a slot to free space. On a **v0.1** card secrets cannot be deleted, so only a factory reset or re-flash will recover it — SeedSigner detects the version and tells you which is which."
+msgid "SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret to free space. On a **v0.1** card secrets cannot be deleted, so only a factory reset or re-flash will recover it — SeedSigner detects the version and tells you which is which."
 msgstr ""
 
 #: docs/seedkeeper.md
@@ -9001,7 +9001,7 @@ msgid "There are a number of ways to connect to the I2C pins, either by adding s
 msgstr ""
 
 #: docs/smartcard_support_installation.md
-msgid "You can see examples of how each in the image below, with wire colours being consistent across the three images for clarity. "
+msgid "You can see examples of each in the image below, with consistent wire colours across the three examples for clarity. "
 msgstr ""
 
 #. heading
@@ -9222,7 +9222,7 @@ msgstr ""
 
 #. heading
 #: docs/smartcard_support_installation.md
-msgid "Building Applets from the SeedSigner Menu (Javacard DIY → Build Applets)"
+msgid "Building Applets from the SeedSigner Menu (DIY Tools → Build Applets)"
 msgstr ""
 
 #: docs/smartcard_support_installation.md
@@ -9255,7 +9255,7 @@ msgid "**Included only for Reference/Education/Backup, as these can be built fro
 msgstr ""
 
 #: docs/smartcard_support_installation.md
-msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build on using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) "
+msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build one using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) "
 msgstr ""
 
 #: docs/smartcard_support_installation.md
@@ -9390,7 +9390,7 @@ msgid "Javacard DIY Key Files"
 msgstr ""
 
 #: docs/smartcard_support_installation.md
-msgid "The **Smartcard Tools → Javacard DIY → Card Keys** menu can load/save GlobalPlatform keys as plaintext. The key file can include either a single key or an ENC/MAC/DEK key set. When saving to microSD, the file is stored at the card root as `javacard-keys.txt`. You can also save/load the same plaintext format on a Seedkeeper card; the entries are labeled with the `jc_keys` prefix so the same parser can be used for both locations."
+msgid "The **Smartcard Tools → DIY Tools → Card Keys** menu can load/save GlobalPlatform keys as plaintext. The key file can include either a single key or an ENC/MAC/DEK key set. When saving to microSD, the file is stored at the card root as `javacard-keys.txt`. You can also save/load the same plaintext format on a Seedkeeper card; the entries are labeled with the `jc_keys` prefix so the same parser can be used for both locations."
 msgstr ""
 
 #. heading
@@ -9825,7 +9825,7 @@ msgid "Reboot your computer."
 msgstr ""
 
 #: docs/usb_relay.md
-msgid "To see if everything is set up correctly, type `ifconfig` and look for the `seedsigner0` interface. It should have the <host_ip> assigned to it. "
+msgid "To see if everything is set up correctly, type `ifconfig` and look for the `seedsigner0` interface. It should have the `<host_ip>` assigned to it. "
 msgstr ""
 
 #: docs/usb_relay.md

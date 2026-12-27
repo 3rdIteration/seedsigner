@@ -40,7 +40,7 @@ The PN532 NFC V3 module is low cost ($5 on Aliexpress) can be connected via avai
 
 There are a number of ways to connect to the I2C pins, either by adding some 90 degree PIN headers to the top or bottom of the board, or by way of a GPIO splitter.
 
-You can see examples of how each in the image below, with wire colours being consistent across the three images for clarity. 
+You can see examples of each in the image below, with consistent wire colours across the three examples for clarity. 
 
 ![](img/smartcard_pn532_headerconnection.jpg)
 
@@ -211,7 +211,7 @@ _Applet management (install/uninstall) uses the bundled `pygp` module and does n
 
 Follow the guide here: https://github.com/3rdIteration/Satochip-DIY
 
-### Building Applets from the SeedSigner Menu (Javacard DIY → Build Applets)
+### Building Applets from the SeedSigner Menu (DIY Tools → Build Applets)
 
 The **Build Applets** menu generates the JavaCard applet `.cap` files and writes
 them to `javacard-cap/` on the microSD, where **Install Applet** can then flash
@@ -244,7 +244,7 @@ ignored and a missing/malformed file builds every applet with its defaults:
 ### OpenCT and Generic/Old Blue "Sim Readers" (Optional: Get a more modern Smart Card reader if possible... )
 **Included only for Reference/Education/Backup, as these can be built from Scratch...**
 
-It's possible to obtain very cheap USB "Sim Readers" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build on using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) 
+It's possible to obtain very cheap USB "Sim Readers" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build one using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) 
 
 These types of devices will *not* be automatically detected or usable on modern Systems (Windows will give you an explicit error that the PL2303 USB-to-Serial converter is not supported) but can be made to work on Linux and/or Raspberry Pi through using OpenCT and configuring it to work as a Phoenix type reader.
 
@@ -327,7 +327,7 @@ Both applet versions are exercised by the hardware test suite; see
 ## Javacard Management
 
 ### Javacard DIY Key Files
-The **Smartcard Tools → Javacard DIY → Card Keys** menu can load/save GlobalPlatform keys as plaintext.
+The **Smartcard Tools → DIY Tools → Card Keys** menu can load/save GlobalPlatform keys as plaintext.
 The key file can include either a single key or an ENC/MAC/DEK key set. When saving to microSD, the
 file is stored at the card root as `javacard-keys.txt`. You can also save/load the same plaintext
 format on a Seedkeeper card; the entries are labeled with the `jc_keys` prefix so the same parser

@@ -246,7 +246,7 @@ post-up /sbin/iptables -t nat -A POSTROUTING -o <def_iface> -j MASQUERADE
 
 Reboot your computer.
 
-To see if everything is set up correctly, type `ifconfig` and look for the `seedsigner0` interface. It should have the <host_ip> assigned to it. 
+To see if everything is set up correctly, type `ifconfig` and look for the `seedsigner0` interface. It should have the `<host_ip>` assigned to it. 
 
 ![Static IP on the seedsigner Interface](img/usb_relay_linux_02.png)
 

@@ -2315,8 +2315,8 @@ msgid "Artifacts: `Electrum-*` / `electrum-*` installers with detached signature
 msgstr "Faili: visakinishi vya `Electrum-*` / `electrum-*` vyenye sahihi zilizotenganishwa. Matoleo hutiwa sahihi na wajenzi kadhaa; ufunguo **wowote** kati ya zilizo hapa chini unaaminika."
 
 #: docs/gpg_trusted_signers.md
-msgid "Axel Gembe (SomberNight)"
-msgstr "Axel Gembe (SomberNight)"
+msgid "SomberNight (ghost43)"
+msgstr "SomberNight (ghost43)"
 
 #: docs/gpg_trusted_signers.md
 msgid "Thomas Voegtlin (ThomasV)"
@@ -2359,16 +2359,16 @@ msgid "Andrew \"Ava\" Chow (achow101)"
 msgstr "Andrew \"Ava\" Chow (achow101)"
 
 #: docs/gpg_trusted_signers.md
-msgid "Michael Ford (CoinForensics)"
-msgstr "Michael Ford (CoinForensics)"
+msgid "CoinForensics"
+msgstr "CoinForensics"
 
 #: docs/gpg_trusted_signers.md
-msgid "Michael Ford (fanquake) — second key, distinct from the CoinForensics one above"
-msgstr "Michael Ford (fanquake) — ufunguo wa pili, tofauti na ule wa CoinForensics ulio hapo juu"
+msgid "Michael Ford (fanquake)"
+msgstr "Michael Ford (fanquake)"
 
 #: docs/gpg_trusted_signers.md
-msgid "Dmitry Kalinkin (Dimitri)"
-msgstr "Dmitry Kalinkin (Dimitri)"
+msgid "Dimitri"
+msgstr "Dimitri"
 
 #: docs/gpg_trusted_signers.md
 msgid "Gloria Zhao"
@@ -2411,8 +2411,8 @@ msgid "Ben Carman (benthecarman)"
 msgstr "Ben Carman (benthecarman)"
 
 #: docs/gpg_trusted_signers.md
-msgid "Marcel Fornasier (marleo)"
-msgstr "Marcel Fornasier (marleo)"
+msgid "marcofleon"
+msgstr "marcofleon"
 
 #: docs/gpg_trusted_signers.md
 msgid "Sjors Provoost"
@@ -4269,10 +4269,6 @@ msgid "[Quick start: multisig descriptor to a SeedKeeper](./quickstarts/03-multi
 msgstr "[Mwongozo wa haraka: kielelezo cha multisig kwenye SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
 
 #: docs/password_generator.md
-msgid "The Password Generator produces **deterministic-length, high-entropy passwords and passphrases**, optionally using physical entropy (camera or dice). It is under **Tools → Password Generator**."
-msgstr "Kitengeneza nywila hutoa **nywila na sentensi za siri zenye urefu bainifu na entropi ya juu**, kwa hiari zikitumia entropi halisi (kamera au dadu). Kiko chini ya **Tools → Password Generator**."
-
-#: docs/password_generator.md
 msgid "The generator never stores anything by itself. You can write a result down, show it as a QR code, or save it to a **SeedKeeper** smartcard."
 msgstr "Kitengeneza nywila hakihifadhi chochote chenyewe. Unaweza kuandika matokeo, kuyaonyesha kama msimbo wa QR, au kuyahifadhi kwenye kadi janja ya **SeedKeeper**."
 
@@ -5602,10 +5598,6 @@ msgstr "_Kumbuka: Ikiwa huna funguo zozote za ssh kwenye mashine yako ya ndani, 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Disable wifi/Bluetooth when using other Raspi boards"
 msgstr "Kuzima wifi/Bluetooth unapotumia bodi nyingine za Raspi"
-
-#: docs/raspberry_pi_os_build_instructions.md
-msgid "If you plan to use your installation on a Raspberry Pi that is not a Zero version 1.3, but rather on a Raspberry Pi that has WiFi and Bluetooth capabilities, it is a good idea to disable the following WiFi & Bluetooth, as well as other relevant services (assuming you are not creating this installation for testing/development purposes). Enter the followiing commands to disable WiFi, Bluetooth, & other relevant services:"
-msgstr "Ikiwa unapanga kutumia usakinishaji wako kwenye Raspberry Pi ambayo si Zero toleo 1.3, bali Raspberry Pi yenye uwezo wa WiFi na Bluetooth, ni wazo zuri kuzima WiFi na Bluetooth, pamoja na huduma nyingine husika (tukichukulia kwamba hutengenezi usakinishaji huu kwa madhumuni ya majaribio/uundaji). Ingiza amri zifuatazo ili kuzima WiFi, Bluetooth, na huduma nyingine husika:"
 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Please note that if you are using WiFi to connect/interact with your Raspberry Pi, the last command will sever that connection."
@@ -7286,8 +7278,8 @@ msgid "QR codes are typically used to encode a website url, in which case the \"
 msgstr "Misimbo ya QR kwa kawaida hutumika kusimba url ya tovuti, ambapo muundo wa \"Alphanumeric\" unaweza kutumika (data iliyosimbwa inaweza kuwa na herufi kubwa, nambari, na alama fulani zinazoruhusiwa; herufi ndogo zinahitaji muundo wa \"Binary\" wenye ufanisi mdogo zaidi)."
 
 #: docs/seed_qr/README.md
-msgid "If you have a long url like `https://ohnoihavealongurl.com` (29 characters), the chart shows that it would not fit in a 21x21 QR code; its max capacity is 25 alphanumeric chars. But it's within the 47-char capacity of the 25x25 size."
-msgstr "Ikiwa una url ndefu kama `https://ohnoihavealongurl.com` (herufi 29), chati inaonyesha kwamba haitatoshea kwenye msimbo wa QR wa 21x21; uwezo wake wa juu ni herufi 25 za alphanumeric. Lakini iko ndani ya uwezo wa herufi 47 wa ukubwa wa 25x25."
+msgid "If you have a long url like `HTTPS://OHNOIHAVEALONGURL.COM` (29 characters), the chart shows that it would not fit in a 21x21 QR code; its max capacity is 25 alphanumeric chars. But it's within the 47-char capacity of the 25x25 size."
+msgstr "Ikiwa una url ndefu kama `HTTPS://OHNOIHAVEALONGURL.COM` (herufi 29), chati inaonyesha kwamba haitatoshea kwenye msimbo wa QR wa 21x21; uwezo wake wa juu ni herufi 25 za alphanumeric. Lakini iko ndani ya uwezo wa herufi 47 wa ukubwa wa 25x25."
 
 #: docs/seed_qr/README.md
 msgid "Bit efficiency matters"
@@ -7812,10 +7804,6 @@ msgid "Capacity and failures"
 msgstr "Uwezo na hitilafu"
 
 #: docs/seedkeeper.md
-msgid "SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret or reset a slot to free space. On a **v0.1** card secrets cannot be deleted, so only a factory reset or re-flash will recover it — SeedSigner detects the version and tells you which is which."
-msgstr "Uwezo wa SeedKeeper huchaguliwa wakati wa usakinishaji (4/8/16/32/64 KB). Kuingiza kwenye kadi iliyojaa hushindwa kwa `SW_NO_MEMORY_LEFT` (0x9C01). Kwenye kadi ya **v0.2**, futa siri au weka upya nafasi ili kupata nafasi wazi. Kwenye kadi ya **v0.1** siri haziwezi kufutwa, kwa hiyo njia pekee ya kuirejesha ni kurejesha mipangilio ya kiwandani au kusakinisha upya — SeedSigner hugundua toleo na kukuambia ni lipi."
-
-#: docs/seedkeeper.md
 msgid "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 msgstr "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 
@@ -8296,10 +8284,6 @@ msgid "There are a number of ways to connect to the I2C pins, either by adding s
 msgstr "Kuna njia kadhaa za kuunganisha na pini za I2C, ama kwa kuongeza header za pini za digrii 90 juu au chini ya bodi, au kwa kigawanyaji cha GPIO."
 
 #: docs/smartcard_support_installation.md
-msgid "You can see examples of how each in the image below, with wire colours being consistent across the three images for clarity. "
-msgstr "Unaweza kuona mifano ya kila moja kwenye picha hapa chini, rangi za nyaya zikiwa sawa katika picha zote tatu kwa uwazi."
-
-#: docs/smartcard_support_installation.md
 msgid "Software Installation"
 msgstr "Usakinishaji wa programu"
 
@@ -8504,8 +8488,8 @@ msgid "Javacard Build Environment (Optional: Needed to build SeedKeeper from Sou
 msgstr "Mazingira ya ujenzi wa JavaCard (Hiari: yanahitajika kujenga SeedKeeper kutoka msimbo chanzo)"
 
 #: docs/smartcard_support_installation.md
-msgid "Building Applets from the SeedSigner Menu (Javacard DIY → Build Applets)"
-msgstr "Kujenga applet kutoka menyu ya SeedSigner (**Javacard DIY → Build Applets**)"
+msgid "Building Applets from the SeedSigner Menu (DIY Tools → Build Applets)"
+msgstr "Kujenga applet kutoka menyu ya SeedSigner (**DIY Tools → Build Applets**)"
 
 #: docs/smartcard_support_installation.md
 msgid "The **Build Applets** menu generates the JavaCard applet `.cap` files and writes them to `javacard-cap/` on the microSD, where **Install Applet** can then flash them to a card."
@@ -8534,10 +8518,6 @@ msgstr "OpenCT na \"Sim Readers\" za bluu za kawaida/zamani (Hiari: pata kisomaj
 #: docs/smartcard_support_installation.md
 msgid "**Included only for Reference/Education/Backup, as these can be built from Scratch...**"
 msgstr "**Imejumuishwa kwa ajili ya rejea/elimu/akiba tu, kwa kuwa hivi vinaweza kujengwa kuanzia mwanzo...**"
-
-#: docs/smartcard_support_installation.md
-msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build on using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) "
-msgstr "Inawezekana kupata \"Sim Readers\" za USB za bei nafuu sana (mara nyingi za bluu) kwa chini ya $5 USD zinazoweza kutumika kufikia Seedkeeper. (Au unaweza kujenga moja kwa kutumia mchoro ulio hapa: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/)"
 
 #: docs/smartcard_support_installation.md
 msgid "These types of devices will *not* be automatically detected or usable on modern Systems (Windows will give you an explicit error that the PL2303 USB-to-Serial converter is not supported) but can be made to work on Linux and/or Raspberry Pi through using OpenCT and configuring it to work as a Phoenix type reader."
@@ -8660,8 +8640,8 @@ msgid "Javacard DIY Key Files"
 msgstr "Faili za funguo za Javacard DIY"
 
 #: docs/smartcard_support_installation.md
-msgid "The **Smartcard Tools → Javacard DIY → Card Keys** menu can load/save GlobalPlatform keys as plaintext. The key file can include either a single key or an ENC/MAC/DEK key set. When saving to microSD, the file is stored at the card root as `javacard-keys.txt`. You can also save/load the same plaintext format on a Seedkeeper card; the entries are labeled with the `jc_keys` prefix so the same parser can be used for both locations."
-msgstr "Menyu ya **Smartcard Tools → Javacard DIY → Card Keys** inaweza kupakia/kuhifadhi funguo za GlobalPlatform kama maandishi wazi. Faili la funguo linaweza kuwa na ufunguo mmoja au seti ya funguo za ENC/MAC/DEK. Unapohifadhi kwenye microSD, faili huhifadhiwa kwenye mzizi wa kadi kama `javacard-keys.txt`. Unaweza pia kuhifadhi/kupakia muundo uleule wa maandishi wazi kwenye kadi ya Seedkeeper; viingizo hupewa lebo yenye kiambishi `jc_keys` ili kichanganuzi kilekile kitumike kwa sehemu zote mbili."
+msgid "The **Smartcard Tools → DIY Tools → Card Keys** menu can load/save GlobalPlatform keys as plaintext. The key file can include either a single key or an ENC/MAC/DEK key set. When saving to microSD, the file is stored at the card root as `javacard-keys.txt`. You can also save/load the same plaintext format on a Seedkeeper card; the entries are labeled with the `jc_keys` prefix so the same parser can be used for both locations."
+msgstr "Menyu ya **Smartcard Tools → DIY Tools → Card Keys** inaweza kupakia/kuhifadhi funguo za GlobalPlatform kama maandishi wazi. Faili la funguo linaweza kuwa na ufunguo mmoja au seti ya funguo za ENC/MAC/DEK. Unapohifadhi kwenye microSD, faili huhifadhiwa kwenye mzizi wa kadi kama `javacard-keys.txt`. Unaweza pia kuhifadhi/kupakia muundo uleule wa maandishi wazi kwenye kadi ya Seedkeeper; viingizo hupewa lebo yenye kiambishi `jc_keys` ili kichanganuzi kilekile kitumike kwa sehemu zote mbili."
 
 #: docs/smartcard_support_installation.md
 msgid "Javacard DIY BIP39 Mnemonics (Specter JavaCard)"
@@ -9068,8 +9048,8 @@ msgid "Reboot your computer."
 msgstr "Washa upya kompyuta yako."
 
 #: docs/usb_relay.md
-msgid "To see if everything is set up correctly, type `ifconfig` and look for the `seedsigner0` interface. It should have the <host_ip> assigned to it. "
-msgstr "Ili kuona kama kila kitu kimesanidiwa kwa usahihi, andika `ifconfig` na utafute kiolesura cha `seedsigner0`. Kinapaswa kuwa kimepewa <host_ip>."
+msgid "To see if everything is set up correctly, type `ifconfig` and look for the `seedsigner0` interface. It should have the `<host_ip>` assigned to it. "
+msgstr "Ili kuona kama kila kitu kimesanidiwa kwa usahihi, andika `ifconfig` na utafute kiolesura cha `seedsigner0`. Kinapaswa kuwa kimepewa `<host_ip>`."
 
 #: docs/usb_relay.md
 msgid "Continue by configuring your host computer to [share internet access](#linux) with your Pi Zero."
