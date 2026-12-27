@@ -133,7 +133,7 @@ msgstr "عبارت‌های بازیابی بارگذاری‌شده"
 msgid "{} character"
 msgid_plural "{} characters"
 msgstr[0] "{} نویسه"
-msgstr[1] ""
+msgstr[1] "{} نویسه"
 
 #. FORK: translated by Claude 2026-07-12
 #. Refers to the SeedQR type: Standard or Compact or encrypted
