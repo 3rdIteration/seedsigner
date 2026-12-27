@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 14:07+0000\n"
+"POT-Creation-Date: 2026-12-27 14:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sl\n"
@@ -6959,7 +6959,7 @@ msgstr "Vklopim 2FA?"
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/smartcard_views.py
 msgid "Signing will require a code from your phone app. Losing it can lock you out."
-msgstr "Za podpis bo potrebna koda iz aplikacije v telefonu. Če jo izgubite, lahko ostanete zaklenjeni."
+msgstr "Za podpis bo potrebna koda iz telefona. Če jo izgubite, lahko ostanete zaklenjeni."
 
 #. FORK: translated by Claude 2026-12-27
 #: src/seedsigner/views/smartcard_views.py
