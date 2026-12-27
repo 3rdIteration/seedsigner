@@ -86,6 +86,13 @@ def load_overlay(locale: str) -> Catalog:
 
 
 def save_overlay(locale: str, catalog: Catalog):
+    # Upstream's Plural-Forms can differ from Babel's default for the locale (e.g. es
+    # has 3 forms upstream, 2 in Babel). The merged .mo uses upstream's, and Babel
+    # drops any form beyond the catalog's own count, so they have to agree.
+    upstream = load_catalog(upstream_po_path(locale), locale)
+    catalog._num_plurals = upstream.num_plurals
+    catalog._plural_expr = upstream.plural_expr
+
     path = overlay_po_path(locale)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:
@@ -239,6 +246,11 @@ def cmd_check(args) -> int:
                 print(f"ERROR {prefix} msgid equals a BIP39/SLIP39 mnemonic word — never translate these (see GLOSSARY.md)")
                 errors += 1
             if message.string:
+                if isinstance(message.id, (tuple, list)):
+                    num_plurals = load_catalog(upstream_po_path(locale), locale).num_plurals
+                    if len(_forms(message.string)) != num_plurals:
+                        print(f"ERROR {prefix} has {len(_forms(message.string))} plural forms, upstream uses {num_plurals}")
+                        errors += 1
                 src_ph = sorted(FORMAT_PLACEHOLDER_REGEX.findall(source))
                 for form in _forms(message.string):
                     dst_ph = sorted(FORMAT_PLACEHOLDER_REGEX.findall(form))
