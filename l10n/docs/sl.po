@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:28+0000\n"
+"POT-Creation-Date: 2026-12-27 21:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sl\n"
@@ -4269,6 +4269,10 @@ msgid "[Quick start: multisig descriptor to a SeedKeeper](./quickstarts/03-multi
 msgstr "[Hitri vodnik: multisig opisnik na SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
 
 #: docs/password_generator.md
+msgid "The Password Generator produces **high-entropy passwords and passphrases of a chosen strength**, optionally using physical entropy (camera or dice). It is under **Tools → Password Generator**."
+msgstr "Generator gesel ustvarja **gesla in fraze z visoko entropijo in izbrano močjo**, po želji s fizično entropijo (kamera ali kocke). Najdete ga pod **Tools → Password Generator**."
+
+#: docs/password_generator.md
 msgid "The generator never stores anything by itself. You can write a result down, show it as a QR code, or save it to a **SeedKeeper** smartcard."
 msgstr "Generator sam nikoli ničesar ne shrani. Rezultat lahko zapišete, prikažete kot kodo QR ali shranite na pametno kartico **SeedKeeper**."
 
@@ -5598,6 +5602,10 @@ msgstr "_Opomba: če na lokalnem računalniku nimate ključev ssh, jih morate us
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Disable wifi/Bluetooth when using other Raspi boards"
 msgstr "Onemogočanje wifi/Bluetooth pri uporabi drugih plošč Raspi"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you plan to use your installation on a Raspberry Pi that is not a Zero version 1.3, but rather on a Raspberry Pi that has WiFi and Bluetooth capabilities, it is a good idea to disable WiFi, Bluetooth and other relevant services (assuming you are not creating this installation for testing/development purposes). Enter the following commands:"
+msgstr "Če namestitev nameravate uporabljati ne na Raspberry Pi Zero različice 1.3, temveč na Raspberry Pi z zmožnostma WiFi in Bluetooth, je priporočljivo onemogočiti storitve WiFi in Bluetooth ter druge povezane storitve (če te namestitve ne ustvarjate za preizkušanje/razvoj). Za onemogočanje WiFi, Bluetooth in drugih povezanih storitev vnesite naslednje ukaze:"
 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Please note that if you are using WiFi to connect/interact with your Raspberry Pi, the last command will sever that connection."
@@ -7804,6 +7812,10 @@ msgid "Capacity and failures"
 msgstr "Zmogljivost in napake"
 
 #: docs/seedkeeper.md
+msgid "SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret to free space. On a **v0.1** card secrets cannot be deleted, so only a factory reset or re-flash will recover it — SeedSigner detects the version and tells you which is which."
+msgstr "Zmogljivost SeedKeeperja se izbere ob namestitvi (4/8/16/32/64 KB). Uvoz na polno kartico ne uspe z napako `SW_NO_MEMORY_LEFT` (0x9C01). Na kartici **v0.2** prostor sprostite z brisanjem skrivnosti. Na kartici **v0.1** skrivnosti ni mogoče brisati, zato pomaga samo tovarniška ponastavitev ali vnovična namestitev — SeedSigner zazna različico in vam pove, za katero gre."
+
+#: docs/seedkeeper.md
 msgid "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 msgstr "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 
@@ -8284,6 +8296,10 @@ msgid "There are a number of ways to connect to the I2C pins, either by adding s
 msgstr "S pini I2C se lahko povežete na več načinov: tako, da na zgornjo ali spodnjo stran plošče dodate kotne (90-stopinjske) letvice s pini, ali z razdelilnikom GPIO."
 
 #: docs/smartcard_support_installation.md
+msgid "You can see examples of each in the image below, with consistent wire colours across the three examples for clarity. "
+msgstr "Primeri posameznih načinov so na spodnji sliki; barve žic so zaradi jasnosti na vseh treh slikah enake."
+
+#: docs/smartcard_support_installation.md
 msgid "Software Installation"
 msgstr "Namestitev programske opreme"
 
@@ -8518,6 +8534,10 @@ msgstr "OpenCT in splošni/stari modri »čitalniki SIM« (neobvezno: če je mog
 #: docs/smartcard_support_installation.md
 msgid "**Included only for Reference/Education/Backup, as these can be built from Scratch...**"
 msgstr "**Vključeno samo za referenco/izobraževanje/rezervo, ker jih je mogoče izdelati od začetka ...**"
+
+#: docs/smartcard_support_installation.md
+msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build one using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) "
+msgstr "Za manj kot 5 USD je mogoče dobiti zelo poceni »čitalnike SIM« USB (pogosto modre), s katerimi lahko dostopate do Seedkeeperja. (Ali pa ga izdelate po shemi tukaj: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/)"
 
 #: docs/smartcard_support_installation.md
 msgid "These types of devices will *not* be automatically detected or usable on modern Systems (Windows will give you an explicit error that the PL2303 USB-to-Serial converter is not supported) but can be made to work on Linux and/or Raspberry Pi through using OpenCT and configuring it to work as a Phoenix type reader."

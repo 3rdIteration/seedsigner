@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:28+0000\n"
+"POT-Creation-Date: 2026-12-27 21:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -4237,6 +4237,10 @@ msgid "[Quick start: multisig descriptor to a SeedKeeper](./quickstarts/03-multi
 msgstr "[빠른 시작: 다중서명 디스크립터를 SeedKeeper에 저장](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
 
 #: docs/password_generator.md
+msgid "The Password Generator produces **high-entropy passwords and passphrases of a chosen strength**, optionally using physical entropy (camera or dice). It is under **Tools → Password Generator**."
+msgstr "비밀번호 생성기는 **선택한 강도의 엔트로피가 높은 비밀번호와 패스프레이즈**를 만들며, 선택적으로 물리적 엔트로피(카메라 또는 주사위)를 사용합니다. **Tools → Password Generator** 메뉴에 있습니다."
+
+#: docs/password_generator.md
 msgid "The generator never stores anything by itself. You can write a result down, show it as a QR code, or save it to a **SeedKeeper** smartcard."
 msgstr "생성기는 스스로 아무것도 저장하지 않습니다. 결과를 적어 두거나, QR 코드로 표시하거나, **SeedKeeper** 스마트카드에 저장할 수 있습니다."
 
@@ -5530,6 +5534,10 @@ msgstr "_참고: 로컬 컴퓨터에 ssh 키가 없다면 `ssh-keygen -t ed25519
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Disable wifi/Bluetooth when using other Raspi boards"
 msgstr "다른 Raspi 보드를 사용할 때 Wi-Fi/블루투스 비활성화"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you plan to use your installation on a Raspberry Pi that is not a Zero version 1.3, but rather on a Raspberry Pi that has WiFi and Bluetooth capabilities, it is a good idea to disable WiFi, Bluetooth and other relevant services (assuming you are not creating this installation for testing/development purposes). Enter the following commands:"
+msgstr "Zero 버전 1.3이 아니라 WiFi와 블루투스 기능이 있는 Raspberry Pi에서 이 설치를 사용할 계획이라면, WiFi와 블루투스 및 그 밖의 관련 서비스를 비활성화하는 것이 좋습니다(테스트/개발 목적의 설치가 아닌 경우). WiFi, 블루투스 및 기타 관련 서비스를 비활성화하려면 다음 명령을 입력하세요."
 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Please note that if you are using WiFi to connect/interact with your Raspberry Pi, the last command will sever that connection."
@@ -7680,6 +7688,10 @@ msgid "Capacity and failures"
 msgstr "용량과 실패"
 
 #: docs/seedkeeper.md
+msgid "SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret to free space. On a **v0.1** card secrets cannot be deleted, so only a factory reset or re-flash will recover it — SeedSigner detects the version and tells you which is which."
+msgstr "SeedKeeper의 용량은 설치할 때 선택합니다(4/8/16/32/64 KB). 가득 찬 카드로 가져오면 `SW_NO_MEMORY_LEFT`(0x9C01) 오류로 실패합니다. **v0.2** 카드에서는 비밀을 삭제해 공간을 확보하세요. **v0.1** 카드에서는 비밀을 삭제할 수 없으므로 공장 초기화나 애플릿 재설치로만 복구할 수 있습니다. SeedSigner가 버전을 감지해 어느 경우인지 알려 줍니다."
+
+#: docs/seedkeeper.md
 msgid "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 msgstr "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 
@@ -8148,6 +8160,10 @@ msgid "There are a number of ways to connect to the I2C pins, either by adding s
 msgstr "I2C 핀에 연결하는 방법은 여러 가지입니다. 보드의 위쪽이나 아래쪽에 90도 핀 헤더를 추가하거나 GPIO 분배기를 사용할 수 있습니다."
 
 #: docs/smartcard_support_installation.md
+msgid "You can see examples of each in the image below, with consistent wire colours across the three examples for clarity. "
+msgstr "아래 이미지에서 각 방법의 예를 볼 수 있습니다. 알아보기 쉽도록 세 이미지의 전선 색상을 통일했습니다."
+
+#: docs/smartcard_support_installation.md
 msgid "Software Installation"
 msgstr "소프트웨어 설치"
 
@@ -8350,6 +8366,10 @@ msgstr "OpenCT와 일반/구형 파란색 \"Sim Reader\"(선택 사항: 가능�
 #: docs/smartcard_support_installation.md
 msgid "**Included only for Reference/Education/Backup, as these can be built from Scratch...**"
 msgstr "**처음부터 직접 만들 수 있는 장치이므로 참고/교육/예비용으로만 수록했습니다...**"
+
+#: docs/smartcard_support_installation.md
+msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build one using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) "
+msgstr "Seedkeeper에 접근하는 데 사용할 수 있는 매우 저렴한 USB \"Sim Reader\"(흔히 파란색)를 미화 $5 미만에 구할 수 있습니다. (또는 이 회로도로 직접 만들 수도 있습니다: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/)"
 
 #: docs/smartcard_support_installation.md
 msgid "To Install and configure OpenCT"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:28+0000\n"
+"POT-Creation-Date: 2026-12-27 21:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sw\n"
@@ -4269,6 +4269,10 @@ msgid "[Quick start: multisig descriptor to a SeedKeeper](./quickstarts/03-multi
 msgstr "[Mwongozo wa haraka: kielelezo cha multisig kwenye SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
 
 #: docs/password_generator.md
+msgid "The Password Generator produces **high-entropy passwords and passphrases of a chosen strength**, optionally using physical entropy (camera or dice). It is under **Tools → Password Generator**."
+msgstr "Kitengeneza nywila hutoa **nywila na sentensi za siri zenye entropi ya juu na nguvu uliyochagua**, kwa hiari zikitumia entropi halisi (kamera au dadu). Kiko chini ya **Tools → Password Generator**."
+
+#: docs/password_generator.md
 msgid "The generator never stores anything by itself. You can write a result down, show it as a QR code, or save it to a **SeedKeeper** smartcard."
 msgstr "Kitengeneza nywila hakihifadhi chochote chenyewe. Unaweza kuandika matokeo, kuyaonyesha kama msimbo wa QR, au kuyahifadhi kwenye kadi janja ya **SeedKeeper**."
 
@@ -5598,6 +5602,10 @@ msgstr "_Kumbuka: Ikiwa huna funguo zozote za ssh kwenye mashine yako ya ndani, 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Disable wifi/Bluetooth when using other Raspi boards"
 msgstr "Kuzima wifi/Bluetooth unapotumia bodi nyingine za Raspi"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you plan to use your installation on a Raspberry Pi that is not a Zero version 1.3, but rather on a Raspberry Pi that has WiFi and Bluetooth capabilities, it is a good idea to disable WiFi, Bluetooth and other relevant services (assuming you are not creating this installation for testing/development purposes). Enter the following commands:"
+msgstr "Ikiwa unapanga kutumia usakinishaji wako kwenye Raspberry Pi ambayo si Zero toleo 1.3, bali Raspberry Pi yenye uwezo wa WiFi na Bluetooth, ni wazo zuri kuzima WiFi na Bluetooth, pamoja na huduma nyingine husika (tukichukulia kwamba hutengenezi usakinishaji huu kwa madhumuni ya majaribio/uundaji). Ingiza amri zifuatazo ili kuzima WiFi, Bluetooth, na huduma nyingine husika:"
 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Please note that if you are using WiFi to connect/interact with your Raspberry Pi, the last command will sever that connection."
@@ -7804,6 +7812,10 @@ msgid "Capacity and failures"
 msgstr "Uwezo na hitilafu"
 
 #: docs/seedkeeper.md
+msgid "SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret to free space. On a **v0.1** card secrets cannot be deleted, so only a factory reset or re-flash will recover it — SeedSigner detects the version and tells you which is which."
+msgstr "Uwezo wa SeedKeeper huchaguliwa wakati wa usakinishaji (4/8/16/32/64 KB). Kuingiza kwenye kadi iliyojaa hushindwa kwa `SW_NO_MEMORY_LEFT` (0x9C01). Kwenye kadi ya **v0.2**, futa siri ili kupata nafasi wazi. Kwenye kadi ya **v0.1** siri haziwezi kufutwa, kwa hiyo njia pekee ya kuirejesha ni kurejesha mipangilio ya kiwandani au kusakinisha upya — SeedSigner hugundua toleo na kukuambia ni lipi."
+
+#: docs/seedkeeper.md
 msgid "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 msgstr "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 
@@ -8284,6 +8296,10 @@ msgid "There are a number of ways to connect to the I2C pins, either by adding s
 msgstr "Kuna njia kadhaa za kuunganisha na pini za I2C, ama kwa kuongeza header za pini za digrii 90 juu au chini ya bodi, au kwa kigawanyaji cha GPIO."
 
 #: docs/smartcard_support_installation.md
+msgid "You can see examples of each in the image below, with consistent wire colours across the three examples for clarity. "
+msgstr "Unaweza kuona mifano ya kila moja kwenye picha hapa chini, rangi za nyaya zikiwa sawa katika picha zote tatu kwa uwazi."
+
+#: docs/smartcard_support_installation.md
 msgid "Software Installation"
 msgstr "Usakinishaji wa programu"
 
@@ -8518,6 +8534,10 @@ msgstr "OpenCT na \"Sim Readers\" za bluu za kawaida/zamani (Hiari: pata kisomaj
 #: docs/smartcard_support_installation.md
 msgid "**Included only for Reference/Education/Backup, as these can be built from Scratch...**"
 msgstr "**Imejumuishwa kwa ajili ya rejea/elimu/akiba tu, kwa kuwa hivi vinaweza kujengwa kuanzia mwanzo...**"
+
+#: docs/smartcard_support_installation.md
+msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build one using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) "
+msgstr "Inawezekana kupata \"Sim Readers\" za USB za bei nafuu sana (mara nyingi za bluu) kwa chini ya $5 USD zinazoweza kutumika kufikia Seedkeeper. (Au unaweza kujenga moja kwa kutumia mchoro ulio hapa: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/)"
 
 #: docs/smartcard_support_installation.md
 msgid "These types of devices will *not* be automatically detected or usable on modern Systems (Windows will give you an explicit error that the PL2303 USB-to-Serial converter is not supported) but can be made to work on Linux and/or Raspberry Pi through using OpenCT and configuring it to work as a Phoenix type reader."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:28+0000\n"
+"POT-Creation-Date: 2026-12-27 21:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans_CN\n"
@@ -4237,6 +4237,10 @@ msgid "[Quick start: multisig descriptor to a SeedKeeper](./quickstarts/03-multi
 msgstr "[快速入门：将多签描述符保存到 SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
 
 #: docs/password_generator.md
+msgid "The Password Generator produces **high-entropy passwords and passphrases of a chosen strength**, optionally using physical entropy (camera or dice). It is under **Tools → Password Generator**."
+msgstr "密码生成器可生成**所选强度的高熵密码和密码短语**，并可选择使用物理熵（相机或骰子）。它位于 **Tools → Password Generator** 下。"
+
+#: docs/password_generator.md
 msgid "The generator never stores anything by itself. You can write a result down, show it as a QR code, or save it to a **SeedKeeper** smartcard."
 msgstr "生成器本身绝不会存储任何内容。您可以抄写结果、以二维码形式显示，或保存到 **SeedKeeper** 智能卡。"
 
@@ -5530,6 +5534,10 @@ msgstr "_注意：如果您的本地机器上没有任何 SSH 密钥，则需要
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Disable wifi/Bluetooth when using other Raspi boards"
 msgstr "使用其他 Raspi 开发板时禁用 WiFi/蓝牙"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you plan to use your installation on a Raspberry Pi that is not a Zero version 1.3, but rather on a Raspberry Pi that has WiFi and Bluetooth capabilities, it is a good idea to disable WiFi, Bluetooth and other relevant services (assuming you are not creating this installation for testing/development purposes). Enter the following commands:"
+msgstr "如果您计划在具有 WiFi 和蓝牙功能的 Raspberry Pi 上（而不是 Zero 1.3 版上）使用您的安装，最好禁用 WiFi 和蓝牙以及其他相关服务（假设您创建此安装不是为了测试/开发）。请输入以下命令以禁用 WiFi、蓝牙和其他相关服务："
 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Please note that if you are using WiFi to connect/interact with your Raspberry Pi, the last command will sever that connection."
@@ -7680,6 +7688,10 @@ msgid "Capacity and failures"
 msgstr "容量与故障"
 
 #: docs/seedkeeper.md
+msgid "SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret to free space. On a **v0.1** card secrets cannot be deleted, so only a factory reset or re-flash will recover it — SeedSigner detects the version and tells you which is which."
+msgstr "SeedKeeper 的容量在安装时选择（4/8/16/32/64 KB）。向已满的卡导入会失败，并报错 `SW_NO_MEMORY_LEFT` (0x9C01)。在 **v0.2** 卡上，可删除私密来释放空间。在 **v0.1** 卡上无法删除私密，因此只有恢复出厂设置或重新安装才能恢复 — SeedSigner 会检测版本，并告诉您属于哪种情况。"
+
+#: docs/seedkeeper.md
 msgid "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 msgstr "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 
@@ -8148,6 +8160,10 @@ msgid "There are a number of ways to connect to the I2C pins, either by adding s
 msgstr "连接 I2C 引脚有多种方式，可以在板子的顶部或底部加装一些 90 度排针，也可以使用 GPIO 分线器。"
 
 #: docs/smartcard_support_installation.md
+msgid "You can see examples of each in the image below, with consistent wire colours across the three examples for clarity. "
+msgstr "您可以在下图中看到每种方式的示例；为清晰起见，三张图中的导线颜色保持一致。"
+
+#: docs/smartcard_support_installation.md
 msgid "Software Installation"
 msgstr "软件安装"
 
@@ -8350,6 +8366,10 @@ msgstr "OpenCT 和通用/旧款蓝色“SIM 读卡器”（可选：如果可能
 #: docs/smartcard_support_installation.md
 msgid "**Included only for Reference/Education/Backup, as these can be built from Scratch...**"
 msgstr "**仅供参考/教育/备用而收录，因为这些可以从零开始自制……**"
+
+#: docs/smartcard_support_installation.md
+msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build one using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) "
+msgstr "可以用不到 5 美元买到非常便宜的 USB“SIM 读卡器”（通常为蓝色），用来访问 Seedkeeper。（或者，您也可以使用此处的原理图自制一个：https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/ ）"
 
 #: docs/smartcard_support_installation.md
 msgid "To Install and configure OpenCT"

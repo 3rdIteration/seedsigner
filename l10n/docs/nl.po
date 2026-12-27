@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:28+0000\n"
+"POT-Creation-Date: 2026-12-27 21:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -4269,6 +4269,10 @@ msgid "[Quick start: multisig descriptor to a SeedKeeper](./quickstarts/03-multi
 msgstr "[Snelstart: multisig-descriptor op een SeedKeeper](./quickstarts/03-multisig-descriptor-seedkeeper.md)"
 
 #: docs/password_generator.md
+msgid "The Password Generator produces **high-entropy passwords and passphrases of a chosen strength**, optionally using physical entropy (camera or dice). It is under **Tools → Password Generator**."
+msgstr "De wachtwoordgenerator maakt **wachtwoorden en wachtwoordzinnen met hoge entropie en een gekozen sterkte**, desgewenst met fysieke entropie (camera of dobbelstenen). Je vindt hem onder **Tools → Password Generator**."
+
+#: docs/password_generator.md
 msgid "The generator never stores anything by itself. You can write a result down, show it as a QR code, or save it to a **SeedKeeper** smartcard."
 msgstr "De generator slaat zelf nooit iets op. Je kunt een resultaat opschrijven, als QR-code tonen of op een **SeedKeeper**-smartcard opslaan."
 
@@ -5598,6 +5602,10 @@ msgstr "_Opmerking: heb je geen ssh-sleutels op je lokale computer, dan moet je 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Disable wifi/Bluetooth when using other Raspi boards"
 msgstr "Wifi/Bluetooth uitschakelen bij gebruik van andere Raspi-borden"
+
+#: docs/raspberry_pi_os_build_instructions.md
+msgid "If you plan to use your installation on a Raspberry Pi that is not a Zero version 1.3, but rather on a Raspberry Pi that has WiFi and Bluetooth capabilities, it is a good idea to disable WiFi, Bluetooth and other relevant services (assuming you are not creating this installation for testing/development purposes). Enter the following commands:"
+msgstr "Ben je van plan je installatie te gebruiken op een Raspberry Pi die geen Zero versie 1.3 is, maar een Raspberry Pi met wifi en Bluetooth, dan is het verstandig om wifi, Bluetooth en andere relevante services uit te schakelen (ervan uitgaande dat je deze installatie niet maakt om te testen of te ontwikkelen). Voer de volgende opdrachten in om wifi, Bluetooth en andere relevante services uit te schakelen:"
 
 #: docs/raspberry_pi_os_build_instructions.md
 msgid "Please note that if you are using WiFi to connect/interact with your Raspberry Pi, the last command will sever that connection."
@@ -7804,6 +7812,10 @@ msgid "Capacity and failures"
 msgstr "Capaciteit en fouten"
 
 #: docs/seedkeeper.md
+msgid "SeedKeeper capacity is chosen at install time (4/8/16/32/64 KB). Importing into a full card fails with `SW_NO_MEMORY_LEFT` (0x9C01). On a **v0.2** card, delete a secret to free space. On a **v0.1** card secrets cannot be deleted, so only a factory reset or re-flash will recover it — SeedSigner detects the version and tells you which is which."
+msgstr "De capaciteit van een SeedKeeper kies je bij de installatie (4/8/16/32/64 KB). Importeren op een volle kaart mislukt met `SW_NO_MEMORY_LEFT` (0x9C01). Verwijder op een **v0.2**-kaart een geheim om ruimte vrij te maken. Op een **v0.1**-kaart kunnen geheimen niet worden verwijderd, dus alleen een fabrieksreset of het opnieuw installeren van de applet helpt — SeedSigner detecteert de versie en vertelt je wat van toepassing is."
+
+#: docs/seedkeeper.md
 msgid "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 msgstr "[BIP85](./bip85.md), [SLIP-39](./slip39.md)"
 
@@ -8284,6 +8296,10 @@ msgid "There are a number of ways to connect to the I2C pins, either by adding s
 msgstr "Je kunt op verschillende manieren verbinding maken met de I2C-pins: door haakse pinheaders aan de boven- of onderkant van het bord toe te voegen, of met een GPIO-splitter."
 
 #: docs/smartcard_support_installation.md
+msgid "You can see examples of each in the image below, with consistent wire colours across the three examples for clarity. "
+msgstr "In de afbeelding hieronder zie je voorbeelden van elke manier; de draadkleuren zijn voor de duidelijkheid in alle drie de afbeeldingen gelijk."
+
+#: docs/smartcard_support_installation.md
 msgid "Software Installation"
 msgstr "Software installeren"
 
@@ -8518,6 +8534,10 @@ msgstr "OpenCT en algemene/oude blauwe \"simlezers\" (optioneel: neem zo mogelij
 #: docs/smartcard_support_installation.md
 msgid "**Included only for Reference/Education/Backup, as these can be built from Scratch...**"
 msgstr "**Alleen opgenomen als naslag, ter lering en als reserve, omdat je deze zelf vanaf nul kunt bouwen...**"
+
+#: docs/smartcard_support_installation.md
+msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for under $5 USD that can be used to access the Seedkeeper. (Or you can build one using the schematic here: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/) "
+msgstr "Er zijn heel goedkope USB-\"simlezers\" (vaak blauw) te krijgen voor minder dan 5 dollar, waarmee je toegang krijgt tot de Seedkeeper. (Of je kunt er zelf een bouwen met het schema hier: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/)"
 
 #: docs/smartcard_support_installation.md
 msgid "These types of devices will *not* be automatically detected or usable on modern Systems (Windows will give you an explicit error that the PL2303 USB-to-Serial converter is not supported) but can be made to work on Linux and/or Raspberry Pi through using OpenCT and configuring it to work as a Phoenix type reader."
