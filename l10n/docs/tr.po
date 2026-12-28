@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 01:55+0000\n"
+"POT-Creation-Date: 2026-12-28 01:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -7350,8 +7350,8 @@ msgid "Looking back at the QR code capacity chart for Numeric data, we know exac
 msgstr "Numeric veriler için QR kodu kapasite tablosuna yeniden baktığımızda, oluşacak SeedQR'ların tam olarak ne kadar büyük olacağını biliyoruz:"
 
 #: docs/seed_qr/README.md
-msgid "Examples: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/standard_12word.png\"><br/>12-word Standard SeedQR</td> <td align=\"center\"><img src=\"img/vector1_standard_24word.png\"><br/>24-word Standard SeedQR</td> </tr> </table>"
-msgstr "Örnekler: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/standard_12word.png\"><br/>12 kelimelik Standart SeedQR</td> <td align=\"center\"><img src=\"img/vector1_standard_24word.png\"><br/>24 kelimelik Standart SeedQR</td> </tr> </table>"
+msgid "Examples:"
+msgstr "Örnekler:"
 
 #: docs/seed_qr/README.md
 msgid "`CompactSeedQR` Specification"
@@ -7406,10 +7406,6 @@ msgid "So by using the optimally-efficient Binary encoding, we have made each Co
 msgstr "Yani en verimli olan Binary kodlamasını kullanarak her CompactSeedQR'ı, Standart SeedQR karşılığından bir boy küçük yaptık."
 
 #: docs/seed_qr/README.md
-msgid "Examples: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/vector4_compact_12word.png\"><br/>12-word CompactSeedQR</td> <td align=\"center\"><img src=\"img/vector1_compact_24word.png\"><br/>24-word CompactSeedQR</td> </tr> </table>"
-msgstr "Örnekler: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/vector4_compact_12word.png\"><br/>12 kelimelik CompactSeedQR</td> <td align=\"center\"><img src=\"img/vector1_compact_24word.png\"><br/>24 kelimelik CompactSeedQR</td> </tr> </table>"
-
-#: docs/seed_qr/README.md
 msgid "Standard SeedQR vs CompactSeedQR"
 msgstr "Standart SeedQR ve CompactSeedQR karşılaştırması"
 
@@ -7418,12 +7414,12 @@ msgid "Here are the two formats side-by-side."
 msgstr "İki biçim yan yana."
 
 #: docs/seed_qr/README.md
-msgid "The same 12-word seed in each format: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/vector4_standard_12word.png\"><br/>Standard SeedQR (25x25)</td> <td align=\"center\"><img src=\"img/vector4_compact_12word.png\"><br/>CompactSeedQR (21x21)</td> </tr> </table>"
-msgstr "Her iki biçimde aynı 12 kelimelik tohum: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/vector4_standard_12word.png\"><br/>Standart SeedQR (25x25)</td> <td align=\"center\"><img src=\"img/vector4_compact_12word.png\"><br/>CompactSeedQR (21x21)</td> </tr> </table>"
+msgid "The same 12-word seed in each format:"
+msgstr "Her iki biçimde aynı 12 kelimelik tohum:"
 
 #: docs/seed_qr/README.md
-msgid "The same 24-word seed in each format: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/vector1_standard_24word.png\"><br/>Standard SeedQR (29x29)</td> <td align=\"center\"><img src=\"img/vector1_compact_24word.png\"><br/>CompactSeedQR (25x25)</td> </tr> </table>"
-msgstr "Her iki biçimde aynı 24 kelimelik tohum: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/vector1_standard_24word.png\"><br/>Standart SeedQR (29x29)</td> <td align=\"center\"><img src=\"img/vector1_compact_24word.png\"><br/>CompactSeedQR (25x25)</td> </tr> </table>"
+msgid "The same 24-word seed in each format:"
+msgstr "Her iki biçimde aynı 24 kelimelik tohum:"
 
 #: docs/seed_qr/README.md
 msgid "Since the goal of the SeedQR concept is to make it easy to transcribe by hand, it's natural to assume that the CompactSeedQR is better."

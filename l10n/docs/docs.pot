@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 01:55+0000\n"
+"POT-Creation-Date: 2026-12-28 01:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7998,7 +7998,7 @@ msgid "Looking back at the QR code capacity chart for Numeric data, we know exac
 msgstr ""
 
 #: docs/seed_qr/README.md
-msgid "Examples: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/standard_12word.png\"><br/>12-word Standard SeedQR</td> <td align=\"center\"><img src=\"img/vector1_standard_24word.png\"><br/>24-word Standard SeedQR</td> </tr> </table>"
+msgid "Examples:"
 msgstr ""
 
 #. heading
@@ -8054,10 +8054,6 @@ msgstr ""
 msgid "So by using the optimally-efficient Binary encoding, we have made each CompactSeedQR one size smaller than its Standard SeedQR counterpart."
 msgstr ""
 
-#: docs/seed_qr/README.md
-msgid "Examples: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/vector4_compact_12word.png\"><br/>12-word CompactSeedQR</td> <td align=\"center\"><img src=\"img/vector1_compact_24word.png\"><br/>24-word CompactSeedQR</td> </tr> </table>"
-msgstr ""
-
 #. heading
 #: docs/seed_qr/README.md
 msgid "Standard SeedQR vs CompactSeedQR"
@@ -8068,11 +8064,11 @@ msgid "Here are the two formats side-by-side."
 msgstr ""
 
 #: docs/seed_qr/README.md
-msgid "The same 12-word seed in each format: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/vector4_standard_12word.png\"><br/>Standard SeedQR (25x25)</td> <td align=\"center\"><img src=\"img/vector4_compact_12word.png\"><br/>CompactSeedQR (21x21)</td> </tr> </table>"
+msgid "The same 12-word seed in each format:"
 msgstr ""
 
 #: docs/seed_qr/README.md
-msgid "The same 24-word seed in each format: <table align=\"center\"> <tr> <td align=\"center\"><img src=\"img/vector1_standard_24word.png\"><br/>Standard SeedQR (29x29)</td> <td align=\"center\"><img src=\"img/vector1_compact_24word.png\"><br/>CompactSeedQR (25x25)</td> </tr> </table>"
+msgid "The same 24-word seed in each format:"
 msgstr ""
 
 #: docs/seed_qr/README.md

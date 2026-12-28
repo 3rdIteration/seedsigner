@@ -165,7 +165,7 @@ def transform(markdown: str, translate) -> str:
                 text = f"![{alt}]({image[2]})"
             elif is_translatable(text):
                 text = translate(text, "text")
-            out.append(lead + text)
+            out.append((lead + text).rstrip())
         block = None
 
     for line in markdown.splitlines():
@@ -188,7 +188,9 @@ def transform(markdown: str, translate) -> str:
             in_html = False
             out.append(line)
             continue
-        if in_html or (not block and re.match(r"<(?!https?:)[!/a-zA-Z]", body)):
+        # Any HTML starts a block; a table or div does so even right below a line of text
+        if in_html or re.match(r"<(table|div)\b" if block else r"<(?!https?:)[!/a-zA-Z]", body):
+            flush()
             in_html = True
             out.append(line)
             continue
@@ -234,7 +236,7 @@ def transform(markdown: str, translate) -> str:
             block = [prefix, body, prefix.count(">")]
         # Trailing spaces only matter when another line follows
     flush()
-    return re.sub(r"[ \t]+$", "", "\n".join(out), flags=re.M) + "\n"
+    return "\n".join(out) + "\n"
 
 
 def heading_id(text: str) -> str:
@@ -586,7 +588,8 @@ def stage_locale(docs: Path, out: Path, locale: str) -> int:
 
         notices = []
         if translated:
-            english = "{{ site.i18n_root }}/" + relative.with_suffix(".html").as_posix().replace("README.html", "")
+            english = "{{ site.i18n_root }}/" + relative.with_suffix(".html").as_posix()
+            english = english.replace("}}/README.html", "}}/")     # the home page
             notices.append(tr(SITE_STRINGS["ai_notice"]).replace("ENGLISH_PAGE", english))
         if all(m in done for m in messages):
             complete += 1

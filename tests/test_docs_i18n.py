@@ -30,10 +30,15 @@ def test_untranslated_round_trip_loses_nothing(page):
 
 def test_code_blocks_are_never_offered_for_translation():
     seen = []
-    markdown = f"Write this down:\n\n```\n{MNEMONIC}\n```\n\n1. Then\n   continue.\n"
+    markdown = f"Write this down:\n\n```\n{MNEMONIC}  \n```\n\n1. Then\n   continue.\n"
     result = docs_i18n.transform(markdown, lambda text, kind: seen.append(text) or "X")
     assert seen == ["Write this down:", "Then continue."]
-    assert MNEMONIC in result
+    assert MNEMONIC + "  \n" in result      # copied as is, spaces included
+
+
+def test_html_table_below_text_stays_a_table():
+    markdown = "Examples:\n<table>\n  <tr><td>12-word</td></tr>\n</table>\n"
+    assert docs_i18n.transform(markdown, lambda text, kind: "X") == markdown.replace("Examples:", "X")
 
 
 def test_changed_mnemonic_words_are_rejected():
