@@ -2,6 +2,8 @@ import json
 
 import pytest
 
+import base  # noqa: F401  (mocks the hardware modules; must come before any seedsigner import)
+
 from seedsigner.views import smartcard_views
 
 
