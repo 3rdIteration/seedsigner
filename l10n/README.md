@@ -76,7 +76,11 @@ default, at the root; the others are in a folder each (`/es/`, `/ja/`, ...).
   (`SITE_STRINGS["ai_notice"]` in `tools/docs_i18n.py`).
 
 
-To translate more pages, copy the `msgid`s from `docs.pot` into the locale's `.po` file.
+To translate new text, copy the `msgid`s from `docs.pot` into the locale's `.po` file.
+
+The SeedSigner OS pages and their translations live in the `seedsigner-os` repository (`docs/`
+and `docs/l10n/`), maintained with `python tools/docs_i18n.py extract --docs <path to its docs>`.
+They reach the site when the pinned `seedsigner-os` commit moves.
 
 
 ## "Wrapping" text for translation

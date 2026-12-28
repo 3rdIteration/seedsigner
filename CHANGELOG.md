@@ -9,7 +9,7 @@ Entries marked "(SeedSigner official)" originate from the upstream project, whil
 - Translations: the fork's strings now cover all 25 languages, including Hungarian, Slovenian, Swahili and Ukrainian added by SeedSigner 0.8.8. About 820 strings that were always shown in English can now be translated
 - Text that is too long for the screen is shrunk to fit instead of running off the edge or behind the buttons
 - PSBT risk warnings are shown one per screen; with several at once, all but the first used to be cut off
-- The documentation site has a language menu. The home page, navigation and all ten quick starts are translated into 25 languages, with screenshots in each language; the other pages are still in English
+- The documentation site has a language menu. Every page in this repository is translated into 25 languages (AI generated, and marked as such), with screenshots in each language
 - Known gap: the per-file detail lines in the Luckfox Build Tools reports are still in English
 
 ## 2026-10-06 - SeSi-0.8.7+ShSi-B13 (smartcard fork)
