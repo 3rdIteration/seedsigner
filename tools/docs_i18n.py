@@ -483,7 +483,8 @@ def cmd_check(args) -> int:
             english = {part for match in BOLD_RE.finditer(source) for part in match[1].split(ARROW)}
             for match in BOLD_RE.finditer(translated):
                 unknown = [p for p in match[1].split(ARROW) if p in english and p not in ui and is_translatable(p)]
-                if ARROW in match[1] and unknown:
+                # A path without any label, like "initramfs → rootfs", isn't a menu
+                if ARROW in match[1] and unknown and any(p in ui for p in match[1].split(ARROW)):
                     errors.append(f"left in English but not an on-screen label: {unknown}")
             for error in errors:
                 print(f"ERROR {locale}: {error}\n    {source[:100]}")
