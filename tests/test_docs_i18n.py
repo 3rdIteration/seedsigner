@@ -41,6 +41,10 @@ def test_html_table_below_text_stays_a_table():
     assert docs_i18n.transform(markdown, lambda text, kind: "X") == markdown.replace("Examples:", "X")
 
 
+def test_pipes_in_text_cannot_start_a_table():
+    assert docs_i18n.escape_pipes(r"magic | count, `a|b`, c \| d") == r"magic \| count, `a|b`, c \| d"
+
+
 def test_changed_mnemonic_words_are_rejected():
     words = docs_i18n.mnemonic_words()
     source = f"For example {MNEMONIC}."

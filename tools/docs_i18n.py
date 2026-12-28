@@ -243,7 +243,8 @@ def heading_id(text: str) -> str:
     """The id kramdown (GFM) gives an English heading."""
     text = TARGET_RE.sub("]", text)
     text = re.sub(r"[\[\]*`]", "", text)
-    text = re.sub(r"[^\w\- ]", "", text.strip().lower())
+    # \ufe0f, the emoji style mark, is kept by kramdown too
+    text = re.sub(r"[^\w\- \ufe0f]", "", text.strip().lower())
     return text.replace(" ", "-")
 
 
@@ -497,6 +498,8 @@ def fix_target(target: str, page: Path, docs: Path, locale: str, localize_images
     """Point a link in a translated page at a file only the English site carries."""
     if re.match(r"[a-z][a-z0-9+.-]*:|#|/|\{", target):
         return target
+    # GitHub's ?raw=true would be part of the file name on the site
+    target = target.removesuffix("?raw=true")
     path, _sep, _fragment = target.partition("#")
     resolved = Path(os.path.normpath(page.parent / path))
     if locale == "en" and not resolved.is_dir():
@@ -539,6 +542,15 @@ def title_pages(entries: list, docs: Path):
         title_pages(entry.get("pages", []), docs)
 
 
+def escape_pipes(text: str) -> str:
+    """Escape the pipes that aren't in code."""
+    out, end = "", 0
+    for code in CODE_RE.finditer(text):
+        out += re.sub(r"(?<!\\)\|", r"\\|", text[end:code.start()]) + code[0]
+        end = code.end()
+    return out + re.sub(r"(?<!\\)\|", r"\\|", text[end:])
+
+
 def add_notices(text: str, notices: list) -> str:
     """Put the notices right below the page's title."""
     title = re.match(r"\s*#{1,2}\s[^\n]*\n(\{:[^\n]*\n)?", text)
@@ -578,6 +590,10 @@ def stage_locale(docs: Path, out: Path, locale: str) -> int:
                 ids[anchor] = ids.get(anchor, -1) + 1
                 number = f"-{ids[anchor]}" if ids[anchor] else ""
                 result += f'\n{{: id="{anchor}{number}"}}'
+            elif kind == "text":
+                # A bare | on the one line a paragraph becomes here would make it a table
+                if "|" in CODE_RE.sub("", result):
+                    result = escape_pipes(result)
             return result
 
         if translated:
