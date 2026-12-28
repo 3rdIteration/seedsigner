@@ -28,13 +28,13 @@ cd seedsigner-os
 
 export DOCKER_DEFAULT_PLATFORM=linux/amd64
 export BOARD_TYPE=pi0
-export RELEASE_TAG=x.y.z          # e.g. 0.8.7
+export RELEASE_TAG=SeSi-x.y.z+ShSi-Bnn   # e.g. SeSi-0.8.7+ShSi-B13
 
 git checkout $RELEASE_TAG
 git submodule init
 git submodule update
 
-SS_ARGS="--$BOARD_TYPE --app-repo=https://github.com/3rdIteration/seedsigner --smartcard" \
+SS_ARGS="--$BOARD_TYPE --app-repo=https://github.com/3rdIteration/seedsigner --app-branch=$RELEASE_TAG --smartcard" \
   docker compose up --force-recreate --build
 ```
 
@@ -44,11 +44,11 @@ A build takes roughly 25 minutes to 2.5 hours and needs 20–30 GB of free disk 
 
 | Board | Image name | Build option |
 |---|---|---|
-| Raspberry Pi Zero / Zero W | `seedsigner_os.<tag>.pi0.img` | `--pi0` |
-| Raspberry Pi 2 Model B | `seedsigner_os.<tag>.pi2.img` | `--pi2` |
-| Raspberry Pi Zero 2 W / Pi 3 | `seedsigner_os.<tag>.pi02w.img` | `--pi02w` |
-| Raspberry Pi 4 Model B | `seedsigner_os.<tag>.pi4.img` | `--pi4` |
-| La Frite (AML-S805X-AC) | `seedsigner_os.<tag>.lafrite.img` | `--lafrite` |
+| Raspberry Pi Zero / Zero W | `seedsigner_os.<tag>_.pi0-smartcard.img` | `--pi0 --smartcard` |
+| Raspberry Pi 2 Model B | `seedsigner_os.<tag>_.pi2-smartcard.img` | `--pi2 --smartcard` |
+| Raspberry Pi Zero 2 W / Pi 3 | `seedsigner_os.<tag>_.pi02w-smartcard.img` | `--pi02w --smartcard` |
+| Raspberry Pi 4 Model B | `seedsigner_os.<tag>_.pi4-smartcard.img` | `--pi4 --smartcard` |
+| La Frite (AML-S805X-AC) | `seedsigner_os.<tag>_.lafrite-smartcard.img` | `--lafrite --smartcard` |
 | Luckfox Pico (Mini / Pro Max / Pi) | `opt/luckfox/build-output/` | `--luckfox --model mini\|max\|pi\|both` |
 
 ## Build variants
