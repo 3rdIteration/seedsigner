@@ -8155,14 +8155,17 @@ def _javacard_platform_key() -> str:
 
 
 def _validate_javacard_aid(value) -> str | None:
+    """Return the package AID as uppercase hex, or None if it can't be used.
+
+    An AID is 5-16 bytes. The build appends a byte ("00") to form the applet instance
+    AID, so the package AID can be 15 at most.
+    """
     if not isinstance(value, str):
         return None
     cleaned = value.strip()
     if cleaned.lower().startswith("0x"):
         cleaned = cleaned[2:]
-    if len(cleaned) != 32:
-        return None
-    if not re.fullmatch(r"[0-9a-fA-F]+", cleaned):
+    if not re.fullmatch(r"(?:[0-9a-fA-F]{2}){5,15}", cleaned):
         return None
     return cleaned.upper()
 
@@ -8176,7 +8179,7 @@ def _validate_javacard_version(value) -> str | None:
     return None
 
 
-def _load_javacard_build_config(microsd_dir: Path) -> dict:
+def _load_javacard_build_config(microsd_dir: Path, rejected: list = None) -> dict:
     """Return a safe build config from an allowlisted microSD parameter file.
 
     Only the keys ``applets`` (a list of known applet names) and ``overrides``
@@ -8184,6 +8187,9 @@ def _load_javacard_build_config(microsd_dir: Path) -> dict:
     and a missing or malformed file falls back to building every applet with its
     trusted defaults. The returned dict maps applet name -> spec dict and never
     contains user-controlled paths or tasks.
+
+    ``rejected`` collects the names of the applets to be built that have an invalid
+    ``aid`` or ``version``. Those keep the default value.
     """
     config = {name: dict(spec) for name, spec in _JAVACARD_APPLETS.items()}
 
@@ -8216,6 +8222,9 @@ def _load_javacard_build_config(microsd_dir: Path) -> dict:
             version = _validate_javacard_version(ov.get("version"))
             if version is not None:
                 spec["version"] = version
+            invalid = ("aid" in ov and aid is None) or ("version" in ov and version is None)
+            if rejected is not None and invalid and name in selected:
+                rejected.append(name)
 
     return {name: spec for name, spec in config.items() if name in selected}
 
@@ -8266,10 +8275,26 @@ class ToolsDIYBuildAppletsView(View):
         from seedsigner.gui.screens.screen import LoadingScreenThread
         from seedsigner.hardware.microsd import MicroSD
 
+        microsd_dir = MicroSD.get_microsd_dir()
+
+        rejected = []
+        config = _load_javacard_build_config(microsd_dir, rejected)
+        if rejected:
+            # Don't let a typo pass for a custom build
+            ret = self.run_screen(
+                WarningScreen,
+                title=_("Warning"),
+                status_headline=None,
+                # TRANSLATOR_NOTE: {} is one or more smartcard applet names from the user's build settings file
+                text=_("Invalid ID or version for {}. Using the default.").format(", ".join(rejected)),
+                show_back_button=True,
+                button_data=[ButtonOption("Continue")],
+            )
+            if ret == RET_CODE__BACK_BUTTON:
+                return Destination(BackStackView)
+
         self.loading_screen = LoadingScreenThread(text=_("Building Applets") + "\n\n\n\n\n\n" + _("(This takes a while)"))
         self.loading_screen.start()
-
-        microsd_dir = MicroSD.get_microsd_dir()
 
         # Output goes to the microSD javacard-cap dir (user-writable, no sudo).
         cap_dir = microsd_dir / "javacard-cap"
@@ -8279,7 +8304,6 @@ class ToolsDIYBuildAppletsView(View):
             pass
 
         platform_key = _javacard_platform_key()
-        config = _load_javacard_build_config(microsd_dir)
         build_xml = _generate_javacard_build_xml(config, platform_key, cap_dir)
 
         # Write the generated (trusted) build file to a TEMP location. We never

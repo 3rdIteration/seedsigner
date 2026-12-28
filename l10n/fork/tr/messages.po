@@ -9284,3 +9284,6 @@ msgstr ""
 "Devam etmek için MicroSD\n"
 "kartı çıkarmalısınız."
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "{} için geçersiz ID veya sürüm. Varsayılan kullanılacak."
+

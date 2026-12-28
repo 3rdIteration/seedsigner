@@ -8917,3 +8917,6 @@ msgstr "Andika applet"
 msgid "Reboot to flash mode"
 msgstr "Washa katika hali ya flash"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "ID au toleo batili kwa {}. Chaguo-msingi litatumika."
+

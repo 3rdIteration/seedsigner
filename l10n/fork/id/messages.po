@@ -8985,3 +8985,6 @@ msgstr "Mulai ulang ke mode flash"
 msgid "Current network setting ({network}) doesn't match {derivation_path}."
 msgstr "Pengaturan jaringan saat ini ({network}) tidak cocok dengan {derivation_path}."
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "ID atau versi tidak valid untuk {}. Nilai bawaan digunakan."
+

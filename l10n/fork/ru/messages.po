@@ -9287,3 +9287,6 @@ msgstr ""
 "Извлеките карту MicroSD,\n"
 "чтобы продолжить."
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "Неверный ID или версия для {}. Используется значение по умолчанию."
+

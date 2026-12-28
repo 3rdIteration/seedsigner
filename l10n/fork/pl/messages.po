@@ -8993,3 +8993,6 @@ msgstr "Restart do trybu flash"
 msgid "Current network setting ({network}) doesn't match {derivation_path}."
 msgstr "Bieżące ustawienie sieci ({network}) nie pasuje do {derivation_path}."
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "Nieprawidłowy ID lub wersja: {}. Użyta zostanie wartość domyślna."
+

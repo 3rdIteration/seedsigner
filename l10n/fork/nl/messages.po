@@ -8906,3 +8906,6 @@ msgstr "Applet flashen"
 msgid "Reboot to flash mode"
 msgstr "Herstart naar flashmodus"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "Ongeldige ID of versie voor {}. De standaard wordt gebruikt."
+

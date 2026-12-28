@@ -237,7 +237,7 @@ ignored and a missing/malformed file builds every applet with its defaults:
 ```
 
 - `applets`: a list of known applet names to build (unknown names are dropped).
-- `overrides`: per-applet `aid` (32 hex chars) and `version` (`N.N`) only.
+- `overrides`: per-applet `aid` (10–30 hex chars) and `version` (`N.N`) only.
   Paths such as `sources`/`jckit` cannot be overridden and are always the trusted
   values from the SeedSigner image.
 

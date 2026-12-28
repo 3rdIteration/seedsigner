@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner 0.8.8\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 15:17+0000\n"
+"POT-Creation-Date: 2026-12-28 13:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -8408,6 +8408,11 @@ msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py
 msgid "Loaded keys cleared."
+msgstr ""
+
+#. {} is one or more smartcard applet names from the user's build settings file
+#: src/seedsigner/views/smartcard_views.py
+msgid "Invalid ID or version for {}. Using the default."
 msgstr ""
 
 #: src/seedsigner/views/smartcard_views.py

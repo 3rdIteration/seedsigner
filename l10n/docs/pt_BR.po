@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 02:02+0000\n"
+"POT-Creation-Date: 2026-12-28 13:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -3783,8 +3783,8 @@ msgid "To customise the build, place a strictly-validated `javacard-build.json` 
 msgstr "Para personalizar o build, coloque um `javacard-build.json`, que passa por validação estrita, na raiz do MicroSD:"
 
 #: docs/javacard_applets.md
-msgid "Only `applets` (a list of known names) and per-applet `aid` (32 hex chars) / `version` (`N.N`) are honoured. Unknown names are dropped; `sources`/`jckit` paths cannot be overridden."
-msgstr "Apenas `applets` (uma lista de nomes conhecidos) e, por applet, `aid` (32 caracteres hexadecimais) / `version` (`N.N`) são considerados. Nomes desconhecidos são descartados; os caminhos `sources`/`jckit` não podem ser substituídos."
+msgid "Only `applets` (a list of known names) and per-applet `aid` (10–30 hex chars) / `version` (`N.N`) are honoured. Unknown names are dropped; `sources`/`jckit` paths cannot be overridden."
+msgstr "Apenas `applets` (uma lista de nomes conhecidos) e, por applet, `aid` (10–30 caracteres hexadecimais) / `version` (`N.N`) são considerados. Nomes desconhecidos são descartados; os caminhos `sources`/`jckit` não podem ser substituídos."
 
 #: docs/javacard_applets.md
 msgid "Buildable variants include **THD89** versions for that secure element. The output CAPs are named e.g. `SeedKeeper-built-0.2.cap`, `SatoChip-built-0.12.cap`, `SatoDime-built-0.1.2.cap`."
@@ -8520,8 +8520,8 @@ msgid "`applets`: a list of known applet names to build (unknown names are dropp
 msgstr "`applets`: uma lista de nomes de applets conhecidos a compilar (nomes desconhecidos são descartados)."
 
 #: docs/smartcard_support_installation.md
-msgid "`overrides`: per-applet `aid` (32 hex chars) and `version` (`N.N`) only. Paths such as `sources`/`jckit` cannot be overridden and are always the trusted values from the SeedSigner image."
-msgstr "`overrides`: apenas `aid` (32 caracteres hexadecimais) e `version` (`N.N`) por applet. Caminhos como `sources`/`jckit` não podem ser substituídos e são sempre os valores confiáveis da imagem do SeedSigner."
+msgid "`overrides`: per-applet `aid` (10–30 hex chars) and `version` (`N.N`) only. Paths such as `sources`/`jckit` cannot be overridden and are always the trusted values from the SeedSigner image."
+msgstr "`overrides`: apenas `aid` (10–30 caracteres hexadecimais) e `version` (`N.N`) por applet. Caminhos como `sources`/`jckit` não podem ser substituídos e são sempre os valores confiáveis da imagem do SeedSigner."
 
 #: docs/smartcard_support_installation.md
 msgid "OpenCT and Generic/Old Blue \"Sim Readers\" (Optional: Get a more modern Smart Card reader if possible... )"

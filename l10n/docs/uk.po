@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 02:02+0000\n"
+"POT-Creation-Date: 2026-12-28 13:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -3783,8 +3783,8 @@ msgid "To customise the build, place a strictly-validated `javacard-build.json` 
 msgstr "Щоб налаштувати збірку, покладіть у корінь MicroSD файл `javacard-build.json`, який проходить сувору перевірку:"
 
 #: docs/javacard_applets.md
-msgid "Only `applets` (a list of known names) and per-applet `aid` (32 hex chars) / `version` (`N.N`) are honoured. Unknown names are dropped; `sources`/`jckit` paths cannot be overridden."
-msgstr "Враховуються лише `applets` (список відомих назв) та `aid` (32 шістнадцяткові символи) / `version` (`N.N`) для кожного аплета. Невідомі назви відкидаються; шляхи `sources`/`jckit` перевизначити не можна."
+msgid "Only `applets` (a list of known names) and per-applet `aid` (10–30 hex chars) / `version` (`N.N`) are honoured. Unknown names are dropped; `sources`/`jckit` paths cannot be overridden."
+msgstr "Враховуються лише `applets` (список відомих назв) та `aid` (10–30 шістнадцяткових символів) / `version` (`N.N`) для кожного аплета. Невідомі назви відкидаються; шляхи `sources`/`jckit` перевизначити не можна."
 
 #: docs/javacard_applets.md
 msgid "Buildable variants include **THD89** versions for that secure element. The output CAPs are named e.g. `SeedKeeper-built-0.2.cap`, `SatoChip-built-0.12.cap`, `SatoDime-built-0.1.2.cap`."
@@ -8520,8 +8520,8 @@ msgid "`applets`: a list of known applet names to build (unknown names are dropp
 msgstr "`applets`: список відомих назв аплетів, які треба зібрати (невідомі назви відкидаються)."
 
 #: docs/smartcard_support_installation.md
-msgid "`overrides`: per-applet `aid` (32 hex chars) and `version` (`N.N`) only. Paths such as `sources`/`jckit` cannot be overridden and are always the trusted values from the SeedSigner image."
-msgstr "`overrides`: лише `aid` (32 шістнадцяткові символи) та `version` (`N.N`) для кожного аплета. Такі шляхи, як `sources`/`jckit`, перевизначити не можна: для них завжди беруться довірені значення з образу SeedSigner."
+msgid "`overrides`: per-applet `aid` (10–30 hex chars) and `version` (`N.N`) only. Paths such as `sources`/`jckit` cannot be overridden and are always the trusted values from the SeedSigner image."
+msgstr "`overrides`: лише `aid` (10–30 шістнадцяткових символів) та `version` (`N.N`) для кожного аплета. Такі шляхи, як `sources`/`jckit`, перевизначити не можна: для них завжди беруться довірені значення з образу SeedSigner."
 
 #: docs/smartcard_support_installation.md
 msgid "OpenCT and Generic/Old Blue \"Sim Readers\" (Optional: Get a more modern Smart Card reader if possible... )"

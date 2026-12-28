@@ -8679,3 +8679,6 @@ msgstr "Εγγραφή applet"
 msgid "Reboot to flash mode"
 msgstr "Επανεκκίνηση σε flash"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "Μη έγκυρο ID ή έκδοση για {}. Χρήση προεπιλογής."
+

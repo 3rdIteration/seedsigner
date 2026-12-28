@@ -8953,3 +8953,6 @@ msgstr "Restart do režimu flash"
 msgid "Current network setting ({network}) doesn't match {derivation_path}."
 msgstr "Aktuální nastavení sítě ({network}) neodpovídá {derivation_path}."
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "Neplatné ID nebo verze pro {}. Použije se výchozí hodnota."
+

@@ -8891,3 +8891,6 @@ msgstr "Applet flashelése"
 msgid "Reboot to flash mode"
 msgstr "Újraindítás flash módba"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "Érvénytelen azonosító vagy verzió: {}. Az alapértelmezett lesz használva."
+

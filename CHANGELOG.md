@@ -10,6 +10,7 @@ Entries marked "(SeedSigner official)" originate from the upstream project, whil
 - Text that is too long for the screen is shrunk to fit instead of running off the edge or behind the buttons
 - PSBT risk warnings are shown one per screen; with several at once, all but the first used to be cut off
 - The documentation site has a language menu. Every page in this repository is translated into 25 languages (AI generated, and marked as such), with screenshots in each language
+- Build Applets: custom applet IDs in `javacard-build.json` work now (10-30 hex characters; only IDs too long to work were accepted before), and an invalid ID or version shows a warning
 - Known gap: the per-file detail lines in the Luckfox Build Tools reports are still in English
 
 ## 2026-10-06 - SeSi-0.8.7+ShSi-B13 (smartcard fork)

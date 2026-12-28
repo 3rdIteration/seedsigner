@@ -8683,3 +8683,6 @@ msgstr "刷写小程序"
 msgid "Reboot to flash mode"
 msgstr "重启到刷写模式"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "{} 的 ID 或版本无效。将使用默认值。"
+

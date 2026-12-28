@@ -176,7 +176,7 @@ where **Install Applet** can then flash them.
   }
   ```
 
-  Only `applets` (a list of known names) and per-applet `aid` (32 hex chars) / `version`
+  Only `applets` (a list of known names) and per-applet `aid` (10–30 hex chars) / `version`
   (`N.N`) are honoured. Unknown names are dropped; `sources`/`jckit` paths cannot be
   overridden.
 

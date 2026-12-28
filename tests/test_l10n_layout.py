@@ -15,6 +15,13 @@ from seedsigner.gui.screens.settings_screens import SettingsEntryUpdateSelection
 from seedsigner.models.psbt_parser import RiskWarning
 from seedsigner.views import psbt_views
 
+
+@pytest.fixture(autouse=True)
+def english(monkeypatch):
+    """These compare with the English text, whatever language an earlier test left active."""
+    monkeypatch.setenv("LANGUAGE", "en")
+
+
 LONG_TEXT = "Dieser Text ist deutlich länger als das englische Original und braucht mehr Platz."
 
 

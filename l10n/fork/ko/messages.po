@@ -8905,3 +8905,6 @@ msgstr "애플릿 기록"
 msgid "Reboot to flash mode"
 msgstr "플래시 모드로 재부팅"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "{}의 ID 또는 버전이 잘못되었습니다. 기본값을 사용합니다."
+

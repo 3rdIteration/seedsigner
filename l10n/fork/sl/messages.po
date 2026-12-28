@@ -8666,3 +8666,6 @@ msgstr "Zapiši applet"
 msgid "Reboot to flash mode"
 msgstr "Zaženi v načinu flash"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "Neveljaven ID ali različica za {}. Uporabljena bo privzeta vrednost."
+

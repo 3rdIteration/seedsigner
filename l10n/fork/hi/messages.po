@@ -8684,3 +8684,6 @@ msgstr "ऐपलेट फ़्लैश करें"
 msgid "Reboot to flash mode"
 msgstr "फ़्लैश मोड में रीबूट"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "{} के लिए अमान्य ID या वर्ज़न। डिफ़ॉल्ट का उपयोग होगा।"
+

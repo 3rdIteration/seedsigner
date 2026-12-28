@@ -8671,3 +8671,6 @@ msgstr "Прошити аплет"
 msgid "Reboot to flash mode"
 msgstr "Перезапуск у режим прошивки"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "Недійсний ID або версія для {}. Буде використано типове значення."
+

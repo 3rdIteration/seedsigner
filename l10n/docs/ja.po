@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 02:02+0000\n"
+"POT-Creation-Date: 2026-12-28 13:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -3783,8 +3783,8 @@ msgid "To customise the build, place a strictly-validated `javacard-build.json` 
 msgstr "ビルドをカスタマイズするには、厳密に検証される `javacard-build.json` を MicroSD のルートに置きます:"
 
 #: docs/javacard_applets.md
-msgid "Only `applets` (a list of known names) and per-applet `aid` (32 hex chars) / `version` (`N.N`) are honoured. Unknown names are dropped; `sources`/`jckit` paths cannot be overridden."
-msgstr "有効なのは、`applets`（既知の名前のリスト）と、アプレットごとの `aid`（16 進数 32 文字）/ `version`（`N.N`）だけです。不明な名前は無視されます。`sources`/`jckit` のパスは上書きできません。"
+msgid "Only `applets` (a list of known names) and per-applet `aid` (10–30 hex chars) / `version` (`N.N`) are honoured. Unknown names are dropped; `sources`/`jckit` paths cannot be overridden."
+msgstr "有効なのは、`applets`（既知の名前のリスト）と、アプレットごとの `aid`（16 進数 10–30 文字）/ `version`（`N.N`）だけです。不明な名前は無視されます。`sources`/`jckit` のパスは上書きできません。"
 
 #: docs/javacard_applets.md
 msgid "Buildable variants include **THD89** versions for that secure element. The output CAPs are named e.g. `SeedKeeper-built-0.2.cap`, `SatoChip-built-0.12.cap`, `SatoDime-built-0.1.2.cap`."
@@ -8520,8 +8520,8 @@ msgid "`applets`: a list of known applet names to build (unknown names are dropp
 msgstr "`applets`: ビルドする既知のアプレット名のリスト（不明な名前は無視されます）。"
 
 #: docs/smartcard_support_installation.md
-msgid "`overrides`: per-applet `aid` (32 hex chars) and `version` (`N.N`) only. Paths such as `sources`/`jckit` cannot be overridden and are always the trusted values from the SeedSigner image."
-msgstr "`overrides`: アプレットごとの `aid`（16 進数 32 文字）と `version`（`N.N`）のみ。`sources`/`jckit` などのパスは上書きできず、常に SeedSigner イメージの信頼できる値が使われます。"
+msgid "`overrides`: per-applet `aid` (10–30 hex chars) and `version` (`N.N`) only. Paths such as `sources`/`jckit` cannot be overridden and are always the trusted values from the SeedSigner image."
+msgstr "`overrides`: アプレットごとの `aid`（16 進数 10–30 文字）と `version`（`N.N`）のみ。`sources`/`jckit` などのパスは上書きできず、常に SeedSigner イメージの信頼できる値が使われます。"
 
 #: docs/smartcard_support_installation.md
 msgid "OpenCT and Generic/Old Blue \"Sim Readers\" (Optional: Get a more modern Smart Card reader if possible... )"

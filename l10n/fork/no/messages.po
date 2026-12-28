@@ -8932,3 +8932,6 @@ msgstr "Flash applet"
 msgid "Reboot to flash mode"
 msgstr "Start i flash-modus"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "Ugyldig ID eller versjon for {}. Bruker standardverdien."
+

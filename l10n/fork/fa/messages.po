@@ -8906,3 +8906,6 @@ msgstr "فلش اپلت"
 msgid "Reboot to flash mode"
 msgstr "راه‌اندازی در حالت فلش"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "شناسه یا نسخه {} نامعتبر است. مقدار پیش‌فرض استفاده می‌شود."
+

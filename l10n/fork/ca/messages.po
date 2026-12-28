@@ -8679,3 +8679,6 @@ msgstr "Gravar applet"
 msgid "Reboot to flash mode"
 msgstr "Reiniciar en mode flash"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "ID o versió no vàlids per a {}. S'usen els predeterminats."
+

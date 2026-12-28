@@ -8990,3 +8990,6 @@ msgstr "Khởi động lại vào chế độ nạp"
 msgid "Current network setting ({network}) doesn't match {derivation_path}."
 msgstr "Cài đặt mạng hiện tại ({network}) không khớp với {derivation_path}."
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "ID hoặc phiên bản không hợp lệ cho {}. Sẽ dùng giá trị mặc định."
+

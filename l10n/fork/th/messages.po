@@ -8905,3 +8905,6 @@ msgstr "แฟลชแอปเพล็ต"
 msgid "Reboot to flash mode"
 msgstr "รีบูตเข้าโหมดแฟลช"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "ID หรือเวอร์ชันของ {} ไม่ถูกต้อง จะใช้ค่าเริ่มต้น"
+

@@ -9275,3 +9275,6 @@ msgstr ""
 "Devi rimuovere la scheda\n"
 "MicroSD per continuare."
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "ID o versione non validi per {}. Verrà usato il valore predefinito."
+

@@ -8683,3 +8683,6 @@ msgstr "ｱﾌﾟﾚｯﾄを書き込む"
 msgid "Reboot to flash mode"
 msgstr "書き込みﾓｰﾄﾞで再起動"
 
+msgid "Invalid ID or version for {}. Using the default."
+msgstr "{}のIDまたはﾊﾞｰｼﾞｮﾝが無効です。既定値を使います。"
+
