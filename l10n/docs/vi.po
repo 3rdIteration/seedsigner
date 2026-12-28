@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:29+0000\n"
+"POT-Creation-Date: 2026-12-28 01:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: vi\n"
@@ -7856,8 +7856,8 @@ msgid "Raspberry Pi Zero 1.3 (recommended, no WiFi/Bluetooth) — [Crypto Guide 
 msgstr "Raspberry Pi Zero 1.3 (khuyến nghị, không có WiFi/Bluetooth) — [cửa hàng Crypto Guide](https://cryptoguide.tips/product/raspberry-pi-zero-1-3/)"
 
 #: docs/shopping_list.md
-msgid "Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth, can be used but requires disabling hardware)"
-msgstr "Raspberry Pi Zero W hoặc Zero 2 W (có WiFi/Bluetooth, có thể dùng nhưng cần vô hiệu hóa phần cứng này)"
+msgid "Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth; disabling that hardware is optional but recommended)"
+msgstr "Raspberry Pi Zero W hoặc Zero 2 W (có WiFi/Bluetooth; vô hiệu hóa phần cứng này là tùy chọn nhưng được khuyến nghị)"
 
 #: docs/shopping_list.md
 msgid "Raspberry Pi 1 Model B/B+"
@@ -7880,8 +7880,8 @@ msgid "You may need to solder the 40 GPIO pins (20 pins per row) to the Raspberr
 msgstr "Bạn có thể cần hàn 40 chân GPIO (20 chân mỗi hàng) lên bo Raspberry Pi Zero. Nếu bạn không muốn hàn, hầu hết các cửa hàng đều bán loại bo \"with headers\" (có đầu cắm) đã hàn sẵn."
 
 #: docs/shopping_list.md
-msgid "The Pi Zero \"W\" or \"2W\" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards and can optionally [disable the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware)."
-msgstr "Pi Zero \"W\" hoặc \"2W\" thường dễ tìm hơn nhưng có phần cứng wifi/Bluetooth. Bạn vẫn có thể dùng các bo này và có thể tùy chọn [vô hiệu hóa phần cứng wifi/Bluetooth](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware)."
+msgid "The Pi Zero \"W\" or \"2W\" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards: the SeedSigner release images disable wifi/Bluetooth in software by default. [Disabling the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) as well is optional but recommended."
+msgstr "Pi Zero \"W\" hoặc \"2W\" thường dễ tìm hơn nhưng có phần cứng wifi/Bluetooth. Bạn vẫn có thể dùng các bo này: các image phát hành của SeedSigner mặc định tắt wifi/Bluetooth bằng phần mềm. [Vô hiệu hóa cả phần cứng wifi/Bluetooth](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) là tùy chọn nhưng được khuyến nghị."
 
 #: docs/shopping_list.md
 msgid "Raspberry Pi 1 is also compatible, but will require a [hardware modification to the Waveshare LCD Hat](./legacy_hardware.md)."

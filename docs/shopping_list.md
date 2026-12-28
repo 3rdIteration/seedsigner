@@ -10,7 +10,7 @@ The main computing platform and camera are typically used together:
 
 - **Raspberry Pi** (any model with GPIO 40-pin header):
   - Raspberry Pi Zero 1.3 (recommended, no WiFi/Bluetooth) — [Crypto Guide store](https://cryptoguide.tips/product/raspberry-pi-zero-1-3/)
-  - Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth, can be used but requires disabling hardware)
+  - Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth; disabling that hardware is optional but recommended)
   - Raspberry Pi 1 Model B/B+
   - Raspberry Pi 2 Model B
   - Raspberry Pi 3 Model B
@@ -19,7 +19,7 @@ The main computing platform and camera are typically used together:
 
 Notes:
 * You may need to solder the 40 GPIO pins (20 pins per row) to the Raspberry Pi Zero board. If you don't want to solder, most stores offer the board "with headers" already soldered on.
-* The Pi Zero "W" or "2W" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards and can optionally [disable the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware).
+* The Pi Zero "W" or "2W" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards: the SeedSigner release images disable wifi/Bluetooth in software by default. [Disabling the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) as well is optional but recommended.
 * Raspberry Pi 1 is also compatible, but will require a [hardware modification to the Waveshare LCD Hat](./legacy_hardware.md).
 
 - **Luckfox Pico Boards**:

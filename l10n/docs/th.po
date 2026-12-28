@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:29+0000\n"
+"POT-Creation-Date: 2026-12-28 01:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: th\n"
@@ -2516,6 +2516,14 @@ msgstr "ข้อกำหนดรูปแบบ SeedQR"
 #: docs/shopping_list.md
 msgid "Shopping List"
 msgstr "รายการซื้อของ"
+
+#: docs/shopping_list.md
+msgid "Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth; disabling that hardware is optional but recommended)"
+msgstr "Raspberry Pi Zero W หรือ Zero 2 W (มี WiFi/Bluetooth การปิดฮาร์ดแวร์นี้ไม่บังคับแต่แนะนำ)"
+
+#: docs/shopping_list.md
+msgid "The Pi Zero \"W\" or \"2W\" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards: the SeedSigner release images disable wifi/Bluetooth in software by default. [Disabling the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) as well is optional but recommended."
+msgstr "Pi Zero \"W\" หรือ \"2W\" มักหาซื้อได้ง่ายกว่า แต่มีฮาร์ดแวร์ wifi/Bluetooth คุณยังใช้บอร์ดเหล่านี้ได้ เพราะอิมเมจรุ่นเผยแพร่ของ SeedSigner ปิด wifi/Bluetooth ด้วยซอฟต์แวร์ไว้เป็นค่าเริ่มต้น ส่วน[การปิดฮาร์ดแวร์ wifi/Bluetooth ด้วย](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware)นั้นไม่บังคับแต่แนะนำ"
 
 #: docs/smartcard_support_installation.md
 msgid "Smartcard Seed Storage Support"

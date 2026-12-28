@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:29+0000\n"
+"POT-Creation-Date: 2026-12-28 01:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -465,6 +465,10 @@ msgid "A finalized child seed behaves like a normal seed:"
 msgstr "Ein abgeschlossener Child-Seed verhält sich wie ein normaler Seed:"
 
 #: docs/bip85.md
+msgid "**Export xpub**, **Address explorer** and **Sign message** on its options screen"
+msgstr "**Export xpub**, **Address explorer** und **Sign message** auf seinem Optionsbildschirm"
+
+#: docs/bip85.md
 msgid "**Backup seed** (words, SeedQR, or to a SeedKeeper)"
 msgstr "**Backup seed** (Wörter, SeedQR oder auf einen SeedKeeper)"
 
@@ -800,6 +804,14 @@ msgstr "Hinweise"
 #: docs/bip85_gpg_version_history.md
 msgid "**v0 was never released** — no tagged release or public build contains it. The compatible bipsea test vectors were generated starting from v1."
 msgstr "**v0 wurde nie veröffentlicht** — kein getaggtes Release und kein öffentlicher Build enthält diese Version. Die kompatiblen bipsea-Testvektoren wurden ab v1 erzeugt."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**v2 → v3 is a breaking change for ECC keys** — the app number changed from `828365'` to `828366'` and key_type codes were remapped. RSA keys were unaffected (still `[0, bits, idx]`)."
+msgstr "**v2 → v3 ist eine inkompatible Änderung für ECC-Schlüssel** — die App-Nummer änderte sich von `828365'` zu `828366'`, und die key_type-Codes wurden neu zugeordnet. RSA-Schlüssel waren nicht betroffen (weiterhin `[0, bits, idx]`)."
+
+#: docs/bip85_gpg_version_history.md
+msgid "**v3 → v4 is a breaking change for RSA keys** — the `0'` RSA key_type discriminator is dropped, restoring the BIP85-spec path `[bits, idx]`. ECC keys are unaffected. Restored via the metadata auto-select feature."
+msgstr "**v3 → v4 ist eine inkompatible Änderung für RSA-Schlüssel** — das RSA-Unterscheidungsmerkmal `0'` für key_type entfällt, womit der Pfad gemäß BIP85-Spezifikation `[bits, idx]` wiederhergestellt ist. ECC-Schlüssel sind nicht betroffen. Die Wiederherstellung erfolgt über die automatische Auswahl anhand der Metadaten."
 
 #: docs/bip85_gpg_version_history.md
 msgid "**Upstream SeedSigner (v0.8.7)** does **not** contain any GPG support. All versions described above are on the [3rdIteration](https://github.com/3rdIteration/SeedSigner) fork."
@@ -1771,6 +1783,10 @@ msgid "SeedSigner supports loading of [Electrum's SegWit seed phrases](https://e
 msgstr "SeedSigner kann [SegWit-Seed-Phrasen von Electrum](https://electrum.readthedocs.io/en/latest/seedphrase.html#electrum-seed-version-system) laden. Dies gilt als erweiterte Funktion und ist standardmäßig deaktiviert."
 
 #: docs/electrum.md
+msgid "To load an Electrum SegWit seed phrase, first enable Electrum seed support with **Settings → Advanced → Electrum seeds**. After this option is enabled, the user will now be able to enter an Electrum seed phrase by selecting \"Enter Electrum seed\" in the Load Seed screen."
+msgstr "Um eine SegWit-Seed-Phrase von Electrum zu laden, aktiviere zuerst die Unterstützung für Electrum-Seeds mit **Settings → Advanced → Electrum seeds**. Danach kannst du eine Electrum-Seed-Phrase eingeben, indem du auf dem Bildschirm „Load Seed“ „Enter Electrum seed“ wählst."
+
+#: docs/electrum.md
 msgid "Some SeedSigner functionality is deliberately disabled when using an Electrum mnemonic:"
 msgstr "Einige Funktionen von SeedSigner sind bei Verwendung einer Electrum-Mnemonic absichtlich deaktiviert:"
 
@@ -2027,6 +2043,10 @@ msgid "Liquid?"
 msgstr "Liquid?"
 
 #: docs/gpg_tools.md
+msgid "SeedSigner includes tools to interact with GPG. They need `gpg2` on the host system. **Tools → GPG Tools → Import Keys → Private Key → Derive BIP85** deterministically derives a keypair (e.g. NIST P-256, Brainpool P-256, RSA 2048, RSA 3072, RSA 4096, or secp256k1) from a selected seed using [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki#user-content-RSA_GPG) and imports it into GPG. If multiple seeds are loaded, SeedSigner will prompt you to choose which seed to use. Selecting RSA 2048, RSA 3072, or RSA 4096 displays a warning that generation on a Pi Zero may take about 3 minutes, 15 minutes, or an hour respectively; NIST or Brainpool keys are faster and smaller."
+msgstr "SeedSigner enthält Tools für die Arbeit mit GPG. Sie benötigen `gpg2` auf dem Hostsystem. **Tools → GPG Tools → Import Keys → Private Key → Derive BIP85** leitet mit [BIP85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki#user-content-RSA_GPG) deterministisch ein Schlüsselpaar (z. B. NIST P-256, Brainpool P-256, RSA 2048, RSA 3072, RSA 4096 oder secp256k1) aus einem ausgewählten Seed ab und importiert es in GPG. Sind mehrere Seeds geladen, fragt SeedSigner, welcher Seed verwendet werden soll. Bei der Auswahl von RSA 2048, RSA 3072 oder RSA 4096 erscheint eine Warnung, dass die Erzeugung auf einem Pi Zero etwa 3 Minuten, 15 Minuten bzw. eine Stunde dauern kann; NIST- oder Brainpool-Schlüssel sind schneller und kleiner."
+
+#: docs/gpg_tools.md
 msgid "For environments without `gpg2`, a standalone console script is available at `tools/bip85_pgp.py`. It prompts for a mnemonic, derives a BIP85-based key, optionally adds a trio of subkeys of a chosen type, can add extra subkey sets, and prints the public or private key in ASCII-armored form."
 msgstr "Für Umgebungen ohne `gpg2` gibt es unter `tools/bip85_pgp.py` ein eigenständiges Konsolenskript. Es fragt eine Mnemonic ab, leitet einen Schlüssel auf BIP85-Basis ab, fügt optional drei Unterschlüssel eines gewählten Typs hinzu, kann weitere Unterschlüsselsätze hinzufügen und gibt den öffentlichen oder privaten Schlüssel ASCII-armored aus."
 
@@ -2073,6 +2093,10 @@ msgstr "Auch vorhandene GPG-Schlüssel lassen sich exportieren. Nach Auswahl ein
 #: docs/gpg_tools.md
 msgid "SmartPGP Applet Installation"
 msgstr "Installation des SmartPGP-Applets"
+
+#: docs/gpg_tools.md
+msgid "SeedSigner can install the [SmartPGP](https://github.com/ANSSI-FR/SmartPGP) applet onto a JavaCard via the **Smartcard Tools → DIY Tools → Install Applet** menu. When a SmartPGP CAP file is selected, SeedSigner now generates a random 4‑byte serial number and embeds it into the application identifier (AID) during installation, following the [flexsecure applet procedure](https://github.com/DangerousThings/flexsecure-applets/blob/master/docs/applets/1-pgp.md)."
+msgstr "SeedSigner kann das Applet [SmartPGP](https://github.com/ANSSI-FR/SmartPGP) über das Menü **Smartcard Tools → DIY Tools → Install Applet** auf einer JavaCard installieren. Wird eine SmartPGP-CAP-Datei ausgewählt, erzeugt SeedSigner nun eine zufällige 4 Byte lange Seriennummer und bettet sie bei der Installation in die Anwendungskennung (AID) ein, entsprechend dem [Verfahren für das Applet von flexsecure](https://github.com/DangerousThings/flexsecure-applets/blob/master/docs/applets/1-pgp.md)."
 
 #: docs/gpg_trusted_signers.md
 msgid "GPG Trusted Signers by Project"
@@ -2469,6 +2493,14 @@ msgstr "Artefakte: Installationsprogramme `trezor-suite-*` mit abgetrennten Sign
 #: docs/gpg_trusted_signers.md
 msgid "SatoshiLabs 2021 Signing Key"
 msgstr "SatoshiLabs 2021 Signing Key"
+
+#: docs/gpg_trusted_signers.md
+msgid "Passport (Foundation Devices)"
+msgstr "Passport (Foundation Devices)"
+
+#: docs/gpg_trusted_signers.md
+msgid "Website: https://foundationdevices.com"
+msgstr "Website: https://foundationdevices.com"
 
 #: docs/gpg_trusted_signers.md
 msgid "Releases: https://github.com/Foundation-Devices/passport-firmware/releases (redirect target of the old `Foundation-Devices/Passport` repo)"
@@ -4265,6 +4297,10 @@ msgid "A random string with your choice of character sets"
 msgstr "Eine zufällige Zeichenfolge mit Zeichensätzen deiner Wahl"
 
 #: docs/password_generator.md
+msgid "EFF short wordlist passphrase (shorter words, but more of them)"
+msgstr "Passphrase aus der kurzen EFF-Wortliste (kürzere Wörter, dafür mehr davon)"
+
+#: docs/password_generator.md
 msgid "EFF long wordlist passphrase"
 msgstr "Passphrase aus der langen EFF-Wortliste"
 
@@ -4303,6 +4339,10 @@ msgstr "Der Hardware-/OS-Zufallszahlengenerator des Geräts"
 #: docs/password_generator.md
 msgid "Entropy from camera sensor noise"
 msgstr "Entropie aus dem Rauschen des Kamerasensors"
+
+#: docs/password_generator.md
+msgid "Entropy from rolls you enter (6 / 10 / 20 sides)"
+msgstr "Entropie aus Würfen, die du eingibst (6 / 10 / 20 Seiten)"
 
 #: docs/password_generator.md
 msgid "Deterministically derive the password from a loaded seed"
@@ -4389,6 +4429,10 @@ msgid "Specter Desktop base64 segments animated"
 msgstr "Animierte Base64-Segmente von Specter Desktop"
 
 #: docs/qr_formats.md
+msgid "BBQr"
+msgstr "BBQr"
+
+#: docs/qr_formats.md
 msgid "[Legacy UR](https://github.com/BlockchainCommons/Research/blob/d4d72417a1ff18f9422371b2f71bf2652adce41c/papers/bcr-2020-005-ur.md) Format that should no longer be used"
 msgstr "[Legacy UR](https://github.com/BlockchainCommons/Research/blob/d4d72417a1ff18f9422371b2f71bf2652adce41c/papers/bcr-2020-005-ur.md): Format, das nicht mehr verwendet werden sollte"
 
@@ -4401,6 +4445,10 @@ msgid "Base64 (if the PSBT byte size is too large, SS may have trouble scanning)
 msgstr "Base64 (ist die PSBT in Bytes zu groß, kann SS Schwierigkeiten beim Scannen haben)"
 
 #: docs/qr_formats.md
+msgid "Base43 (Electrum)"
+msgstr "Base43 (Electrum)"
+
+#: docs/qr_formats.md
 msgid "Seed"
 msgstr "Seed"
 
@@ -4409,8 +4457,24 @@ msgid "[SeedSigner SeedQR](seed_qr/README.md) format"
 msgstr "Format [SeedSigner SeedQR](seed_qr/README.md)"
 
 #: docs/qr_formats.md
+msgid "A string of numbers representing a BIP-39 mnemonic, four digits per word (48 digits for 12 words, 96 for 24). The numeric sequence is a concatenation of four-digit, zero-padded segments. Each four-digit segment represents a BIP-39 word expressed by a zero-indexed position in the wordlist. For example, \"0000\" is \"abandon\" in the English BIP-39 wordlist."
+msgstr "Eine Ziffernfolge, die eine BIP-39-Mnemonic darstellt, mit vier Ziffern pro Wort (48 Ziffern für 12 Wörter, 96 für 24). Die Folge besteht aus aneinandergereihten vierstelligen, mit Nullen aufgefüllten Segmenten. Jedes vierstellige Segment steht für ein BIP-39-Wort, ausgedrückt durch seine bei null beginnende Position in der Wortliste. „0000“ ist zum Beispiel „abandon“ in der englischen BIP-39-Wortliste."
+
+#: docs/qr_formats.md
 msgid "[SeedSigner CompactSeedQR](seed_qr/README.md) format"
 msgstr "Format [SeedSigner CompactSeedQR](seed_qr/README.md)"
+
+#: docs/qr_formats.md
+msgid "The seed's entropy (128 bits for 12 words, 256 bits for 24) encoded as a binary QR"
+msgstr "Die Entropie des Seeds (128 Bit bei 12 Wörtern, 256 Bit bei 24), als binärer QR-Code kodiert"
+
+#: docs/qr_formats.md
+msgid "English BIP-39 Mnemonic words separated by a space (12, 15, 18, 21 or 24 words)"
+msgstr "Englische BIP-39-Mnemonic-Wörter, durch Leerzeichen getrennt (12, 15, 18, 21 oder 24 Wörter)"
+
+#: docs/qr_formats.md
+msgid "English BIP-39 Mnemonic with only first 4 letters separated by a space (12, 15, 18, 21 or 24 words)"
+msgstr "Englische BIP-39-Mnemonic nur mit den ersten 4 Buchstaben, durch Leerzeichen getrennt (12, 15, 18, 21 oder 24 Wörter)"
 
 #: docs/qr_formats.md
 msgid "Displaying QR Codes"
@@ -5066,6 +5130,10 @@ msgstr "Schnellstart 07 — SLIP-39-Backup"
 #: docs/quickstarts/07-slip39-backup.md
 msgid "SLIP-39 splits a seed into shares; a threshold of shares is needed to rebuild it. This guide creates a 2-of-3 backup and stores shares on SeedKeeper cards."
 msgstr "SLIP-39 teilt einen Seed in Shares auf; zum Wiederherstellen braucht es eine Mindestzahl davon (Schwelle). Diese Anleitung erstellt ein 2-von-3-Backup und speichert die Shares auf SeedKeeper-Karten."
+
+#: docs/quickstarts/07-slip39-backup.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced first. **Extendable SLIP39 shares** is already enabled; leave it on if you may want to regenerate the shares later."
+msgstr "SLIP-39 ist **standardmäßig deaktiviert**. Aktiviere zuerst **SLIP39 seeds** unter **Settings → Advanced**. **Extendable SLIP39 shares** ist bereits aktiviert; lass es eingeschaltet, wenn du die Shares später eventuell neu erzeugen willst."
 
 #: docs/quickstarts/07-slip39-backup.md
 msgid "Part 1 — Create the shares"
@@ -6148,6 +6216,10 @@ msgid "The Satochip verifies the transaction on-card before signing. The signed 
 msgstr "Die Satochip verifiziert die Transaktion vor dem Signieren auf der Karte. Das signierte Ergebnis wird als PSBT-QR zurückgegeben, den du wieder in deine Wallet scannst."
 
 #: docs/satochip.md
+msgid "Message signing (proving address ownership) is available from **Seeds**: choose the seed, then **Sign message**, with the Satochip selected as the signer."
+msgstr "Das Signieren von Nachrichten (Nachweis, dass dir eine Adresse gehört) erreichst du über **Seeds**: Wähle den Seed und dann **Sign message**, mit der Satochip als ausgewähltem Signierer."
+
+#: docs/satochip.md
 msgid "Signing timeouts"
 msgstr "Zeitüberschreitungen beim Signieren"
 
@@ -6224,6 +6296,10 @@ msgid "**Satochip in-tx dummies** (1–5, default 3)"
 msgstr "**Satochip in-tx dummies** (1–5, Vorgabe 3)"
 
 #: docs/satochip.md
+msgid "**Satochip dummy prob** (0–100 %, default 50 %)"
+msgstr "**Satochip dummy prob** (0–100 %, Vorgabe 50 %)"
+
+#: docs/satochip.md
 msgid "Dummy operations carry no information about your transaction, so more dummies means slower signing but a less useful timing signal for an attacker. The defaults are a reasonable balance; the settings exist so you can trade speed against hardening."
 msgstr "Dummy-Operationen enthalten keine Informationen über deine Transaktion. Mehr Dummys bedeuten also langsameres Signieren, aber ein weniger brauchbares Zeitsignal für Angreifer. Die Vorgaben sind ein vernünftiger Kompromiss; die Einstellungen gibt es, damit du Geschwindigkeit gegen Härtung abwägen kannst."
 
@@ -6252,6 +6328,10 @@ msgid "Claiming a card"
 msgstr "Eine Karte in Besitz nehmen"
 
 #: docs/satodime.md
+msgid "A factory-fresh Satodime has no owner. The first `SETUP` command claims it, generating the card's *unlock code* (the screens call it the **Ownership Key**) and handing it back exactly once — it can never be read again. SeedSigner claims a card the first time you ask it to do something that changes card state, after an explicit confirmation."
+msgstr "Eine fabrikneue Satodime hat keinen Eigentümer. Der erste Befehl `SETUP` nimmt sie in Besitz; dabei erzeugt die Karte ihren *Entsperrcode* (auf den Bildschirmen heißt er **Ownership Key**) und gibt ihn genau einmal heraus — er kann nie wieder ausgelesen werden. SeedSigner nimmt eine Karte nach ausdrücklicher Bestätigung in Besitz, sobald du zum ersten Mal etwas ausführen willst, das den Zustand der Karte ändert."
+
+#: docs/satodime.md
 msgid "Satodime has **no PIN**. If you are ever asked to set one for a Satodime, that is a bug."
 msgstr "Satodime hat **keine PIN**. Wirst du jemals aufgefordert, für eine Satodime eine PIN festzulegen, ist das ein Fehler in der Software."
 
@@ -6262,6 +6342,18 @@ msgstr "Der Entsperrcode und wann er wichtig ist"
 #: docs/satodime.md
 msgid "The applet only checks the unlock code over a **contactless (NFC)** reader. Over a **contact** reader it skips the check entirely, so:"
 msgstr "Das Applet prüft den Entsperrcode nur über ein **kontaktloses (NFC-)**Lesegerät. Über einen **Kontaktleser** überspringt es die Prüfung vollständig. Das heißt:"
+
+#: docs/satodime.md
+msgid "**Contact reader** — every operation works without the code."
+msgstr "**Kontaktleser** — jede Operation funktioniert ohne den Code."
+
+#: docs/satodime.md
+msgid "**NFC reader** — the code is needed, because without it an NFC-only setup can no longer seal, unseal, reset, *or even transfer* the card."
+msgstr "**NFC-Leser** — der Code wird benötigt, denn ohne ihn kann ein reiner NFC-Aufbau die Karte nicht mehr versiegeln, entsiegeln, zurücksetzen *oder auch nur übertragen*."
+
+#: docs/satodime.md
+msgid "After a claim SeedSigner walks you through backing the code up, whichever reader you use. The backup flow shows the code as a QR and asks you to scan it back, so a code you never actually captured cannot be mistaken for a backup. You can additionally save it to the MicroSD card. Codes are held in RAM for the session only — they are never written to the device. Restore one later with **Card Settings → Restore Ownership Key**."
+msgstr "Nach der Inbesitznahme führt dich SeedSigner durch das Sichern des Codes, egal welches Lesegerät du verwendest. Der Backup-Ablauf zeigt den Code als QR und fordert dich auf, ihn wieder einzuscannen, damit ein Code, den du nie wirklich erfasst hast, nicht für ein Backup gehalten werden kann. Zusätzlich kannst du ihn auf der MicroSD-Karte speichern. Codes werden nur für die Dauer der Sitzung im RAM gehalten — sie werden nie auf das Gerät geschrieben. Einen Code stellst du später über **Card Settings → Restore Ownership Key** wieder her."
 
 #: docs/satodime.md
 msgid "**The unlock code is not theft protection.** Anyone holding the card and a contact reader can unseal it without the code. It protects against a contactless attacker in proximity to the card, and nothing else. The tamper-evident seal is what tells you whether a card has been interfered with."
@@ -6360,12 +6452,24 @@ msgid "Electrum is the reference:"
 msgstr "Electrum ist die Referenz:"
 
 #: docs/satodime.md
+msgid "**Read the slot's deposit address** in SeedSigner: **Key Slots**, choose the slot, then **View Address (QR)**. Use this address verbatim."
+msgstr "**Lies die Einzahlungsadresse des Slots** in SeedSigner aus: **Key Slots**, wähle den Slot, dann **View Address (QR)**. Verwende diese Adresse exakt so."
+
+#: docs/satodime.md
 msgid "**Create a watch-only wallet in Electrum** for that address: `File -> New/Restore`, choose *Import Bitcoin addresses or private keys*, and paste the address. This gives a wallet that can build transactions but cannot sign them."
 msgstr "**Lege in Electrum eine Watch-only-Wallet** für diese Adresse an: `File -> New/Restore`, wähle *Import Bitcoin addresses or private keys* und füge die Adresse ein. Das ergibt eine Wallet, die Transaktionen erstellen, aber nicht signieren kann."
 
 #: docs/satodime.md
 msgid "**Build the transaction** in Electrum as normal. Because the wallet has no keys, it produces an unsigned PSBT."
 msgstr "**Erstelle die Transaktion** wie gewohnt in Electrum. Da die Wallet keine Schlüssel hat, erzeugt sie eine unsignierte PSBT."
+
+#: docs/satodime.md
+msgid "**Export it as a QR code.**"
+msgstr "**Exportiere sie als QR-Code.**"
+
+#: docs/satodime.md
+msgid "In SeedSigner: **Key Slots**, choose the Bitcoin slot, then **Sign Transaction**, and confirm. A sealed slot is unsealed first (one-way). Then scan the PSBT, review it and sign."
+msgstr "In SeedSigner: **Key Slots**, wähle den Bitcoin-Slot, dann **Sign Transaction**, und bestätige. Ein versiegelter Slot wird zuerst entsiegelt (unumkehrbar). Scanne danach die PSBT, prüfe sie und signiere."
 
 #: docs/satodime.md
 msgid "SeedSigner displays the **finished raw transaction** as a QR code — not a partially signed PSBT, because a single-key spend is complete once signed. Scan it with a broadcasting tool, or paste it into Electrum's `Tools -> Load transaction -> From text`."
@@ -6378,6 +6482,10 @@ msgstr "Falls das bei dir früher nicht funktioniert hat"
 #: docs/satodime.md
 msgid "Two things used to break this, both fixed:"
 msgstr "Zwei Dinge haben das früher verhindert, beide sind behoben:"
+
+#: docs/satodime.md
+msgid "**The address format was wrong.** SeedSigner derived a legacy `1…` address where the official apps derive `bc1q…`. Both are controlled by the same key, but a watch-only wallet built around the legacy address is watching a different address than the one the Satodime app shows, and any deposit made to it is invisible in that app. If you set up an Electrum wallet from an address SeedSigner showed before this fix, re-check it against **View Address (QR)**."
+msgstr "**Das Adressformat war falsch.** SeedSigner leitete eine Legacy-Adresse `1…` ab, wo die offiziellen Apps `bc1q…` ableiten. Beide werden vom selben Schlüssel kontrolliert, aber eine Watch-only-Wallet für die Legacy-Adresse beobachtet eine andere Adresse als die von der Satodime-App angezeigte, und Einzahlungen darauf sind in dieser App unsichtbar. Wenn du eine Electrum-Wallet mit einer Adresse eingerichtet hast, die SeedSigner vor dieser Korrektur angezeigt hat, prüfe sie erneut anhand von **View Address (QR)**."
 
 #: docs/satodime.md
 msgid "**The key was silently dropped.** The screen that decides which key signs a PSBT matched on BIP32 fingerprints. An Electrum watch-only wallet exports a PSBT with no derivation data at all, so the check found nothing and fell through to the seed picker — where a raw key is not on offer. Raw keys are now matched on the key itself, the same test embit's signer uses."
@@ -7174,6 +7282,10 @@ msgid "It's important to note here that QR codes can encode data in a number of 
 msgstr "Wichtig ist hier, dass QR-Codes Daten auf verschiedene Arten kodieren können:"
 
 #: docs/seed_qr/README.md
+msgid "QR codes are typically used to encode a website url, in which case the \"Alphanumeric\" format can be used (the encoded data can consist of uppercase letters, numbers, and certain allowed symbols; lowercase letters need the less efficient \"Binary\" format)."
+msgstr "QR-Codes kodieren typischerweise eine Website-URL; dafür kann das Format „Alphanumeric“ verwendet werden (die kodierten Daten können aus Großbuchstaben, Ziffern und bestimmten erlaubten Symbolen bestehen; Kleinbuchstaben benötigen das weniger effiziente Format „Binary“)."
+
+#: docs/seed_qr/README.md
 msgid "If you have a long url like `HTTPS://OHNOIHAVEALONGURL.COM` (29 characters), the chart shows that it would not fit in a 21x21 QR code; its max capacity is 25 alphanumeric chars. But it's within the 47-char capacity of the 25x25 size."
 msgstr "Bei einer langen URL wie `HTTPS://OHNOIHAVEALONGURL.COM` (29 Zeichen) zeigt die Tabelle, dass sie nicht in einen QR-Code der Größe 21x21 passt; dessen Höchstkapazität beträgt 25 alphanumerische Zeichen. In die 47 Zeichen der Größe 25x25 passt sie aber."
 
@@ -7184,6 +7296,14 @@ msgstr "Auf die Biteffizienz kommt es an"
 #: docs/seed_qr/README.md
 msgid "Notice that the \"Numeric\" column has greater capacity. This is because when you have fewer possible characters to encode, it takes less data to specify each one."
 msgstr "Beachte, dass die Spalte „Numeric“ eine höhere Kapazität hat. Das liegt daran, dass man bei weniger möglichen Zeichen auch weniger Daten braucht, um jedes einzelne anzugeben."
+
+#: docs/seed_qr/README.md
+msgid "Alphanumeric format supports 45 possible characters. They are encoded as pairs, so that means there are 45^2 = 2,025 possible pairings to describe. Each pair can then be encoded using 11 bits:"
+msgstr "Das alphanumerische Format unterstützt 45 mögliche Zeichen. Sie werden als Paare kodiert, es gibt also 45^2 = 2.025 mögliche Paarungen. Jedes Paar lässt sich dann mit 11 Bit kodieren:"
+
+#: docs/seed_qr/README.md
+msgid "If you only used 10 bits, you could only specify 2^10 = 1,024 possible values; not nearly enough for the 2,025 possible pairings. 11 bits is the best this format can do."
+msgstr "Mit nur 10 Bit ließen sich nur 2^10 = 1.024 mögliche Werte angeben, bei Weitem nicht genug für die 2.025 möglichen Paarungen. 11 Bit sind das Beste, was dieses Format leisten kann."
 
 #: docs/seed_qr/README.md
 msgid "The Numeric format is able to store 3 digits using just 10 bits. The largest possible 3-digit number is `999`, therefore 10 bits (2^10 = 1,024) is sufficient."
@@ -7484,6 +7604,10 @@ msgid "A blank SeedKeeper has no PIN. The first SeedKeeper operation shows a **C
 msgstr "Ein leerer SeedKeeper hat keine PIN. Bei der ersten SeedKeeper-Operation erscheint eine Warnung **Card Uninitialised**, und du wirst nach **New Card PIN** gefragt (zweimal einzugeben). Diese PIN verlangt die Karte von da an. Bewahre sie sicher auf: Eine PIN-Wiederherstellung gibt es nicht."
 
 #: docs/seedkeeper.md
+msgid "If you set **Cache Smartcard Pin** (in Settings), SeedSigner remembers the PIN for the current session so you are not asked on every operation. The setting is off by default and the cached PIN is cleared when the device restarts or the card changes."
+msgstr "Wenn du **Cache Smartcard Pin** aktivierst (in **Settings**), merkt sich SeedSigner die PIN für die aktuelle Sitzung, sodass du nicht bei jeder Operation gefragt wirst. Die Einstellung ist standardmäßig ausgeschaltet, und die zwischengespeicherte PIN wird gelöscht, wenn das Gerät neu startet oder die Karte wechselt."
+
+#: docs/seedkeeper.md
 msgid "The SeedKeeper menu"
 msgstr "Das SeedKeeper-Menü"
 
@@ -7732,8 +7856,8 @@ msgid "Raspberry Pi Zero 1.3 (recommended, no WiFi/Bluetooth) — [Crypto Guide 
 msgstr "Raspberry Pi Zero 1.3 (empfohlen, ohne WLAN/Bluetooth) — [Crypto Guide Store](https://cryptoguide.tips/product/raspberry-pi-zero-1-3/)"
 
 #: docs/shopping_list.md
-msgid "Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth, can be used but requires disabling hardware)"
-msgstr "Raspberry Pi Zero W oder Zero 2 W (mit WLAN/Bluetooth; verwendbar, aber die Hardware muss deaktiviert werden)"
+msgid "Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth; disabling that hardware is optional but recommended)"
+msgstr "Raspberry Pi Zero W oder Zero 2 W (mit WLAN/Bluetooth; das Deaktivieren dieser Hardware ist optional, aber empfohlen)"
 
 #: docs/shopping_list.md
 msgid "Raspberry Pi 1 Model B/B+"
@@ -7756,8 +7880,8 @@ msgid "You may need to solder the 40 GPIO pins (20 pins per row) to the Raspberr
 msgstr "Möglicherweise musst du die 40 GPIO-Pins (20 Pins je Reihe) an die Platine des Raspberry Pi Zero löten. Wenn du nicht löten willst, bieten die meisten Shops das Board „mit Stiftleiste“ („with headers“) fertig verlötet an."
 
 #: docs/shopping_list.md
-msgid "The Pi Zero \"W\" or \"2W\" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards and can optionally [disable the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware)."
-msgstr "Der Pi Zero „W“ oder „2W“ ist oft leichter zu bekommen, hat aber WLAN-/Bluetooth-Hardware. Du kannst diese Boards trotzdem verwenden und optional [die WLAN-/Bluetooth-Hardware deaktivieren](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware)."
+msgid "The Pi Zero \"W\" or \"2W\" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards: the SeedSigner release images disable wifi/Bluetooth in software by default. [Disabling the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) as well is optional but recommended."
+msgstr "Der Pi Zero „W“ oder „2W“ ist oft leichter zu bekommen, hat aber WLAN-/Bluetooth-Hardware. Du kannst diese Boards trotzdem verwenden: Die veröffentlichten SeedSigner-Images schalten WLAN/Bluetooth standardmäßig per Software ab. Zusätzlich [die WLAN-/Bluetooth-Hardware zu deaktivieren](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) ist optional, aber empfohlen."
 
 #: docs/shopping_list.md
 msgid "Raspberry Pi 1 is also compatible, but will require a [hardware modification to the Waveshare LCD Hat](./legacy_hardware.md)."
@@ -8032,6 +8156,10 @@ msgid "Enabling SLIP-39"
 msgstr "SLIP-39 aktivieren"
 
 #: docs/slip39.md
+msgid "SLIP-39 is **disabled by default**. Enable **SLIP39 seeds** in Settings → Advanced. **Extendable SLIP39 shares** is enabled by default: it lets you regenerate a new set of shares for the same seed later."
+msgstr "SLIP-39 ist **standardmäßig deaktiviert**. Aktiviere **SLIP39 seeds** unter **Settings → Advanced**. **Extendable SLIP39 shares** ist standardmäßig aktiviert: Damit kannst du später einen neuen Satz Shares für denselben Seed erzeugen."
+
+#: docs/slip39.md
 msgid "Creating shares"
 msgstr "Shares erstellen"
 
@@ -8104,6 +8232,10 @@ msgid "Smart Cards are specifically designed to securely store digital data. Jav
 msgstr "Smartcards sind speziell dafür ausgelegt, digitale Daten sicher zu speichern. JavaCards sind eine Art von Smartcards, die Entwicklungswerkzeuge nach offenen Standards implementieren und sich dadurch ideal für DIY eignen."
 
 #: docs/smartcard_support_installation.md
+msgid "SeedKeeper is an open source seed storage product from Satochip which can be used to securely store multiple BIP39 seeds & passphrases. (And other types of secrets, but these aren't relevant to SeedSigner) In addition to providing the necessary functionality, along with security features like secure-channel to protect the data exchange from eavesdropping, etc, the SeedKeeper also has standalone software available for users who may need to securely retrieve their data without access to a SeedSigner... "
+msgstr "SeedKeeper ist ein quelloffenes Produkt von Satochip zum Aufbewahren von Seeds, mit dem sich mehrere BIP39-Seeds und Passphrasen sicher speichern lassen. (Und andere Arten von Geheimnissen, die für SeedSigner aber nicht relevant sind) SeedKeeper bietet die nötigen Funktionen und dazu Sicherheitsmerkmale wie einen sicheren Kanal, der den Datenaustausch unter anderem vor Abhören schützt. Außerdem gibt es eigenständige Software für Nutzer, die ihre Daten sicher auslesen müssen, ohne Zugriff auf einen SeedSigner zu haben..."
+
+#: docs/smartcard_support_installation.md
 msgid "This guide focuses on DIY SeedKeeper cards (which are the best for testing) but this will also work with retail SeedKeeper cards for those who prefer that simplicity..."
 msgstr "Diese Anleitung konzentriert sich auf DIY-SeedKeeper-Karten (die sich zum Testen am besten eignen), funktioniert aber auch mit fertig gekauften SeedKeeper-Karten, falls du es lieber einfach magst..."
 
@@ -8140,6 +8272,10 @@ msgid "On a Luckfox Pico Mini, the [SeedSigner-Plus Smartcard Pico](https://gith
 msgstr "Auf einem Luckfox Pico Mini vereint der [SeedSigner-Plus Smartcard Pico](https://github.com/3rdIteration/seedsigner/tree/dev/electronics/SeedSigner-Plus-smartcard-luckfoxpicozero) Display, Tasten und die SEC1210-Smartcard-Schnittstelle auf einer einzigen Platine und ersetzt damit sowohl den Display-HAT als auch einen separaten Smartcard-HAT."
 
 #: docs/smartcard_support_installation.md
+msgid "Any USB smart card reader that is compatible with PC/SC will work, either hard-wired (Contact) or NFC (Contactless)."
+msgstr "Jedes USB-Smartcard-Lesegerät, das mit PC/SC kompatibel ist, funktioniert, ob kabelgebunden (mit Kontakten) oder NFC (kontaktlos)."
+
+#: docs/smartcard_support_installation.md
 msgid "If you are running SeedSigner on a system image that is derived from a standard Raspberry Pi OS image, USB devices should be plug and play once PC/SC services are installed."
 msgstr "Wenn du SeedSigner auf einem System-Image betreibst, das von einem gewöhnlichen Raspberry-Pi-OS-Image abgeleitet ist, sollten USB-Geräte per Plug-and-play funktionieren, sobald die PC/SC-Dienste installiert sind."
 
@@ -8170,6 +8306,10 @@ msgstr "Softwareinstallation"
 #: docs/smartcard_support_installation.md
 msgid "Flashing Pre-Built Image"
 msgstr "Fertiges Image aufspielen"
+
+#: docs/smartcard_support_installation.md
+msgid "You can simply download any of the releases from this repository and flash them to a MicroSD card with Balena Etcher."
+msgstr "Du kannst einfach eines der Releases aus diesem Repository herunterladen und mit Balena Etcher auf eine MicroSD-Karte schreiben."
 
 #: docs/smartcard_support_installation.md
 msgid "Manual Build"
@@ -8276,12 +8416,20 @@ msgid "When using the keycard backend, uninitialised cards must be initialised w
 msgstr "Bei Verwendung des Keycard-Backends müssen nicht initialisierte Karten zuerst mit den Werkzeugen von `keycard-cli` initialisiert werden, außer in Abläufen, die die Initialisierung in der App ausdrücklich unterstützen (z. B. „Initialise with Seed“). Bei der Initialisierung in der App fragt SeedSigner nach der neuen Karten-PIN (zur Bestätigung zweimal einzugeben) und bietet dann an, eine optionale **Duress-PIN** festzulegen (Keycard-Applet v3.1+). Gibst du statt der Haupt-PIN die Duress-PIN ein, wird eine Täuschungs-Wallet mit anderen Schlüsseln entsperrt. Beachte, dass das Applet eine Duress-PIN nur während der Initialisierung annimmt — sie kann später weder hinzugefügt noch geändert werden. Wird sie übersprungen, setzt das Applet die Duress-PIN standardmäßig auf die erste Hälfte der (zufällig erzeugten, nicht aufgezeichneten) PUK."
 
 #: docs/smartcard_support_installation.md
+msgid "LibNFC + IFDNFC (Optional: Needed for PN532 connected via GPIO Pins)"
+msgstr "LibNFC + IFDNFC (Optional: nötig für einen über GPIO-Pins angeschlossenen PN532)"
+
+#: docs/smartcard_support_installation.md
 msgid "**Install LibNFC**"
 msgstr "**LibNFC installieren**"
 
 #: docs/smartcard_support_installation.md
 msgid "**Install IfdNFC**"
 msgstr "**IfdNFC installieren**"
+
+#: docs/smartcard_support_installation.md
+msgid "**Note Concerning IfdNFC** You may get a message like `Insufficient buffer` when you run `ifdnfc-activate`, or a message like `ifdnfc inactive` but it is actually working. (Even on x86 platforms when it doesn't work with other tools like pcsc_scan) "
+msgstr "**Hinweis zu IfdNFC** Beim Ausführen von `ifdnfc-activate` erhältst du möglicherweise eine Meldung wie `Insufficient buffer` oder eine Meldung wie `ifdnfc inactive`, obwohl es tatsächlich funktioniert. (Auch auf x86-Plattformen, wenn es mit anderen Tools wie pcsc_scan nicht funktioniert)"
 
 #: docs/smartcard_support_installation.md
 msgid "**Add Configuration Files** Create the folder "
@@ -8304,6 +8452,18 @@ msgid "**Activating IFD-NFC**"
 msgstr "**IFD-NFC aktivieren**"
 
 #: docs/smartcard_support_installation.md
+msgid "IFDNFC is started by SeedSigner when the PN532 interface is selected in **Settings → Hardware → Smartcard Interfaces**. If you start it by hand with `ifdnfc-activate`, it only needs to be run once on each boot, after which you may also need to restart the SeedSigner app. (But not the device)"
+msgstr "IFDNFC wird von SeedSigner gestartet, wenn die PN532-Schnittstelle unter **Settings → Hardware → Smartcard Interfaces** ausgewählt ist. Wenn du es mit `ifdnfc-activate` von Hand startest, muss es nach jedem Booten nur einmal ausgeführt werden; danach musst du eventuell auch die SeedSigner-App neu starten. (Aber nicht das Gerät)"
+
+#: docs/smartcard_support_installation.md
+msgid "Applet management operations (Installing, uninstalling, etc) often terminate the `ifdnfc` process after completing, so if you can no longer do SeedKeeper operations like change PIN, load or save secrets, immediately after flashing the applet, then this is likely why. (Just re-run the `ifdnfc-activate` process I mention above, restart the app and it should work fine)"
+msgstr "Operationen zur Applet-Verwaltung (Installieren, Deinstallieren usw.) beenden den Prozess `ifdnfc` nach Abschluss oft. Wenn du also direkt nach dem Installieren des Applets keine SeedKeeper-Operationen mehr ausführen kannst, etwa PIN ändern oder Geheimnisse laden bzw. speichern, liegt es wahrscheinlich daran. (Führe einfach den oben erwähnten Prozess `ifdnfc-activate` erneut aus und starte die App neu, dann sollte es funktionieren)"
+
+#: docs/smartcard_support_installation.md
+msgid "SeedSigner restarts the PN532 stack itself after applet-management operations it runs, so this mainly concerns applets flashed with other tools."
+msgstr "SeedSigner startet den PN532-Stack nach Operationen zur Applet-Verwaltung, die er selbst ausführt, von sich aus neu; dies betrifft also hauptsächlich Applets, die mit anderen Tools installiert wurden."
+
+#: docs/smartcard_support_installation.md
 msgid "Python Bindings for LibNFC (Optional: Useful for Debugging the PN532 NFC)"
 msgstr "Python-Bindings für LibNFC (Optional: nützlich zum Debuggen des PN532-NFC)"
 
@@ -8320,6 +8480,10 @@ msgid "uhubctl (Optional: Disables USB ports when not needed for Smartcard Inter
 msgstr "uhubctl (Optional: deaktiviert USB-Ports, wenn sie nicht für die Smartcard-Schnittstelle gebraucht werden)"
 
 #: docs/smartcard_support_installation.md
+msgid "Javacard Management Tools (Optional: Needed to flash SeedKeeper to Javacards)"
+msgstr "Tools zur JavaCard-Verwaltung (Optional: nötig, um SeedKeeper auf JavaCards zu installieren)"
+
+#: docs/smartcard_support_installation.md
 msgid "You just need to install openjdk-8-jdk and Apache Ant"
 msgstr "Du musst nur openjdk-8-jdk und Apache Ant installieren"
 
@@ -8330,6 +8494,10 @@ msgstr "Folge dieser Anleitung: https://github.com/3rdIteration/Satochip-DIY"
 #: docs/smartcard_support_installation.md
 msgid "_Applet management (install/uninstall) uses the bundled `pygp` module and does not need `gp.jar`. Building applets from source expects a `Satochip-DIY` checkout at `/mnt/diy/Satochip-DIY` (SeedSigner OS), `/home/pi/Satochip-DIY` (development boards), or `~/Satochip-DIY`, built as per the guide in that repository._"
 msgstr "_Die Applet-Verwaltung (Installieren/Deinstallieren) verwendet das mitgelieferte Modul `pygp` und braucht `gp.jar` nicht. Zum Bauen von Applets aus dem Quellcode wird ein `Satochip-DIY`-Checkout unter `/mnt/diy/Satochip-DIY` (SeedSigner OS), `/home/pi/Satochip-DIY` (Entwicklungsboards) oder `~/Satochip-DIY` erwartet, gebaut nach der Anleitung in jenem Repository._"
+
+#: docs/smartcard_support_installation.md
+msgid "See [Bundled JavaCard Applets](./javacard_applets.md) for the full list of applets, what each does, and which to install."
+msgstr "Die vollständige Liste der Applets, was jedes tut und welches du installieren solltest, findest du unter [Mitgelieferte JavaCard-Applets](./javacard_applets.md)."
 
 #: docs/smartcard_support_installation.md
 msgid "Javacard Build Environment (Optional: Needed to build SeedKeeper from Source)"
@@ -8372,6 +8540,14 @@ msgid "It's possible to obtain very cheap USB \"Sim Readers\" (Often Blue) for u
 msgstr "Für unter $5 USD gibt es sehr billige USB-„Sim Reader“ (oft blau), mit denen sich auf den Seedkeeper zugreifen lässt. (Oder du baust selbst einen nach diesem Schaltplan: https://circuitsarchive.org/circuits/smartcard/smartcard-pc-serial-reader-writer-phoenix/)"
 
 #: docs/smartcard_support_installation.md
+msgid "These types of devices will *not* be automatically detected or usable on modern Systems (Windows will give you an explicit error that the PL2303 USB-to-Serial converter is not supported) but can be made to work on Linux and/or Raspberry Pi through using OpenCT and configuring it to work as a Phoenix type reader."
+msgstr "Solche Geräte werden auf modernen Systemen *nicht* automatisch erkannt oder nutzbar sein (Windows meldet ausdrücklich, dass der USB-Seriell-Wandler PL2303 nicht unterstützt wird), lassen sich aber unter Linux und/oder auf dem Raspberry Pi zum Laufen bringen, indem man OpenCT verwendet und als Lesegerät vom Typ Phoenix konfiguriert."
+
+#: docs/smartcard_support_installation.md
+msgid "_Note: The version of OpenCT that can be installed via APT is buggy and will not work, it must be built from source..._"
+msgstr "_Hinweis: Die über APT installierbare Version von OpenCT ist fehlerhaft und funktioniert nicht, sie muss aus dem Quellcode gebaut werden..._"
+
+#: docs/smartcard_support_installation.md
 msgid "To Install and configure OpenCT"
 msgstr "OpenCT installieren und konfigurieren"
 
@@ -8396,8 +8572,16 @@ msgid "Once you have done this, you can boot the device with the USB SIM reader 
 msgstr "Danach kannst du das Gerät mit angeschlossenem USB-SIM-Reader booten."
 
 #: docs/smartcard_support_installation.md
+msgid "Once the device is started, select the Phoenix interface in **Settings → Hardware → Smartcard Interfaces**. SeedSigner then starts OpenCT and the USB reader should work."
+msgstr "Sobald das Gerät gestartet ist, wähle die Phoenix-Schnittstelle unter **Settings → Hardware → Smartcard Interfaces**. SeedSigner startet dann OpenCT, und der USB-Leser sollte funktionieren."
+
+#: docs/smartcard_support_installation.md
 msgid "**Troubleshooting Connection Issues with OpenCT(Sim Readers)**"
 msgstr "**Fehlersuche bei Verbindungsproblemen mit OpenCT (Sim Reader)**"
+
+#: docs/smartcard_support_installation.md
+msgid "It's possible that starting OpenCT will fail and the device will go into a bugged state. During normal operation, the Red LED on the SIM reader will flash once or twice when you start OpenCT, but should then stay off unless you are performing operations on your SeedKeeper... If the red LED just flashes continuously after you have started OpenCT, disconnect the power, re-start the device and try again... (And if it keeps happening, try a different power supply)"
+msgstr "Es kann vorkommen, dass der Start von OpenCT fehlschlägt und das Gerät in einen fehlerhaften Zustand gerät. Im normalen Betrieb blinkt die rote LED am SIM-Reader beim Start von OpenCT ein- oder zweimal und sollte dann aus bleiben, sofern du keine Operationen auf deinem SeedKeeper ausführst... Blinkt die rote LED nach dem Start von OpenCT einfach dauerhaft, trenne die Stromversorgung, starte das Gerät neu und versuche es noch einmal... (Und wenn es immer wieder passiert, probiere ein anderes Netzteil)"
 
 #: docs/smartcard_support_installation.md
 msgid "_Adapted from https://timesinker.blogspot.com/2016/04/using-cheap-sim-card-readers.html_"
@@ -8978,6 +9162,10 @@ msgstr "Mit einem WIF-Schlüssel signieren"
 #: docs/wif_bip38.md
 msgid "Enable **WIF keys**."
 msgstr "Aktiviere **WIF keys**."
+
+#: docs/wif_bip38.md
+msgid "Provide the key by scanning a WIF QR code, or by loading an unsealed Satodime slot (**Satodime Functions → Key Slots**, choose the slot, then **Load Key to SeedSigner**)."
+msgstr "Stelle den Schlüssel bereit, indem du einen WIF-QR-Code scannst oder einen entsiegelten Satodime-Slot lädst (**Satodime Functions → Key Slots**, wähle den Slot, dann **Load Key to SeedSigner**)."
 
 #: docs/wif_bip38.md
 msgid "Scan the PSBT from a wallet that watches that key's address."

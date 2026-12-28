@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:29+0000\n"
+"POT-Creation-Date: 2026-12-28 01:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ca\n"
@@ -7856,8 +7856,8 @@ msgid "Raspberry Pi Zero 1.3 (recommended, no WiFi/Bluetooth) — [Crypto Guide 
 msgstr "Raspberry Pi Zero 1.3 (recomanada, sense WiFi/Bluetooth) — [Botiga de Crypto Guide](https://cryptoguide.tips/product/raspberry-pi-zero-1-3/)"
 
 #: docs/shopping_list.md
-msgid "Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth, can be used but requires disabling hardware)"
-msgstr "Raspberry Pi Zero W o Zero 2 W (amb WiFi/Bluetooth; es poden fer servir, però cal desactivar el maquinari)"
+msgid "Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth; disabling that hardware is optional but recommended)"
+msgstr "Raspberry Pi Zero W o Zero 2 W (amb WiFi/Bluetooth; desactivar aquest maquinari és opcional però recomanable)"
 
 #: docs/shopping_list.md
 msgid "Raspberry Pi 1 Model B/B+"
@@ -7880,8 +7880,8 @@ msgid "You may need to solder the 40 GPIO pins (20 pins per row) to the Raspberr
 msgstr "Potser hauràs de soldar els 40 pins GPIO (20 pins per fila) a la placa Raspberry Pi Zero. Si no vols soldar, la majoria de botigues ofereixen la placa «with headers», amb els pins ja soldats."
 
 #: docs/shopping_list.md
-msgid "The Pi Zero \"W\" or \"2W\" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards and can optionally [disable the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware)."
-msgstr "La Pi Zero «W» o «2W» sovint és més fàcil de trobar, però té maquinari wifi/Bluetooth. Pots fer servir igualment aquestes plaques i, opcionalment, [desactivar el maquinari wifi/Bluetooth](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware)."
+msgid "The Pi Zero \"W\" or \"2W\" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards: the SeedSigner release images disable wifi/Bluetooth in software by default. [Disabling the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) as well is optional but recommended."
+msgstr "La Pi Zero «W» o «2W» sovint és més fàcil de trobar, però té maquinari wifi/Bluetooth. Pots fer servir igualment aquestes plaques: les imatges publicades de SeedSigner desactiven el wifi i el Bluetooth per programari de manera predeterminada. [Desactivar també el maquinari wifi/Bluetooth](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) és opcional però recomanable."
 
 #: docs/shopping_list.md
 msgid "Raspberry Pi 1 is also compatible, but will require a [hardware modification to the Waveshare LCD Hat](./legacy_hardware.md)."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: seedsigner docs VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 21:29+0000\n"
+"POT-Creation-Date: 2026-12-28 01:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fa\n"
@@ -2031,6 +2031,14 @@ msgstr "مشخصات قالب SeedQR"
 #: docs/shopping_list.md
 msgid "Shopping List"
 msgstr "فهرست خرید"
+
+#: docs/shopping_list.md
+msgid "Raspberry Pi Zero W or Zero 2 W (with WiFi/Bluetooth; disabling that hardware is optional but recommended)"
+msgstr "Raspberry Pi Zero W یا Zero 2 W (با WiFi/Bluetooth؛ غیرفعال کردن این سخت‌افزار اختیاری اما توصیه‌شده است)"
+
+#: docs/shopping_list.md
+msgid "The Pi Zero \"W\" or \"2W\" is often easier to find but has wifi/Bluetooth hardware. You can still use these boards: the SeedSigner release images disable wifi/Bluetooth in software by default. [Disabling the wifi/Bluetooth hardware](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) as well is optional but recommended."
+msgstr "پیدا کردن Pi Zero مدل «W» یا «2W» اغلب آسان‌تر است اما سخت‌افزار wifi/Bluetooth دارد. همچنان می‌توانید از این بردها استفاده کنید: ایمیج‌های منتشرشده SeedSigner به‌طور پیش‌فرض wifi/Bluetooth را به‌صورت نرم‌افزاری غیرفعال می‌کنند. [غیرفعال کردن خود سخت‌افزار wifi/Bluetooth](https://github.com/DesobedienteTecnologico/rpi_disable_wifi_and_bt_by_hardware) نیز اختیاری اما توصیه‌شده است."
 
 #: docs/smartcard_support_installation.md
 msgid "Smartcard Seed Storage Support"
