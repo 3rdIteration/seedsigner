@@ -3,4 +3,4 @@
 # jcardsim Keycard tests, so it lives here on its own: requirements-desktop.txt pulls it
 # in with `-r`, and the CI `test` job installs it without dragging in pygame/OpenCV.
 # Without it, get_keycard_class() returns None and every Keycard flow raises ImportError.
-keycard @ https://github.com/3rdIteration/keycard-py/archive/refs/tags/0.3.2.zip  # fork with duress PIN fixes
+keycard==0.8.0

@@ -106,6 +106,28 @@ class TestKeycardBasics:
         setup_and_login(connector)
         assert connector.card_get_status()[3]["setup_done"] is True
 
+    def test_status_reports_tries_path_and_seed(self, connector):
+        setup_and_login(connector)
+        status = connector.card_get_status()[3]
+        assert status["PIN0_remaining_tries"] == 3
+        assert status["is_seeded"] is False
+
+        assert connector.card_bip32_import_seed(list(TEST_SEED))[1:] == (0x90, 0x00)
+        connector.card_bip32_get_extendedkey("m/84'/0'/0'")
+        status = connector.card_get_status()[3]
+        assert status["is_seeded"] is True
+        assert status["path"] == "m/84'/0'/0'"
+
+    def test_wrong_pin_counts_down_to_blocked(self, connector):
+        setup_and_login(connector)
+        connector.card_disconnect()
+        connector._card.transport.connect()
+        connector.set_pin(0, list(b"999999"))
+
+        assert connector.card_verify_PIN()[1:] == (0x63, 0xC2)
+        assert connector.card_verify_PIN()[1:] == (0x63, 0xC1)
+        assert connector.card_verify_PIN()[1:] == (0x63, 0xC0)
+
 
 class TestKeycardSeedAndDerivation:
     """
@@ -224,6 +246,27 @@ class TestKeycardDuressPin:
             assert bytes(chain_code) != expected.chain_code
             assert bytes(pub.get_public_key_bytes(compressed=True)) != \
                 expected.key.get_public_key().serialize()
+
+
+    def test_explicit_duress_pin_opens_the_decoy_chain(self, connector):
+        from embit import bip32
+
+        duress_pin = "654321"
+        setup_sw = connector.card_setup(
+            3, 5, PIN, PUK, 3, 5, PIN, PUK, 32, 32, 0x01, 0x01, 0x01, duress_pin=duress_pin
+        )[1:]
+        assert setup_sw == (0x90, 0x00)
+        assert connector.card_verify_PIN()[1:] == (0x90, 0x00)
+        assert connector.card_bip32_import_seed(list(TEST_SEED))[1:] == (0x90, 0x00)
+
+        expected = bip32.HDKey.from_seed(TEST_SEED).derive("m/0'")
+        assert bytes(connector.card_bip32_get_extendedkey("m/0'")[1]) == expected.chain_code
+
+        connector.card_disconnect()
+        connector._card.transport.connect()
+        connector.set_pin(0, list(duress_pin.encode()))
+        assert connector.card_verify_PIN()[1:] == (0x90, 0x00)
+        assert bytes(connector.card_bip32_get_extendedkey("m/0'")[1]) != expected.chain_code
 
 
 class TestKeycardMultisigPSBT:

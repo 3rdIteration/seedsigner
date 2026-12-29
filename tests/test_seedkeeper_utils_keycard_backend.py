@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import pytest
 
 from seedsigner.helpers import seedkeeper_utils
@@ -279,7 +281,7 @@ def test_get_pin_attempts_left_reads_connector_status_when_sw_missing():
     assert attempts == 2
 
 
-def test_keycard_status_prefers_key_initialized_over_initialized(monkeypatch):
+def test_keycard_status_uses_master_key_as_seeded_signal(monkeypatch):
     from seedsigner.helpers.keycard_connector import KeycardSatochipConnector
 
     class MockTransport:
@@ -294,11 +296,10 @@ def test_keycard_status_prefers_key_initialized_over_initialized(monkeypatch):
 
         def __init__(self):
             self.transport = MockTransport()
-            self.status = {
-                "initialized": False,
-                "key_initialized": True,
-            }
-            self.get_key_path = []
+            self.status = SimpleNamespace(
+                pin_retry_count=3, puk_retry_count=5, has_master_key=True
+            )
+            self.get_key_path = "m"
 
         def select(self):
             return type("Info", (), {"instance_uid": b""})
@@ -306,7 +307,7 @@ def test_keycard_status_prefers_key_initialized_over_initialized(monkeypatch):
         def pair(self, _pairing_password):
             return (0, b"k" * 32)
 
-        def open_secure_channel(self, _pairing_index, _pairing_key):
+        def open_secure_channel(self):
             return None
 
     class MockConstants:
@@ -341,11 +342,10 @@ def test_keycard_status_uses_select_key_uid_as_seeded_signal(monkeypatch):
 
         def __init__(self):
             self.transport = MockTransport()
-            self.status = {
-                "initialized": False,
-                "key_initialized": False,
-            }
-            self.get_key_path = []
+            self.status = SimpleNamespace(
+                pin_retry_count=3, puk_retry_count=5, has_master_key=False
+            )
+            self.get_key_path = "m"
 
         def select(self):
             return type(
@@ -360,7 +360,7 @@ def test_keycard_status_uses_select_key_uid_as_seeded_signal(monkeypatch):
         def pair(self, _pairing_password):
             return (0, b"k" * 32)
 
-        def open_secure_channel(self, _pairing_index, _pairing_key):
+        def open_secure_channel(self):
             return None
 
     class MockConstants:
@@ -395,8 +395,10 @@ def test_keycard_import_seed_falls_back_to_extended_ecc_on_6985(monkeypatch):
 
         def __init__(self):
             self.transport = MockTransport()
-            self.status = {"PIN0_remaining_tries": 3}
-            self.get_key_path = []
+            self.status = SimpleNamespace(
+                pin_retry_count=3, puk_retry_count=5, has_master_key=False
+            )
+            self.get_key_path = "m"
             self.load_calls = []
 
         def select(self):
@@ -405,7 +407,7 @@ def test_keycard_import_seed_falls_back_to_extended_ecc_on_6985(monkeypatch):
         def pair(self, _pairing_password):
             return (0, b"k" * 32)
 
-        def open_secure_channel(self, _pairing_index, _pairing_key):
+        def open_secure_channel(self):
             return None
 
         def verify_pin(self, _pin_text):
@@ -473,8 +475,10 @@ def test_keycard_import_seed_remove_key_then_bip39_retry_succeeds(monkeypatch):
 
         def __init__(self):
             self.transport = MockTransport()
-            self.status = {"PIN0_remaining_tries": 3}
-            self.get_key_path = []
+            self.status = SimpleNamespace(
+                pin_retry_count=3, puk_retry_count=5, has_master_key=False
+            )
+            self.get_key_path = "m"
             self.load_calls = []
             self.bip39_attempts = 0
             self.remove_calls = 0
@@ -485,7 +489,7 @@ def test_keycard_import_seed_remove_key_then_bip39_retry_succeeds(monkeypatch):
         def pair(self, _pairing_password):
             return (0, b"k" * 32)
 
-        def open_secure_channel(self, _pairing_index, _pairing_key):
+        def open_secure_channel(self):
             return None
 
         def verify_pin(self, _pin_text):
@@ -546,8 +550,10 @@ def test_keycard_import_seed_does_not_reverify_pin_when_already_verified(monkeyp
 
         def __init__(self):
             self.transport = MockTransport()
-            self.status = {"PIN0_remaining_tries": 3}
-            self.get_key_path = []
+            self.status = SimpleNamespace(
+                pin_retry_count=3, puk_retry_count=5, has_master_key=False
+            )
+            self.get_key_path = "m"
             self.is_pin_verified = False
             self.verify_calls = 0
 
@@ -557,7 +563,7 @@ def test_keycard_import_seed_does_not_reverify_pin_when_already_verified(monkeyp
         def pair(self, _pairing_password):
             return (0, b"k" * 32)
 
-        def open_secure_channel(self, _pairing_index, _pairing_key):
+        def open_secure_channel(self):
             return None
 
         def verify_pin(self, _pin_text):
@@ -609,8 +615,10 @@ def test_keycard_import_seed_returns_sw_when_extended_fallback_fails(monkeypatch
 
         def __init__(self):
             self.transport = MockTransport()
-            self.status = {"PIN0_remaining_tries": 3}
-            self.get_key_path = []
+            self.status = SimpleNamespace(
+                pin_retry_count=3, puk_retry_count=5, has_master_key=False
+            )
+            self.get_key_path = "m"
 
         def select(self):
             return type("Info", (), {"instance_uid": b""})
@@ -618,7 +626,7 @@ def test_keycard_import_seed_returns_sw_when_extended_fallback_fails(monkeypatch
         def pair(self, _pairing_password):
             return (0, b"k" * 32)
 
-        def open_secure_channel(self, _pairing_index, _pairing_key):
+        def open_secure_channel(self):
             return None
 
         def verify_pin(self, _pin_text):
@@ -683,7 +691,7 @@ def _make_ndef_mock_connector(monkeypatch, *, get_exc=None, store_exc=None):
         def pair(self, _pairing_password):
             return (0, b"k" * 32)
 
-        def open_secure_channel(self, _pairing_index, _pairing_key):
+        def open_secure_channel(self):
             return None
 
         def get_data(self, slot=None):

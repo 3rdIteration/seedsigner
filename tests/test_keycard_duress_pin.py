@@ -56,19 +56,19 @@ def test_card_setup_passes_duress_pin_to_init(monkeypatch):
         def select(self):
             return type("Info", (), {"instance_uid": b""})
 
-        def init(self, pin, puk, pairing_secret, duress_pin=None, pin_limit=None):
+        def init(self, pin, puk, pairing_secret, alt_pin=None, pin_retries=None):
             captured["pin"] = pin
-            captured["duress_pin"] = duress_pin
-            captured["pin_limit"] = pin_limit
+            captured["alt_pin"] = alt_pin
+            captured["pin_retries"] = pin_retries
 
     connector = _make_connector(monkeypatch, MockInner)
     response, sw1, sw2 = _card_setup(connector, duress_pin="654321")
 
     assert (response, sw1, sw2) == ([], 0x90, 0x00)
     assert captured["pin"] == "123456"
-    assert captured["duress_pin"] == "654321"
+    assert captured["alt_pin"] == "654321"
     # pin_tries_0 (5) is forwarded as the PIN retry limit
-    assert captured["pin_limit"] == 5
+    assert captured["pin_retries"] == 5
 
 
 def test_card_setup_without_duress_uses_plain_init(monkeypatch):
